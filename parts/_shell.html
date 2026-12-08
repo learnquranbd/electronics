@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ইলেকট্রনিক্স শিখি — Learn Electronics (বাংলা + English)</title>
+<meta name="description" content="শিশু ও নন-টেকনিক্যাল টেকনিশিয়ানদের জন্য বাংলা-ইংরেজি ইলেকট্রনিক্স গাইড: উপাদান, যন্ত্রপাতি, ফল্ট চেক, মিনি প্রজেক্ট, DIY ও ঘরের যন্ত্র মেরামত।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-lang="both">
+
+<aside id="sidebar">
+  <div class="brand">
+    <h1>⚡ ইলেকট্রনিক্স শিখি</h1>
+    <p class="brand-sub">Learn Electronics — কিডস, টেকনিশিয়ান ও DIY-প্রেমীদের হেল্পবুক</p>
+  </div>
+  <div class="progress-wrap">
+    <span class="bn">আমার অগ্রগতি</span><span class="en"> · My progress</span>: <b id="progressText">0</b>
+    <div class="progress-bar"><span></span></div>
+  </div>
+  <div class="search-box"><input id="searchInput" type="search" placeholder="খুঁজুন / Search… ( / )"></div>
+  <nav>
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🚀 শুরু</span><span class="en">Start</span></div>
+      <ul>
+        <li><a href="#home" class="nav-link" data-section="home"><span class="bn">🏠 হোম ও শেখার পথ</span><span class="en">Home &amp; learning path</span></a></li>
+        <li><a href="#safety" class="nav-link" data-section="safety"><span class="bn">🦺 নিরাপত্তা আগে</span><span class="en">Safety first</span></a></li>
+        <li><a href="#starter-kit" class="nav-link" data-section="starter-kit"><span class="bn">🧰 স্টার্টার কিট (কী কিনবেন)</span><span class="en">Starter kit (what to buy)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">📘 মৌলিক ধারণা</span><span class="en">Basics</span></div>
+      <ul>
+        <li><a href="#b-electricity" class="nav-link" data-section="b-electricity"><span class="bn">বিদ্যুৎ কী? V, I, R</span><span class="en">What is electricity? V, I, R</span></a></li>
+        <li><a href="#b-ohm" class="nav-link" data-section="b-ohm"><span class="bn">ওহমের সূত্র ও ওয়াট</span><span class="en">Ohm's law &amp; power</span></a></li>
+        <li><a href="#b-acdc" class="nav-link" data-section="b-acdc"><span class="bn">AC বনাম DC, ফেজ-নিউট্রাল-আর্থ</span><span class="en">AC vs DC, phase-neutral-earth</span></a></li>
+        <li><a href="#b-series" class="nav-link" data-section="b-series"><span class="bn">সিরিজ ও প্যারালাল</span><span class="en">Series &amp; parallel</span></a></li>
+        <li><a href="#b-divider" class="nav-link" data-section="b-divider"><span class="bn">ভোল্টেজ ডিভাইডারের নিয়ম</span><span class="en">Voltage divider rules</span></a></li>
+        <li><a href="#b-filter" class="nav-link" data-section="b-filter"><span class="bn">নয়েজ ফিল্টার</span><span class="en">Noise filters</span></a></li>
+        <li><a href="#b-symbols" class="nav-link" data-section="b-symbols"><span class="bn">সার্কিট চিহ্ন ও ডায়াগ্রাম পড়া</span><span class="en">Circuit symbols &amp; reading diagrams</span></a></li>
+        <li><a href="#b-units" class="nav-link" data-section="b-units"><span class="bn">একক, প্রিফিক্স ও কোড পড়া</span><span class="en">Units, prefixes &amp; codes</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🧩 প্যাসিভ উপাদান</span><span class="en">Passive components</span></div>
+      <ul>
+        <li><a href="#c-resistor" class="nav-link" data-section="c-resistor"><span class="bn">রেজিস্টর (কালার কোড)</span><span class="en">Resistor (colour code)</span></a></li>
+        <li><a href="#c-pot" class="nav-link" data-section="c-pot"><span class="bn">পটেনশিওমিটার / প্রিসেট</span><span class="en">Potentiometer / preset</span></a></li>
+        <li><a href="#c-ldr" class="nav-link" data-section="c-ldr"><span class="bn">LDR (আলো সেন্সর)</span><span class="en">LDR (light sensor)</span></a></li>
+        <li><a href="#c-thermistor" class="nav-link" data-section="c-thermistor"><span class="bn">থার্মিস্টর (তাপ সেন্সর)</span><span class="en">Thermistor (heat sensor)</span></a></li>
+        <li><a href="#c-capacitor" class="nav-link" data-section="c-capacitor"><span class="bn">ক্যাপাসিটর</span><span class="en">Capacitor</span></a></li>
+        <li><a href="#c-inductor" class="nav-link" data-section="c-inductor"><span class="bn">ইন্ডাক্টর / কয়েল</span><span class="en">Inductor / coil</span></a></li>
+        <li><a href="#c-transformer" class="nav-link" data-section="c-transformer"><span class="bn">ট্রান্সফরমার</span><span class="en">Transformer</span></a></li>
+        <li><a href="#c-fuse" class="nav-link" data-section="c-fuse"><span class="bn">ফিউজ ও MCB</span><span class="en">Fuse &amp; MCB</span></a></li>
+        <li><a href="#c-switch" class="nav-link" data-section="c-switch"><span class="bn">সুইচ (বিভিন্ন ধরন)</span><span class="en">Switches (types)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🔬 সেমিকন্ডাক্টর</span><span class="en">Semiconductors</span></div>
+      <ul>
+        <li><a href="#c-diode" class="nav-link" data-section="c-diode"><span class="bn">ডায়োড ও ব্রিজ রেক্টিফায়ার</span><span class="en">Diode &amp; bridge rectifier</span></a></li>
+        <li><a href="#c-rectifier" class="nav-link" data-section="c-rectifier"><span class="bn">রেক্টিফায়ার (AC → DC)</span><span class="en">Rectifier (AC → DC)</span></a></li>
+        <li><a href="#c-zener" class="nav-link" data-section="c-zener"><span class="bn">জেনার ডায়োড</span><span class="en">Zener diode</span></a></li>
+        <li><a href="#c-led" class="nav-link" data-section="c-led"><span class="bn">LED (রেজিস্টর হিসাব)</span><span class="en">LED (resistor calc)</span></a></li>
+        <li><a href="#c-transistor" class="nav-link" data-section="c-transistor"><span class="bn">ট্রানজিস্টর (BJT)</span><span class="en">Transistor (BJT)</span></a></li>
+        <li><a href="#c-mosfet" class="nav-link" data-section="c-mosfet"><span class="bn">MOSFET</span><span class="en">MOSFET</span></a></li>
+        <li><a href="#c-regulator" class="nav-link" data-section="c-regulator"><span class="bn">ভোল্টেজ রেগুলেটর (7805)</span><span class="en">Voltage regulator (7805)</span></a></li>
+        <li><a href="#c-ic555" class="nav-link" data-section="c-ic555"><span class="bn">IC ও 555 টাইমার</span><span class="en">ICs &amp; the 555 timer</span></a></li>
+        <li><a href="#c-relay" class="nav-link" data-section="c-relay"><span class="bn">রিলে</span><span class="en">Relay</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🔋 শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+      <ul>
+        <li><a href="#c-battery" class="nav-link" data-section="c-battery"><span class="bn">ব্যাটারি ও সেল</span><span class="en">Batteries &amp; cells</span></a></li>
+        <li><a href="#c-motor" class="nav-link" data-section="c-motor"><span class="bn">মোটর (DC, ফ্যান, সার্ভো)</span><span class="en">Motors (DC, fan, servo)</span></a></li>
+        <li><a href="#c-motor-adv" class="nav-link" data-section="c-motor-adv"><span class="bn">মোটরের ভেতর: রোটর, কয়েল, ব্রাশ</span><span class="en">Inside motors: rotor, coils, brushes</span></a></li>
+        <li><a href="#c-buzzer" class="nav-link" data-section="c-buzzer"><span class="bn">বাজার ও স্পিকার</span><span class="en">Buzzer &amp; speaker</span></a></li>
+        <li><a href="#c-sensors" class="nav-link" data-section="c-sensors"><span class="bn">সেন্সর মডিউল</span><span class="en">Sensor modules</span></a></li>
+        <li><a href="#c-arduino" class="nav-link" data-section="c-arduino"><span class="bn">আরডুইনো (মাইক্রোকন্ট্রোলার)</span><span class="en">Arduino (microcontroller)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">📦 রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+      <ul>
+        <li><a href="#m-overview" class="nav-link" data-section="m-overview"><span class="bn">মডিউল চেনা ও টার্মিনাল পড়া</span><span class="en">Know modules &amp; terminal labels</span></a></li>
+        <li><a href="#m-charge-ctrl" class="nav-link" data-section="m-charge-ctrl"><span class="bn">অটো চার্জ কন্ট্রোলার (XH-M602…)</span><span class="en">Auto charge controller (XH-M602…)</span></a></li>
+        <li><a href="#m-bms" class="nav-link" data-section="m-bms"><span class="bn">লিথিয়াম প্যাক: BMS ও ব্যালান্স চার্জ (2S–4S)</span><span class="en">Lithium packs: BMS &amp; balance (2S–4S)</span></a></li>
+        <li><a href="#m-battery-pack" class="nav-link" data-section="m-battery-pack"><span class="bn">18650 প্যাক বানানো (স্পট ওয়েল্ডিং)</span><span class="en">Build an 18650 pack (spot welding)</span></a></li>
+        <li><a href="#m-solar" class="nav-link" data-section="m-solar"><span class="bn">সোলার চার্জ কন্ট্রোলার</span><span class="en">Solar charge controller</span></a></li>
+        <li><a href="#m-thermostat" class="nav-link" data-section="m-thermostat"><span class="bn">থার্মোস্ট্যাট (W1209, XH-W3001)</span><span class="en">Thermostat (W1209, XH-W3001)</span></a></li>
+        <li><a href="#m-peltier" class="nav-link" data-section="m-peltier"><span class="bn">পেল্টিয়ার মডিউল কিট</span><span class="en">Peltier module kit</span></a></li>
+        <li><a href="#m-timer" class="nav-link" data-section="m-timer"><span class="bn">টাইমার মডিউল (XY-J02, KG316T)</span><span class="en">Timer modules (XY-J02, KG316T)</span></a></li>
+        <li><a href="#m-dcdc" class="nav-link" data-section="m-dcdc"><span class="bn">বাক/বুস্ট, 220V→5V, TP4056</span><span class="en">Buck/boost, 220V→5V, TP4056</span></a></li>
+        <li><a href="#m-12v-supply" class="nav-link" data-section="m-12v-supply"><span class="bn">১২V DC পাওয়ার সাপ্লাই</span><span class="en">12V DC power supply</span></a></li>
+        <li><a href="#m-meters" class="nav-link" data-section="m-meters"><span class="bn">ভোল্ট-অ্যাম্প মিটার ও সেন্সর</span><span class="en">Volt-amp meters &amp; sensors</span></a></li>
+        <li><a href="#m-distance" class="nav-link" data-section="m-distance"><span class="bn">দূরত্ব মাপার মডিউল</span><span class="en">Distance sensor modules</span></a></li>
+        <li><a href="#m-relay" class="nav-link" data-section="m-relay"><span class="bn">রিলে মডিউল, SSR, রিমোট সুইচ</span><span class="en">Relay module, SSR, remote switch</span></a></li>
+        <li><a href="#m-wifi-switch" class="nav-link" data-section="m-wifi-switch"><span class="bn">ওয়াইফাই সুইচ মডিউল</span><span class="en">Wi-Fi switch modules</span></a></li>
+        <li><a href="#m-touch" class="nav-link" data-section="m-touch"><span class="bn">টাচ সেন্সর সুইচ মডিউল</span><span class="en">Touch sensor switch modules</span></a></li>
+        <li><a href="#m-motor-ac" class="nav-link" data-section="m-motor-ac"><span class="bn">মোটর ড্রাইভার ও AC রেগুলেটর</span><span class="en">Motor drivers &amp; AC regulator</span></a></li>
+        <li><a href="#m-audio" class="nav-link" data-section="m-audio"><span class="bn">অডিও অ্যাম্প ও MP3 বোর্ড</span><span class="en">Audio amp &amp; MP3 boards</span></a></li>
+        <li><a href="#m-sound" class="nav-link" data-section="m-sound"><span class="bn">সাউন্ড সেন্সর ও ভয়েস রেকর্ড মডিউল</span><span class="en">Sound sensor &amp; voice record modules</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🛠️ যন্ত্রপাতি</span><span class="en">Equipment &amp; tools</span></div>
+      <ul>
+        <li><a href="#e-multimeter" class="nav-link" data-section="e-multimeter"><span class="bn">মাল্টিমিটার (সম্পূর্ণ)</span><span class="en">Multimeter (complete)</span></a></li>
+        <li><a href="#e-soldering" class="nav-link" data-section="e-soldering"><span class="bn">সোল্ডারিং ও ডিসোল্ডারিং</span><span class="en">Soldering &amp; desoldering</span></a></li>
+        <li><a href="#e-breadboard" class="nav-link" data-section="e-breadboard"><span class="bn">ব্রেডবোর্ড</span><span class="en">Breadboard</span></a></li>
+        <li><a href="#e-tester" class="nav-link" data-section="e-tester"><span class="bn">টেস্টার ও সিরিজ বাতি</span><span class="en">Tester screwdriver &amp; series lamp</span></a></li>
+        <li><a href="#e-power" class="nav-link" data-section="e-power"><span class="bn">পাওয়ার সাপ্লাই ও অ্যাডাপ্টার</span><span class="en">Power supply &amp; adapters</span></a></li>
+        <li><a href="#e-clamp" class="nav-link" data-section="e-clamp"><span class="bn">ক্ল্যাম্প মিটার</span><span class="en">Clamp meter</span></a></li>
+        <li><a href="#e-handtools" class="nav-link" data-section="e-handtools"><span class="bn">হাতের টুলস</span><span class="en">Hand tools</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🎈 মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+      <ul>
+        <li><a href="#p-first-led" class="nav-link" data-section="p-first-led"><span class="bn">প্রথম LED জ্বালাই</span><span class="en">Light your first LED</span></a></li>
+        <li><a href="#p-series-parallel" class="nav-link" data-section="p-series-parallel"><span class="bn">সিরিজ-প্যারালাল LED খেলা</span><span class="en">Series vs parallel LEDs</span></a></li>
+        <li><a href="#p-door-alarm" class="nav-link" data-section="p-door-alarm"><span class="bn">দরজা খোলার অ্যালার্ম</span><span class="en">Door-open alarm</span></a></li>
+        <li><a href="#p-flasher" class="nav-link" data-section="p-flasher"><span class="bn">555 LED ব্লিংকার</span><span class="en">555 LED blinker</span></a></li>
+        <li><a href="#p-touch" class="nav-link" data-section="p-touch"><span class="bn">টাচ সুইচ</span><span class="en">Touch switch</span></a></li>
+        <li><a href="#p-continuity" class="nav-link" data-section="p-continuity"><span class="bn">নিজে বানাই কন্টিনিউটি টেস্টার</span><span class="en">DIY continuity tester</span></a></li>
+        <li><a href="#p-rain" class="nav-link" data-section="p-rain"><span class="bn">বৃষ্টি অ্যালার্ম</span><span class="en">Rain alarm</span></a></li>
+        <li><a href="#p-mini-fan" class="nav-link" data-section="p-mini-fan"><span class="bn">মিনি হ্যান্ড ফ্যান</span><span class="en">Mini hand fan</span></a></li>
+        <li><a href="#p-steady-hand" class="nav-link" data-section="p-steady-hand"><span class="bn">স্থির হাতের খেলা (বাজ ওয়্যার)</span><span class="en">Steady-hand buzz-wire game</span></a></li>
+        <li><a href="#p-bristlebot" class="nav-link" data-section="p-bristlebot"><span class="bn">টুথব্রাশ রোবট (ব্রিসলবট)</span><span class="en">Toothbrush robot (bristlebot)</span></a></li>
+        <li><a href="#p-night-lamp" class="nav-link" data-section="p-night-lamp"><span class="bn">অটো নাইট ল্যাম্প (ব্যাটারি)</span><span class="en">Auto night lamp (battery)</span></a></li>
+        <li><a href="#p-led-chaser" class="nav-link" data-section="p-led-chaser"><span class="bn">LED চেজার (555 + 4017)</span><span class="en">LED chaser (555 + 4017)</span></a></li>
+        <li><a href="#p-quiz-buzzer" class="nav-link" data-section="p-quiz-buzzer"><span class="bn">কুইজ বাজার (কে আগে চাপল?)</span><span class="en">Quiz buzzer (who pressed first?)</span></a></li>
+        <li><a href="#p-traffic-light" class="nav-link" data-section="p-traffic-light"><span class="bn">ট্রাফিক লাইট (আরডুইনো)</span><span class="en">Traffic light (Arduino)</span></a></li>
+        <li><a href="#p-fire-alarm" class="nav-link" data-section="p-fire-alarm"><span class="bn">আগুন/তাপ অ্যালার্ম</span><span class="en">Fire / heat alarm</span></a></li>
+        <li><a href="#p-power-bank" class="nav-link" data-section="p-power-bank"><span class="bn">নিজে বানাই পাওয়ার ব্যাংক</span><span class="en">DIY power bank</span></a></li>
+        <li><a href="#p-solar-charger" class="nav-link" data-section="p-solar-charger"><span class="bn">সোলার মোবাইল/ব্যাটারি চার্জার</span><span class="en">Solar phone / battery charger</span></a></li>
+        <li><a href="#p-robot-car" class="nav-link" data-section="p-robot-car"><span class="bn">ব্লুটুথ রোবট কার</span><span class="en">Bluetooth robot car</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🧠 শর্তযুক্ত নিয়ন্ত্রণ</span><span class="en">Conditional control</span></div>
+      <ul>
+        <li><a href="#k-logic" class="nav-link" data-section="k-logic"><span class="bn">"যদি-তাহলে" ভাবনা</span><span class="en">"If-then" thinking</span></a></li>
+        <li><a href="#k-auto-light" class="nav-link" data-section="k-auto-light"><span class="bn">অটো নাইট লাইট (LDR+রিলে)</span><span class="en">Auto night light (LDR+relay)</span></a></li>
+        <li><a href="#k-water-level" class="nav-link" data-section="k-water-level"><span class="bn">পানির ট্যাংক লেভেল ও পাম্প</span><span class="en">Water tank level &amp; pump</span></a></li>
+        <li><a href="#k-temp-fan" class="nav-link" data-section="k-temp-fan"><span class="bn">গরম হলে ফ্যান চালু</span><span class="en">Fan on when hot</span></a></li>
+        <li><a href="#k-timer" class="nav-link" data-section="k-timer"><span class="bn">টাইমার / সিঁড়ির বাতি</span><span class="en">Timer / staircase light</span></a></li>
+        <li><a href="#k-arduino-if" class="nav-link" data-section="k-arduino-if"><span class="bn">আরডুইনো if/else প্রজেক্ট</span><span class="en">Arduino if/else projects</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🏡 হোম অটোমেশন</span><span class="en">Home automation</span></div>
+      <ul>
+        <li><a href="#ha-tank-latch" class="nav-link" data-section="ha-tank-latch"><span class="bn">ট্যাংক অটো-স্টপ (ল্যাচিং রিলে + MC)</span><span class="en">Tank auto-stop (latching relay + MC)</span></a></li>
+        <li><a href="#ha-two-way" class="nav-link" data-section="ha-two-way"><span class="bn">দুই জায়গা থেকে এক বাতি (টু-ওয়ে)</span><span class="en">One light, two switches (two-way)</span></a></li>
+        <li><a href="#ha-motion-light" class="nav-link" data-section="ha-motion-light"><span class="bn">মোশন সেন্সর বাতি (PIR)</span><span class="en">Motion-sensor light (PIR)</span></a></li>
+        <li><a href="#ha-dusk-timer" class="nav-link" data-section="ha-dusk-timer"><span class="bn">সন্ধ্যায় জ্বলে, ভোরে নেভে + টাইমার সুইচ</span><span class="en">Dusk-to-dawn light &amp; timer switch</span></a></li>
+        <li><a href="#ha-gas-alarm" class="nav-link" data-section="ha-gas-alarm"><span class="bn">গ্যাস লিক অ্যালার্ম + এক্সস্ট ফ্যান</span><span class="en">Gas leak alarm + exhaust fan</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🛒 বাংলাদেশে জনপ্রিয় যন্ত্র</span><span class="en">Popular gadgets in Bangladesh</span></div>
+      <ul>
+        <li><a href="#h-overview" class="nav-link" data-section="h-overview"><span class="bn">সবচেয়ে বেশি বিক্রি হওয়া যন্ত্র ও কেনার টিপস</span><span class="en">Best sellers &amp; buying tips</span></a></li>
+        <li><a href="#h-mini-ups" class="nav-link" data-section="h-mini-ups"><span class="bn">রাউটারের মিনি UPS ও পাওয়ার ব্যাংক</span><span class="en">Router mini UPS &amp; power bank</span></a></li>
+        <li><a href="#h-ips-stabilizer" class="nav-link" data-section="h-ips-stabilizer"><span class="bn">IPS, UPS, স্ট্যাবিলাইজার, ভোল্টেজ গার্ড</span><span class="en">IPS, UPS, stabilizer, voltage guard</span></a></li>
+        <li><a href="#h-rechargeable" class="nav-link" data-section="h-rechargeable"><span class="bn">চার্জার ফ্যান ও চার্জার লাইট</span><span class="en">Rechargeable fan &amp; light</span></a></li>
+        <li><a href="#h-kitchen" class="nav-link" data-section="h-kitchen"><span class="bn">রান্নাঘরের যন্ত্র (রাইস কুকার, ইনডাকশন…)</span><span class="en">Kitchen appliances (rice cooker, induction…)</span></a></li>
+        <li><a href="#h-solar" class="nav-link" data-section="h-solar"><span class="bn">সোলার হোম সিস্টেম</span><span class="en">Solar home system</span></a></li>
+        <li><a href="#h-network-cctv" class="nav-link" data-section="h-network-cctv"><span class="bn">ওয়াইফাই রাউটার, ONU ও CCTV</span><span class="en">Wi-Fi router, ONU &amp; CCTV</span></a></li>
+        <li><a href="#h-big-appliances" class="nav-link" data-section="h-big-appliances"><span class="bn">ফ্রিজ, AC, পানির পাম্প, গিজার</span><span class="en">Fridge, AC, water pump, geyser</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">🏠 ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+      <ul>
+        <li><a href="#f-method" class="nav-link" data-section="f-method"><span class="bn">ফল্ট খোঁজার পদ্ধতি</span><span class="en">Fault-finding method</span></a></li>
+        <li><a href="#f-fan" class="nav-link" data-section="f-fan"><span class="bn">সিলিং/টেবিল ফ্যান</span><span class="en">Ceiling / table fan</span></a></li>
+        <li><a href="#f-blower" class="nav-link" data-section="f-blower"><span class="bn">ব্লোয়ার ও সেন্ট্রিফিউগাল ফ্যান</span><span class="en">Blower &amp; centrifugal fan</span></a></li>
+        <li><a href="#f-iron" class="nav-link" data-section="f-iron"><span class="bn">ইলেকট্রিক ইস্ত্রি</span><span class="en">Electric iron</span></a></li>
+        <li><a href="#f-kettle" class="nav-link" data-section="f-kettle"><span class="bn">ইলেকট্রিক কেটলি</span><span class="en">Electric kettle</span></a></li>
+        <li><a href="#f-ricecooker" class="nav-link" data-section="f-ricecooker"><span class="bn">রাইস কুকার</span><span class="en">Rice cooker</span></a></li>
+        <li><a href="#f-geyser" class="nav-link" data-section="f-geyser"><span class="bn">ইলেকট্রিক গিজার</span><span class="en">Electric geyser / water heater</span></a></li>
+        <li><a href="#f-induction" class="nav-link" data-section="f-induction"><span class="bn">ইনডাকশন চুলা</span><span class="en">Induction cooker</span></a></li>
+        <li><a href="#f-microwave" class="nav-link" data-section="f-microwave"><span class="bn">মাইক্রোওয়েভ ওভেন (নিরাপদ চেক)</span><span class="en">Microwave oven (safe checks)</span></a></li>
+        <li><a href="#f-washing" class="nav-link" data-section="f-washing"><span class="bn">ওয়াশিং মেশিন</span><span class="en">Washing machine</span></a></li>
+        <li><a href="#f-pump" class="nav-link" data-section="f-pump"><span class="bn">পানির পাম্প</span><span class="en">Water pump</span></a></li>
+        <li><a href="#f-pressure-washer" class="nav-link" data-section="f-pressure-washer"><span class="bn">প্রেশার ওয়াশার</span><span class="en">Pressure washer</span></a></li>
+        <li><a href="#f-ac" class="nav-link" data-section="f-ac"><span class="bn">এয়ার কন্ডিশনার (AC)</span><span class="en">Air conditioner (AC)</span></a></li>
+        <li><a href="#f-tv" class="nav-link" data-section="f-tv"><span class="bn">LED টিভি</span><span class="en">LED TV</span></a></li>
+        <li><a href="#f-hairdryer" class="nav-link" data-section="f-hairdryer"><span class="bn">হেয়ার ড্রায়ার</span><span class="en">Hair dryer</span></a></li>
+        <li><a href="#f-rechargeable-fan" class="nav-link" data-section="f-rechargeable-fan"><span class="bn">চার্জার ফ্যান ও লাইট মেরামত</span><span class="en">Rechargeable fan &amp; light repair</span></a></li>
+        <li><a href="#f-water-purifier" class="nav-link" data-section="f-water-purifier"><span class="bn">পানির ফিল্টার (RO পিউরিফায়ার)</span><span class="en">Water purifier (RO)</span></a></li>
+        <li><a href="#f-ledbulb" class="nav-link" data-section="f-ledbulb"><span class="bn">LED বাল্ব মেরামত</span><span class="en">LED bulb repair</span></a></li>
+        <li><a href="#f-led-driver" class="nav-link" data-section="f-led-driver"><span class="bn">LED ড্রাইভার, ১২V প্লেট ও ২০W লাইট</span><span class="en">LED driver, 12V plate &amp; 20W light</span></a></li>
+        <li><a href="#f-charger" class="nav-link" data-section="f-charger"><span class="bn">মোবাইল চার্জার ও ক্যাবল</span><span class="en">Phone charger &amp; cable</span></a></li>
+        <li><a href="#f-smps" class="nav-link" data-section="f-smps"><span class="bn">১২V SMPS পাওয়ার সাপ্লাই মেরামত</span><span class="en">12V SMPS power supply repair</span></a></li>
+        <li><a href="#f-extension" class="nav-link" data-section="f-extension"><span class="bn">এক্সটেনশন বোর্ড ও প্লাগ</span><span class="en">Extension board &amp; plug</span></a></li>
+        <li><a href="#f-remote" class="nav-link" data-section="f-remote"><span class="bn">টিভি রিমোট</span><span class="en">TV remote</span></a></li>
+        <li><a href="#f-ips" class="nav-link" data-section="f-ips"><span class="bn">IPS/UPS ও ব্যাটারি</span><span class="en">IPS/UPS &amp; battery</span></a></li>
+        <li><a href="#f-tubelight" class="nav-link" data-section="f-tubelight"><span class="bn">টিউবলাইট / LED টিউব</span><span class="en">Tube light / LED tube</span></a></li>
+        <li><a href="#f-switchboard" class="nav-link" data-section="f-switchboard"><span class="bn">সুইচবোর্ড: সুইচ/সকেট বদল</span><span class="en">Switchboard: replace switch/socket</span></a></li>
+        <li><a href="#f-mcb-trip" class="nav-link" data-section="f-mcb-trip"><span class="bn">MCB/RCCB বারবার ট্রিপ করে</span><span class="en">MCB/RCCB keeps tripping</span></a></li>
+        <li><a href="#f-regulator" class="nav-link" data-section="f-regulator"><span class="bn">ফ্যান রেগুলেটর বদল</span><span class="en">Replace a fan regulator</span></a></li>
+        <li><a href="#f-doorbell" class="nav-link" data-section="f-doorbell"><span class="bn">কলিং বেল</span><span class="en">Calling bell / doorbell</span></a></li>
+        <li><a href="#f-blender" class="nav-link" data-section="f-blender"><span class="bn">ব্লেন্ডার / মিক্সার গ্রাইন্ডার</span><span class="en">Blender / mixer grinder</span></a></li>
+        <li><a href="#f-drill" class="nav-link" data-section="f-drill"><span class="bn">ড্রিল মেশিন</span><span class="en">Drill machine</span></a></li>
+        <li><a href="#f-igniter" class="nav-link" data-section="f-igniter"><span class="bn">গ্যাস চুলার অটো ইগনিটার</span><span class="en">Gas stove auto-igniter</span></a></li>
+        <li><a href="#f-trimmer" class="nav-link" data-section="f-trimmer"><span class="bn">ট্রিমার / শেভার</span><span class="en">Trimmer / shaver</span></a></li>
+        <li><a href="#f-headphone" class="nav-link" data-section="f-headphone"><span class="bn">হেডফোন, ইয়ারফোন ও স্পিকার</span><span class="en">Headphones, earphones &amp; speaker</span></a></li>
+        <li><a href="#f-fridge-basic" class="nav-link" data-section="f-fridge-basic"><span class="bn">ফ্রিজ ঠান্ডা হচ্ছে না — প্রাথমিক চেক</span><span class="en">Fridge not cooling — basic checks</span></a></li>
+        <li><a href="#f-earth-check" class="nav-link" data-section="f-earth-check"><span class="bn">আর্থিং ঠিক আছে কিনা চেক</span><span class="en">Check your earthing</span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title"><span class="bn">📚 রেফারেন্স</span><span class="en">Reference</span></div>
+      <ul>
+        <li><a href="#r-faults" class="nav-link" data-section="r-faults"><span class="bn">লক্ষণ → কারণ টেবিল</span><span class="en">Symptom → cause table</span></a></li>
+        <li><a href="#r-protips" class="nav-link" data-section="r-protips"><span class="bn">সেরা প্রো টিপস</span><span class="en">Best pro tips</span></a></li>
+        <li><a href="#r-glossary" class="nav-link" data-section="r-glossary"><span class="bn">শব্দকোষ (বাংলা-English)</span><span class="en">Glossary</span></a></li>
+        <li><a href="#r-quiz" class="nav-link" data-section="r-quiz"><span class="bn">কুইজ খেলি</span><span class="en">Quiz time</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <button id="menuToggle" aria-label="Menu">☰</button>
+    <span class="hint"><kbd>/</kbd> <span class="bn">চাপুন খুঁজতে</span><span class="en">to search</span></span>
+    <span class="spacer"></span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="bn">বাংলা</button>
+      <button data-lang="both">দুটোই · Both</button>
+      <button data-lang="en">English</button>
+    </div>
+  </div>
+
+  <main class="content">
+<!-- PARTS -->
+  </main>
+  <footer class="site">
+    <span class="bn">⚡ ইলেকট্রনিক্স শিখি — শেখো, বানাও, ঠিক করো। ২২০V নিয়ে কাজের আগে সবসময় মেইন সুইচ বন্ধ করুন।</span>
+    <span class="en"> · Learn, build, fix. Always switch off the mains before working on 220V.</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

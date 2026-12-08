@@ -1,0 +1,882 @@
+<!-- ===================== MORE MINI PROJECTS (B) ===================== -->
+
+<!-- ========== p-traffic-light ========== -->
+<section class="page" id="p-traffic-light">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🚦 <span class="bn">ট্রাফিক লাইট (আরডুইনো)</span><span class="en">Traffic light (Arduino)</span></h2>
+    <p class="lead"><span class="bn">লাল-হলুদ-সবুজ তিনটা LED আর একটা বোতাম দিয়ে আসল রাস্তার মতো ট্রাফিক সিগন্যাল বানাও — পথচারী বোতাম চাপলে দ্রুত লাল হবে!</span><span class="en">Build a real street-style traffic signal with red, yellow and green LEDs plus a button — press the pedestrian button and it turns red sooner!</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ-মাঝারি</span><span class="en">Beginner+</span></span>
+      <span class="tag time"><span class="bn">⏱ ৪৫ মিনিট</span><span class="en">45 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ৮০০–১২০০ (আরডুইনোসহ, আনুমানিক)</span><span class="en">~৳800–1200 (incl. Arduino)</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">আরডুইনো দিয়ে LED নিয়ন্ত্রণ, বোতাম পড়া (INPUT_PULLUP), আর "স্টেট" (অবস্থা) ধরে প্রোগ্রাম লেখা শেখা — একই কৌশলে ওয়াশিং মেশিন, লিফট, মাইক্রোওয়েভের কন্ট্রোলারও চলে।</span><span class="en">Learn to drive LEDs from an Arduino, read a button (INPUT_PULLUP) and write a program that remembers its "state" — the same idea runs washing machines, lifts and microwave controllers.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">আরডুইনো Uno + USB ক্যাবল</span><span class="en">Arduino Uno + USB cable</span></td><td><span class="bn">ক্লোন হলেও চলবে</span><span class="en">Clone is fine</span></td><td>1</td><td>৳600–950</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল, হলুদ, সবুজ — 5mm</span><span class="en">Red, yellow, green — 5mm</span></td><td>3</td><td>৳6–10</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>220Ω <span class="bn">(লাল-লাল-বাদামি)</span><span class="en">(red-red-brown)</span></td><td>3</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">পুশ বোতাম (ট্যাক্টাইল)</span><span class="en">Push button (tactile)</span></td><td>4-pin, 6×6 mm</td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার তার</span><span class="en">Breadboard + jumper wires</span></td><td>400 / 830 point</td><td>1</td><td>৳150–250</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ওয়্যারিং ডায়াগ্রাম</span><span class="en">Wiring diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Arduino D10 green LED, D9 yellow LED, D8 red LED each through 220 ohm to GND; button from D2 to GND">
+      <rect x="20" y="30" width="150" height="240" rx="10" fill="#1d4ed8"/>
+      <text x="40" y="60" font-size="16" fill="#fff" font-weight="700">Arduino Uno</text>
+      <g font-size="13" fill="#fff">
+        <text x="118" y="95">D10</text><text x="125" y="135">D9</text><text x="125" y="175">D8</text><text x="125" y="215">D2</text><text x="115" y="255">GND</text>
+      </g>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <line x1="170" y1="90" x2="250" y2="90"/>
+        <line x1="170" y1="130" x2="250" y2="130"/>
+        <line x1="170" y1="170" x2="250" y2="170"/>
+        <line x1="170" y1="250" x2="520" y2="250"/>
+        <line x1="290" y1="90" x2="340" y2="90"/><line x1="290" y1="130" x2="340" y2="130"/><line x1="290" y1="170" x2="340" y2="170"/>
+        <line x1="400" y1="90" x2="470" y2="90"/><line x1="400" y1="130" x2="470" y2="130"/><line x1="400" y1="170" x2="470" y2="170"/>
+        <line x1="470" y1="80" x2="470" y2="250"/>
+        <polyline points="170,210 250,210"/><polyline points="300,210 340,210 340,250"/>
+      </g>
+      <!-- LEDs (anode on left) -->
+      <g stroke="#334155" stroke-width="2">
+        <polygon points="250,78 250,102 274,90" fill="#22c55e"/><line x1="274" y1="78" x2="274" y2="102"/><line x1="274" y1="90" x2="290" y2="90"/>
+        <polygon points="250,118 250,142 274,130" fill="#facc15"/><line x1="274" y1="118" x2="274" y2="142"/><line x1="274" y1="130" x2="290" y2="130"/>
+        <polygon points="250,158 250,182 274,170" fill="#ef4444"/><line x1="274" y1="158" x2="274" y2="182"/><line x1="274" y1="170" x2="290" y2="170"/>
+      </g>
+      <!-- resistors -->
+      <g fill="#e7d3a8" stroke="#334155" stroke-width="2">
+        <rect x="340" y="80" width="60" height="20"/><rect x="340" y="120" width="60" height="20"/><rect x="340" y="160" width="60" height="20"/>
+      </g>
+      <g font-size="12" fill="#0f172a"><text x="350" y="76">220Ω</text><text x="350" y="116">220Ω</text><text x="350" y="156">220Ω</text></g>
+      <!-- button -->
+      <circle cx="250" cy="210" r="4" fill="#334155"/><circle cx="300" cy="210" r="4" fill="#334155"/>
+      <line x1="248" y1="196" x2="302" y2="196" stroke="#334155" stroke-width="3"/><line x1="275" y1="196" x2="275" y2="186" stroke="#334155" stroke-width="3"/>
+      <text x="240" y="232" font-size="12" fill="#0f172a">push button</text>
+      <text x="480" y="245" font-size="13" fill="#111827">GND</text>
+      <text x="190" y="290" font-size="13" fill="#2563eb">D2 uses INPUT_PULLUP → pressed = LOW</text>
+    </svg>
+    <div class="caption"><span class="bn">প্রতিটি LED: আরডুইনো পিন → LED (লম্বা পা) → 220Ω → GND। বোতাম: D2 আর GND-এর মাঝে — বাইরের রেজিস্টর লাগে না, আরডুইনোর ভেতরের পুল-আপ কাজ করে।</span><span class="en">Each LED: Arduino pin → LED (long leg) → 220Ω → GND. Button: between D2 and GND — no external resistor, the Arduino's internal pull-up does the job.</span></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">আরডুইনো পিন</span><span class="en">Arduino pin</span></th><th><span class="bn">কোথায় যাবে</span><span class="en">Goes to</span></th></tr>
+    <tr><td>D10</td><td><span class="bn">সবুজ LED-এর লম্বা পা</span><span class="en">Green LED long leg</span></td></tr>
+    <tr><td>D9</td><td><span class="bn">হলুদ LED-এর লম্বা পা</span><span class="en">Yellow LED long leg</span></td></tr>
+    <tr><td>D8</td><td><span class="bn">লাল LED-এর লম্বা পা</span><span class="en">Red LED long leg</span></td></tr>
+    <tr><td>D2</td><td><span class="bn">বোতামের এক পাশ (অন্য পাশ GND)</span><span class="en">One side of the button (other side to GND)</span></td></tr>
+    <tr><td>GND</td><td><span class="bn">ব্রেডবোর্ডের নীল (−) রেল — সব রেজিস্টর ও বোতাম এখানে</span><span class="en">Breadboard blue (−) rail — all resistors and the button end here</span></td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">আরডুইনো IDE ইনস্টল করো, বোর্ড "Arduino Uno" আর সঠিক পোর্ট বেছে নাও (<a href="#c-arduino" data-section="c-arduino">আরডুইনো পেজ</a> দেখো)।</span><span class="en">Install the Arduino IDE, choose board "Arduino Uno" and the right port (see the <a href="#c-arduino" data-section="c-arduino">Arduino page</a>).</span></li>
+    <li><span class="bn">USB খুলে রেখে ব্রেডবোর্ডে তিনটা LED আর তিনটা 220Ω বসাও। প্রতিটি রেজিস্টরের শেষ মাথা নীল রেলে।</span><span class="en">With USB unplugged, place the three LEDs and three 220Ω resistors on the breadboard. Each resistor's far end goes to the blue rail.</span></li>
+    <li><span class="bn">বোতাম ব্রেডবোর্ডের মাঝের খাঁজের ওপর বসাও; এক পা D2, কোনাকুনি অন্য পা GND-তে।</span><span class="en">Sit the button across the centre gap; one leg to D2, the diagonally opposite leg to GND.</span></li>
+    <li><span class="bn">প্রথমে নিচের "সহজ কোড" আপলোড করো — লাইট ঘুরে ঘুরে জ্বলবে।</span><span class="en">Upload the "simple code" below first — the lights will cycle.</span></li>
+    <li><span class="bn">তারপর "উন্নত কোড" আপলোড করো আর সবুজ থাকা অবস্থায় বোতাম চাপো — একটু পরেই হলুদ → লাল হবে।</span><span class="en">Then upload the "improved code" and press the button while it's green — it soon goes yellow → red.</span></li>
+  </ol>
+
+  <h4>① <span class="bn">সহজ কোড (delay দিয়ে)</span><span class="en">Simple code (with delay)</span></h4>
+<pre class="code"><code><span class="k">const int</span> RED = <span class="n">8</span>, YELLOW = <span class="n">9</span>, GREEN = <span class="n">10</span>;
+
+<span class="k">void</span> <span class="f">setLights</span>(<span class="k">int</span> r, <span class="k">int</span> y, <span class="k">int</span> g) {
+  <span class="f">digitalWrite</span>(RED, r);
+  <span class="f">digitalWrite</span>(YELLOW, y);
+  <span class="f">digitalWrite</span>(GREEN, g);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(RED, OUTPUT);
+  <span class="f">pinMode</span>(YELLOW, OUTPUT);
+  <span class="f">pinMode</span>(GREEN, OUTPUT);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">setLights</span>(LOW, LOW, HIGH);  <span class="f">delay</span>(<span class="n">5000</span>);  <span class="c">// green 5 s</span>
+  <span class="f">setLights</span>(LOW, HIGH, LOW);  <span class="f">delay</span>(<span class="n">2000</span>);  <span class="c">// yellow 2 s</span>
+  <span class="f">setLights</span>(HIGH, LOW, LOW);  <span class="f">delay</span>(<span class="n">5000</span>);  <span class="c">// red 5 s</span>
+}</code></pre>
+  <div class="box note"><b>ℹ️ <span class="bn">সমস্যা কোথায়?</span><span class="en">What's the catch?</span></b>
+    <p><span class="bn"><code>delay()</code> চলার সময় আরডুইনো "ঘুমিয়ে" থাকে — বোতাম চাপলেও টের পায় না। তাই উন্নত কোডে আমরা <code>millis()</code> (ঘড়ি) দেখে সময় গুনি, আর মাঝের সময়ে বোতাম পড়ি।</span><span class="en">While <code>delay()</code> runs the Arduino is "asleep" — it can't notice the button. So the improved code checks the clock with <code>millis()</code> and reads the button in between.</span></p>
+  </div>
+
+  <h4>② <span class="bn">উন্নত কোড (millis + পথচারী বোতাম)</span><span class="en">Improved code (millis + pedestrian button)</span></h4>
+<pre class="code"><code><span class="k">const int</span> RED = <span class="n">8</span>, YELLOW = <span class="n">9</span>, GREEN = <span class="n">10</span>, BUTTON = <span class="n">2</span>;
+
+<span class="k">const unsigned long</span> GREEN_TIME  = <span class="n">5000</span>;  <span class="c">// normal green</span>
+<span class="k">const unsigned long</span> MIN_GREEN   = <span class="n">1500</span>;  <span class="c">// green lasts at least this long</span>
+<span class="k">const unsigned long</span> YELLOW_TIME = <span class="n">2000</span>;
+<span class="k">const unsigned long</span> RED_TIME    = <span class="n">5000</span>;  <span class="c">// people cross now</span>
+
+<span class="k">enum</span> State { GO, SLOW, STOP };
+State state = GO;
+<span class="k">unsigned long</span> started = <span class="n">0</span>;
+<span class="k">bool</span> request = <span class="k">false</span>;           <span class="c">// pedestrian pressed?</span>
+
+<span class="k">void</span> <span class="f">setLights</span>(<span class="k">int</span> r, <span class="k">int</span> y, <span class="k">int</span> g) {
+  <span class="f">digitalWrite</span>(RED, r);
+  <span class="f">digitalWrite</span>(YELLOW, y);
+  <span class="f">digitalWrite</span>(GREEN, g);
+}
+
+<span class="k">void</span> <span class="f">goTo</span>(State s) {               <span class="c">// change state + restart the clock</span>
+  state = s;
+  started = <span class="f">millis</span>();
+  <span class="k">if</span> (s == GO)   <span class="f">setLights</span>(LOW, LOW, HIGH);
+  <span class="k">if</span> (s == SLOW) <span class="f">setLights</span>(LOW, HIGH, LOW);
+  <span class="k">if</span> (s == STOP) { <span class="f">setLights</span>(HIGH, LOW, LOW); request = <span class="k">false</span>; }
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(RED, OUTPUT);
+  <span class="f">pinMode</span>(YELLOW, OUTPUT);
+  <span class="f">pinMode</span>(GREEN, OUTPUT);
+  <span class="f">pinMode</span>(BUTTON, INPUT_PULLUP);   <span class="c">// not pressed = HIGH, pressed = LOW</span>
+  <span class="f">goTo</span>(GO);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">unsigned long</span> t = <span class="f">millis</span>() - started;   <span class="c">// time in this state</span>
+
+  <span class="k">if</span> (state != STOP &amp;&amp; <span class="f">digitalRead</span>(BUTTON) == LOW) {
+    request = <span class="k">true</span>;
+  }
+
+  <span class="k">if</span> (state == GO &amp;&amp; (t &gt;= GREEN_TIME || (request &amp;&amp; t &gt;= MIN_GREEN))) {
+    <span class="f">goTo</span>(SLOW);
+  } <span class="k">else if</span> (state == SLOW &amp;&amp; t &gt;= YELLOW_TIME) {
+    <span class="f">goTo</span>(STOP);
+  } <span class="k">else if</span> (state == STOP &amp;&amp; t &gt;= RED_TIME) {
+    <span class="f">goTo</span>(GO);
+  }
+}</code></pre>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">প্রোগ্রাম সবসময় মনে রাখে এখন কোন অবস্থায় আছে — GO (সবুজ), SLOW (হলুদ), STOP (লাল) — আর ওই অবস্থায় কত সময় হলো। সময় শেষ হলে পরের অবস্থায় যায়। বোতাম চাপলে <code>request</code> সত্য হয়, তখন সবুজ পুরো ৫ সেকেন্ড অপেক্ষা না করে ১.৫ সেকেন্ড পরেই হলুদ হয়। এই ধরনের প্রোগ্রামকে বলে "স্টেট মেশিন"।</span><span class="en">The program always remembers which state it is in — GO (green), SLOW (yellow), STOP (red) — and how long it has been there. When the time is up, it moves to the next state. Pressing the button sets <code>request</code>, so green ends after 1.5 s instead of the full 5 s. This kind of program is called a "state machine".</span></p>
+  <div class="flow">
+    <div class="node in">🟢 GO<small>5 s <span class="bn">বা বোতাম</span><span class="en">or button</span></small></div><div class="arrow">→</div>
+    <div class="node cpu">🟡 SLOW<small>2 s</small></div><div class="arrow">→</div>
+    <div class="node out">🔴 STOP<small>5 s</small></div><div class="arrow">↺</div>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">কার্ডবোর্ড আর কালো কাগজ দিয়ে একটা খুঁটি বানাও, তিনটা LED ফুটো করে বসাও — খেলনা গাড়ির রাস্তায় আসল সিগন্যাল!</span><span class="en">Make a pole from cardboard and black paper, poke the three LEDs through — a real signal for your toy-car road!</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">একটা LED জ্বলে না</span><span class="en">One LED never lights</span></td><td><span class="bn">LED উল্টো বা ভুল পিনে</span><span class="en">LED backwards or wrong pin</span></td><td><span class="bn">লম্বা পা পিনের দিকে; পিন নম্বর কোডের সাথে মিলাও</span><span class="en">Long leg towards the pin; match pin numbers with the code</span></td></tr>
+    <tr><td><span class="bn">আপলোড হয় না</span><span class="en">Upload fails</span></td><td><span class="bn">ভুল পোর্ট / CH340 ড্রাইভার নেই</span><span class="en">Wrong port / missing CH340 driver</span></td><td><span class="bn">Tools → Port ঠিক করো; ক্লোন বোর্ডে CH340 ড্রাইভার লাগে</span><span class="en">Fix Tools → Port; clone boards need the CH340 driver</span></td></tr>
+    <tr><td><span class="bn">বোতাম চাপলে কিছু হয় না</span><span class="en">Button does nothing</span></td><td><span class="bn">বোতামের একই দিকের দুই পা ব্যবহার (সবসময় জোড়া)</span><span class="en">Used two legs on the same side (always connected)</span></td><td><span class="bn">কোনাকুনি দুই পা ব্যবহার করো</span><span class="en">Use diagonally opposite legs</span></td></tr>
+    <tr><td><span class="bn">বোতাম না চাপলেও একা একা লাল হয়</span><span class="en">Turns red by itself</span></td><td><span class="bn"><code>INPUT_PULLUP</code> লেখা হয়নি — পিন "ভাসছে"</span><span class="en">Forgot <code>INPUT_PULLUP</code> — pin is floating</span></td><td><span class="bn">setup()-এ <code>pinMode(BUTTON, INPUT_PULLUP)</code></span><span class="en"><code>pinMode(BUTTON, INPUT_PULLUP)</code> in setup()</span></td></tr>
+    <tr><td><span class="bn">LED খুব মিটমিটে</span><span class="en">LEDs very dim</span></td><td><span class="bn"><code>pinMode(..., OUTPUT)</code> ভুলে গেছ</span><span class="en">Forgot <code>pinMode(..., OUTPUT)</code></span></td><td><span class="bn">তিনটা পিনই OUTPUT করো</span><span class="en">Set all three pins as OUTPUT</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">পথচারীদের জন্য আলাদা লাল/সবুজ "মানুষ" LED যোগ করো (লাল গাড়ি = সবুজ মানুষ)।</span><span class="en">Add separate red/green "walking man" LEDs for pedestrians (cars red = people green).</span></li>
+    <li><span class="bn">একটা বাজার লাগিয়ে লাল অবস্থায় "টিক-টিক" শব্দ দাও — দৃষ্টিপ্রতিবন্ধীদের জন্য আসল সিগন্যালে যেমন থাকে।</span><span class="en">Add a buzzer that ticks during red — like real signals for blind people.</span></li>
+    <li><span class="bn">দুই রাস্তার মোড় বানাও: ৬টা LED, একদিক সবুজ হলে অন্যদিক লাল।</span><span class="en">Make a crossroads: 6 LEDs, one road green while the other is red.</span></li>
+    <li><span class="bn">আরও শর্ত (if/else) শিখতে <a href="#k-arduino-if" data-section="k-arduino-if">আরডুইনো if/else পেজ</a> দেখো।</span><span class="en">For more conditions see the <a href="#k-arduino-if" data-section="k-arduino-if">Arduino if/else page</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">সময়গুলো কোডের ভেতরে ছড়িয়ে না লিখে উপরে <code>const</code> করে রাখো — পরে বদলাতে এক জায়গায় হাত দিলেই হয়। আর <code>millis()</code>-এর হিসাব সবসময় <code>millis() - started</code> আকারে করো, তাহলে ৪৯ দিন পর ঘড়ি ঘুরে শূন্য হলেও প্রোগ্রাম ঠিক চলে।</span><span class="en">Keep all timings as <code>const</code> at the top instead of scattered numbers — one place to change later. And always compute time as <code>millis() - started</code>; then the program still works when the clock rolls over after ~49 days.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">আরডুইনো পিন দিয়ে LED চালানো (সাথে রেজিস্টর)</span><span class="en">Driving LEDs from Arduino pins (with resistors)</span></li>
+    <li><span class="bn">INPUT_PULLUP দিয়ে বোতাম পড়া — চাপলে LOW</span><span class="en">Reading a button with INPUT_PULLUP — pressed = LOW</span></li>
+    <li><span class="bn">delay() বনাম millis() — কেন millis দরকার</span><span class="en">delay() vs millis() — why millis matters</span></li>
+    <li><span class="bn">স্টেট মেশিন — প্রোগ্রাম নিজের অবস্থা মনে রাখে</span><span class="en">State machines — a program that remembers its state</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-fire-alarm ========== -->
+<section class="page" id="p-fire-alarm">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🔥 <span class="bn">আগুন/তাপ অ্যালার্ম</span><span class="en">Fire / heat alarm</span></h2>
+    <p class="lead"><span class="bn">জায়গাটা বেশি গরম হলে বাজার বেজে উঠবে আর লাল বাতি জ্বলবে — থার্মিস্টর আর একটা ট্রানজিস্টর দিয়ে, কোনো প্রোগ্রাম ছাড়াই। সাথে আরডুইনো + ফ্লেম সেন্সর ভার্সনও।</span><span class="en">When a spot gets too hot a buzzer sounds and a red light comes on — using a thermistor and one transistor, no programming. Plus an Arduino + flame-sensor version.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১ ঘণ্টা</span><span class="en">1 hour</span></span>
+      <span class="tag cost"><span class="bn">৳ ১৫০–২৫০ (আনুমানিক)</span><span class="en">~৳150–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+ (বড়দের সাথে)</span><span class="en">Age 11+ (with an adult)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">জরুরি কথা</span><span class="en">Important</span></b>
+    <p><span class="bn">এটা শেখার প্রজেক্ট — কোনো সার্টিফায়েড স্মোক/ফায়ার ডিটেক্টর <b>নয়</b>। বাসা বা দোকানের নিরাপত্তার জন্য মানসম্মত স্মোক ডিটেক্টর লাগান। টেস্ট করতে কখনো ঘরের ভেতরে আগুন জ্বালাবে না — গরম পানি বা হেয়ার ড্রায়ার ব্যবহার করো।</span><span class="en">This is a learning project — <b>not</b> a certified smoke/fire detector. For real home or shop safety fit a proper smoke detector. Never light a flame indoors to test it — use warm water or a hair dryer.</span></p>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">ভোল্টেজ ডিভাইডার দিয়ে তাপমাত্রাকে ভোল্টেজে বদলানো, আর ট্রানজিস্টরকে "সুইচ" হিসেবে ব্যবহার করা — এটাই ইস্ত্রি, ফ্রিজ, চার্জারের ওভারহিট সুরক্ষার মূল ধারণা।</span><span class="en">Turn temperature into a voltage with a voltage divider, then use a transistor as a "switch" — the core idea behind over-heat protection in irons, fridges and chargers.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে (ভার্সন ১ — শুধু হার্ডওয়্যার)</span><span class="en">What you need (version 1 — hardware only)</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">NTC থার্মিস্টর</span><span class="en">NTC thermistor</span></td><td>10kΩ @ 25°C (B≈3950)</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">প্রিসেট (ট্রিমপট)</span><span class="en">Preset (trimpot)</span></td><td>1kΩ</td><td>1</td><td>৳5–10</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (বেস)</span><span class="en">Resistor (base)</span></td><td>1kΩ</td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (LED)</span><span class="en">Resistor (LED)</span></td><td>1kΩ</td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC547 (NPN)</td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">অ্যাক্টিভ বাজার</span><span class="en">Active buzzer</span></td><td>5–12V</td><td>1</td><td>৳15–30</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল</span><span class="en">Red</span></td><td>1</td><td>৳2–3</td></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ</span><span class="en">Battery + snap</span></td><td>9V</td><td>1</td><td>৳50–95</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার</span><span class="en">Breadboard + jumpers</span></td><td>—</td><td>1</td><td>৳80–150</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম</span><span class="en">Circuit diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 560 310" role="img" aria-label="NTC from +9V to node, 1k preset from node to GND, 1k from node to BC547 base; buzzer and LED with 1k from +9V to collector; emitter to GND">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <line x1="40" y1="40" x2="520" y2="40"/>
+        <line x1="40" y1="270" x2="520" y2="270"/>
+        <line x1="120" y1="40" x2="120" y2="70"/><line x1="120" y1="120" x2="120" y2="185"/>
+        <line x1="120" y1="235" x2="120" y2="270"/>
+        <line x1="120" y1="150" x2="170" y2="150"/><line x1="230" y1="150" x2="272" y2="150"/>
+        <line x1="300" y1="40" x2="300" y2="62"/><polyline points="300,104 300,112 300,124"/>
+        <line x1="300" y1="176" x2="300" y2="270"/>
+        <line x1="430" y1="40" x2="430" y2="50"/><line x1="430" y1="74" x2="430" y2="78"/>
+        <polyline points="430,98 430,112 300,112"/>
+      </g>
+      <!-- battery -->
+      <line x1="22" y1="140" x2="58" y2="140" stroke="#dc2626" stroke-width="4"/>
+      <line x1="30" y1="156" x2="50" y2="156" stroke="#111827" stroke-width="7"/>
+      <line x1="40" y1="40" x2="40" y2="140" stroke="#334155" stroke-width="3"/><line x1="40" y1="156" x2="40" y2="270" stroke="#334155" stroke-width="3"/>
+      <text x="48" y="128" font-size="13" fill="#0f172a">9V</text>
+      <text x="470" y="32" font-size="13" fill="#dc2626">+9V</text><text x="470" y="292" font-size="13" fill="#111827">GND</text>
+      <!-- NTC -->
+      <rect x="108" y="70" width="24" height="50" fill="#fca5a5" stroke="#334155" stroke-width="2"/>
+      <line x1="100" y1="118" x2="140" y2="72" stroke="#334155" stroke-width="2"/><line x1="100" y1="118" x2="94" y2="118" stroke="#334155" stroke-width="2"/>
+      <text x="140" y="92" font-size="13" fill="#0f172a">NTC 10k</text><text x="140" y="108" font-size="12" fill="#dc2626">t° ↑ → R ↓</text>
+      <!-- preset -->
+      <rect x="108" y="185" width="24" height="50" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <line x1="92" y1="225" x2="146" y2="195" stroke="#334155" stroke-width="2"/><polygon points="146,195 136,195 142,203" fill="#334155"/>
+      <text x="140" y="222" font-size="13" fill="#0f172a">VR 1k</text><text x="140" y="238" font-size="11" fill="#64748b">(set ≈ 300Ω)</text>
+      <circle cx="120" cy="150" r="4" fill="#334155"/>
+      <text x="70" y="166" font-size="11" fill="#2563eb">node</text>
+      <!-- base resistor -->
+      <rect x="170" y="140" width="60" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="182" y="134" font-size="13" fill="#0f172a">1kΩ</text>
+      <!-- transistor -->
+      <circle cx="292" cy="150" r="30" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="272" y1="132" x2="272" y2="168" stroke="#334155" stroke-width="4"/>
+      <line x1="272" y1="142" x2="300" y2="124" stroke="#334155" stroke-width="3"/>
+      <line x1="272" y1="158" x2="300" y2="176" stroke="#334155" stroke-width="3"/>
+      <polygon points="300,176 288,174 294,166" fill="#334155"/>
+      <text x="326" y="156" font-size="13" fill="#0f172a">BC547</text>
+      <text x="306" y="122" font-size="11" fill="#64748b">C</text><text x="252" y="146" font-size="11" fill="#64748b">B</text><text x="306" y="188" font-size="11" fill="#64748b">E</text>
+      <!-- buzzer -->
+      <rect x="282" y="62" width="36" height="42" rx="6" fill="#1f2937"/>
+      <text x="287" y="88" font-size="11" fill="#fff">BUZ</text><text x="322" y="74" font-size="11" fill="#dc2626">+</text>
+      <!-- LED + resistor -->
+      <rect x="420" y="50" width="20" height="24" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="446" y="67" font-size="12" fill="#0f172a">1kΩ</text>
+      <polygon points="418,78 442,78 430,98" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="418" y1="98" x2="442" y2="98" stroke="#334155" stroke-width="3"/>
+      <text x="448" y="94" font-size="12" fill="#0f172a">LED</text>
+      <circle cx="300" cy="112" r="4" fill="#334155"/>
+    </svg>
+    <div class="caption"><span class="bn">+9V → NTC → "নোড" → প্রিসেট → GND। নোড → 1k → BC547-এর বেস। বাজার (+ দিক +9V-এ) আর LED+1k দুটোই +9V থেকে কালেক্টরে; ইমিটার GND-তে।</span><span class="en">+9V → NTC → "node" → preset → GND. Node → 1k → BC547 base. The buzzer (+ side to +9V) and LED+1k both run from +9V to the collector; emitter to GND.</span></div>
+  </div>
+
+  <div class="box warn"><b>🧮 <span class="bn">কেন প্রিসেট ছোট (1k) — 10k/100k নয়?</span><span class="en">Why a small (1k) preset — not 10k/100k?</span></b>
+    <p><span class="bn">ঘরের তাপে (২৫°C) NTC ≈ 10kΩ। প্রিসেট ১০k হলে নোডে 9 × 10k ÷ 20k = 4.5V — ট্রানজিস্টর ঘরের তাপেই চালু, বাজার সারাক্ষণ বাজবে! BC547 চালু হতে বেসে মাত্র ≈0.65V লাগে। প্রিসেট ≈300Ω রাখলে: ২৫°C-এ নোড ≈ 9 × 300 ÷ 10,300 ≈ 0.26V (বন্ধ); ~৫০°C-এ NTC ≈ 3.6k, নোড ≈ 0.7V (চালু)।</span><span class="en">At room temperature (25°C) the NTC ≈ 10kΩ. With a 10k preset the node sits at 9 × 10k ÷ 20k = 4.5V — the transistor is ON at room temperature and the buzzer never stops! A BC547 switches on at only ≈0.65V on the base. With the preset at ≈300Ω: at 25°C the node ≈ 9 × 300 ÷ 10,300 ≈ 0.26V (off); at ~50°C the NTC ≈ 3.6k and the node ≈ 0.7V (on).</span></p>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">BC547 চেনো: চ্যাপ্টা দিক তোমার দিকে, পা নিচে — বাঁ থেকে C, B, E (<a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর পেজ</a>)।</span><span class="en">Identify the BC547: flat face towards you, legs down — left to right C, B, E (<a href="#c-transistor" data-section="c-transistor">transistor page</a>).</span></li>
+    <li><span class="bn">ব্যাটারি খুলে রেখে ডায়াগ্রাম অনুযায়ী সব বসাও। NTC একটু লম্বা তার দিয়ে বাইরে রাখো যাতে গরম জায়গায় পৌঁছানো যায়।</span><span class="en">With the battery off, build everything as in the diagram. Put the NTC on slightly longer leads so it can reach the hot spot.</span></li>
+    <li><span class="bn">প্রিসেট পুরো ঘড়ির কাঁটার উল্টো দিকে (০Ω-এর দিকে) ঘুরিয়ে রাখো — তখন অ্যালার্ম বন্ধ থাকবে।</span><span class="en">Turn the preset fully towards 0Ω — the alarm stays off there.</span></li>
+    <li><span class="bn">ব্যাটারি লাগাও। নোড আর GND-এর মাঝে মাল্টিমিটার রাখো (DC 2V/20V)। ঘরের তাপে ~0.2–0.3V দেখা উচিত।</span><span class="en">Connect the battery. Put a multimeter between the node and GND (DC 2V/20V). Expect ~0.2–0.3V at room temperature.</span></li>
+    <li><span class="bn"><b>ক্যালিব্রেশন:</b> একটা কাপে গরম পানি (প্রায় ৫০°C — হাতে লাগলে "বেশ গরম")। NTC একটা পলিথিনে মুড়ে পানিতে ডুবাও। প্রিসেট আস্তে আস্তে ঘোরাও যতক্ষণ না বাজার বাজে। এবার NTC বের করো — ঠান্ডা হলে বাজার থামবে।</span><span class="en"><b>Calibrate:</b> a cup of hot water (about 50°C — "quite hot" to the touch). Wrap the NTC in a small plastic bag and dip it. Slowly turn the preset until the buzzer sounds. Take the NTC out — it stops once it cools.</span></li>
+    <li><span class="bn">হেয়ার ড্রায়ার দিয়ে আবার পরীক্ষা করো (বড়দের সাথে)। কখনো মোমবাতি/ম্যাচ দিয়ে নয়।</span><span class="en">Test again with a hair dryer (with an adult). Never with a candle or matches.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">NTC মানে "Negative Temperature Coefficient" — গরম হলে এর রেজিস্ট্যান্স কমে। NTC উপরে (+9V দিকে) থাকায়, গরমে এটা কম বাধা দেয় → নোডের ভোল্টেজ বাড়ে → ~0.65V পার হলেই ট্রানজিস্টরের বেস দিয়ে সামান্য কারেন্ট ঢোকে → কালেক্টর-ইমিটার "সুইচ" চালু হয় → বাজার আর LED-এ কারেন্ট যায়। প্রিসেট দিয়ে ঠিক করো কত তাপে এটা ঘটবে। (<a href="#c-thermistor" data-section="c-thermistor">থার্মিস্টর পেজ</a> দেখো।)</span><span class="en">NTC means "Negative Temperature Coefficient" — its resistance falls when hot. With the NTC on top (towards +9V), heat lowers its resistance → the node voltage rises → past ~0.65V a little current flows into the base → the collector-emitter "switch" closes → current flows through the buzzer and LED. The preset sets the temperature at which this happens. (See the <a href="#c-thermistor" data-section="c-thermistor">thermistor page</a>.)</span></p>
+  <div class="flow">
+    <div class="node in">🌡️ <span class="bn">গরম</span><span class="en">Hot</span><small>NTC R ↓</small></div><div class="arrow">→</div>
+    <div class="node cpu">⚡ <span class="bn">নোড V ↑</span><span class="en">Node V ↑</span><small>&gt; 0.65V</small></div><div class="arrow">→</div>
+    <div class="node out">🔊 <span class="bn">বাজার চালু</span><span class="en">Buzzer ON</span><small>BC547 ON</small></div>
+  </div>
+
+  <h3>🤖 <span class="bn">ভার্সন ২: আরডুইনো + ফ্লেম সেন্সর</span><span class="en">Version 2: Arduino + flame sensor</span></h3>
+  <p><span class="bn">ফ্লেম সেন্সর মডিউল আগুনের ইনফ্রারেড আলো দেখে। এর DO (ডিজিটাল আউট) পিন বেশিরভাগ মডিউলে আগুন দেখলে <b>LOW</b> হয় (বোর্ডের ছোট LED জ্বলে)। বাজারের জন্য "বাজার মডিউল" (ভেতরে ট্রানজিস্টর আছে) ব্যবহার করো, যাতে আরডুইনো পিনে চাপ না পড়ে।</span><span class="en">A flame sensor module sees the infrared light of a flame. On most modules its DO (digital out) pin goes <b>LOW</b> when it sees fire (a small LED on the board lights). Use a "buzzer module" (it has its own transistor) so the Arduino pin isn't overloaded.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল পিন</span><span class="en">Module pin</span></th><th><span class="bn">আরডুইনো</span><span class="en">Arduino</span></th></tr>
+    <tr><td><span class="bn">ফ্লেম সেন্সর VCC / GND / DO</span><span class="en">Flame sensor VCC / GND / DO</span></td><td>5V / GND / D2</td></tr>
+    <tr><td><span class="bn">বাজার মডিউল VCC / GND / I/O</span><span class="en">Buzzer module VCC / GND / I/O</span></td><td>5V / GND / D8</td></tr>
+    <tr><td><span class="bn">বিল্ট-ইন LED</span><span class="en">Built-in LED</span></td><td>D13</td></tr>
+  </table></div>
+<pre class="code"><code><span class="k">const int</span> FLAME = <span class="n">2</span>, BUZZER = <span class="n">8</span>, LED = <span class="n">13</span>;
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(FLAME, INPUT);
+  <span class="f">pinMode</span>(BUZZER, OUTPUT);
+  <span class="f">pinMode</span>(LED, OUTPUT);
+  <span class="f">Serial</span>.begin(<span class="n">9600</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">bool</span> fire = (<span class="f">digitalRead</span>(FLAME) == LOW);   <span class="c">// most modules: LOW = flame seen</span>
+
+  <span class="k">if</span> (fire) {
+    <span class="f">digitalWrite</span>(LED, HIGH);
+    <span class="f">digitalWrite</span>(BUZZER, HIGH);   <span class="c">// if your buzzer module is active-LOW, swap HIGH/LOW</span>
+    <span class="f">Serial</span>.println(<span class="n">"FIRE!"</span>);
+  } <span class="k">else</span> {
+    <span class="f">digitalWrite</span>(LED, LOW);
+    <span class="f">digitalWrite</span>(BUZZER, LOW);
+  }
+  <span class="f">delay</span>(<span class="n">50</span>);
+}</code></pre>
+  <p><span class="bn">মডিউলের নীল প্রিসেট ঘুরিয়ে সংবেদনশীলতা ঠিক করো। সূর্যের আলো বা টিভি রিমোটের IR-এও এটা ভুলে সাড়া দিতে পারে — এটাই শেখার বিষয়! (<a href="#c-sensors" data-section="c-sensors">সেন্সর মডিউল পেজ</a>)</span><span class="en">Turn the module's blue preset to set sensitivity. Sunlight or a TV remote's IR can falsely trigger it — that's part of the lesson! (<a href="#c-sensors" data-section="c-sensors">Sensor modules page</a>)</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">ঘরের তাপেই বাজছে</span><span class="en">Sounds at room temperature</span></td><td><span class="bn">প্রিসেট অনেক বেশি / NTC আর প্রিসেটের জায়গা উল্টো</span><span class="en">Preset too high / NTC and preset swapped</span></td><td><span class="bn">প্রিসেট কমাও; NTC অবশ্যই +9V দিকে</span><span class="en">Turn the preset down; NTC must be on the +9V side</span></td></tr>
+    <tr><td><span class="bn">গরমেও বাজে না</span><span class="en">Never sounds even when hot</span></td><td><span class="bn">প্রিসেট ০Ω-এ / ট্রানজিস্টর উল্টো</span><span class="en">Preset at 0Ω / transistor backwards</span></td><td><span class="bn">প্রিসেট বাড়াও; C-B-E আবার মিলাও</span><span class="en">Turn the preset up; re-check C-B-E</span></td></tr>
+    <tr><td><span class="bn">বাজার আস্তে, LED মিটমিটে</span><span class="en">Buzzer weak, LED dim</span></td><td><span class="bn">সীমার কাছাকাছি — ট্রানজিস্টর অর্ধেক চালু</span><span class="en">Right at the threshold — transistor half on</span></td><td><span class="bn">স্বাভাবিক; আরও ২–৩°C গরমে পুরো বাজবে। ধারালো সুইচিং চাইলে দ্বিতীয় BC547 (ডার্লিংটন) যোগ করো</span><span class="en">Normal; 2–3°C hotter it sounds fully. For a sharper switch add a second BC547 (Darlington)</span></td></tr>
+    <tr><td><span class="bn">বাজার বাজে না কিন্তু LED জ্বলে</span><span class="en">LED lights but buzzer silent</span></td><td><span class="bn">প্যাসিভ বাজার বা উল্টো</span><span class="en">Passive buzzer or reversed</span></td><td><span class="bn">"অ্যাক্টিভ" বাজার নাও; লম্বা পা/+ চিহ্ন +9V-এ (<a href="#c-buzzer" data-section="c-buzzer">বাজার পেজ</a>)</span><span class="en">Use an "active" buzzer; long leg / + mark to +9V (<a href="#c-buzzer" data-section="c-buzzer">buzzer page</a>)</span></td></tr>
+    <tr><td><span class="bn">ফ্লেম সেন্সর সারাক্ষণ "FIRE"</span><span class="en">Flame sensor always says FIRE</span></td><td><span class="bn">সংবেদনশীলতা বেশি / রোদ পড়ছে</span><span class="en">Too sensitive / sunlight</span></td><td><span class="bn">প্রিসেট ঘোরাও, ছায়ায় রাখো</span><span class="en">Adjust the preset, keep it shaded</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">বাজারের জায়গায় একটা রিলে বসিয়ে গরম হলে 12V DC ফ্যান চালু করো — <a href="#k-temp-fan" data-section="k-temp-fan">গরম হলে ফ্যান চালু</a> পেজের মতো।</span><span class="en">Replace the buzzer with a relay to start a 12V DC fan when hot — like the <a href="#k-temp-fan" data-section="k-temp-fan">fan on when hot</a> page.</span></li>
+    <li><span class="bn">আরডুইনো ভার্সনে NTC আর ফ্লেম সেন্সর দুটোই রাখো: <code>if (fire || hot)</code> — যেকোনো একটা হলেই অ্যালার্ম।</span><span class="en">In the Arduino version use both NTC and flame sensor: <code>if (fire || hot)</code> — alarm on either.</span></li>
+    <li><span class="bn">MQ-2 গ্যাস সেন্সর যোগ করে গ্যাস লিক অ্যালার্ম বানাও (শেখার জন্য)।</span><span class="en">Add an MQ-2 gas sensor for a (learning) gas-leak alarm.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">ক্যালিব্রেশনের পর প্রিসেট না বদলে মাল্টিমিটারে এর মান মেপে (ব্যাটারি খুলে) একটা ফিক্সড রেজিস্টর বসিয়ে দিলে সেটিং নড়বে না। NTC-কে গরম জায়গায় তাপ-পরিবাহী আঠা/টেপ দিয়ে লাগাও — বাতাসে ঝুলে থাকলে দেরিতে সাড়া দেয়।</span><span class="en">After calibrating, measure the preset (battery off) and replace it with a fixed resistor of that value — the setting can't drift. Fix the NTC to the hot spot with thermal glue/tape; dangling in air it reacts slowly.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">NTC গরমে রেজিস্ট্যান্স কমায়</span><span class="en">An NTC's resistance drops when hot</span></li>
+    <li><span class="bn">ভোল্টেজ ডিভাইডার সেন্সরকে ভোল্টেজে রূপ দেয়</span><span class="en">A voltage divider turns a sensor into a voltage</span></li>
+    <li><span class="bn">ট্রানজিস্টর ~0.65V বেসে চালু হয়</span><span class="en">A transistor switches on at ~0.65V on the base</span></li>
+    <li><span class="bn">হিসাব করে পার্টসের মান বাছাই করা — আন্দাজে নয়</span><span class="en">Choosing part values by calculation — not guesswork</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-power-bank ========== -->
+<section class="page" id="p-power-bank">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🔋 <span class="bn">নিজে বানাই পাওয়ার ব্যাংক</span><span class="en">DIY power bank</span></h2>
+    <p class="lead"><span class="bn">১৮৬৫০ লিথিয়াম সেল, TP4056 চার্জার বোর্ড আর একটা 5V বুস্ট বোর্ড দিয়ে নিজের পাওয়ার ব্যাংক — আর বুঝে নাও দোকানেরটার ভেতরে কী আছে।</span><span class="en">Your own power bank from 18650 lithium cells, a TP4056 charger board and a 5V boost board — and learn what's inside the shop-bought ones.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ৫০০–৯০০ (আনুমানিক)</span><span class="en">~৳500–900</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১৪+ (বড়দের সাথে)</span><span class="en">Age 14+ (with an adult)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>🔥 <span class="bn">লিথিয়াম সেল — আগে নিরাপত্তা</span><span class="en">Lithium cells — safety first</span></b>
+    <ul>
+      <li><span class="bn">১৮৬৫০ শর্ট হলে খুব গরম হয়ে আগুন ধরতে পারে। + আর − কখনো সরাসরি ছোঁয়াবে না, পকেটে চাবি/কয়েনের সাথে রাখবে না।</span><span class="en">A shorted 18650 can get very hot and catch fire. Never let + and − touch, never carry loose cells with keys or coins.</span></li>
+      <li><span class="bn">ফোলা, টোল খাওয়া, মোড়ক ছেঁড়া, বা পুরোনো ল্যাপটপ থেকে খোলা অজানা সেল ব্যবহার করবে না — আগে ভোল্টেজ ও ক্যাপাসিটি না মেপে নয়। ২.৫V-এর নিচে নেমে যাওয়া সেল ফেলে দাও।</span><span class="en">Don't use swollen, dented or torn-wrap cells, or unknown cells pulled from old laptops — not without measuring voltage and capacity first. Discard any cell that has dropped below 2.5V.</span></li>
+      <li><span class="bn">প্রথমবার চার্জ দেওয়ার সময় পাশে থাকো, অদাহ্য জায়গায় (সিরামিক টাইল/স্টিলের ট্রে) রাখো। ছোটরা একা এই প্রজেক্ট করবে না।</span><span class="en">Stay nearby during the first charge, on a non-flammable surface (ceramic tile/steel tray). Children must not do this project alone.</span></li>
+      <li><span class="bn">সেলে সরাসরি সোল্ডারিং আয়রন বেশিক্ষণ ধরবে না — সেল হোল্ডার ব্যবহার করো।</span><span class="en">Don't hold a soldering iron on a cell for long — use a cell holder.</span></li>
+    </ul>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">লিথিয়াম সেল চার্জ (CC/CV), সুরক্ষা (ওভারচার্জ/ওভারডিসচার্জ/শর্ট), আর ৩.৭V থেকে ৫V বানানো (বুস্ট কনভার্টার) — পাওয়ার ব্যাংক, মিনি UPS, চার্জার ফ্যান সবকিছুর মূল ধারণা।</span><span class="en">Learn lithium charging (CC/CV), protection (over-charge/over-discharge/short) and making 5V from 3.7V (boost converter) — the core of power banks, mini UPSs and rechargeable fans.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">১৮৬৫০ লিথিয়াম সেল</span><span class="en">18650 lithium cell</span></td><td><span class="bn">একই ব্র্যান্ড/মডেল, ~2000–2600mAh</span><span class="en">Same brand/model, ~2000–2600mAh</span></td><td>1–2</td><td>৳150–350 <span class="bn">প্রতিটি</span><span class="en">each</span></td></tr>
+    <tr><td><span class="bn">১৮৬৫০ সেল হোল্ডার</span><span class="en">18650 cell holder</span></td><td>1-slot / 2-slot</td><td>1</td><td>৳30–60</td></tr>
+    <tr><td><span class="bn">TP4056 চার্জার বোর্ড (প্রোটেকশনসহ)</span><span class="en">TP4056 charger board (with protection)</span></td><td><span class="bn">৬ প্যাড: IN+, IN−, B+, B−, OUT+, OUT−</span><span class="en">6 pads: IN+, IN−, B+, B−, OUT+, OUT−</span></td><td>1</td><td>৳60–90</td></tr>
+    <tr><td><span class="bn">5V USB বুস্ট বোর্ড</span><span class="en">5V USB boost board</span></td><td><span class="bn">রেডি USB সকেটসহ 1A/2A, অথবা MT3608 (5.1V-এ সেট)</span><span class="en">Ready board with USB socket 1A/2A, or MT3608 (set to 5.1V)</span></td><td>1</td><td>৳60–150</td></tr>
+    <tr><td><span class="bn">স্লাইড সুইচ</span><span class="en">Slide switch</span></td><td>SPST/SPDT</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">বাক্স (প্লাস্টিক)</span><span class="en">Enclosure (plastic)</span></td><td><span class="bn">ছোট প্রজেক্ট বক্স</span><span class="en">Small project box</span></td><td>1</td><td>৳60–150</td></tr>
+    <tr><td><span class="bn">তার, হিট-শ্রিংক, ডাবল টেপ</span><span class="en">Wire, heat-shrink, double tape</span></td><td>22 AWG</td><td>—</td><td>৳40–60</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ওয়্যারিং ডায়াগ্রাম</span><span class="en">Wiring diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 290" role="img" aria-label="Two 18650 cells in parallel to TP4056 B+ B-; TP4056 OUT+ through switch to boost IN+; OUT- to boost IN-; boost USB out to phone">
+      <!-- cells -->
+      <rect x="20" y="60" width="110" height="34" rx="8" fill="#16a34a"/><rect x="130" y="70" width="8" height="14" fill="#94a3b8"/>
+      <rect x="20" y="120" width="110" height="34" rx="8" fill="#16a34a"/><rect x="130" y="130" width="8" height="14" fill="#94a3b8"/>
+      <text x="38" y="82" font-size="12" fill="#fff">18650 3.7V</text><text x="38" y="142" font-size="12" fill="#fff">18650 3.7V</text>
+      <text x="142" y="76" font-size="13" fill="#dc2626">+</text><text x="6" y="82" font-size="13" fill="#111827">−</text>
+      <g stroke-width="3" fill="none">
+        <polyline points="138,77 160,77 160,137 138,137" stroke="#dc2626"/>
+        <polyline points="20,77 10,77 10,137 20,137" stroke="#111827"/>
+        <polyline points="160,100 210,100" stroke="#dc2626"/>
+        <polyline points="10,137 10,190 210,190 210,130" stroke="#111827"/>
+      </g>
+      <text x="30" y="215" font-size="12" fill="#64748b">parallel: + to +, − to −</text>
+      <!-- TP4056 -->
+      <rect x="210" y="60" width="130" height="150" rx="6" fill="#1d4ed8"/>
+      <text x="238" y="85" font-size="15" fill="#fff" font-weight="700">TP4056</text>
+      <text x="230" y="103" font-size="11" fill="#bfdbfe">+ protection</text>
+      <g font-size="12" fill="#fff"><text x="216" y="125">B+</text><text x="216" y="140">B−</text><text x="300" y="125">OUT+</text><text x="300" y="175">OUT−</text></g>
+      <rect x="250" y="190" width="50" height="22" rx="3" fill="#94a3b8"/><text x="254" y="206" font-size="11" fill="#0f172a">USB in</text>
+      <circle cx="232" cy="160" r="5" fill="#ef4444"/><circle cx="252" cy="160" r="5" fill="#3b82f6"/>
+      <text x="216" y="180" font-size="10" fill="#bfdbfe">red=charging blue=full</text>
+      <line x1="210" y1="100" x2="210" y2="120" stroke="#dc2626" stroke-width="3"/>
+      <!-- switch -->
+      <g stroke-width="3" fill="none">
+        <polyline points="340,120 380,120" stroke="#dc2626"/>
+        <polyline points="420,120 450,120" stroke="#dc2626"/>
+        <polyline points="340,170 450,170" stroke="#111827"/>
+      </g>
+      <circle cx="380" cy="120" r="4" fill="#334155"/><circle cx="420" cy="120" r="4" fill="#334155"/>
+      <line x1="380" y1="120" x2="416" y2="104" stroke="#334155" stroke-width="3"/>
+      <text x="380" y="98" font-size="12" fill="#0f172a">SW</text>
+      <!-- boost -->
+      <rect x="450" y="90" width="120" height="110" rx="6" fill="#0f766e"/>
+      <text x="470" y="116" font-size="14" fill="#fff" font-weight="700">5V BOOST</text>
+      <g font-size="12" fill="#fff"><text x="456" y="125">IN+</text><text x="456" y="175">IN−</text></g>
+      <rect x="520" y="140" width="44" height="24" rx="3" fill="#cbd5e1"/><text x="524" y="157" font-size="11" fill="#0f172a">USB</text>
+      <text x="470" y="230" font-size="12" fill="#2563eb">→ phone / fan / LED</text>
+      <text x="200" y="270" font-size="12" fill="#64748b">Never connect the boost board to B+/B− — use OUT+/OUT− (after protection).</text>
+    </svg>
+    <div class="caption"><span class="bn">সেল (প্যারালাল) → TP4056-এর B+/B−। TP4056-এর OUT+ → সুইচ → বুস্টের IN+; OUT− → বুস্টের IN−। বুস্টের USB থেকে ফোন চার্জ। TP4056-এর USB ইনপুটে ফোনের চার্জার দিয়ে সেল চার্জ হবে।</span><span class="en">Cells (parallel) → TP4056 B+/B−. TP4056 OUT+ → switch → boost IN+; OUT− → boost IN−. Charge your phone from the boost's USB. Plug a phone charger into the TP4056's USB to charge the cells.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">দুটো সেল ব্যবহার করলে, জোড়ার আগে মাল্টিমিটারে দুটোর ভোল্টেজ মাপো। পার্থক্য ০.১V-এর কম হতে হবে — না হলে আগে আলাদা করে চার্জ দিয়ে সমান করো। নাহলে জোড়ার সময় বড় কারেন্ট এক সেল থেকে আরেকটায় ছুটবে।</span><span class="en">If using two cells, measure both before joining. They must be within 0.1V — otherwise charge them separately first to match. If not, a big current rushes from one cell into the other when joined.</span></li>
+    <li><span class="bn">সেল হোল্ডারে প্যারালাল ওয়্যারিং (+ সাথে +, − সাথে −) করো। লাল তার B+, কালো তার B−-এ সোল্ডার করো (<a href="#e-soldering" data-section="e-soldering">সোল্ডারিং পেজ</a>)।</span><span class="en">Wire the holder in parallel (+ to +, − to −). Solder red to B+, black to B− (<a href="#e-soldering" data-section="e-soldering">soldering page</a>).</span></li>
+    <li><span class="bn"><b>MT3608 হলে:</b> বুস্টের IN-এ শুধু সেল দিয়ে (কোনো লোড ছাড়া), আউটপুটে মাল্টিমিটার রেখে নীল প্রিসেট ঘোরাও যতক্ষণ না 5.1V হয়। (নতুন MT3608 প্রায়ই অনেক বেশি ভোল্টে সেট থাকে — ফোন লাগানোর আগে অবশ্যই মাপো!) রেডি USB বুস্ট বোর্ডে এটা লাগে না।</span><span class="en"><b>If MT3608:</b> feed its IN from the cells only (no load), put the meter on its output and turn the blue preset until it reads 5.1V. (New MT3608s often come set much higher — measure before plugging in a phone!) Ready USB boost boards don't need this.</span></li>
+    <li><span class="bn">TP4056-এর OUT+ → সুইচ → বুস্ট IN+; OUT− → বুস্ট IN−। সুইচ রাখার কারণ: বুস্ট বোর্ড অলস অবস্থাতেও সামান্য কারেন্ট খায়।</span><span class="en">TP4056 OUT+ → switch → boost IN+; OUT− → boost IN−. The switch is there because boost boards draw a little current even when idle.</span></li>
+    <li><span class="bn">TP4056-এ ফোনের চার্জার লাগাও — লাল বাতি = চার্জ হচ্ছে, নীল/সবুজ = ফুল (সেল ≈ 4.2V)। প্রথমবার পুরো সময় পাশে থাকো, গরম হচ্ছে কিনা হাত দিয়ে দেখো (হালকা গরম স্বাভাবিক)।</span><span class="en">Plug a phone charger into the TP4056 — red = charging, blue/green = full (cell ≈ 4.2V). Stay nearby the whole first time and feel for heat (slightly warm is normal).</span></li>
+    <li><span class="bn">সব বোর্ড ডাবল টেপ দিয়ে বাক্সে আটকাও, খোলা সোল্ডার জোড়া হিট-শ্রিংক দিয়ে ঢাকো, USB আর LED-এর জন্য বাক্সে ছিদ্র করো।</span><span class="en">Fix the boards in the box with double tape, cover bare joints with heat-shrink, and cut holes for the USB sockets and LEDs.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">আসল ক্যাপাসিটি কত?</span><span class="en">What's the real capacity?</span></h4>
+    <div class="row">
+      <label><span class="bn">সেলের সংখ্যা</span><span class="en">Number of cells</span><input id="p-power-bank-n" type="number" value="2" min="1" step="1"></label>
+      <label><span class="bn">প্রতি সেল (mAh)</span><span class="en">Per cell (mAh)</span><input id="p-power-bank-mah" type="number" value="2600" min="100" step="100"></label>
+      <label><span class="bn">দক্ষতা (%)</span><span class="en">Efficiency (%)</span><input id="p-power-bank-eff" type="number" value="85" min="50" max="95"></label>
+      <label><span class="bn">ফোনের ব্যাটারি (mAh)</span><span class="en">Phone battery (mAh)</span><input id="p-power-bank-phone" type="number" value="4000" min="500" step="100"></label>
+    </div>
+    <div class="result" id="p-power-bank-out"></div>
+    <p style="font-size:13px;color:#64748b;margin:8px 0 0"><span class="bn">সূত্র: সেল × mAh × 3.7V × দক্ষতা ÷ 5V = USB-তে পাওয়া mAh। ফোনের ব্যাটারি ৩.৮V-এর, ফোন নিজেও কিছু হারায় — তাই "কতবার চার্জ" আনুমানিক।</span><span class="en">Formula: cells × mAh × 3.7V × efficiency ÷ 5V = mAh available at USB. A phone battery is ~3.8V and the phone loses some too — so "full charges" is approximate.</span></p>
+  </div>
+  <p><span class="bn">উদাহরণ: ২ × 2600mAh × 3.7V = 19.2Wh; × ০.৮৫ = 16.4Wh; ÷ 5V ≈ <b>3270 mAh</b> USB-তে। তাই দোকানে "5200mAh" লেখা পাওয়ার ব্যাংক থেকে ৫V-এ প্রায় ৩২০০mAh পাওয়াই স্বাভাবিক — এটা প্রতারণা নয়, পদার্থবিজ্ঞান!</span><span class="en">Example: 2 × 2600mAh × 3.7V = 19.2Wh; × 0.85 = 16.4Wh; ÷ 5V ≈ <b>3270 mAh</b> at USB. So getting ~3200mAh at 5V from a "5200mAh" power bank is normal — that's physics, not cheating!</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">TP4056 প্রথমে সমান কারেন্টে (CC, ১A পর্যন্ত) চার্জ দেয়, সেল 4.2V ছুঁলে ভোল্টেজ ধরে রেখে কারেন্ট কমায় (CV), তারপর থামে। বোর্ডের DW01 + 8205 চিপ সুরক্ষা দেয়: সেল ~2.5V-এ নামলে বা শর্ট হলে আউটপুট কেটে দেয়। বুস্ট কনভার্টার একটা কয়েলে দ্রুত শক্তি জমিয়ে-ছেড়ে ৩.৭V থেকে ৫V বানায় (<a href="#m-dcdc" data-section="m-dcdc">বাক/বুস্ট পেজ</a>)। দোকানের পাওয়ার ব্যাংক আর <a href="#h-mini-ups" data-section="h-mini-ups">রাউটারের মিনি UPS</a>-এর ভেতরেও ঠিক এই তিনটা অংশ।</span><span class="en">The TP4056 first charges at constant current (CC, up to 1A); when the cell reaches 4.2V it holds the voltage and lets the current fall (CV), then stops. The board's DW01 + 8205 chips protect: they cut the output if the cell drops to ~2.5V or is shorted. The boost converter stores energy in a coil and releases it rapidly to make 5V from 3.7V (<a href="#m-dcdc" data-section="m-dcdc">buck/boost page</a>). Shop power banks and the <a href="#h-mini-ups" data-section="h-mini-ups">router mini UPS</a> contain exactly these three blocks.</span></p>
+  <div class="flow">
+    <div class="node in">🔌 5V USB<small><span class="bn">চার্জার</span><span class="en">charger</span></small></div><div class="arrow">→</div>
+    <div class="node cpu">TP4056<small>CC/CV + <span class="bn">সুরক্ষা</span><span class="en">protection</span></small></div><div class="arrow">→</div>
+    <div class="node in">🔋 18650<small>3.0–4.2V</small></div><div class="arrow">→</div>
+    <div class="node out">⬆️ <span class="bn">বুস্ট</span><span class="en">Boost</span><small>5V USB</small></div>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">চার্জার লাগালে সাথে সাথে নীল বাতি</span><span class="en">Blue light the moment you plug in</span></td><td><span class="bn">সেল জোড়া নেই / সেল ইতিমধ্যে ফুল</span><span class="en">Cell not connected / already full</span></td><td><span class="bn">B+/B− ও হোল্ডারের জোড়া চেক করো</span><span class="en">Check B+/B− and holder joints</span></td></tr>
+    <tr><td><span class="bn">USB-তে কোনো আউটপুট নেই</span><span class="en">No USB output</span></td><td><span class="bn">সুইচ বন্ধ / প্রোটেকশন ট্রিপ (সেল খুব খালি)</span><span class="en">Switch off / protection tripped (cell too low)</span></td><td><span class="bn">সুইচ অন; একবার চার্জার লাগালে প্রোটেকশন রিসেট হয়</span><span class="en">Switch on; plugging in the charger once resets protection</span></td></tr>
+    <tr><td><span class="bn">ফোন চার্জ শুরু করে আবার থেমে যায়</span><span class="en">Phone starts then stops charging</span></td><td><span class="bn">বুস্ট দুর্বল (MT3608 ~১A-এর বেশি দিতে পারে না) / পাতলা তার</span><span class="en">Weak boost (MT3608 can't give much over ~1A) / thin wires</span></td><td><span class="bn">২A USB বুস্ট বোর্ড নাও; মোটা ও ছোট তার</span><span class="en">Use a 2A USB boost board; short, thicker wires</span></td></tr>
+    <tr><td><span class="bn">TP4056 খুব গরম</span><span class="en">TP4056 gets very hot</span></td><td><span class="bn">১A চার্জে স্বাভাবিকভাবে গরম হয়; দুর্বল চার্জারে আরও বেশি</span><span class="en">Normal at 1A; worse with a weak charger</span></td><td><span class="bn">বাতাস চলাচলের ছিদ্র দাও; RPROG বদলে কারেন্ট কমাও (<a href="#m-dcdc" data-section="m-dcdc">টেবিল</a>)</span><span class="en">Add vent holes; lower current via RPROG (<a href="#m-dcdc" data-section="m-dcdc">table</a>)</span></td></tr>
+    <tr><td><span class="bn">ব্যাকআপ খুব কম</span><span class="en">Very short backup</span></td><td><span class="bn">নকল/পুরোনো সেল (লেবেলে 9900mAh = নিশ্চিত নকল)</span><span class="en">Fake/old cells (a "9900mAh" label = definitely fake)</span></td><td><span class="bn">ভালো দোকান থেকে আসল সেল নাও (<a href="#c-battery" data-section="c-battery">ব্যাটারি পেজ</a>)</span><span class="en">Buy genuine cells from a good shop (<a href="#c-battery" data-section="c-battery">battery page</a>)</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">একটা ছোট ডিজিটাল ভোল্টমিটার লাগিয়ে সেলের ভোল্ট দেখাও (4.2V = ফুল, 3.3V = প্রায় খালি)।</span><span class="en">Add a tiny digital voltmeter to show cell voltage (4.2V = full, 3.3V = nearly empty).</span></li>
+    <li><span class="bn">বুস্টের বদলে 5V USB ফ্যান বা LED স্ট্রিপ চালিয়ে "চার্জার লাইট" বানাও।</span><span class="en">Run a 5V USB fan or LED strip instead and you have a "rechargeable light".</span></li>
+    <li><span class="bn">একটা সোলার প্যানেল যোগ করো — পরের প্রজেক্ট <a href="#p-solar-charger" data-section="p-solar-charger">সোলার চার্জার</a> দেখো।</span><span class="en">Add a solar panel — see the next project, <a href="#p-solar-charger" data-section="p-solar-charger">solar charger</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">বাজারে ৬ প্যাডের (OUT+/OUT− আছে) আর ৪ প্যাডের (প্রোটেকশন নেই) দুই রকম TP4056 আছে। পাওয়ার ব্যাংকে অবশ্যই ৬ প্যাডেরটা নাও, আর লোড সবসময় OUT থেকে নাও — B থেকে নিলে সুরক্ষা কাজ করবে না।</span><span class="en">TP4056 boards come with 6 pads (has OUT+/OUT−) and 4 pads (no protection). For a power bank always pick the 6-pad one and always take the load from OUT — taking it from B bypasses the protection.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">লিথিয়াম সেল 3.0–4.2V, চার্জ হয় CC তারপর CV ধাপে</span><span class="en">A lithium cell runs 3.0–4.2V and charges CC then CV</span></li>
+    <li><span class="bn">প্যারালালে ক্যাপাসিটি বাড়ে, ভোল্ট একই থাকে</span><span class="en">Parallel adds capacity, voltage stays the same</span></li>
+    <li><span class="bn">বুস্ট কনভার্টার কম ভোল্ট থেকে বেশি ভোল্ট বানায়</span><span class="en">A boost converter makes a higher voltage from a lower one</span></li>
+    <li><span class="bn">mAh × V = Wh — আসল শক্তির হিসাব</span><span class="en">mAh × V = Wh — the real energy count</span></li>
+  </ul>
+  <script>
+  (function () {
+    var ids = ['n', 'mah', 'eff', 'phone'];
+    function v(k) { return parseFloat(document.getElementById('p-power-bank-' + k).value) || 0; }
+    function calc() {
+      var wh = v('n') * v('mah') * 3.7 / 1000;
+      var usable = wh * v('eff') / 100;
+      var mah5 = usable / 5 * 1000;
+      var charges = v('phone') > 0 ? (usable / (v('phone') * 3.8 / 1000) * 0.85) : 0;
+      document.getElementById('p-power-bank-out').innerHTML =
+        '🔋 ' + wh.toFixed(1) + ' Wh → ' + Math.round(mah5) + ' mAh @ 5V' +
+        ' &nbsp;|&nbsp; 📱 ≈ ' + charges.toFixed(1) + ' <span class="bn">বার ফোন চার্জ</span><span class="en">phone charges</span>';
+    }
+    ids.forEach(function (k) { document.getElementById('p-power-bank-' + k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ========== p-solar-charger ========== -->
+<section class="page" id="p-solar-charger">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>☀️ <span class="bn">সোলার মোবাইল/ব্যাটারি চার্জার</span><span class="en">Solar phone / battery charger</span></h2>
+    <p class="lead"><span class="bn">ছোট্ট একটা ৬V সোলার প্যানেল দিয়ে রোদে ১৮৬৫০ সেল চার্জ করো, তারপর সেই সেল দিয়ে রাতে LED বা ফোন — ফ্রি বিদ্যুৎ!</span><span class="en">Charge an 18650 cell in the sun with a small 6V solar panel, then use that cell at night for an LED or your phone — free electricity!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১ ঘণ্টা</span><span class="en">1 hour</span></span>
+      <span class="tag cost"><span class="bn">৳ ৪৫০–৯০০ (আনুমানিক)</span><span class="en">~৳450–900</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১২+ (বড়দের সাথে)</span><span class="en">Age 12+ (with an adult)</span></span>
+    </div>
+  </div>
+
+  <div class="box warn"><b>⚠️ <span class="bn">আগে পড়ো</span><span class="en">Read first</span></b>
+    <span class="bn">লিথিয়াম সেলের সব নিরাপত্তা নিয়ম <a href="#p-power-bank" data-section="p-power-bank">পাওয়ার ব্যাংক</a> পেজের মতোই। রোদে রাখার সময় সেল আর TP4056 বোর্ড ছায়ায় রাখো — শুধু প্যানেল রোদে থাকবে।</span><span class="en">All lithium safety rules from the <a href="#p-power-bank" data-section="p-power-bank">power bank</a> page apply. In the sun keep the cell and TP4056 board in the shade — only the panel goes in the sun.</span>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">সোলার প্যানেলের Voc (খোলা অবস্থার ভোল্ট) ও Isc (শর্ট কারেন্ট) বোঝা, ব্লকিং ডায়োড কেন লাগে জানা, আর রোদের ঘণ্টা দিয়ে চার্জিং সময় হিসাব করা — বড় <a href="#h-solar" data-section="h-solar">সোলার হোম সিস্টেমেরও</a> একই নিয়ম।</span><span class="en">Understand a panel's Voc (open-circuit volts) and Isc (short-circuit current), why a blocking diode is needed, and how to calculate charge time from sun hours — the same rules as a big <a href="#h-solar" data-section="h-solar">solar home system</a>.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ছোট সোলার প্যানেল</span><span class="en">Small solar panel</span></td><td><span class="bn">"6V" 1–2W (Voc ≤ 7.5V)</span><span class="en">"6V" 1–2W (Voc ≤ 7.5V)</span></td><td>1</td><td>৳250–500</td></tr>
+    <tr><td><span class="bn">শটকি ডায়োড</span><span class="en">Schottky diode</span></td><td>1N5819 (1A, 40V)</td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">TP4056 বোর্ড (প্রোটেকশনসহ)</span><span class="en">TP4056 board (with protection)</span></td><td><span class="bn">IN+/IN− প্যাডসহ</span><span class="en">with IN+/IN− pads</span></td><td>1</td><td>৳60–90</td></tr>
+    <tr><td><span class="bn">১৮৬৫০ সেল + হোল্ডার</span><span class="en">18650 cell + holder</span></td><td>~2000–2600mAh</td><td>1</td><td>৳180–400</td></tr>
+    <tr><td><span class="bn">(ঐচ্ছিক) 5V USB বুস্ট বোর্ড</span><span class="en">(Optional) 5V USB boost board</span></td><td>1A</td><td>1</td><td>৳60–150</td></tr>
+    <tr><td><span class="bn">(ঐচ্ছিক) প্রিসেট/রেজিস্টর RPROG বদলাতে</span><span class="en">(Optional) resistor to change RPROG</span></td><td>3kΩ–3.9kΩ SMD/থ্রু-হোল</td><td>1</td><td>৳2–5</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ওয়্যারিং ডায়াগ্রাম</span><span class="en">Wiring diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 270" role="img" aria-label="Solar panel + through 1N5819 diode to TP4056 IN+, panel - to IN-, TP4056 B+/B- to 18650, OUT to optional USB boost">
+      <!-- sun -->
+      <circle cx="60" cy="40" r="20" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+      <g stroke="#f59e0b" stroke-width="3"><line x1="60" y1="8" x2="60" y2="0"/><line x1="92" y1="40" x2="100" y2="40"/><line x1="83" y1="17" x2="89" y2="11"/></g>
+      <!-- panel -->
+      <rect x="30" y="80" width="130" height="90" fill="#1e3a8a" stroke="#94a3b8" stroke-width="3"/>
+      <g stroke="#60a5fa" stroke-width="1"><line x1="73" y1="80" x2="73" y2="170"/><line x1="116" y1="80" x2="116" y2="170"/><line x1="30" y1="110" x2="160" y2="110"/><line x1="30" y1="140" x2="160" y2="140"/></g>
+      <text x="40" y="192" font-size="13" fill="#0f172a">6V 2W panel</text>
+      <text x="40" y="208" font-size="11" fill="#64748b">Voc ≈ 7V, Isc ≈ 0.35A</text>
+      <g stroke-width="3" fill="none">
+        <polyline points="160,100 200,100" stroke="#dc2626"/>
+        <polyline points="240,100 280,100" stroke="#dc2626"/>
+        <polyline points="160,150 280,150" stroke="#111827"/>
+        <polyline points="400,110 440,110 440,90 470,90" stroke="#dc2626"/>
+        <polyline points="400,140 440,140 440,160 470,160" stroke="#111827"/>
+        <polyline points="340,200 340,235 470,235" stroke="#dc2626" stroke-dasharray="6 4"/>
+      </g>
+      <!-- diode -->
+      <polygon points="200,88 200,112 224,100" fill="#111827"/><line x1="226" y1="88" x2="226" y2="112" stroke="#94a3b8" stroke-width="4"/>
+      <line x1="224" y1="100" x2="240" y2="100" stroke="#334155" stroke-width="3"/>
+      <text x="190" y="80" font-size="12" fill="#0f172a">1N5819</text>
+      <!-- TP4056 -->
+      <rect x="280" y="70" width="120" height="130" rx="6" fill="#1d4ed8"/>
+      <text x="305" y="94" font-size="15" fill="#fff" font-weight="700">TP4056</text>
+      <g font-size="11" fill="#fff"><text x="284" y="113">IN+</text><text x="284" y="153">IN−</text><text x="365" y="113">B+</text><text x="365" y="143">B−</text><text x="330" y="190">OUT</text></g>
+      <!-- cell -->
+      <rect x="470" y="70" width="40" height="110" rx="8" fill="#16a34a"/><rect x="480" y="62" width="20" height="8" fill="#94a3b8"/>
+      <text x="476" y="130" font-size="11" fill="#fff" transform="rotate(-90 490 125)">18650</text>
+      <text x="516" y="80" font-size="13" fill="#dc2626">+</text><text x="516" y="176" font-size="13" fill="#111827">−</text>
+      <!-- boost -->
+      <rect x="470" y="218" width="110" height="36" rx="5" fill="#0f766e"/><text x="478" y="241" font-size="12" fill="#fff">5V boost → USB</text>
+      <text x="350" y="262" font-size="11" fill="#64748b">(optional, from OUT+/OUT−)</text>
+    </svg>
+    <div class="caption"><span class="bn">প্যানেল + → 1N5819 (দাগওয়ালা দিক TP4056-এর দিকে) → TP4056 IN+। প্যানেল − → IN−। B+/B− → সেল। চাইলে OUT+/OUT− থেকে 5V বুস্ট।</span><span class="en">Panel + → 1N5819 (striped end towards the TP4056) → TP4056 IN+. Panel − → IN−. B+/B− → cell. Optionally a 5V boost from OUT+/OUT−.</span></div>
+  </div>
+
+  <div class="box danger"><b>⛔ <span class="bn">১২V প্যানেল সরাসরি নয়!</span><span class="en">No 12V panel directly!</span></b>
+    <span class="bn">TP4056-এর ইনপুট সর্বোচ্চ প্রায় ৮V। "১২V" প্যানেলের Voc ২০–২২V — সরাসরি দিলে বোর্ড পুড়বে। ১২V প্যানেল থাকলে মাঝে একটা বাক কনভার্টার (LM2596, ৫V-এ সেট) বসাও (<a href="#m-dcdc" data-section="m-dcdc">বাক/বুস্ট পেজ</a>)। "৬V" প্যানেল কেনার সময়ও লেবেলে Voc দেখো — ৭.৫V-এর বেশি হলে নিরাপদ নয়।</span><span class="en">The TP4056's input maximum is about 8V. A "12V" panel's Voc is 20–22V — connected directly it will burn the board. With a 12V panel put a buck converter (LM2596 set to 5V) in between (<a href="#m-dcdc" data-section="m-dcdc">buck/boost page</a>). Even with a "6V" panel, check Voc on the label — above 7.5V is not safe.</span>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">প্যানেল রোদে রেখে মাল্টিমিটারে দুই তারের মাঝে DC ভোল্ট মাপো — এটাই Voc (~৬.৫–৭.৫V)। মিটার 10A মোডে রেখে কয়েক সেকেন্ড মাপো — এটা Isc (২W প্যানেলে ~০.৩–০.৩৫A)। (প্যানেলের শর্ট কারেন্ট মাপা নিরাপদ — প্যানেল নিজেই কারেন্ট সীমিত করে।)</span><span class="en">With the panel in the sun, measure DC volts across its leads — that's Voc (~6.5–7.5V). With the meter on 10A, measure for a few seconds — that's Isc (~0.3–0.35A for 2W). (Measuring a panel's short-circuit current is safe — the panel limits its own current.)</span></li>
+    <li><span class="bn">ডায়োড বসাও: প্যানেল + → ডায়োডের কালো দিক (অ্যানোড) → রুপালি দাগের দিক (ক্যাথোড) → TP4056 IN+।</span><span class="en">Fit the diode: panel + → diode's black end (anode) → silver-band end (cathode) → TP4056 IN+.</span></li>
+    <li><span class="bn">প্যানেল − সরাসরি IN−-এ। সেল B+/B−-এ।</span><span class="en">Panel − straight to IN−. Cell to B+/B−.</span></li>
+    <li><span class="bn"><b>(ঐচ্ছিক কিন্তু ভালো)</b> TP4056-এর RPROG (সাধারণত "122" লেখা 1.2k SMD রেজিস্টর = ১A) বদলে ~3.3k দাও → চার্জ কারেন্ট ~৩৫০mA, যা প্যানেলের Isc-এর সাথে মেলে। এতে দুর্বল রোদে বোর্ড অন-অফ দোলায় না।</span><span class="en"><b>(Optional but better)</b> Replace the TP4056's RPROG (usually a 1.2k SMD marked "122" = 1A) with ~3.3k → charge current ~350mA, matching the panel's Isc. The board then doesn't keep toggling in weak sun.</span></li>
+    <li><span class="bn">প্যানেল দক্ষিণমুখী করে প্রায় ২৩° কাত করে রাখো (বাংলাদেশের অক্ষাংশ)। লাল বাতি জ্বলবে = চার্জ হচ্ছে।</span><span class="en">Face the panel south, tilted about 23° (Bangladesh's latitude). Red light = charging.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">কত দিন রোদ লাগবে?</span><span class="en">How many sunny days?</span></h4>
+    <div class="row">
+      <label><span class="bn">প্যানেল (W)</span><span class="en">Panel (W)</span><input id="p-solar-charger-w" type="number" value="2" min="0.5" step="0.5"></label>
+      <label><span class="bn">সেল (mAh)</span><span class="en">Cell (mAh)</span><input id="p-solar-charger-mah" type="number" value="2600" min="100" step="100"></label>
+      <label><span class="bn">দিনে ভালো রোদের ঘণ্টা</span><span class="en">Peak sun hours/day</span><input id="p-solar-charger-h" type="number" value="4.5" min="1" max="7" step="0.5"></label>
+    </div>
+    <div class="result" id="p-solar-charger-out"></div>
+    <p style="font-size:13px;color:#64748b;margin:8px 0 0"><span class="bn">হিসাব: প্যানেলের কারেন্ট ≈ W ÷ 6V; TP4056 এর বেশি নিতে পারে না (≤1A)। সময় ≈ mAh ÷ কারেন্ট × ১.২ (CV ধাপ ও ক্ষতি)। বাংলাদেশে গড়ে দিনে ৪–৫ ঘণ্টা "পিক সান"।</span><span class="en">Maths: panel current ≈ W ÷ 6V; the TP4056 can't take more than ≤1A. Time ≈ mAh ÷ current × 1.2 (CV stage and losses). Bangladesh averages 4–5 "peak sun hours" a day.</span></p>
+  </div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">সোলার সেল আলো পেলে নিজেই ছোট ব্যাটারির মতো ভোল্টেজ তৈরি করে। বেশি আলো = বেশি কারেন্ট; ভোল্টেজ প্রায় একই থাকে। Voc হলো লোড ছাড়া সর্বোচ্চ ভোল্ট, Isc হলো শর্ট করলে সর্বোচ্চ কারেন্ট — আসল কাজ হয় মাঝামাঝি কোথাও (Vmp ≈ ৬V)। রাতে প্যানেল উল্টো হয়ে সেল থেকে সামান্য কারেন্ট টানতে পারে — ১N5819 ডায়োড সেটা আটকায়। শটকি ডায়োড নেওয়ার কারণ এর ভোল্ট ড্রপ মাত্র ~০.৩V (সাধারণ 1N4007-এ ~০.৭V নষ্ট)।</span><span class="en">In light, a solar cell makes a voltage by itself, like a small battery. More light = more current; the voltage stays roughly the same. Voc is the highest voltage with no load, Isc the highest current when shorted — real work happens in between (Vmp ≈ 6V). At night the panel could pull a little current back from the cell — the 1N5819 blocks that. A Schottky is used because it only drops ~0.3V (a 1N4007 would waste ~0.7V).</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">রোদে কোনো বাতি জ্বলে না</span><span class="en">No light on the board in sun</span></td><td><span class="bn">ডায়োড উল্টো / প্যানেলের তার উল্টো</span><span class="en">Diode reversed / panel leads swapped</span></td><td><span class="bn">দাগের দিক TP4056-এর দিকে; প্যানেলের +/− মেপে নিশ্চিত হও</span><span class="en">Band towards the TP4056; confirm panel +/− with a meter</span></td></tr>
+    <tr><td><span class="bn">লাল বাতি মিটমিট করে</span><span class="en">Red light flickers</span></td><td><span class="bn">প্যানেল ১A দিতে পারছে না</span><span class="en">Panel can't supply 1A</span></td><td><span class="bn">RPROG বাড়িয়ে চার্জ কারেন্ট কমাও (ধাপ ৪)</span><span class="en">Raise RPROG to lower the charge current (step 4)</span></td></tr>
+    <tr><td><span class="bn">মেঘলা দিনে খুব ধীরে</span><span class="en">Very slow on cloudy days</span></td><td><span class="bn">স্বাভাবিক — মেঘে ১০–২৫% আউটপুট</span><span class="en">Normal — clouds give 10–25% output</span></td><td><span class="bn">বড় প্যানেল (৫W) বা বেশি দিন</span><span class="en">Bigger panel (5W) or more days</span></td></tr>
+    <tr><td><span class="bn">জানালার কাচের পেছনে কাজ কম</span><span class="en">Weak behind window glass</span></td><td><span class="bn">কাচ ও কোণের কারণে আলো কম</span><span class="en">Glass and angle cut the light</span></td><td><span class="bn">খোলা ছাদে/বারান্দায় রাখো</span><span class="en">Put it on an open roof/balcony</span></td></tr>
+    <tr><td><span class="bn">প্যানেলের একাংশে ছায়া পড়লে প্রায় বন্ধ</span><span class="en">Nearly stops when part is shaded</span></td><td><span class="bn">সেলগুলো সিরিজে — একটা ছায়ায় পড়লে সব আটকে যায়</span><span class="en">Cells are in series — one shaded cell chokes them all</span></td><td><span class="bn">পুরো প্যানেল রোদে রাখো</span><span class="en">Keep the whole panel in sun</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">OUT থেকে একটা ১W LED + সুইচ দিয়ে "সোলার রিডিং ল্যাম্প" বানাও।</span><span class="en">Add a 1W LED + switch on OUT for a "solar reading lamp".</span></li>
+    <li><span class="bn">LDR দিয়ে অন্ধকারে আপনা-আপনি LED জ্বালাও — <a href="#k-auto-light" data-section="k-auto-light">অটো নাইট লাইট</a> দেখো।</span><span class="en">Use an LDR to turn the LED on automatically at dusk — see <a href="#k-auto-light" data-section="k-auto-light">auto night light</a>.</span></li>
+    <li><span class="bn">সারাদিন প্রতি ঘণ্টায় Voc আর Isc লিখে একটা গ্রাফ আঁকো — সূর্য কখন সবচেয়ে শক্তিশালী?</span><span class="en">Log Voc and Isc every hour for a day and draw a graph — when is the sun strongest?</span></li>
+    <li><span class="bn">বড় সিস্টেমের কন্ট্রোলার বুঝতে <a href="#m-solar" data-section="m-solar">সোলার চার্জ কন্ট্রোলার</a> পেজ দেখো।</span><span class="en">For bigger systems see the <a href="#m-solar" data-section="m-solar">solar charge controller</a> page.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">সোলার প্যানেল কেনার সময় দোকানেই রোদে নিয়ে মাল্টিমিটারে Voc আর Isc মেপে নাও। "২W" লেখা প্যানেলের Isc যদি ০.১A-এর কম হয়, সেটা আসলে অনেক দুর্বল। প্যানেলের পৃষ্ঠ সপ্তাহে একবার ভেজা কাপড়ে মুছলে আউটপুট ১০–২০% বাড়ে।</span><span class="en">When buying a panel, take it into the sun at the shop and measure Voc and Isc. If a "2W" panel gives less than 0.1A Isc, it's much weaker than claimed. Wiping the surface with a damp cloth once a week can raise output 10–20%.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">Voc আর Isc কী এবং কীভাবে মাপতে হয়</span><span class="en">What Voc and Isc are and how to measure them</span></li>
+    <li><span class="bn">ব্লকিং ডায়োড রাতে উল্টো কারেন্ট আটকায়</span><span class="en">A blocking diode stops reverse current at night</span></li>
+    <li><span class="bn">চার্জার ইনপুটের ভোল্ট সীমা মানতে হয়</span><span class="en">Respect the charger's input-voltage limit</span></li>
+    <li><span class="bn">পিক সান আওয়ার দিয়ে চার্জিং সময় হিসাব</span><span class="en">Charge time from peak sun hours</span></li>
+  </ul>
+  <script>
+  (function () {
+    function v(k) { return parseFloat(document.getElementById('p-solar-charger-' + k).value) || 0; }
+    function calc() {
+      var amps = Math.min(v('w') / 6, 1);
+      var hours = amps > 0 ? v('mah') / (amps * 1000) * 1.2 : 0;
+      var days = v('h') > 0 ? hours / v('h') : 0;
+      document.getElementById('p-solar-charger-out').innerHTML =
+        '⚡ ≈ ' + Math.round(amps * 1000) + ' mA &nbsp;|&nbsp; ⏱ ≈ ' + hours.toFixed(1) +
+        ' <span class="bn">ঘণ্টা রোদ</span><span class="en">sun-hours</span> &nbsp;|&nbsp; ☀️ ≈ ' + days.toFixed(1) +
+        ' <span class="bn">দিন</span><span class="en">days</span>';
+    }
+    ['w', 'mah', 'h'].forEach(function (k) { document.getElementById('p-solar-charger-' + k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ========== p-robot-car ========== -->
+<section class="page" id="p-robot-car">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🚗 <span class="bn">ব্লুটুথ রোবট কার</span><span class="en">Bluetooth robot car</span></h2>
+    <p class="lead"><span class="bn">মোবাইল ফোন দিয়ে চালানো দুই চাকার রোবট গাড়ি — আরডুইনো, L298N মোটর ড্রাইভার আর HC-05 ব্লুটুথ দিয়ে। স্কুলের সায়েন্স ফেয়ারের সেরা প্রজেক্ট!</span><span class="en">A two-wheel robot car you drive from your phone — with Arduino, an L298N motor driver and an HC-05 Bluetooth module. A science-fair favourite!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ২–৩ ঘণ্টা</span><span class="en">2–3 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ২০০০–৩০০০ (আনুমানিক)</span><span class="en">~৳2000–3000</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১২+</span><span class="en">Age 12+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">মোটর ড্রাইভার (H-ব্রিজ) দিয়ে মোটরের দিক ও গতি নিয়ন্ত্রণ, সিরিয়াল/ব্লুটুথে কমান্ড পড়া, আর আলাদা পাওয়ার সাপ্লাই ও "কমন গ্রাউন্ড" বোঝা।</span><span class="en">Control motor direction and speed with a motor driver (H-bridge), read commands over serial/Bluetooth, and understand separate power supplies and a "common ground".</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">2WD রোবট চ্যাসিস কিট</span><span class="en">2WD robot chassis kit</span></td><td><span class="bn">২টা TT গিয়ার মোটর, চাকা, কাস্টার চাকা</span><span class="en">2 TT gear motors, wheels, caster wheel</span></td><td>1</td><td>৳450–700</td></tr>
+    <tr><td><span class="bn">আরডুইনো Uno</span><span class="en">Arduino Uno</span></td><td>R3 / clone</td><td>1</td><td>৳600–950</td></tr>
+    <tr><td><span class="bn">মোটর ড্রাইভার</span><span class="en">Motor driver</span></td><td>L298N</td><td>1</td><td>৳125–210</td></tr>
+    <tr><td><span class="bn">ব্লুটুথ মডিউল</span><span class="en">Bluetooth module</span></td><td>HC-05</td><td>1</td><td>৳250–350</td></tr>
+    <tr><td><span class="bn">১৮৬৫০ সেল + ২-সেল হোল্ডার (সিরিজ)</span><span class="en">18650 cells + 2-cell holder (series)</span></td><td>2 × 3.7V = 7.4V</td><td>1 set</td><td>৳350–700</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (ভোল্টেজ ডিভাইডার)</span><span class="en">Resistors (voltage divider)</span></td><td>1kΩ + 2kΩ <span class="bn">(বা ২টা 1k সিরিজে)</span><span class="en">(or 2× 1k in series)</span></td><td>1+1</td><td>৳2–4</td></tr>
+    <tr><td><span class="bn">সুইচ, জাম্পার তার (M-F, M-M)</span><span class="en">Switch, jumper wires (M-F, M-M)</span></td><td>—</td><td>—</td><td>৳80–150</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ব্লক ডায়াগ্রাম</span><span class="en">Block diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 620 330" role="img" aria-label="7.4V battery through switch to L298N 12V and Arduino VIN, common ground; Arduino D5-D10 to L298N ENA IN1-IN4 ENB; HC-05 TX to D2, D3 through 1k/2k divider to HC-05 RX; motors on OUT1-OUT4">
+      <!-- battery -->
+      <rect x="20" y="20" width="120" height="50" rx="8" fill="#16a34a"/><text x="32" y="50" font-size="13" fill="#fff">2×18650 7.4V</text>
+      <circle cx="175" cy="45" r="4" fill="#334155"/><circle cx="205" cy="45" r="4" fill="#334155"/><line x1="175" y1="45" x2="201" y2="32" stroke="#334155" stroke-width="3"/>
+      <text x="178" y="24" font-size="12" fill="#0f172a">SW</text>
+      <g stroke-width="3" fill="none">
+        <polyline points="140,45 175,45" stroke="#dc2626"/>
+        <polyline points="205,45 470,45 470,90" stroke="#dc2626"/>
+        <polyline points="250,45 250,110" stroke="#dc2626"/>
+        <polyline points="80,70 80,300 520,300 520,250" stroke="#111827"/>
+        <polyline points="200,300 200,250" stroke="#111827"/>
+      </g>
+      <text x="476" y="74" font-size="11" fill="#dc2626">12V in</text><text x="256" y="100" font-size="11" fill="#dc2626">VIN</text>
+      <text x="290" y="318" font-size="12" fill="#111827">common GND (battery − , L298N GND, Arduino GND, HC-05 GND)</text>
+      <!-- arduino -->
+      <rect x="160" y="110" width="150" height="140" rx="8" fill="#1d4ed8"/>
+      <text x="180" y="132" font-size="14" fill="#fff" font-weight="700">Arduino Uno</text>
+      <g font-size="11" fill="#fff"><text x="262" y="152">D5</text><text x="262" y="166">D6</text><text x="262" y="180">D7</text><text x="262" y="194">D8</text><text x="262" y="208">D9</text><text x="262" y="222">D10</text>
+      <text x="166" y="190">D2</text><text x="166" y="210">D3</text><text x="166" y="230">5V</text></g>
+      <!-- L298N -->
+      <rect x="420" y="90" width="150" height="160" rx="6" fill="#b91c1c"/>
+      <text x="460" y="116" font-size="14" fill="#fff" font-weight="700">L298N</text>
+      <g font-size="11" fill="#fff"><text x="426" y="152">ENA</text><text x="426" y="166">ENB</text><text x="426" y="180">IN1</text><text x="426" y="194">IN2</text><text x="426" y="208">IN3</text><text x="426" y="222">IN4</text>
+      <text x="530" y="150">OUT1</text><text x="530" y="164">OUT2</text><text x="530" y="200">OUT3</text><text x="530" y="214">OUT4</text></g>
+      <g stroke="#f59e0b" stroke-width="2">
+        <line x1="310" y1="148" x2="420" y2="148"/><line x1="310" y1="162" x2="420" y2="162"/><line x1="310" y1="176" x2="420" y2="176"/>
+        <line x1="310" y1="190" x2="420" y2="190"/><line x1="310" y1="204" x2="420" y2="204"/><line x1="310" y1="218" x2="420" y2="218"/>
+      </g>
+      <!-- motors -->
+      <circle cx="600" cy="157" r="14" fill="#94a3b8" stroke="#334155" stroke-width="2"/><text x="594" y="162" font-size="12" fill="#0f172a">M</text>
+      <circle cx="600" cy="207" r="14" fill="#94a3b8" stroke="#334155" stroke-width="2"/><text x="594" y="212" font-size="12" fill="#0f172a">M</text>
+      <text x="572" y="132" font-size="10" fill="#0f172a">Left</text><text x="572" y="238" font-size="10" fill="#0f172a">Right</text>
+      <!-- HC-05 -->
+      <rect x="20" y="150" width="80" height="90" rx="6" fill="#0f766e"/>
+      <text x="32" y="172" font-size="13" fill="#fff" font-weight="700">HC-05</text>
+      <g font-size="11" fill="#fff"><text x="62" y="192">TXD</text><text x="62" y="212">RXD</text><text x="62" y="232">VCC</text></g>
+      <g stroke-width="2" fill="none">
+        <line x1="100" y1="188" x2="160" y2="188" stroke="#334155"/>
+        <polyline points="160,208 140,208" stroke="#334155"/>
+        <polyline points="100,208 110,208" stroke="#334155"/>
+        <line x1="100" y1="228" x2="160" y2="228" stroke="#dc2626"/>
+        <polyline points="104,208 104,262" stroke="#334155"/>
+      </g>
+      <rect x="110" y="202" width="30" height="12" fill="#e7d3a8" stroke="#334155"/><text x="113" y="199" font-size="9" fill="#0f172a">1k</text>
+      <rect x="98" y="262" width="12" height="30" fill="#e7d3a8" stroke="#334155"/><text x="114" y="282" font-size="9" fill="#0f172a">2k</text>
+      <line x1="104" y1="292" x2="104" y2="300" stroke="#111827" stroke-width="2"/>
+    </svg>
+    <div class="caption"><span class="bn">ব্যাটারি → সুইচ → L298N-এর 12V আর আরডুইনোর VIN। সবার GND একসাথে। আরডুইনো D5–D10 → L298N; HC-05 TXD → D2; D3 → 1k → HC-05 RXD → 2k → GND (৫V-কে ~৩.৩V বানাতে)।</span><span class="en">Battery → switch → L298N 12V and Arduino VIN. All GNDs together. Arduino D5–D10 → L298N; HC-05 TXD → D2; D3 → 1k → HC-05 RXD → 2k → GND (turns 5V into ~3.3V).</span></div>
+  </div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং টেবিল</span><span class="en">Wiring table</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">থেকে</span><span class="en">From</span></th><th><span class="bn">কোথায়</span><span class="en">To</span></th><th><span class="bn">নোট</span><span class="en">Note</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি + (সুইচের পরে)</span><span class="en">Battery + (after switch)</span></td><td><span class="bn">L298N "12V" আর আরডুইনো VIN</span><span class="en">L298N "12V" and Arduino VIN</span></td><td><span class="bn">7.4–8.4V দুটোর জন্যই ঠিক</span><span class="en">7.4–8.4V suits both</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি −</span><span class="en">Battery −</span></td><td><span class="bn">L298N GND, আরডুইনো GND</span><span class="en">L298N GND, Arduino GND</span></td><td><span class="bn">কমন গ্রাউন্ড বাধ্যতামূলক</span><span class="en">Common ground is a must</span></td></tr>
+    <tr><td><span class="bn">L298N "5V EN" জাম্পার</span><span class="en">L298N "5V EN" jumper</span></td><td><span class="bn">লাগানো থাকবে</span><span class="en">Keep it on</span></td><td><span class="bn">ইনপুট ১২V-এর কম, তাই বোর্ডের নিজের রেগুলেটর চলবে</span><span class="en">Input is below 12V, so its own regulator runs</span></td></tr>
+    <tr><td>ENA / ENB</td><td>D5 / D6</td><td><span class="bn">ENA/ENB-এর জাম্পার খুলে ফেলো (PWM গতি নিয়ন্ত্রণ)</span><span class="en">Remove the ENA/ENB jumpers (PWM speed control)</span></td></tr>
+    <tr><td>IN1 / IN2</td><td>D7 / D8</td><td><span class="bn">বাঁ মোটর</span><span class="en">Left motor</span></td></tr>
+    <tr><td>IN3 / IN4</td><td>D9 / D10</td><td><span class="bn">ডান মোটর</span><span class="en">Right motor</span></td></tr>
+    <tr><td>OUT1, OUT2 / OUT3, OUT4</td><td><span class="bn">বাঁ মোটর / ডান মোটর</span><span class="en">Left motor / right motor</span></td><td><span class="bn">দিক উল্টো হলে ওই মোটরের দুই তার অদলবদল</span><span class="en">If a motor runs backwards, swap its two wires</span></td></tr>
+    <tr><td>HC-05 VCC / GND</td><td>5V / GND</td><td></td></tr>
+    <tr><td>HC-05 TXD</td><td>D2</td><td><span class="bn">সরাসরি (৩.৩V সিগন্যাল আরডুইনো বোঝে)</span><span class="en">Direct (Arduino reads a 3.3V signal fine)</span></td></tr>
+    <tr><td>HC-05 RXD</td><td><span class="bn">D3 → 1k → RXD, RXD → 2k → GND</span><span class="en">D3 → 1k → RXD, RXD → 2k → GND</span></td><td><span class="bn">RXD ৩.৩V লজিক — ৫V সরাসরি দিলে ধীরে ধীরে নষ্ট হতে পারে</span><span class="en">RXD is 3.3V logic — direct 5V can slowly damage it</span></td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">চ্যাসিসে মোটর, চাকা, কাস্টার লাগাও। মোটরের তারে আগে থেকেই সোল্ডার করা না থাকলে করে নাও।</span><span class="en">Assemble motors, wheels and caster on the chassis. Solder leads onto the motors if they don't have them.</span></li>
+    <li><span class="bn">আরডুইনো, L298N, ব্যাটারি হোল্ডার স্ক্রু/ডাবল টেপে চ্যাসিসে বসাও। ভারী ব্যাটারি চাকার কাছাকাছি রাখো।</span><span class="en">Mount the Arduino, L298N and battery holder with screws/double tape. Keep the heavy battery near the wheels.</span></li>
+    <li><span class="bn">টেবিল অনুযায়ী ওয়্যারিং করো। <b>সবার আগে কমন GND</b> — এটা ভুললে কিছুই কাজ করবে না।</span><span class="en">Wire it as in the table. <b>Common GND first</b> — forget it and nothing works.</span></li>
+    <li><span class="bn">নিচের কোড USB দিয়ে আপলোড করো (ব্যাটারি সুইচ বন্ধ রাখো, চাকা মাটি থেকে তুলে রাখো)। HC-05 D2/D3-এ থাকায় আপলোডে কোনো ঝামেলা হবে না।</span><span class="en">Upload the code below over USB (battery switch off, wheels lifted off the table). Because the HC-05 is on D2/D3 it won't interfere with uploading.</span></li>
+    <li><span class="bn">ফোনের ব্লুটুথ চালু করো, "HC-05" পেয়ার করো (পিন সাধারণত 1234 বা 0000)। Play Store থেকে "Bluetooth RC Car" ধরনের অ্যাপ নাও — এরা F/B/L/R/S অক্ষর পাঠায়।</span><span class="en">Turn on phone Bluetooth and pair "HC-05" (PIN usually 1234 or 0000). Install a "Bluetooth RC Car"-type app — they send the letters F/B/L/R/S.</span></li>
+    <li><span class="bn">অ্যাপে কানেক্ট করো (HC-05-এর লাল বাতি দ্রুত মিটমিট থেকে ধীরে দুবার-দুবার জ্বলবে), তারপর গাড়ি চালাও! 🚗</span><span class="en">Connect in the app (the HC-05's red LED changes from fast blinking to slow double blinks), then drive! 🚗</span></li>
+  </ol>
+
+  <h4>💻 <span class="bn">সম্পূর্ণ কোড</span><span class="en">Complete code</span></h4>
+<pre class="code"><code><span class="k">#include</span> &lt;SoftwareSerial.h&gt;
+
+SoftwareSerial bt(<span class="n">2</span>, <span class="n">3</span>);   <span class="c">// RX = D2 (from HC-05 TXD), TX = D3 (to HC-05 RXD via divider)</span>
+
+<span class="k">const int</span> ENA = <span class="n">5</span>, ENB = <span class="n">6</span>;              <span class="c">// PWM speed pins</span>
+<span class="k">const int</span> IN1 = <span class="n">7</span>, IN2 = <span class="n">8</span>;              <span class="c">// left motor</span>
+<span class="k">const int</span> IN3 = <span class="n">9</span>, IN4 = <span class="n">10</span>;             <span class="c">// right motor</span>
+<span class="k">int</span> speed = <span class="n">200</span>;                         <span class="c">// 0-255</span>
+
+<span class="k">void</span> <span class="f">drive</span>(<span class="k">int</span> a1, <span class="k">int</span> a2, <span class="k">int</span> b1, <span class="k">int</span> b2) {
+  <span class="f">digitalWrite</span>(IN1, a1);  <span class="f">digitalWrite</span>(IN2, a2);
+  <span class="f">digitalWrite</span>(IN3, b1);  <span class="f">digitalWrite</span>(IN4, b2);
+  <span class="f">analogWrite</span>(ENA, speed);
+  <span class="f">analogWrite</span>(ENB, speed);
+}
+
+<span class="k">void</span> <span class="f">forward</span>()  { <span class="f">drive</span>(HIGH, LOW,  HIGH, LOW);  }
+<span class="k">void</span> <span class="f">backward</span>() { <span class="f">drive</span>(LOW,  HIGH, LOW,  HIGH); }
+<span class="k">void</span> <span class="f">left</span>()     { <span class="f">drive</span>(LOW,  HIGH, HIGH, LOW);  }  <span class="c">// spin left on the spot</span>
+<span class="k">void</span> <span class="f">right</span>()    { <span class="f">drive</span>(HIGH, LOW,  LOW,  HIGH); }  <span class="c">// spin right on the spot</span>
+<span class="k">void</span> <span class="f">stopCar</span>() {
+  <span class="f">digitalWrite</span>(IN1, LOW);  <span class="f">digitalWrite</span>(IN2, LOW);
+  <span class="f">digitalWrite</span>(IN3, LOW);  <span class="f">digitalWrite</span>(IN4, LOW);
+  <span class="f">analogWrite</span>(ENA, <span class="n">0</span>);
+  <span class="f">analogWrite</span>(ENB, <span class="n">0</span>);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="k">int</span> pins[] = {ENA, ENB, IN1, IN2, IN3, IN4};
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">6</span>; i++) <span class="f">pinMode</span>(pins[i], OUTPUT);
+  <span class="f">stopCar</span>();
+  bt.begin(<span class="n">9600</span>);          <span class="c">// HC-05 default data speed</span>
+  <span class="f">Serial</span>.begin(<span class="n">9600</span>);      <span class="c">// to watch commands in Serial Monitor</span>
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (bt.available()) {
+    <span class="k">char</span> c = bt.read();
+    <span class="f">Serial</span>.println(c);
+
+    <span class="k">if</span> (c &gt;= <span class="n">'0'</span> &amp;&amp; c &lt;= <span class="n">'9'</span>) {           <span class="c">// speed slider in many apps</span>
+      speed = <span class="f">map</span>(c - <span class="n">'0'</span>, <span class="n">0</span>, <span class="n">9</span>, <span class="n">100</span>, <span class="n">230</span>);
+      <span class="k">return</span>;
+    }
+    <span class="k">switch</span> (c) {
+      <span class="k">case</span> <span class="n">'F'</span>: <span class="f">forward</span>();  <span class="k">break</span>;
+      <span class="k">case</span> <span class="n">'B'</span>: <span class="f">backward</span>(); <span class="k">break</span>;
+      <span class="k">case</span> <span class="n">'L'</span>: <span class="f">left</span>();     <span class="k">break</span>;
+      <span class="k">case</span> <span class="n">'R'</span>: <span class="f">right</span>();    <span class="k">break</span>;
+      <span class="k">case</span> <span class="n">'q'</span>: speed = <span class="n">255</span>; <span class="k">break</span>;       <span class="c">// "100%" in some apps</span>
+      <span class="k">case</span> <span class="n">'S'</span>: <span class="f">stopCar</span>();  <span class="k">break</span>;
+      <span class="k">default</span>:  <span class="k">break</span>;                    <span class="c">// ignore lights/horn letters</span>
+    }
+  }
+}</code></pre>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">L298N-এর ভেতরে দুটো "H-ব্রিজ" — চারটা সুইচ যারা মোটরের দুই তারে + আর − অদলবদল করতে পারে। IN1=HIGH, IN2=LOW হলে মোটর একদিকে ঘোরে; উল্টো করলে উল্টো দিকে; দুটো LOW হলে থামে। ENA পিনে PWM (দ্রুত অন-অফ) দিয়ে গড় ভোল্ট কমিয়ে গতি নিয়ন্ত্রণ হয়। বাঁ-ডান মোটর উল্টো দিকে ঘুরলে গাড়ি নিজের জায়গায় ঘোরে। মনে রেখো: L298N নিজেই প্রায় ২V খেয়ে ফেলে, তাই ৭.৪V ব্যাটারি থেকে মোটর পায় ~৫–৬V — TT মোটরের জন্য ঠিক। (<a href="#m-motor-ac" data-section="m-motor-ac">মোটর ড্রাইভার পেজ</a>)</span><span class="en">The L298N contains two "H-bridges" — four switches that can swap + and − on a motor's two wires. IN1=HIGH, IN2=LOW spins the motor one way; reversed spins it the other way; both LOW stops it. PWM (fast on-off) on ENA lowers the average voltage to control speed. With left and right motors turning opposite ways the car spins on the spot. Remember: the L298N itself eats about 2V, so from a 7.4V battery the motors get ~5–6V — right for TT motors. (<a href="#m-motor-ac" data-section="m-motor-ac">Motor driver page</a>)</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কমান্ড</span><span class="en">Command</span></th><th>IN1</th><th>IN2</th><th>IN3</th><th>IN4</th><th><span class="bn">ফলাফল</span><span class="en">Result</span></th></tr>
+    <tr><td>F</td><td>H</td><td>L</td><td>H</td><td>L</td><td><span class="bn">সামনে</span><span class="en">Forward</span></td></tr>
+    <tr><td>B</td><td>L</td><td>H</td><td>L</td><td>H</td><td><span class="bn">পেছনে</span><span class="en">Backward</span></td></tr>
+    <tr><td>L</td><td>L</td><td>H</td><td>H</td><td>L</td><td><span class="bn">বাঁয়ে ঘোরা</span><span class="en">Spin left</span></td></tr>
+    <tr><td>R</td><td>H</td><td>L</td><td>L</td><td>H</td><td><span class="bn">ডানে ঘোরা</span><span class="en">Spin right</span></td></tr>
+    <tr><td>S</td><td>L</td><td>L</td><td>L</td><td>L</td><td><span class="bn">থামা</span><span class="en">Stop</span></td></tr>
+  </table></div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">মোটর একদম ঘোরে না</span><span class="en">Motors don't turn at all</span></td><td><span class="bn">কমন GND নেই / ENA-ENB তার ভুল</span><span class="en">No common GND / wrong ENA-ENB wiring</span></td><td><span class="bn">GND জোড়া দাও; ENA→D5, ENB→D6 চেক করো</span><span class="en">Join GNDs; check ENA→D5, ENB→D6</span></td></tr>
+    <tr><td><span class="bn">"F" দিলে গাড়ি ঘোরে</span><span class="en">"F" makes it spin</span></td><td><span class="bn">একটা মোটরের তার উল্টো</span><span class="en">One motor wired backwards</span></td><td><span class="bn">ওই মোটরের OUT-এর দুই তার অদলবদল</span><span class="en">Swap that motor's two OUT wires</span></td></tr>
+    <tr><td><span class="bn">মোটর চালু হলেই আরডুইনো রিস্টার্ট</span><span class="en">Arduino resets when motors start</span></td><td><span class="bn">দুর্বল/খালি ব্যাটারি — ভোল্ট হঠাৎ নামে</span><span class="en">Weak/empty battery — voltage dips</span></td><td><span class="bn">ফুল চার্জ ভালো সেল; মোটরের পায়ে 0.1µF ক্যাপাসিটর</span><span class="en">Fully charged good cells; 0.1µF capacitor across each motor</span></td></tr>
+    <tr><td><span class="bn">ফোনে কানেক্ট হয় কিন্তু গাড়ি নড়ে না</span><span class="en">Phone connects but car won't move</span></td><td><span class="bn">TX/RX উল্টো / বড রেট ভুল</span><span class="en">TX/RX swapped / wrong baud</span></td><td><span class="bn">HC-05 TXD→D2; Serial Monitor-এ অক্ষর আসছে কিনা দেখো; 9600</span><span class="en">HC-05 TXD→D2; check letters appear in Serial Monitor; 9600</span></td></tr>
+    <tr><td><span class="bn">খুব ধীরে চলে</span><span class="en">Moves very slowly</span></td><td><span class="bn">AA ব্যাটারি / ৯V ব্যাটারি ব্যবহার</span><span class="en">Using AA cells / a 9V battery</span></td><td><span class="bn">৯V ব্যাটারি কারেন্ট দিতে পারে না — ১৮৬৫০ ব্যবহার করো (<a href="#c-battery" data-section="c-battery">ব্যাটারি পেজ</a>)</span><span class="en">A 9V battery can't supply the current — use 18650s (<a href="#c-battery" data-section="c-battery">battery page</a>)</span></td></tr>
+    <tr><td><span class="bn">HC-05 খুঁজে পাওয়া যায় না</span><span class="en">HC-05 not found</span></td><td><span class="bn">VCC/GND উল্টো বা ঢিলা</span><span class="en">VCC/GND swapped or loose</span></td><td><span class="bn">লাল বাতি দ্রুত মিটমিট করছে কিনা দেখো</span><span class="en">Check its red LED blinks fast</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>বাধা এড়ানো:</b> সামনে HC-SR04 আল্ট্রাসনিক সেন্সর বসাও (TRIG→A0, ECHO→A1); <code>if (distance &lt; 20)</code> হলে থেমে পেছাও আর ঘোরো (<a href="#k-arduino-if" data-section="k-arduino-if">আল্ট্রাসনিক কোড</a>)।</span><span class="en"><b>Obstacle avoid:</b> add an HC-SR04 at the front (TRIG→A0, ECHO→A1); <code>if (distance &lt; 20)</code> stop, reverse and turn (<a href="#k-arduino-if" data-section="k-arduino-if">ultrasonic code</a>).</span></li>
+    <li><span class="bn"><b>সেফটি:</b> ১ সেকেন্ড কোনো কমান্ড না এলে <code>stopCar()</code> — ব্লুটুথ কেটে গেলে গাড়ি পালাবে না।</span><span class="en"><b>Safety:</b> if no command arrives for 1 second, call <code>stopCar()</code> — the car won't run away if Bluetooth drops.</span></li>
+    <li><span class="bn">সামনে-পেছনে LED হেডলাইট আর বাজার হর্ন যোগ করো (অ্যাপের W/U/V অক্ষর)।</span><span class="en">Add LED headlights and a buzzer horn (the app's W/U/V letters).</span></li>
+    <li><span class="bn">দুটো IR সেন্সর নিচে বসিয়ে কালো লাইন অনুসরণকারী (line follower) বানাও।</span><span class="en">Fit two IR sensors underneath for a black-line follower.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">মোটর আর আরডুইনো একই ব্যাটারি থেকে চললে, মোটর চালুর মুহূর্তে ভোল্ট নামে — এটাই "রহস্যময় রিসেট"-এর ৯০% কারণ। প্রতিটি মোটরের দুই পায়ে একটা 0.1µF সিরামিক ক্যাপাসিটর সোল্ডার করো, ব্যাটারি সবসময় ফুল রাখো, আর তার যতটা সম্ভব ছোট রাখো।</span><span class="en">When motors and Arduino share one battery, the voltage dips as motors start — that's 90% of "mystery resets". Solder a 0.1µF ceramic capacitor across each motor's terminals, keep the battery charged, and keep wires short.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">H-ব্রিজ মোটরের দিক বদলায়, PWM গতি বদলায়</span><span class="en">An H-bridge changes motor direction, PWM changes speed</span></li>
+    <li><span class="bn">ব্লুটুথ = তারবিহীন সিরিয়াল লাইন</span><span class="en">Bluetooth = a wireless serial line</span></li>
+    <li><span class="bn">৫V থেকে ৩.৩V বানাতে ভোল্টেজ ডিভাইডার</span><span class="en">A voltage divider turns 5V into 3.3V</span></li>
+    <li><span class="bn">কমন গ্রাউন্ড ছাড়া সিগন্যাল কাজ করে না</span><span class="en">Signals don't work without a common ground</span></li>
+  </ul>
+</section>

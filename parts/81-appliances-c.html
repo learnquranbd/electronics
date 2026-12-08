@@ -1,0 +1,745 @@
+<!-- ================================================================
+     81-appliances-c.html — Home appliance fixes (picture-based)
+     Pages: f-ac, f-tv, f-hairdryer
+     ================================================================ -->
+
+<!-- ========================= F-AC ========================= -->
+<section class="page" id="f-ac">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>❄️ <span class="bn">এয়ার কন্ডিশনার (AC)</span><span class="en">Air conditioner (AC)</span></h2>
+    <p class="lead"><span class="bn">AC ঠান্ডা কম দিচ্ছে, পানি পড়ছে, নাকি চালুই হচ্ছে না? অর্ধেকের বেশি সমস্যা নোংরা ফিল্টার, ভুল সেটিং বা কম ভোল্টেজ থেকে — এগুলো আপনি নিজেই ঠিক করতে পারবেন। গ্যাস ও কম্প্রেসরের কাজ টেকনিশিয়ানের।</span><span class="en">AC cooling poorly, dripping water, or not starting at all? More than half the problems come from a dirty filter, a wrong setting or low voltage — you can fix those yourself. Gas and compressor work is for a technician.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ (ফিল্টার) → কঠিন (গ্যাস)</span><span class="en">Easy (filter) → hard (gas)</span></span>
+      <span class="tag time"><span class="bn">১৫–৬০ মিনিট</span><span class="en">15–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৳৪,০০০ (আনুমানিক)</span><span class="en">৳0–৳4,000 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">ফিল্টার খোলার আগেও রিমোট দিয়ে বন্ধ করুন, তারপর AC-র MCB/সুইচ অফ করুন।</span><span class="en">Even before removing the filter, turn it off with the remote, then switch off the AC's MCB/switch.</span></li>
+      <li><span class="bn">আউটডোর ইউনিটের রান ক্যাপাসিটর বন্ধ থাকার পরও চার্জ ধরে রাখে — প্রশিক্ষণ ছাড়া খুলবেন না।</span><span class="en">The outdoor unit's run capacitor keeps its charge even after switch-off — don't open it without training.</span></li>
+      <li><span class="bn">উঁচু দেয়ালে/বারান্দার বাইরে আউটডোর ইউনিটে নিজে উঠবেন না — পড়ে যাওয়ার ঝুঁকি।</span><span class="en">Never climb out to an outdoor unit on a high wall or outside a balcony — fall risk.</span></li>
+      <li><span class="bn">রেফ্রিজারেন্ট গ্যাস (R22/R410A/R32) চাপে থাকে, R32 দাহ্য — গ্যাস/পাইপের কাজ শুধু টেকনিশিয়ান।</span><span class="en">Refrigerant (R22/R410A/R32) is under pressure and R32 is flammable — gas/pipe work is technician-only.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧩 <span class="bn">স্প্লিট AC কীভাবে কাজ করে</span><span class="en">How a split AC works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Split AC indoor and outdoor unit with refrigerant loop">
+      <defs><marker id="fac-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+      <rect x="20" y="30" width="300" height="90" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <text x="170" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">INDOOR UNIT</text>
+      <rect x="40" y="45" width="260" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="170" y="61" text-anchor="middle" font-size="12" fill="#0f172a">FILTER (wash monthly)</text>
+      <rect x="40" y="72" width="260" height="18" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+      <text x="170" y="86" text-anchor="middle" font-size="12" fill="#0f172a">EVAPORATOR COIL (cold)</text>
+      <text x="170" y="110" text-anchor="middle" font-size="12" fill="#475569">blower fan · sensor · PCB</text>
+      <path d="M70 120 v40" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="80" y="150" font-size="12" fill="#0369a1">drain pipe →</text>
+      <rect x="420" y="120" width="280" height="120" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <text x="560" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">OUTDOOR UNIT</text>
+      <circle cx="490" cy="180" r="38" fill="#fff" stroke="#64748b" stroke-width="2"/>
+      <text x="490" y="184" text-anchor="middle" font-size="12" fill="#0f172a">FAN</text>
+      <rect x="560" y="140" width="70" height="80" rx="10" fill="#1f2937"/>
+      <text x="595" y="184" text-anchor="middle" font-size="11" fill="#fff">COMPR.</text>
+      <rect x="645" y="150" width="40" height="34" rx="6" fill="#e7d3a8" stroke="#92400e"/>
+      <text x="665" y="171" text-anchor="middle" font-size="10" fill="#0f172a">CAP</text>
+      <text x="665" y="200" text-anchor="middle" font-size="10" fill="#475569">C·FAN·HERM</text>
+      <text x="560" y="234" text-anchor="middle" font-size="12" fill="#475569">condenser coil (hot)</text>
+      <path d="M320 60 C380 60 380 150 420 150" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#fac-ar)"/>
+      <path d="M420 210 C360 210 360 100 320 100" fill="none" stroke="#dc2626" stroke-width="4" marker-end="url(#fac-ar)"/>
+      <text x="368" y="48" font-size="12" fill="#1d4ed8">gas pipe (thick)</text>
+      <text x="300" y="232" font-size="12" fill="#b91c1c">liquid pipe (thin)</text>
+    </svg>
+    <div class="caption"><span class="bn">ঘরের ভেতরের কয়েল গরম টেনে নেয়, গ্যাস সেই গরম বাইরের ইউনিটে নিয়ে ছেড়ে দেয়। তাই বাইরের ইউনিটে বাতাস চলাচল খুব জরুরি।</span><span class="en">The indoor coil soaks up heat; the gas carries it to the outdoor unit and dumps it there. That is why airflow around the outdoor unit matters so much.</span></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th><span class="bn">ইনভার্টার AC</span><span class="en">Inverter AC</span></th><th><span class="bn">নন-ইনভার্টার AC</span><span class="en">Non-inverter AC</span></th></tr>
+    <tr><td><span class="bn">কম্প্রেসর</span><span class="en">Compressor</span></td><td><span class="bn">গতি কমবেশি করে, একটানা চলে</span><span class="en">Varies speed, runs continuously</span></td><td><span class="bn">চালু-বন্ধ-চালু করে</span><span class="en">Switches on-off-on</span></td></tr>
+    <tr><td><span class="bn">বিল</span><span class="en">Bill</span></td><td><span class="bn">৩০–৫০% কম</span><span class="en">30–50% lower</span></td><td><span class="bn">বেশি</span><span class="en">Higher</span></td></tr>
+    <tr><td><span class="bn">মেরামত</span><span class="en">Repair</span></td><td><span class="bn">বোর্ড দামি, এরর কোড বেশি</span><span class="en">Boards cost more, more error codes</span></td><td><span class="bn">সহজ — ক্যাপাসিটর, রিলে</span><span class="en">Simpler — capacitor, relay</span></td></tr>
+  </table></div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-ac-filter-0.jpg" alt="Very dirty AC filter" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Dirty_AC_filters_2023_(1)_03.jpg" target="_blank" rel="noopener">Gerardolagunes</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ঠান্ডা কম দিচ্ছে</span><span class="en">Weak cooling</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাতাস আসে কিন্তু হালকা ঠান্ডা, বাতাসের জোর কম।</span><span class="en">Air comes out but only mildly cool, weak airflow.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ধুলায় বন্ধ ফিল্টার — সবচেয়ে সাধারণ কারণ।</span><span class="en">Filter clogged with dust — the most common cause.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সামনের কভার তুলে ফিল্টার বের করে আলোর দিকে ধরুন — আলো না দেখা গেলে নোংরা।</span><span class="en">Lift the front cover, pull out the filter and hold it to the light — if no light passes, it is dirty.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কলের পানিতে উল্টো দিক থেকে ধুয়ে ছায়ায় শুকিয়ে লাগান। মাসে ১ বার (গরমে ২ সপ্তাহে)।</span><span class="en">Rinse from the back side under a tap, dry in shade, refit. Once a month (every 2 weeks in summer).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-ac-filter-1.jpg" alt="Dirty AC coil and filter" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Dirty_AC_filters_2023_(1)_01.jpg" target="_blank" rel="noopener">Gerardolagunes</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">নোংরা কয়েল ও দুর্গন্ধ</span><span class="en">Dirty coil &amp; bad smell</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চালু করলে ভ্যাপসা/পচা গন্ধ, ফিল্টার পরিষ্কারের পরও ঠান্ডা কম।</span><span class="en">Musty smell at start-up; cooling still weak after cleaning the filter.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কয়েল ও ব্লোয়ারে ধুলা + ছত্রাক (মোল্ড)।</span><span class="en">Dust and mould on the coil and blower.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">টর্চ দিয়ে ফিল্টারের পেছনে কয়েলের ফিন দেখুন — কালো/ধূসর আস্তর?</span><span class="en">Shine a torch behind the filter at the coil fins — black/grey coating?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">AC কয়েল ক্লিনার স্প্রে, অথবা বছরে ১–২ বার জেট-ওয়াশ সার্ভিস (ব্যাগ লাগিয়ে)।</span><span class="en">AC coil-cleaner spray, or a jet-wash service (with a drip bag) 1–2 times a year.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Water dripping from indoor unit with blocked drain">
+          <rect x="30" y="30" width="240" height="70" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <rect x="45" y="80" width="210" height="10" rx="3" fill="#cbd5e1"/>
+          <path d="M240 100 v25 q0 10 10 10 h20" fill="none" stroke="#64748b" stroke-width="5"/>
+          <text x="226" y="160" font-size="12" fill="#b91c1c">blocked / no slope</text>
+          <circle cx="120" cy="120" r="5" fill="#38bdf8"/><circle cx="150" cy="140" r="5" fill="#38bdf8"/><circle cx="100" cy="155" r="5" fill="#38bdf8"/><circle cx="135" cy="172" r="5" fill="#38bdf8"/>
+          <text x="40" y="20" font-size="13" font-weight="700" fill="#0f172a">water drips on wall</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ইনডোর ইউনিট থেকে পানি পড়ে</span><span class="en">Water dripping from indoor unit</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">দেয়াল বেয়ে বা নিচে ফোঁটা ফোঁটা পানি।</span><span class="en">Water runs down the wall or drips below.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ড্রেন পাইপ ময়লা/শ্যাওলায় বন্ধ, পাইপ উঁচু-নিচু (ঢাল নেই), বা নোংরা ফিল্টারে বরফ জমে গলে পড়ছে।</span><span class="en">Drain pipe blocked by dirt/algae, pipe has no downward slope, or ice from a dirty filter melting off.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বাইরে ড্রেন পাইপের মুখ দিয়ে চালু অবস্থায় পানি বের হয় কি? পাইপ কোথাও ভাঁজ/উঁচু?</span><span class="en">Does water come out of the drain pipe end outside while running? Is the pipe kinked or rising anywhere?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পাইপের মুখ থেকে মুখ দিয়ে/পাম্প দিয়ে টেনে ময়লা বের করুন, তার দিয়ে খোঁচান; পাইপ সবসময় নিচের দিকে রাখুন; ফিল্টার পরিষ্কার করুন।</span><span class="en">Suck out the blockage from the pipe end (pump/vacuum), poke it with a wire; keep the pipe sloping down all the way; clean the filter.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Ice forming on AC pipe">
+          <rect x="20" y="70" width="260" height="22" rx="10" fill="#b45309"/>
+          <rect x="70" y="62" width="150" height="38" rx="16" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+          <path d="M85 70 l10 10 M110 68 l12 14 M140 70 l8 12 M170 68 l12 14 M195 70 l10 12" stroke="#38bdf8" stroke-width="2"/>
+          <text x="150" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">ICE on copper pipe</text>
+          <text x="150" y="152" text-anchor="middle" font-size="12" fill="#475569">low gas or blocked airflow</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">পাইপ/কয়েলে বরফ জমে</span><span class="en">Ice on pipes or coil</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাইরের সার্ভিস ভালভ বা ভেতরের কয়েলে সাদা বরফ, ঠান্ডা কমে যায়।</span><span class="en">White ice on the outdoor service valve or indoor coil; cooling drops.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গ্যাস কম (লিক), বা নোংরা ফিল্টার/ব্লোয়ারে বাতাস কম।</span><span class="en">Low gas (a leak), or too little airflow from a dirty filter/blower.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্রথমে ফিল্টার পরিষ্কার করে ২ ঘণ্টা Fan মোডে বরফ গলান, তারপর আবার Cool চালান।</span><span class="en">First clean the filter, melt the ice in Fan mode for 2 hours, then run Cool again.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">আবার বরফ জমলে টেকনিশিয়ান: লিক খুঁজে সারিয়ে চাপ মেপে গ্যাস ভরবে। শুধু "গ্যাস টপ-আপ" করে লিক না সারালে টাকা নষ্ট।</span><span class="en">If ice returns, call a technician to find and fix the leak, then charge gas by pressure. A "gas top-up" without fixing the leak wastes money.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-ac-outdoor-0.jpg" alt="AC outdoor units on a building wall" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:LG_AIR_CONDITIONER_OUTDOOR_UNIT,_Panasonic_AIR_CONDITIONER_OUTDOOR_UNIT,_National_(Panasonic)_AIR_CONDITIONER_OUTDOOR_UNIT_%26_DAIKIN_AIR_CONDITIONER_OUTDOOR_UNIT.jpg" target="_blank" rel="noopener">Dinkun Chen</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">আউটডোর ইউনিট গরম/বাতাস আটকানো</span><span class="en">Outdoor unit hot or boxed in</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">দুপুরে ঠান্ডা কমে যায়, বাইরের ইউনিট বারবার বন্ধ হয়।</span><span class="en">Cooling falls in the afternoon; the outdoor unit keeps stopping.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সরাসরি রোদে, দেয়ালের খুব কাছে, বা একটির গরম বাতাস আরেকটিতে ঢুকছে; কয়েলে ধুলা/পাখির বাসা।</span><span class="en">In direct sun, too close to a wall, or one unit blowing hot air into another; dust or a bird's nest on the coil.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পেছনে অন্তত ১০–১৫ cm ও সামনে ৫০ cm ফাঁকা আছে? ফ্যান ঘুরছে?</span><span class="en">At least 10–15 cm clear behind and 50 cm in front? Is the fan turning?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">উপরে ছাউনি দিন (বাতাস না আটকে), আশেপাশের জিনিস সরান, সার্ভিসের সময় কয়েল ধোয়ান।</span><span class="en">Add a shade roof above (without blocking airflow), clear clutter, have the coil washed at service time.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Dual run capacitor with C FAN HERM terminals">
+          <rect x="95" y="30" width="110" height="120" rx="14" fill="#e7d3a8" stroke="#92400e" stroke-width="2"/>
+          <rect x="105" y="16" width="20" height="18" fill="#94a3b8"/><rect x="140" y="16" width="20" height="18" fill="#94a3b8"/><rect x="175" y="16" width="20" height="18" fill="#94a3b8"/>
+          <text x="115" y="12" text-anchor="middle" font-size="11" fill="#0f172a">FAN</text>
+          <text x="150" y="12" text-anchor="middle" font-size="11" fill="#0f172a">C</text>
+          <text x="185" y="12" text-anchor="middle" font-size="11" fill="#0f172a">HERM</text>
+          <text x="150" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">35+2.5 µF</text>
+          <text x="150" y="100" text-anchor="middle" font-size="12" fill="#0f172a">450V AC</text>
+          <path d="M100 150 q50 25 100 0" fill="none" stroke="#b91c1c" stroke-width="3"/>
+          <text x="150" y="182" text-anchor="middle" font-size="12" fill="#b91c1c">bulged top / oil leak = bad</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">বাইরের ফ্যান/কম্প্রেসর চালু হয় না</span><span class="en">Outdoor fan or compressor won't start</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ভেতরে ফ্যান চলে, কিন্তু বাতাস গরম; বাইরে গুনগুন শব্দ, ফ্যান ঘোরে না।</span><span class="en">Indoor fan runs but air is warm; outdoor unit hums, fan doesn't spin.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ডুয়াল রান ক্যাপাসিটর (C/FAN/HERM) দুর্বল — সবচেয়ে সাধারণ; অথবা কম ভোল্টেজ (১৮০V-এর নিচে), কন্টাক্টর পোড়া।</span><span class="en">Weak dual run capacitor (C/FAN/HERM) — most common; or low voltage (below 180V), burnt contactor.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সকেটে ভোল্টেজ দেখুন (স্ট্যাবিলাইজার/মিটার)। ক্যাপাসিটর মাপা (µF) টেকনিশিয়ান করবে — আগে ডিসচার্জ করে।</span><span class="en">Check the socket voltage (stabilizer display/meter). Capacitor µF measurement is for the technician — after discharging it.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF ও ভোল্টেজের ক্যাপাসিটর বদল (৳৩০০–৮০০)। কম ভোল্টেজের এলাকায় AC-র জন্য স্ট্যাবিলাইজার/ভোল্টেজ গার্ড।</span><span class="en">Replace with the same µF and voltage capacitor (৳300–800). In low-voltage areas use a stabilizer/voltage guard for the AC.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Remote control test with phone camera">
+          <rect x="40" y="40" width="70" height="130" rx="14" fill="#1f2937"/>
+          <circle cx="75" cy="52" r="6" fill="#a855f7"/>
+          <rect x="55" y="75" width="40" height="12" rx="4" fill="#475569"/><rect x="55" y="95" width="40" height="12" rx="4" fill="#475569"/><rect x="55" y="115" width="40" height="12" rx="4" fill="#475569"/>
+          <rect x="180" y="30" width="85" height="145" rx="14" fill="#0f172a"/>
+          <rect x="188" y="44" width="69" height="110" rx="6" fill="#334155"/>
+          <circle cx="222" cy="99" r="12" fill="#c084fc"/>
+          <path d="M82 52 Q140 40 186 90" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="150" y="20" text-anchor="middle" font-size="12" fill="#0f172a">phone camera sees IR</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">রিমোটে সাড়া দেয় না</span><span class="en">Doesn't respond to remote</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বোতাম চাপলে বিপ নেই, ডিসপ্লে ফাঁকা।</span><span class="en">No beep when pressing buttons, blank display.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">দুর্বল ব্যাটারি, ব্যাটারির পানি বের হয়ে মরিচা, IR LED নষ্ট, বা AC-তে বিদ্যুৎ নেই।</span><span class="en">Weak batteries, leaked/rusty contacts, dead IR LED, or no power to the AC.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ফোনের ক্যামেরা দিয়ে রিমোটের মাথা দেখে বোতাম চাপুন — বেগুনি আলো ঝলকালে রিমোট ঠিক।</span><span class="en">Look at the remote's tip through a phone camera and press a button — a purple flash means the remote is fine.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নতুন ব্যাটারি; ইনডোর ইউনিটের "Emergency/Manual" বোতাম দিয়ে চালান; বিস্তারিত <a href="#f-remote" data-section="f-remote">রিমোট পাতায়</a>।</span><span class="en">New batteries; run it with the indoor unit's "Emergency/Manual" button; details on the <a href="#f-remote" data-section="f-remote">remote page</a>.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="MCB tripping on AC circuit">
+          <rect x="105" y="25" width="90" height="140" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <rect x="130" y="55" width="40" height="50" rx="6" fill="#1f2937"/>
+          <rect x="138" y="80" width="24" height="18" rx="3" fill="#dc2626"/>
+          <text x="150" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">C20</text>
+          <text x="150" y="145" text-anchor="middle" font-size="12" fill="#475569">tripped (down)</text>
+          <text x="150" y="185" text-anchor="middle" font-size="12" fill="#b91c1c">AC on shared thin wire?</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">AC চালালে MCB পড়ে যায়</span><span class="en">MCB trips when AC starts</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কম্প্রেসর চালু হওয়ার মুহূর্তে বা কিছুক্ষণ পরে লাইন বন্ধ।</span><span class="en">Power cuts the moment the compressor starts, or after a while.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">AC সাধারণ সকেট লাইনে (চিকন তার), ছোট MCB, ঢিলা সংযোগ, বা কম্প্রেসর/ক্যাপাসিটর সমস্যায় অতিরিক্ত কারেন্ট।</span><span class="en">AC on a shared socket line (thin wire), undersized MCB, loose connection, or extra current from a compressor/capacitor fault.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">AC-র নিজস্ব লাইন আছে? ১–১.৫ টনে সাধারণত ২.৫–৪ mm² তার ও ১৬–২০A MCB। প্লাগ/সকেট গরম বা কালো?</span><span class="en">Does the AC have its own line? 1–1.5 ton usually needs 2.5–4 mm² wire and a 16–20A MCB. Is the plug/socket hot or blackened?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ইলেকট্রিশিয়ান দিয়ে আলাদা লাইন ও সঠিক MCB; বড় MCB লাগিয়ে "সমাধান" করবেন না। দেখুন <a href="#f-mcb-trip" data-section="f-mcb-trip">MCB পাতা</a>।</span><span class="en">Have an electrician run a dedicated line with the right MCB; never "fix" it with a bigger MCB. See the <a href="#f-mcb-trip" data-section="f-mcb-trip">MCB page</a>.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">রিমোটে মোড দেখুন: <b>Cool</b> (❄️) — Fan/Dry/Auto নয়। তাপমাত্রা ঘরের চেয়ে কম (২৪–২৬°C)।</span><span class="en">Check the mode on the remote: <b>Cool</b> (❄️) — not Fan/Dry/Auto. Set temperature below room temperature (24–26°C).</span></li>
+    <li><span class="bn">দরজা-জানালা বন্ধ? ঘরের আকারের তুলনায় AC ছোট নয় তো? (মোটামুটি ১ টন ≈ ১২০–১৫০ বর্গফুট)</span><span class="en">Doors and windows closed? Is the AC too small for the room? (Roughly 1 ton ≈ 120–150 sq ft.)</span></li>
+    <li><span class="bn">ফিল্টার পরিষ্কার করুন (উপরের কার্ড)।</span><span class="en">Clean the filter (card above).</span></li>
+    <li><span class="bn">বাইরে গিয়ে দেখুন আউটডোর ফ্যান ঘুরছে ও গরম বাতাস বের হচ্ছে কি না। ঘুরলে ও গরম বাতাস = কম্প্রেসর চলছে।</span><span class="en">Go outside: is the outdoor fan spinning and blowing warm air? Spinning + warm air = compressor running.</span></li>
+    <li><span class="bn">ভোল্টেজ: স্ট্যাবিলাইজার/ভোল্টেজ গার্ডের ডিসপ্লেতে বা মিটারে সকেটে ২০০–২৪০V? ১৮০V-এর নিচে কম্প্রেসর ঠিকমতো স্টার্ট নিতে পারে না।</span><span class="en">Voltage: 200–240V at the socket (stabilizer/guard display or meter)? Below 180V the compressor struggles to start.</span></li>
+    <li><span class="bn">ইনডোর ইউনিটের বাতাসের তাপমাত্রা মাপুন (থার্মোমিটার)। ঘরের বাতাসের চেয়ে ৮–১২°C কম হলে ঠিক আছে।</span><span class="en">Measure the indoor unit's outlet air with a thermometer. 8–12°C cooler than room air is normal.</span></li>
+    <li><span class="bn">ডিসপ্লেতে এরর কোড (যেমন E1, F3, H6) — ম্যানুয়াল বা কোম্পানির সার্ভিস নম্বরে মিলিয়ে নিন; কোডের অর্থ ব্র্যান্ড অনুযায়ী আলাদা।</span><span class="en">Error code on the display (e.g. E1, F3, H6) — look it up in the manual or with the brand's service line; meanings differ by brand.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">ফিল্টার: প্রতি মাসে (ধুলাবালির এলাকায় প্রতি ২ সপ্তাহে)।</span><span class="en">Filter: every month (every 2 weeks in dusty areas).</span></li>
+    <li><span class="bn">পুরো সার্ভিস (কয়েল জেট-ওয়াশ, ড্রেন পরিষ্কার, প্রেশার চেক): গরম শুরুর আগে বছরে ১ বার।</span><span class="en">Full service (coil jet-wash, drain clean, pressure check): once a year before summer.</span></li>
+    <li><span class="bn">২৪–২৬°C-এ রাখুন — প্রতি ১°C কমালে বিল প্রায় ৬% বাড়ে।</span><span class="en">Keep it at 24–26°C — each 1°C lower adds roughly 6% to the bill.</span></li>
+    <li><span class="bn">বজ্রঝড়ে বা ঘন ঘন লোডশেডিংয়ে AC বন্ধ রাখুন; বিদ্যুৎ ফিরলে ৩–৫ মিনিট পরে চালান।</span><span class="en">Switch off during thunderstorms or frequent outages; after power returns wait 3–5 minutes before restarting.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কাজ/পার্টস</span><span class="en">Job / part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">ফিল্টার পরিষ্কার</span><span class="en">Filter wash</span></td><td>৳0</td></tr>
+    <tr><td><span class="bn">কয়েল ক্লিনার স্প্রে</span><span class="en">Coil-cleaner spray</span></td><td>৳300–600</td></tr>
+    <tr><td><span class="bn">সার্ভিস (জেট-ওয়াশ)</span><span class="en">Service (jet wash)</span></td><td>৳800–2,000</td></tr>
+    <tr><td><span class="bn">রান ক্যাপাসিটর</span><span class="en">Run capacitor</span></td><td>৳300–800</td></tr>
+    <tr><td><span class="bn">লিক সারানো + গ্যাস</span><span class="en">Leak repair + gas</span></td><td>৳2,500–6,000</td></tr>
+    <tr><td><span class="bn">AC ভোল্টেজ গার্ড / স্ট্যাবিলাইজার</span><span class="en">AC voltage guard / stabilizer</span></td><td>৳1,200–6,000</td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সার্ভিসের পর টেকনিশিয়ানকে বলুন প্রেশার রিডিং ও কারেন্ট (অ্যাম্প) দেখাতে — পরের বার তুলনা করতে পারবেন।</span><span class="en">After a service, ask the technician to show you the pressure reading and running current (amps) — you can compare next time.</span></li>
+      <li><span class="bn">ক্ল্যাম্প মিটারে AC-র চলন্ত কারেন্ট নেমপ্লেটের চেয়ে অনেক বেশি হলে কম্প্রেসর/ক্যাপাসিটর সমস্যা।</span><span class="en">If a clamp meter shows running current well above the nameplate, suspect the compressor or capacitor.</span></li>
+      <li><span class="bn">শুরুতে ঘর ঠান্ডা করতে ১৬°C-এ নামানোর দরকার নেই — একই গতিতে ঠান্ডা হয়, শুধু পরে বেশি বিল।</span><span class="en">No need to set 16°C to cool faster — it cools at the same speed, you just pay more later.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger"><b>🚫 <span class="bn">কখন টেকনিশিয়ান ডাকবেন</span><span class="en">When to call a technician</span></b>
+    <ul>
+      <li><span class="bn">গ্যাস লিক/বরফ জমা, কম্প্রেসর চালু না হওয়া, ক্যাপাসিটর বা কন্টাক্টর বদল।</span><span class="en">Gas leak or icing, compressor not starting, capacitor or contactor replacement.</span></li>
+      <li><span class="bn">PCB/ইনভার্টার বোর্ডের এরর কোড, পোড়া গন্ধ, তার গলে যাওয়া।</span><span class="en">PCB/inverter board error codes, burning smell, melted wires.</span></li>
+      <li><span class="bn">উঁচু দেয়ালে আউটডোর ইউনিটে কাজ।</span><span class="en">Any work on an outdoor unit mounted high on a wall.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================= F-TV ========================= -->
+<section class="page" id="f-tv">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>📺 <span class="bn">LED টিভি</span><span class="en">LED TV</span></h2>
+    <p class="lead"><span class="bn">টিভি চালু হয় না, শব্দ আছে ছবি নেই, নাকি "No Signal"? অনেক সমস্যা রিমোট, ইনপুট বা ক্যাবলেই — বাকিগুলো কোন অংশের তা চিনে রাখলে মিস্ত্রির সাথে কথা বলা সহজ, ঠকবেন না।</span><span class="en">TV won't turn on, sound but no picture, or "No Signal"? Many problems are just the remote, input or cable — for the rest, knowing which part is at fault makes it easier to talk to a repairer and not get cheated.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — ভেতর খুলবেন না</span><span class="en">220V — don't open the back</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ চেক</span><span class="en">Easy checks</span></span>
+      <span class="tag time"><span class="bn">১০–৩০ মিনিট</span><span class="en">10–30 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৳৮,০০০ (আনুমানিক)</span><span class="en">৳0–৳8,000 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">পেছনের কভার খুলবেন না — পাওয়ার বোর্ডের বড় ক্যাপাসিটরে আনপ্লাগ করার পরও ৩০০V+ চার্জ থাকতে পারে।</span><span class="en">Don't open the back cover — the power board's big capacitor can hold 300V+ even after unplugging.</span></li>
+      <li><span class="bn">প্যানেল (কাঁচের পর্দা) খুব ভঙ্গুর — চাপ দিলে বা মোচড় দিলে ভেঙে যায়, প্যানেলের দাম প্রায় নতুন টিভির সমান।</span><span class="en">The panel (screen) is very fragile — pressing or twisting cracks it, and a panel costs about as much as a new TV.</span></li>
+      <li><span class="bn">এই পাতার কাজগুলো বাইরে থেকে করার — শিশুরা বড়দের সাথে করতে পারে।</span><span class="en">Everything on this page is done from the outside — kids can help with an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧩 <span class="bn">টিভির ভেতরে কী আছে</span><span class="en">What's inside a TV</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 230" role="img" aria-label="LED TV block diagram">
+      <defs><marker id="ftv-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+      <g font-size="13" text-anchor="middle" fill="#0f172a">
+        <rect x="10" y="90" width="90" height="50" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="55" y="120" font-weight="700">220V AC</text>
+        <rect x="130" y="80" width="130" height="70" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/><text x="195" y="108" font-weight="700">POWER BOARD</text><text x="195" y="128" font-size="11">SMPS · fuse · caps</text>
+        <rect x="300" y="20" width="140" height="60" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="370" y="46" font-weight="700">MAIN BOARD</text><text x="370" y="64" font-size="11">HDMI · USB · Wi-Fi</text>
+        <rect x="300" y="150" width="140" height="60" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="370" y="176" font-weight="700">LED BACKLIGHT</text><text x="370" y="194" font-size="11">LED strips (behind)</text>
+        <rect x="480" y="20" width="100" height="60" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="530" y="55" font-weight="700">T-CON</text>
+        <rect x="610" y="20" width="100" height="190" rx="10" fill="#1f2937" stroke="#0f172a" stroke-width="2"/><text x="660" y="110" fill="#fff" font-weight="700">PANEL</text><text x="660" y="130" fill="#cbd5e1" font-size="11">(screen)</text>
+        <rect x="480" y="150" width="100" height="40" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/><text x="530" y="175">SPEAKERS</text>
+      </g>
+      <g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#ftv-ar)">
+        <path d="M100 115 H128"/><path d="M260 100 L298 55"/><path d="M260 130 L298 175"/><path d="M440 50 H478"/><path d="M580 50 H608"/><path d="M440 180 L608 180"/><path d="M400 80 L480 160"/>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">শব্দ আছে কিন্তু পর্দা কালো = সাধারণত ব্যাকলাইট। একদমই প্রাণ নেই = পাওয়ার বোর্ড। দাগ/লাইন = প্যানেল বা T-con।</span><span class="en">Sound but black screen = usually the backlight. Completely dead = power board. Lines or bands = panel or T-con.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="TV screen with standby light and torch test">
+          <rect x="30" y="25" width="200" height="125" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <path d="M150 70 L230 40 L230 100 Z" fill="#fef9c3" opacity="0.55"/>
+          <rect x="230" y="55" width="50" height="30" rx="6" fill="#64748b"/>
+          <text x="95" y="95" font-size="13" fill="#64748b">faint image</text>
+          <circle cx="130" cy="160" r="5" fill="#ef4444"/>
+          <text x="140" y="164" font-size="12" fill="#0f172a">standby LED on</text>
+          <text x="255" y="105" text-anchor="middle" font-size="11" fill="#0f172a">torch</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">চেক নিজে, মেরামত মিস্ত্রি</span><span class="en">Check yourself, repair by pro</span></span>
+        <h4><span class="bn">শব্দ আছে, পর্দা কালো</span><span class="en">Sound but black screen</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চ্যানেল বদলানো যায়, শব্দ শোনা যায়, কিন্তু কিছু দেখা যায় না।</span><span class="en">Channels change and you hear sound, but nothing is visible.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">LED ব্যাকলাইট স্ট্রিপের এক বা একাধিক LED নষ্ট — LED টিভির সবচেয়ে কমন সমস্যা।</span><span class="en">One or more LEDs in the backlight strips have failed — the most common LED TV fault.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ঘর অন্ধকার করে মোবাইলের টর্চ পর্দার খুব কাছে ধরুন — আবছা ছবি/মেনু দেখা গেলে প্যানেল ঠিক, ব্যাকলাইট নষ্ট।</span><span class="en">Darken the room and hold a phone torch very close to the screen — if you see a faint picture/menu, the panel is fine and the backlight is dead.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">মিস্ত্রি পুরো সেট ব্যাকলাইট স্ট্রিপ বদলাবে (একটা নয়, সব — বাকিগুলোও শিগগির যাবে)। খরচ ৳১,৫০০–৪,০০০।</span><span class="en">A repairer replaces the full set of strips (all, not one — the rest will fail soon). Cost ৳1,500–4,000.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-tv-board-0.jpg" alt="LED TV power supply board" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Samsung_UE40MU6409U_-_power_supply_board-4634.jpg" target="_blank" rel="noopener">Raimond Spekking</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">একদম চালু হয় না, লাল বাতিও নেই</span><span class="en">Totally dead, no standby light</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">রিমোট বা বোতাম — কিছুতেই সাড়া নেই, স্ট্যান্ডবাই LED জ্বলে না।</span><span class="en">No response to remote or buttons; the standby LED stays off.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সকেট/কর্ড/অ্যাডাপ্টার সমস্যা, নয়তো ভোল্টেজ স্পাইকে পাওয়ার বোর্ডের ফিউজ/IC নষ্ট।</span><span class="en">Socket/cord/adapter problem, or a voltage spike blew the power board fuse/IC.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">একই সকেটে অন্য যন্ত্র চলে? অন্য কর্ড আছে (অনেক টিভিতে খোলা যায়)? বাইরের অ্যাডাপ্টার থাকলে তার আউটপুট মাপুন।</span><span class="en">Does another device work in the same socket? Try a spare cord (many TVs have a detachable one). If there's an external adapter, measure its output.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">এগুলো ঠিক থাকলে পাওয়ার বোর্ড মেরামত/বদল — মিস্ত্রির কাজ (৳১,২০০–৩,৫০০)।</span><span class="en">If those are fine, the power board needs repair or replacement — a repairer's job (৳1,200–3,500).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-bulged-cap-0.jpg" alt="Bulging capacitors on a board" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:D865PERL_bulge_1.jpg" target="_blank" rel="noopener">WizardTim</a> · CC BY 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">চালু-বন্ধ হয় / ক্লিক করে</span><span class="en">Turns on and off / clicks</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লোগো আসে তারপর বন্ধ, বা স্ট্যান্ডবাই বাতি জ্বলে-নিভে, ভেতর থেকে টিক-টিক শব্দ।</span><span class="en">Logo appears then shuts off, or the standby light blinks with ticking from inside.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পাওয়ার বোর্ডের ক্যাপাসিটর ফুলে যাওয়া (ছবির মতো মাথা উঁচু), বা ব্যাকলাইট শর্ট হওয়ায় সুরক্ষা বন্ধ করে দিচ্ছে।</span><span class="en">Bulged power-board capacitors (domed tops as in the photo), or protection shutting down because of a shorted backlight.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্লিংকের সংখ্যা গুনুন — অনেক ব্র্যান্ডে এটা এরর কোড; সার্ভিস সেন্টারে বলুন।</span><span class="en">Count the blinks — on many brands that is an error code; tell the service centre.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">মিস্ত্রি একই মান ও ১০৫°C রেটিংয়ের ক্যাপাসিটর বদলাবে — সাধারণত সস্তা মেরামত।</span><span class="en">A repairer replaces them with same-value 105°C capacitors — usually a cheap repair.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="TV screen showing vertical lines and half dark screen">
+          <rect x="40" y="25" width="220" height="135" rx="6" fill="#1e3a8a" stroke="#334155" stroke-width="4"/>
+          <rect x="150" y="27" width="108" height="131" fill="#0f172a"/>
+          <path d="M80 27 v131 M95 27 v131 M120 27 v131" stroke="#f472b6" stroke-width="3"/>
+          <text x="150" y="182" text-anchor="middle" font-size="12" fill="#0f172a">lines / half screen dark</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">পর্দায় লাইন বা অর্ধেক কালো</span><span class="en">Lines or half-dark screen</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লম্বা রঙিন দাগ, অর্ধেক পর্দা অন্ধকার, বা ছবি দুবার দেখা যায়।</span><span class="en">Vertical coloured lines, half the screen dark, or a doubled picture.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্যানেলের ভেতরের সংযোগ (COF) বা T-con বোর্ড — চাপ, পড়ে যাওয়া, আর্দ্রতা।</span><span class="en">Panel internal connections (COF) or the T-con board — from pressure, a drop or damp.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">টিভির নিজের মেনু খুলুন — মেনুতেও লাইন থাকলে প্যানেল/T-con; শুধু কোনো চ্যানেলে থাকলে সিগন্যাল।</span><span class="en">Open the TV's own menu — if lines also cross the menu it's panel/T-con; if only on one channel, it's the signal.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">T-con সস্তা হলে বদলানো যায়; প্যানেল নষ্ট হলে সাধারণত মেরামত লাভজনক নয়।</span><span class="en">A T-con is cheap to swap; a failed panel is usually not worth repairing.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="TV showing No Signal and HDMI cable">
+          <rect x="30" y="20" width="200" height="120" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <rect x="75" y="65" width="110" height="30" rx="6" fill="#1e293b" stroke="#64748b"/>
+          <text x="130" y="85" text-anchor="middle" font-size="13" fill="#e2e8f0">No Signal</text>
+          <rect x="235" y="95" width="30" height="16" rx="3" fill="#475569"/>
+          <path d="M265 103 q20 0 20 30 v40" fill="none" stroke="#111827" stroke-width="6"/>
+          <text x="250" y="88" text-anchor="middle" font-size="11" fill="#0f172a">HDMI</text>
+          <text x="130" y="168" text-anchor="middle" font-size="12" fill="#0f172a">press INPUT / SOURCE</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">"No Signal" / সেট-টপ বক্সের ছবি নেই</span><span class="en">"No Signal" / no picture from box</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">টিভি চালু, কিন্তু "No Signal" লেখা।</span><span class="en">TV is on but shows "No Signal".</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ভুল ইনপুট (HDMI1 বনাম HDMI2), সেট-টপ বক্স/ক্যাবল বন্ধ, ঢিলা বা নষ্ট HDMI ক্যাবল।</span><span class="en">Wrong input (HDMI1 vs HDMI2), set-top box/cable box off, loose or faulty HDMI cable.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">রিমোটে INPUT/SOURCE চেপে প্রতিটি HDMI দেখুন; বক্সের বাতি জ্বলছে?</span><span class="en">Press INPUT/SOURCE and step through each HDMI; is the box's light on?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ক্যাবল খুলে আবার শক্ত করে লাগান, অন্য পোর্ট/অন্য ক্যাবল চেষ্টা করুন, বক্স রিস্টার্ট দিন।</span><span class="en">Unplug and firmly reseat the cable, try another port or cable, restart the box.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="TV with mute icon and speaker">
+          <rect x="40" y="25" width="200" height="120" rx="6" fill="#1e293b" stroke="#334155" stroke-width="4"/>
+          <path d="M110 70 h18 l20 -16 v52 l-20 -16 h-18 z" fill="#e2e8f0"/>
+          <path d="M160 68 l24 24 M184 68 l-24 24" stroke="#ef4444" stroke-width="5"/>
+          <text x="140" y="170" text-anchor="middle" font-size="12" fill="#0f172a">mute / sound output setting</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ছবি আছে, শব্দ নেই</span><span class="en">Picture but no sound</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সব চ্যানেল/অ্যাপে শব্দ বন্ধ।</span><span class="en">No sound on any channel or app.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">Mute, সাউন্ড আউটপুট "Optical/Bluetooth/HDMI ARC"-এ সেট, ব্লুটুথ স্পিকারে কানেক্ট হয়ে আছে; কম ক্ষেত্রে স্পিকারের তার/অ্যাম্প।</span><span class="en">Mute, sound output set to "Optical/Bluetooth/HDMI ARC", connected to a Bluetooth speaker; less often speaker wires/amp.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">Settings → Sound → Output → "TV Speaker"। হেডফোন জ্যাকে কিছু লাগানো?</span><span class="en">Settings → Sound → Output → "TV Speaker". Is something plugged into the headphone jack?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সেটিং ঠিক করুন; না হলে মিস্ত্রি স্পিকার (সাধারণত ৮Ω) ও তার মাপবে।</span><span class="en">Fix the setting; otherwise a repairer checks the speakers (usually 8Ω) and wires.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Smart TV Wi-Fi and app loading problem">
+          <rect x="40" y="25" width="200" height="120" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <path d="M110 80 a40 40 0 0 1 60 0" fill="none" stroke="#38bdf8" stroke-width="5"/>
+          <path d="M122 92 a24 24 0 0 1 36 0" fill="none" stroke="#38bdf8" stroke-width="5"/>
+          <circle cx="140" cy="104" r="5" fill="#38bdf8"/>
+          <circle cx="140" cy="65" r="44" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="140" y="172" text-anchor="middle" font-size="12" fill="#0f172a">apps stuck / no internet</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">স্মার্ট টিভিতে অ্যাপ/ইন্টারনেট চলে না</span><span class="en">Smart TV apps / internet not working</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">YouTube ঘোরে, অ্যাপ খোলে না, খুব ধীর।</span><span class="en">YouTube keeps loading, apps won't open, very slow.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">রাউটার সমস্যা, দুর্বল ওয়াইফাই, মেমোরি ভরা, পুরোনো সফটওয়্যার।</span><span class="en">Router problem, weak Wi-Fi, full memory, outdated software.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">একই ওয়াইফাইতে ফোনে ইন্টারনেট চলে? টিভির নেটওয়ার্ক টেস্ট চালান।</span><span class="en">Does a phone on the same Wi-Fi work? Run the TV's network test.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">টিভি প্লাগ খুলে ১ মিনিট পর চালু; অ্যাপের ক্যাশ মুছুন; সফটওয়্যার আপডেট; শেষে Factory Reset। দেখুন <a href="#h-network-cctv" data-section="h-network-cctv">রাউটার পাতা</a>।</span><span class="en">Unplug the TV for 1 minute; clear app cache; update software; Factory Reset as a last step. See the <a href="#h-network-cctv" data-section="h-network-cctv">router page</a>.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">স্ট্যান্ডবাই LED দেখুন: নিভে আছে → বিদ্যুৎ/পাওয়ার বোর্ড; জ্বলছে → পরের ধাপ।</span><span class="en">Look at the standby LED: off → power/power board; on → next step.</span></li>
+    <li><span class="bn">টিভির গায়ের পাওয়ার বোতাম চাপুন — রিমোট নষ্ট কি না বোঝা যাবে (রিমোট চেক: <a href="#f-remote" data-section="f-remote">রিমোট পাতা</a>)।</span><span class="en">Press the power button on the TV itself — this tells you if the remote is the problem (remote check: <a href="#f-remote" data-section="f-remote">remote page</a>).</span></li>
+    <li><span class="bn">চালু হলে INPUT/SOURCE ঠিক করুন, শব্দের সেটিং দেখুন।</span><span class="en">Once on, set the right INPUT/SOURCE and check the sound setting.</span></li>
+    <li><span class="bn">শব্দ আছে কিন্তু অন্ধকার → টর্চ টেস্ট (উপরের কার্ড)।</span><span class="en">Sound but dark → torch test (card above).</span></li>
+    <li><span class="bn">মেনুতেও দাগ → প্যানেল/T-con; শুধু চ্যানেলে → সিগন্যাল/বক্স।</span><span class="en">Lines across the menu → panel/T-con; only on channels → signal/box.</span></li>
+    <li><span class="bn">মিস্ত্রির কাছে নেওয়ার আগে লক্ষণ, ব্লিংক সংখ্যা ও মডেল নম্বর (পেছনের স্টিকার) লিখে নিন।</span><span class="en">Before taking it to a repairer, note the symptom, blink count and model number (sticker on the back).</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ ও সুরক্ষা</span><span class="en">Maintenance &amp; protection</span></h3>
+  <ul class="check">
+    <li><span class="bn">ভোল্টেজ গার্ড বা সার্জ-প্রটেক্টর এক্সটেনশন দিয়ে চালান — ভোল্টেজ ওঠানামায় পাওয়ার বোর্ড বাঁচে।</span><span class="en">Run it through a voltage guard or surge-protected extension — it saves the power board from voltage swings.</span></li>
+    <li><span class="bn">বজ্রঝড়ে টিভি ও ডিশ/ক্যাবল লাইন — দুটোই খুলে রাখুন।</span><span class="en">In thunderstorms unplug both the TV and the dish/cable line.</span></li>
+    <li><span class="bn">উজ্জ্বলতা/ব্যাকলাইট ১০০% না রেখে ৬০–৮০% রাখুন — ব্যাকলাইট LED অনেক বেশি দিন টেকে।</span><span class="en">Keep brightness/backlight at 60–80% instead of 100% — the backlight LEDs last much longer.</span></li>
+    <li><span class="bn">পর্দা শুকনো মাইক্রোফাইবার কাপড়ে মুছুন — স্প্রে সরাসরি পর্দায় নয়।</span><span class="en">Wipe the screen with a dry microfibre cloth — never spray directly on it.</span></li>
+    <li><span class="bn">পেছনের ভেন্ট খোলা রাখুন, দেয়াল ঘেঁষে আটকে রাখবেন না।</span><span class="en">Keep the rear vents open; don't box it tight against a wall.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মেরামত</span><span class="en">Repair</span></th><th><span class="bn">আনুমানিক ৳ (৩২–৪৩")</span><span class="en">Approx ৳ (32–43")</span></th></tr>
+    <tr><td><span class="bn">ব্যাকলাইট স্ট্রিপ সেট</span><span class="en">Backlight strip set</span></td><td>৳1,500–4,000</td></tr>
+    <tr><td><span class="bn">পাওয়ার বোর্ড মেরামত/বদল</span><span class="en">Power board repair/replace</span></td><td>৳1,200–3,500</td></tr>
+    <tr><td><span class="bn">মেইন বোর্ড</span><span class="en">Main board</span></td><td>৳2,500–6,000</td></tr>
+    <tr><td><span class="bn">T-con বোর্ড</span><span class="en">T-con board</span></td><td>৳1,000–3,000</td></tr>
+    <tr><td><span class="bn">প্যানেল</span><span class="en">Panel</span></td><td><span class="bn">প্রায় নতুন টিভির দাম — সাধারণত লাভ নেই</span><span class="en">Close to a new TV — usually not worth it</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">টর্চ টেস্টই সবচেয়ে কাজের ১ মিনিটের পরীক্ষা — মিস্ত্রি "প্যানেল নষ্ট" বললে আগে নিজে করে নিন।</span><span class="en">The torch test is the most useful 1-minute check — do it yourself before a repairer says "the panel is gone".</span></li>
+      <li><span class="bn">ব্যাকলাইট বদলের পর উজ্জ্বলতা একটু কমিয়ে রাখতে বলুন — অনেক মিস্ত্রি LED-এর কারেন্ট কমিয়ে দেয়, আয়ু বাড়ে।</span><span class="en">After a backlight job, ask for slightly reduced brightness — many repairers lower the LED current, which extends life.</span></li>
+      <li><span class="bn">ওয়ারেন্টি থাকলে নিজে খুলবেন না — সিল ভাঙলে ওয়ারেন্টি বাতিল।</span><span class="en">Under warranty? Don't open it — a broken seal voids the warranty.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger"><b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a repairer</span></b>
+    <ul>
+      <li><span class="bn">পেছনের কভার খোলার দরকার এমন যেকোনো কাজ — ব্যাকলাইট, পাওয়ার বোর্ড, মেইন বোর্ড।</span><span class="en">Any job that needs the back cover off — backlight, power board, main board.</span></li>
+      <li><span class="bn">পোড়া গন্ধ, ধোঁয়া, পর্দায় ফাটল।</span><span class="en">Burning smell, smoke, a cracked screen.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================= F-HAIRDRYER ========================= -->
+<section class="page" id="f-hairdryer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💨 <span class="bn">হেয়ার ড্রায়ার</span><span class="en">Hair dryer</span></h2>
+    <p class="lead"><span class="bn">হেয়ার ড্রায়ার আসলে একটা ছোট ফ্যান + হিটার কয়েল + তাপ-সুরক্ষা সুইচ। সবচেয়ে কমন সমস্যা — হাতলের কাছে তার ভেঙে যাওয়া আর পেছনের জালিতে চুল-ময়লা জমা।</span><span class="en">A hair dryer is just a small fan + a heater coil + a heat-protection switch. The most common problems: the cord breaking near the handle, and hair/lint clogging the rear mesh.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৪৫ মিনিট</span><span class="en">20–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৳৪০০ (আনুমানিক)</span><span class="en">৳0–৳400 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">খোলার আগে প্লাগ খুলুন এবং ৫ মিনিট ঠান্ডা হতে দিন — কয়েল খুব গরম থাকে।</span><span class="en">Unplug and let it cool for 5 minutes before opening — the coil stays very hot.</span></li>
+      <li><span class="bn">বাথরুমে বা পানির কাছে কখনো ব্যবহার নয়, যদি না লাইনে RCCB থাকে। পানিতে পড়লে প্লাগ না খুলে হাত দেবেন না।</span><span class="en">Never use it in a bathroom or near water unless the circuit has an RCCB. If it falls in water, don't touch it until the plug is pulled.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ/কাট-আউট কখনো তার দিয়ে বাইপাস করবেন না — আগুন লাগতে পারে।</span><span class="en">Never bypass the thermal fuse/cut-out with a wire — it can start a fire.</span></li>
+      <li><span class="bn">স্ফুলিঙ্গ বা পোড়া গন্ধ পেলে সাথে সাথে বন্ধ করে প্লাগ খুলুন।</span><span class="en">Sparks or a burning smell? Switch off and unplug at once.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧩 <span class="bn">ভেতরে কী আছে</span><span class="en">What's inside</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Hair dryer inside: cord, switch, thermal cut-out, heater coil, diode bridge, DC motor fan">
+      <rect x="230" y="40" width="380" height="110" rx="50" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="600" y="70" width="80" height="50" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <text x="640" y="100" text-anchor="middle" font-size="12" fill="#0f172a">nozzle</text>
+      <rect x="160" y="140" width="70" height="80" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <text x="195" y="180" text-anchor="middle" font-size="12" fill="#0f172a">handle</text>
+      <path d="M195 220 q-40 0 -60 -10 q-40 -20 -110 -10" fill="none" stroke="#111827" stroke-width="5"/>
+      <text x="70" y="185" font-size="12" fill="#b91c1c">cord breaks here ↗</text>
+      <circle cx="270" cy="95" r="32" fill="#fff" stroke="#64748b" stroke-width="2"/>
+      <path d="M270 70 v50 M245 95 h50 M252 77 l36 36 M288 77 l-36 36" stroke="#94a3b8" stroke-width="2"/>
+      <text x="270" y="140" text-anchor="middle" font-size="11" fill="#0f172a">fan + DC motor</text>
+      <rect x="320" y="80" width="40" height="30" rx="4" fill="#1f2937"/>
+      <text x="340" y="99" text-anchor="middle" font-size="10" fill="#fff">BR</text>
+      <text x="340" y="72" text-anchor="middle" font-size="10" fill="#0f172a">diode bridge</text>
+      <path d="M380 75 q10 -15 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M380 115 q10 15 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#ea580c" stroke-width="3"/>
+      <text x="470" y="100" text-anchor="middle" font-size="12" fill="#9a3412">nichrome heater coil</text>
+      <rect x="500" y="128" width="54" height="18" rx="4" fill="#fde68a" stroke="#ca8a04"/>
+      <text x="527" y="141" text-anchor="middle" font-size="10" fill="#0f172a">cut-out</text>
+      <rect x="180" y="148" width="30" height="16" rx="3" fill="#2563eb"/>
+      <text x="195" y="132" text-anchor="middle" font-size="10" fill="#0f172a">switch</text>
+      <path d="M215 95 h-10" stroke="#94a3b8" stroke-width="2"/>
+      <text x="215" y="32" font-size="12" fill="#0f172a">air in (mesh — clean it!)</text>
+    </svg>
+    <div class="caption"><span class="bn">অনেক ড্রায়ারে ছোট ১২–২৪V DC মোটর থাকে, যেটা হিটার কয়েলের একটা অংশ থেকে ডায়োড ব্রিজ দিয়ে বিদ্যুৎ পায়। তাই কয়েল ভাঙলে ফ্যানও বন্ধ হতে পারে।</span><span class="en">Many dryers use a small 12–24V DC motor fed from a tap on the heater coil through a diode bridge. So a broken coil can also stop the fan.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-cord-damage-5.jpg" alt="Frayed, damaged power cord" loading="lazy">
+        <small class="credit">📷 <a href="https://www.flickr.com/photos/8344964@N04/9138433395" target="_blank" rel="noopener">Adam the Alien</a> · CC BY 2.0 · Flickr</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">একদম চালু হয় না / মাঝে মাঝে বন্ধ</span><span class="en">Dead, or cuts in and out</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কিছুই চলে না, বা তার নাড়ালে চালু-বন্ধ হয়।</span><span class="en">Nothing runs, or it switches on/off when you move the cord.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">হাতলের গোড়ায় বা প্লাগের কাছে কর্ডের ভেতরের তার ভাঙা — বারবার পেঁচিয়ে রাখার ফল।</span><span class="en">Wire broken inside the cord at the handle or near the plug — from winding it tightly again and again.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে মিটার কন্টিনিউটিতে প্লাগের পিন থেকে ভেতরের সুইচ পর্যন্ত মাপুন, আর তারটা বাঁকান — বিপ কেটে গেলে সেখানেই ভাঙা।</span><span class="en">Unplugged, check continuity from the plug pin to the switch inside while flexing the cord — where the beep drops out, that's the break.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভাঙা অংশ কেটে বাদ দিয়ে আবার জোড়া দিন (ক্রিম্প/স্ক্রু টার্মিনাল) ও স্ট্রেইন রিলিফ ঠিকমতো বসান; কর্ড খুব ছোট হলে নতুন কর্ড।</span><span class="en">Cut out the broken part, reconnect (crimp/screw terminals) and refit the strain relief; fit a new cord if it gets too short.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-hairdryer-1.jpg" alt="Hair dryer opened: heating coil and fan" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Braun_silencio_1000_-_case_opened-3582.jpg" target="_blank" rel="noopener">Raimond Spekking</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">বাতাস আসে, গরম হয় না</span><span class="en">Blows air but no heat</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ফ্যান চলে, কিন্তু সব সেটিংয়ে ঠান্ডা বাতাস।</span><span class="en">Fan runs, but the air is cold on every setting.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">নাইক্রোম হিটার কয়েলের তার ছিঁড়ে গেছে, বা থার্মাল ফিউজ কেটে গেছে।</span><span class="en">The nichrome heater coil has snapped, or the thermal fuse has blown.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">খুলে কয়েলের দিকে তাকান — ছেঁড়া তার প্রায়ই চোখেই দেখা যায় (ছবির মতো সর্পিল কয়েল)। হিটারের দুই মাথায় Ω মাপুন: ১০০০W হলে ≈ ৪৫–৫০Ω, OL = ছেঁড়া।</span><span class="en">Open it and look at the coil — a break is often visible (spiral coil as in the photo). Measure Ω across the heater: about 45–50Ω for 1000W; OL = broken.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই রেটিংয়ের থার্মাল ফিউজ ক্রিম্প করে বদলান (সোল্ডার নয় — গরমে গলে যায়)। কয়েল ছিঁড়লে পুরো হিটার অ্যাসেম্বলি বদল বা নতুন ড্রায়ার।</span><span class="en">Replace a thermal fuse with the same rating, crimped (not soldered — heat melts solder). A snapped coil means a new heater assembly or a new dryer.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-hairdryer-0.jpg" alt="Hair dryer interior" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_interior.png" target="_blank" rel="noopener">SomnusDe</a> · Public domain · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">গরম হয়, কিন্তু বাতাস কম/নেই</span><span class="en">Gets hot but weak or no airflow</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">নাক খুব গরম, বাতাস হালকা, ফ্যানের শব্দ ধীর।</span><span class="en">Nozzle gets very hot, airflow is weak, fan sounds slow.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ফ্যানের শ্যাফটে চুল পেঁচিয়ে আছে, জালি বন্ধ; কম ক্ষেত্রে মোটর বা ডায়োড ব্রিজ নষ্ট।</span><span class="en">Hair wrapped round the fan shaft, blocked mesh; less often a dead motor or diode bridge.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে ফ্যানটা আঙুল দিয়ে ঘোরান — শক্ত লাগে? ডায়োড ব্রিজ মিটারের ডায়োড মোডে মাপুন (প্রতিটি ডায়োড এক দিকে ~০.৫–০.৭V)।</span><span class="en">Unplugged, spin the fan with a finger — is it stiff? Test the diode bridge in diode mode (each diode ~0.5–0.7V one way).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">চিমটা দিয়ে চুল ছাড়িয়ে নিন; মোটর বা ব্রিজ নষ্ট হলে একই ভোল্টেজের মোটর/১A ব্রিজ (যেমন ১N৪০০৭×৪) বসান।</span><span class="en">Pick out the hair with tweezers; for a dead motor or bridge fit a same-voltage motor / 1A bridge (e.g. 4× 1N4007).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Rear mesh of hair dryer clogged with lint">
+          <circle cx="150" cy="95" r="70" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+          <g stroke="#94a3b8" stroke-width="2">
+            <path d="M90 95 h120 M150 35 v120 M105 55 l90 80 M195 55 l-90 80"/>
+          </g>
+          <path d="M100 70 q20 -15 40 0 t40 5 q10 20 -10 30 t-40 15 q-30 0 -30 -20 z" fill="#a8a29e" opacity="0.85"/>
+          <text x="150" y="182" text-anchor="middle" font-size="12" fill="#0f172a">lint &amp; hair on intake mesh</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">কিছুক্ষণ চলে বন্ধ হয়ে যায় / পোড়া গন্ধ</span><span class="en">Cuts out after a while / burning smell</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">৩–৫ মিনিট পর থেমে যায়, ঠান্ডা হলে আবার চলে; চুল পোড়ার গন্ধ।</span><span class="en">Stops after 3–5 minutes, works again when cool; smells of burnt hair.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পেছনের জালি ময়লায় বন্ধ → বাতাস কম → ভেতরে অতিরিক্ত গরম → থার্মাল কাট-আউট সুরক্ষার জন্য বন্ধ করছে।</span><span class="en">Rear mesh clogged → less air → overheating inside → the thermal cut-out switches it off to protect it.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পেছনের জালিতে টর্চ মারুন — ধূসর আস্তর দেখা যায়?</span><span class="en">Shine a torch at the rear mesh — see a grey layer?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">প্লাগ খুলে পুরোনো টুথব্রাশ দিয়ে জালি পরিষ্কার করুন (অনেক মডেলে জালি খুলে আসে)। মাসে একবার।</span><span class="en">Unplugged, brush the mesh with an old toothbrush (on many models it clips off). Once a month.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Slide switch with three positions">
+          <rect x="95" y="30" width="110" height="130" rx="20" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <rect x="135" y="45" width="30" height="100" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+          <rect x="137" y="90" width="26" height="24" rx="5" fill="#2563eb"/>
+          <text x="180" y="60" font-size="12" fill="#0f172a">0</text><text x="180" y="100" font-size="12" fill="#0f172a">1</text><text x="180" y="140" font-size="12" fill="#0f172a">2</text>
+          <text x="150" y="182" text-anchor="middle" font-size="12" fill="#0f172a">works only in some positions</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">শুধু কোনো একটা সেটিংয়ে চলে</span><span class="en">Works only on some settings</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">"২"-তে চলে, "১"-এ চলে না; বা সুইচ নাড়ালে চালু হয়।</span><span class="en">Works on "2" but not "1"; or starts only when you wiggle the switch.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সুইচের কন্টাক্ট পুড়ে/ময়লা জমে গেছে।</span><span class="en">Switch contacts burnt or dirty.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে প্রতিটি অবস্থানে সুইচের ইন-আউট কন্টিনিউটি মাপুন।</span><span class="en">Unplugged, check switch in-to-out continuity in each position.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কন্টাক্ট ক্লিনার স্প্রে; পোড়া হলে একই সাইজের সুইচ বদল (৳৫০–১৫০)।</span><span class="en">Contact cleaner spray; if burnt, fit the same-size switch (৳50–150).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Sparks from nozzle warning">
+          <rect x="40" y="70" width="170" height="60" rx="28" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <rect x="205" y="80" width="40" height="40" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <path d="M255 85 l20 -12 M258 100 l26 0 M255 115 l20 12" stroke="#f59e0b" stroke-width="4"/>
+          <circle cx="270" cy="70" r="4" fill="#ef4444"/><circle cx="285" cy="100" r="4" fill="#ef4444"/><circle cx="272" cy="132" r="4" fill="#ef4444"/>
+          <text x="150" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">STOP — unplug now</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">ব্যবহার বন্ধ</span><span class="en">Stop using</span></span>
+        <h4><span class="bn">নাক দিয়ে আগুনের ফুলকি</span><span class="en">Sparks from the nozzle</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লাল/কমলা ফুলকি বা ছোট শিখা বের হয়।</span><span class="en">Red/orange sparks or a small flame come out.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ভেতরে চুল/ময়লা কয়েলে পুড়ছে, বা কয়েল ছিঁড়ে আর্কিং; মোটরের ব্রাশে স্পার্ক (AC মোটর মডেলে)।</span><span class="en">Hair/lint burning on the coil, or a broken coil arcing; brush sparking on AC-motor models.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে প্লাগ খুলুন, ঠান্ডা হলে খুলে কয়েলে পোড়া ময়লা/ভাঙা অংশ দেখুন।</span><span class="en">Unplug immediately; when cool, open and look for burnt lint or a broken section on the coil.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শুধু ময়লা হলে পরিষ্কার করে আবার পরীক্ষা; কয়েল/মোটর নষ্ট হলে সাধারণত নতুন ড্রায়ার কেনাই নিরাপদ ও সস্তা।</span><span class="en">If it was only lint, clean and retest; with a damaged coil/motor a new dryer is usually safer and cheaper.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">অন্য সকেটে লাগিয়ে দেখুন। বাথরুমের সকেট হলে RCCB পড়ে গেছে কি না দেখুন।</span><span class="en">Try another socket. For a bathroom socket, check whether the RCCB has tripped.</span></li>
+    <li><span class="bn">প্লাগ খুলুন, ঠান্ডা হতে দিন। পেছনের জালি পরিষ্কার করুন — অনেক সমস্যা এখানেই শেষ।</span><span class="en">Unplug and let it cool. Clean the rear mesh — many problems end here.</span></li>
+    <li><span class="bn">প্লাগের দুই পিনে Ω মাপুন, সুইচ "সর্বোচ্চ" অবস্থানে: ১০০০W ≈ ৪৫–৫০Ω, ১৮০০W ≈ ২৫–৩০Ω। OL = তার/সুইচ/ফিউজ/কয়েল কোথাও খোলা।</span><span class="en">Measure Ω across the plug pins with the switch on its highest setting: 1000W ≈ 45–50Ω, 1800W ≈ 25–30Ω. OL = an open somewhere in cord/switch/fuse/coil.</span></li>
+    <li><span class="bn">OL হলে স্ক্রু খুলে (অনেক সময় স্টিকারের নিচে লুকানো) ভেতরে ধাপে ধাপে মাপুন: কর্ড → সুইচ → থার্মাল কাট-আউট → কয়েল।</span><span class="en">If OL, open the screws (often hidden under a sticker) and measure stage by stage: cord → switch → thermal cut-out → coil.</span></li>
+    <li><span class="bn">মেরামতের পর সব স্ক্রু ও ইনসুলেশন (মাইকা শিট) জায়গামতো বসিয়ে বন্ধ করুন, তারপর প্রথমবার সিরিজ বাতি দিয়ে চালান।</span><span class="en">After repair, refit every screw and insulation (mica sheet), close up, then do the first power-on through a series lamp.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">তার ড্রায়ারের গায়ে শক্ত করে পেঁচাবেন না — আলগা গোল করে রাখুন।</span><span class="en">Don't wrap the cord tightly round the dryer — coil it loosely.</span></li>
+    <li><span class="bn">মাসে একবার পেছনের জালি পরিষ্কার।</span><span class="en">Clean the rear mesh once a month.</span></li>
+    <li><span class="bn">বন্ধ করার আগে ৩০ সেকেন্ড "Cool" বাতাসে চালান — কয়েল ঠান্ডা হয়, আয়ু বাড়ে।</span><span class="en">Run 30 seconds on "Cool" before switching off — the coil cools and lasts longer.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">নতুন কর্ড (২-কোর)</span><span class="en">New cord (2-core)</span></td><td>৳80–200</td></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ</span><span class="en">Thermal fuse</span></td><td>৳20–50</td></tr>
+    <tr><td><span class="bn">স্লাইড সুইচ</span><span class="en">Slide switch</span></td><td>৳50–150</td></tr>
+    <tr><td><span class="bn">ডায়োড (১N৪০০৭ ×৪)</span><span class="en">Diodes (1N4007 ×4)</span></td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">DC মোটর (১২–২৪V)</span><span class="en">DC motor (12–24V)</span></td><td>৳150–350</td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ভেতরের ছবি তুলে রাখুন খোলার আগে — তারগুলো কোথায় যায় পরে মিলাতে সুবিধা।</span><span class="en">Photograph the inside before taking anything apart — it makes rewiring easy.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ কিনতে তাপমাত্রা (যেমন ১৯২°C/২২৮°C) ও অ্যাম্প মিলিয়ে কিনুন — পুরোনোটার গায়ে লেখা থাকে।</span><span class="en">Buy a thermal fuse with the same temperature (e.g. 192°C/228°C) and amp rating — it's printed on the old one.</span></li>
+      <li><span class="bn">চুলের তেল/স্প্রে ব্যবহারের সময় ড্রায়ার দূরে রাখুন — কয়েলে জমে পুড়ে গন্ধ ও ফুলকি তৈরি করে।</span><span class="en">Keep the dryer away while using hair oil/spray — it builds up on the coil and burns.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger"><b>🚫 <span class="bn">কখন বদলাবেন / মিস্ত্রি ডাকবেন</span><span class="en">When to replace / call a pro</span></b>
+    <ul>
+      <li><span class="bn">কয়েল ছেঁড়া, মোটর পোড়া, বা বডি গলে গেছে — নতুন কেনা নিরাপদ।</span><span class="en">Snapped coil, burnt motor or melted body — buying new is safer.</span></li>
+      <li><span class="bn">পানিতে পড়েছিল — পুরো শুকালেও ভেতরে ক্ষয় হতে পারে; ঝুঁকি নেবেন না।</span><span class="en">It fell in water — even fully dried, internal corrosion may remain; don't risk it.</span></li>
+    </ul>
+  </div>
+</section>

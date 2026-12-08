@@ -1,0 +1,4 @@
+ai_backups/
+.claude/
+*.bak
+.DS_Store

@@ -1,0 +1,898 @@
+<!-- ===================== MICROWAVE ===================== -->
+<section class="page" id="f-microwave">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>📡 <span class="bn">মাইক্রোওয়েভ ওভেন — শুধু নিরাপদ চেক</span><span class="en">Microwave oven — safe checks only</span></h2>
+    <p class="lead"><span class="bn">মাইক্রোওয়েভের অনেক সমস্যা বাইরে থেকেই ধরা যায় — প্লেট না ঘোরা, ভেতরে স্পার্ক, দরজা ঠিকমতো না লাগা। কিন্তু ভেতরের হাই-ভোল্টেজ অংশ জীবনঘাতী — ঢাকনা খোলা একদম নিষেধ।</span><span class="en">Many microwave problems can be found from the outside — plate not turning, sparks inside, door not closing. But the high-voltage parts inside can kill — opening the cover is strictly forbidden.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V + হাই ভোল্টেজ — শুধু বড়রা</span><span class="en">220V + high voltage — adults only</span></span>
+      <span class="tag lvl1"><span class="bn">বাইরের চেক সহজ</span><span class="en">Outside checks: easy</span></span>
+      <span class="tag time"><span class="bn">১৫–৩০ মিনিট</span><span class="en">15–30 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৫০০ (নিজে); মেরামত ৳৮০০–৪,০০০+</span><span class="en">৳0–500 (DIY); repair ৳800–4,000+</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>☠️ <span class="bn">মারাত্মক বিপদ — ঢাকনা কখনো খুলবেন না</span><span class="en">Lethal danger — never open the cover</span></b>
+    <ul>
+      <li><span class="bn">মাইক্রোওয়েভের ভেতরে হাই-ভোল্টেজ ক্যাপাসিটর প্লাগ খোলার পরেও <b>২,০০০V-এর বেশি</b> চার্জ ধরে রাখতে পারে — একবার ছুঁলেই মৃত্যু হতে পারে।</span><span class="en">The high-voltage capacitor inside can hold <b>over 2,000V</b> even after unplugging — one touch can kill.</span></li>
+      <li><span class="bn">এই পাতায় শুধু <b>বাইরে থেকে</b> করা যায় এমন চেক আছে। ভেতরের কাজ (ফিউজ, ডোর সুইচ, ম্যাগনেট্রন, HV ডায়োড) শুধু প্রশিক্ষিত টেকনিশিয়ানের।</span><span class="en">This page covers only checks done <b>from the outside</b>. Inside work (fuse, door switches, magnetron, HV diode) is for trained technicians only.</span></li>
+      <li><span class="bn">বাচ্চারা মাইক্রোওয়েভ মেরামতের কাছেও যাবে না। ধোঁয়া বা আগুন দেখলে দরজা না খুলে প্লাগ খুলে দিন — দরজা বন্ধ রাখলে আগুন নিজে নিভে যায়।</span><span class="en">Kids must stay away from microwave repair. If you see smoke or fire, unplug without opening the door — a closed door starves the fire.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">ভেতরে কী আছে (জানার জন্য, খোলার জন্য নয়)</span><span class="en">What's inside (to understand, not to open)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 280" role="img" aria-label="Microwave oven block diagram">
+      <rect x="10" y="20" width="620" height="240" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="30" y="40" width="300" height="200" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <ellipse cx="180" cy="200" rx="110" ry="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <rect x="165" y="218" width="30" height="16" fill="#94a3b8"/>
+      <text x="180" y="256" font-size="12" text-anchor="middle" fill="#0f172a">turntable motor + coupler</text>
+      <text x="180" y="196" font-size="12" text-anchor="middle" fill="#0369a1">glass plate + roller ring</text>
+      <rect x="290" y="70" width="30" height="50" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="282" y="62" font-size="11" fill="#b45309">waveguide cover</text>
+      <text x="282" y="76" font-size="11" fill="#b45309" text-anchor="end">(mica)</text>
+      <g stroke="#334155" stroke-width="2" fill="#fff">
+        <rect x="350" y="60" width="90" height="50" rx="6"/>
+        <rect x="350" y="130" width="90" height="40" rx="6"/>
+        <rect x="460" y="60" width="70" height="50" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <rect x="460" y="130" width="70" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <rect x="545" y="60" width="70" height="50" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <rect x="350" y="190" width="90" height="40" rx="6"/>
+        <rect x="460" y="190" width="155" height="40" rx="6"/>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#0f172a">
+        <text x="395" y="82">door interlock</text><text x="395" y="98">switches ×3</text>
+        <text x="395" y="155">main fuse</text>
+        <text x="495" y="82" fill="#991b1b">HV</text><text x="495" y="98" fill="#991b1b">transformer</text>
+        <text x="495" y="148" fill="#991b1b">HV cap</text><text x="495" y="162" fill="#991b1b">+ diode</text>
+        <text x="580" y="90" fill="#991b1b">magnetron</text>
+        <text x="395" y="215">control board</text>
+        <text x="537" y="215">fan, lamp, keypad</text>
+      </g>
+      <text x="537" y="138" font-size="13" font-weight="700" fill="#dc2626">☠ 2000V+</text>
+      <path d="M340,40 V250" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="345" y="252" font-size="12" fill="#dc2626">← you may look at this side only (cavity, door, plate)</text>
+    </svg>
+    <div class="caption"><span class="bn">লাল বাক্সগুলো জীবনঘাতী হাই-ভোল্টেজ অংশ। আপনি শুধু বাঁদিকের অংশ (কেবিন, দরজা, প্লেট) দেখবেন ও পরিষ্কার করবেন।</span><span class="en">Red boxes are lethal high-voltage parts. You only inspect and clean the left side (cavity, door, plate).</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Dead microwave, check socket and plug">
+          <rect x="20" y="40" width="150" height="110" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <rect x="35" y="55" width="95" height="80" rx="6" fill="#0f172a"/>
+          <rect x="138" y="60" width="24" height="16" rx="2" fill="#1e293b"/>
+          <text x="150" y="72" font-size="9" fill="#475569" text-anchor="middle">- - -</text>
+          <path d="M170,120 C210,120 210,150 240,150" stroke="#111827" stroke-width="4" fill="none"/>
+          <rect x="240" y="138" width="30" height="24" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="255" y="182" font-size="12" text-anchor="middle" fill="#0f172a">socket?</text>
+          <text x="95" y="30" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="700">no light, no display</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">একদম মৃত — আলো, ডিসপ্লে কিছুই নেই</span><span class="en">Totally dead — no light, no display</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">প্লাগ লাগালেও ঘড়ি/ডিসপ্লে জ্বলে না।</span><span class="en">Plugged in but the clock/display stays dark.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সকেটে কারেন্ট নেই, প্লাগ/কর্ড নষ্ট, অথবা ভেতরের মেইন ফিউজ উড়েছে (প্রায়ই ডোর সুইচ নষ্ট হয়ে)।</span><span class="en">No power at the socket, damaged plug/cord, or the internal main fuse has blown (often because a door switch failed).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">একই সকেটে অন্য যন্ত্র লাগিয়ে দেখুন; ভোল্টেজ গার্ড/এক্সটেনশন বাদ দিয়ে সরাসরি লাগান; কর্ড গরম/কাটা কিনা দেখুন।</span><span class="en">Try another appliance in the same socket; plug in directly without voltage guard/extension; look for a hot or cut cord.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সকেট/প্লাগ সমস্যা হলে ঠিক করুন। সব ঠিক থাকলে ভেতরের ফিউজ — <b>টেকনিশিয়ান</b> (ফিউজের সাথে ডোর সুইচও চেক করাতে হবে, নইলে আবার উড়বে)।</span><span class="en">Fix the socket/plug if that's the issue. If all is fine, it's the internal fuse — <b>technician</b> (door switches must be checked too, or it will blow again).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-microwave-inside-0.jpg" alt="Microwave oven, door open, turntable" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Microwave_oven_(interior).jpg" target="_blank" rel="noopener">Mk2010</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">প্লেট ঘোরে না</span><span class="en">Plate doesn't turn</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">খাবার এক পাশে গরম, অন্য পাশে ঠান্ডা; প্লেট দাঁড়িয়ে থাকে বা ঝাঁকি দেয়।</span><span class="en">Food hot on one side, cold on the other; plate stays still or jerks.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্লেট খাঁজে বসেনি, রোলার রিং-এ ময়লা/খাবারের টুকরা, প্লাস্টিক কাপলার ভাঙা, অথবা নিচের ছোট টার্নটেবল মোটর নষ্ট।</span><span class="en">Plate not seated in its slot, dirt/food on the roller ring, broken plastic coupler, or the small turntable motor underneath has failed.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লেট ও রোলার রিং বের করুন; মাঝখানের তিন-খাঁজের কাপলার দেখুন — ফাটা/গোল হয়ে গেছে কি? প্লেট ছাড়া চালালে কাপলার ঘোরে কি?</span><span class="en">Remove the plate and roller ring; look at the 3-lobed coupler in the middle — cracked or worn round? Does the coupler turn when run without the plate (with a cup of water inside)?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সব ধুয়ে শুকিয়ে ঠিকভাবে বসান। কাপলার ভাঙা হলে নতুন (৳৫০–১৫০)। কাপলার না ঘুরলে মোটর — টেকনিশিয়ান।</span><span class="en">Wash, dry and re-seat everything. Replace a broken coupler (৳50–150). If the coupler doesn't turn, it's the motor — technician.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Sparks inside microwave from metal">
+          <rect x="20" y="20" width="260" height="150" rx="10" fill="#fff7ed" stroke="#334155" stroke-width="2"/>
+          <ellipse cx="150" cy="140" rx="90" ry="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="110" cy="122" rx="38" ry="10" fill="#fff" stroke="#b45309" stroke-width="3"/>
+          <ellipse cx="110" cy="122" rx="30" ry="7" fill="#fff" stroke="#fbbf24" stroke-width="2"/>
+          <rect x="175" y="100" width="40" height="24" fill="#cbd5e1" stroke="#64748b" transform="rotate(-8 195 112)"/>
+          <text x="195" y="92" font-size="11" text-anchor="middle" fill="#0f172a">foil</text>
+          <text x="110" y="104" font-size="11" text-anchor="middle" fill="#92400e">gold rim plate</text>
+          <g stroke="#facc15" stroke-width="3">
+            <path d="M80,112 l-12,-12 M86,110 l-4,-16 M140,113 l10,-12"/>
+            <path d="M212,98 l10,-14 M218,104 l16,-6"/>
+          </g>
+          <rect x="245" y="40" width="22" height="40" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+          <circle cx="256" cy="60" r="6" fill="#7c2d12"/>
+          <text x="256" y="96" font-size="10" text-anchor="middle" fill="#7c2d12">burnt mica</text>
+          <text x="150" y="16" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">⚡ sparks / arcing</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">ভেতরে স্পার্ক / চটচট শব্দ</span><span class="en">Sparks / crackling inside</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চালালেই ভেতরে নীল-সাদা ঝিলিক, চটচট শব্দ, পোড়া গন্ধ।</span><span class="en">Blue-white flashes, crackling and burnt smell when running.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ধাতব জিনিস (চামচ, ফয়েল, সোনালি/রুপালি বর্ডারের প্লেট, টুইস্ট-টাই), অথবা ডানপাশের দেয়ালের মাইকা কভারে তেল জমে পুড়ে কালো দাগ, অথবা কেবিনের রং উঠে ধাতু বের হয়েছে।</span><span class="en">Metal items (spoon, foil, gold/silver-rim plates, twist-ties), or grease burnt onto the mica waveguide cover on the side wall, or peeled cavity paint exposing metal.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে বন্ধ করুন। কোনো ধাতু আছে কিনা দেখুন। পাশের দেয়ালের চারকোনা মাইকা শিটে কালো পোড়া দাগ বা গর্ত আছে কিনা দেখুন।</span><span class="en">Stop at once. Look for metal. Check the square mica sheet on the side wall for black burn marks or a hole.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ধাতু সরান। মাইকায় হালকা তেলের দাগ হলে ভেজা কাপড়ে মুছুন। পোড়া/ফুটো মাইকা বা রং ওঠা কেবিন হলে আর চালাবেন না — টেকনিশিয়ানকে দিয়ে মাইকা বদলান (৳১০০–৩০০)।</span><span class="en">Remove the metal. Wipe light grease off the mica with a damp cloth. If the mica is burnt through or cavity paint has peeled, stop using it — have a technician replace the mica (৳100–300).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-microwave-inside-5.jpg" alt="Microwave cavity interior" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:2021-06-18_12_31_52_The_interior_of_a_General_Electric_Turntable_Microwave_Oven_Model_JES738WH_001_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg" target="_blank" rel="noopener">Famartin</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">সব চলে, কিন্তু খাবার গরম হয় না</span><span class="en">Runs, but food doesn't heat</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">আলো জ্বলে, প্লেট ঘোরে, ফ্যান চলে, টাইমার শেষ হয় — খাবার ঠান্ডাই থাকে। কখনো জোরে গুঞ্জন।</span><span class="en">Light on, plate turns, fan runs, timer ends — food stays cold. Sometimes a loud hum.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">হাই-ভোল্টেজ অংশ: ম্যাগনেট্রন, HV ডায়োড, HV ক্যাপাসিটর বা HV ট্রান্সফরমার। অথবা একটা ডোর সুইচ।</span><span class="en">High-voltage section: magnetron, HV diode, HV capacitor or HV transformer. Or one door switch.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">শুধু বাইরের টেস্ট: এক কাপ পানি ১ মিনিট হাই পাওয়ারে দিন — একটুও গরম না হলে এটাই সমস্যা। পাওয়ার লেভেল "Low/Defrost"-এ ভুলে আছে কিনা দেখুন।</span><span class="en">Outside test only: heat a cup of water on high for 1 minute — no warming at all confirms it. Make sure power level isn't left on "Low/Defrost".</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn"><b>নিজে খুলবেন না।</b> সার্ভিস সেন্টার/অভিজ্ঞ টেকনিশিয়ান। ম্যাগনেট্রন বদল ৳১,৫০০–৩,৫০০; পুরোনো সস্তা ওভেনে নতুন কেনা ভালো হতে পারে।</span><span class="en"><b>Do not open it yourself.</b> Service centre / experienced technician. A magnetron costs ৳1,500–3,500; for an old cheap oven, replacing may be smarter.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Door latch hooks and interlock">
+          <rect x="30" y="30" width="170" height="130" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <rect x="44" y="44" width="140" height="102" rx="4" fill="#0f172a" opacity=".85"/>
+          <g fill="#94a3b8" stroke="#334155">
+            <path d="M200,62 h22 l6,8 h-28 z"/>
+            <path d="M200,122 h22 l6,8 h-28 z"/>
+          </g>
+          <rect x="232" y="50" width="40" height="95" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="240" y="60" width="24" height="16" fill="#fde68a"/>
+          <rect x="240" y="118" width="24" height="16" fill="#fde68a"/>
+          <text x="252" y="164" font-size="11" text-anchor="middle" fill="#0f172a">latch slots</text>
+          <text x="211" y="52" font-size="11" text-anchor="middle" fill="#0f172a">hooks</text>
+          <text x="115" y="22" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">door must close fully</text>
+          <path d="M60,175 h120" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>
+          <text x="120" y="186" font-size="10" text-anchor="middle" fill="#dc2626">gap / bent door = danger</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">দরজা লাগে না / চালু হয় না / বন্ধ করলে ফিউজ যায়</span><span class="en">Door won't latch / won't start / blows fuse on closing</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">দরজা বন্ধ করলেও Start চাপলে কিছু হয় না, বা দরজা খুললে/বন্ধ করলে সব বন্ধ হয়ে যায়।</span><span class="en">Pressing Start does nothing with the door shut, or everything dies when the door is opened/closed.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">দরজার হুক ভাঙা/ময়লা, দরজা বাঁকা, ভেতরের তিনটা ইন্টারলক সুইচের একটা নষ্ট — নিরাপত্তার জন্য এরা ইচ্ছা করে ফিউজ উড়িয়ে দেয়।</span><span class="en">Broken/dirty door hooks, bent door, or one of the three inner interlock switches has failed — they deliberately blow the fuse for safety.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">হুক ও স্লটে খাবারের ময়লা আছে কিনা; দরজা বন্ধ করলে "ক্লিক" শব্দ হয় কিনা; দরজার কিনারায় ফাঁক আছে কিনা।</span><span class="en">Food dirt on the hooks/slots? A clear "click" on closing? Any gap along the door edge?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">হুক ও দরজার কিনারা ভেজা কাপড়ে পরিষ্কার করুন। বাঁকা দরজা বা ফাঁক থাকলে <b>ব্যবহার বন্ধ</b> (মাইক্রোওয়েভ লিক হতে পারে)। সুইচ বদল — টেকনিশিয়ান।</span><span class="en">Clean the hooks and door edge with a damp cloth. A bent door or a gap means <b>stop using it</b> (microwave leakage risk). Switch replacement — technician.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Keypad buttons not responding">
+          <rect x="90" y="15" width="120" height="165" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <rect x="105" y="28" width="90" height="28" rx="4" fill="#0f172a"/>
+          <text x="150" y="48" font-size="16" fill="#22c55e" text-anchor="middle" font-family="monospace">12:00</text>
+          <g fill="#fff" stroke="#94a3b8">
+            <rect x="105" y="68" width="40" height="20" rx="4"/><rect x="155" y="68" width="40" height="20" rx="4"/>
+            <rect x="105" y="96" width="40" height="20" rx="4"/><rect x="155" y="96" width="40" height="20" rx="4"/>
+            <rect x="105" y="124" width="40" height="20" rx="4"/><rect x="155" y="124" width="40" height="20" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+          </g>
+          <text x="175" y="138" font-size="10" text-anchor="middle" fill="#dc2626">START</text>
+          <path d="M215,134 l30,0" stroke="#dc2626" stroke-width="2"/>
+          <text x="250" y="130" font-size="11" fill="#dc2626">?</text>
+          <text x="150" y="170" font-size="10" text-anchor="middle" fill="#475569">child lock: hold STOP 3 s</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">আগে নিজে দেখুন</span><span class="en">Try first</span></span>
+        <h4><span class="bn">বোতাম কাজ করে না</span><span class="en">Buttons don't respond</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ডিসপ্লে আছে, কিন্তু বোতাম চাপলে কিছু হয় না, বা একটা-দুটো বোতাম কাজ করে না।</span><span class="en">Display is on, but pressing buttons does nothing, or one or two keys are dead.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">চাইল্ড লক চালু, কিপ্যাডে বাষ্প/তেল ঢুকেছে, মেমব্রেন কিপ্যাডের ভেতরের ট্র্যাক নষ্ট।</span><span class="en">Child lock is on, steam/grease got into the keypad, or the membrane keypad's internal track has failed.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ম্যানুয়ালে চাইল্ড লক খোলার নিয়ম দেখুন (অনেক মডেলে STOP ৩ সেকেন্ড ধরে রাখা)। প্লাগ খুলে ২ মিনিট পর আবার লাগান (রিসেট)।</span><span class="en">Check the manual for unlocking child lock (often hold STOP for 3 s). Unplug for 2 minutes and plug back in (reset).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">লক/রিসেটে ঠিক না হলে কিপ্যাড মেমব্রেন বদল — টেকনিশিয়ান (৳৫০০–১,৫০০)। কিপ্যাডে কখনো পানি স্প্রে করবেন না।</span><span class="en">If lock/reset doesn't help, the membrane keypad needs replacing — technician (৳500–1,500). Never spray water on the keypad.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Smoke from microwave, unplug, keep door shut">
+          <rect x="40" y="60" width="170" height="110" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <rect x="55" y="75" width="110" height="80" rx="6" fill="#1f2937"/>
+          <g fill="#94a3b8" opacity=".8">
+            <circle cx="90" cy="45" r="14"/><circle cx="112" cy="34" r="16"/><circle cx="136" cy="44" r="12"/>
+          </g>
+          <path d="M210,140 C240,140 240,165 262,165" stroke="#111827" stroke-width="4" fill="none"/>
+          <path d="M255,150 l18,30 M273,150 l-18,30" stroke="#dc2626" stroke-width="4"/>
+          <text x="110" y="185" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="700">keep door CLOSED · unplug</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">ধোঁয়া / পোড়া প্লাস্টিকের গন্ধ</span><span class="en">Smoke / burning plastic smell</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পেছন বা পাশ থেকে ধোঁয়া, তীব্র পোড়া গন্ধ, খাবার নেই তবুও।</span><span class="en">Smoke from the back or side, strong burning smell, even with no food.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">খালি চালানো, ভেতরের তার/বোর্ড পুড়ছে, ম্যাগনেট্রন বা ফ্যান নষ্ট, পেছনের বাতাস চলাচলের পথ বন্ধ।</span><span class="en">Run empty, internal wiring/board burning, failed magnetron or fan, blocked rear vents.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">দরজা না খুলে সাথে সাথে প্লাগ/সুইচ বন্ধ। ঠান্ডা হলে শুধু বাইরে থেকে দেখুন — পেছনের ভেন্টে পর্দা/দেয়াল লেগে আছে কিনা।</span><span class="en">Unplug/switch off immediately without opening the door. Once cool, only look from outside — is a curtain or wall blocking the rear vents?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভেন্টের চারপাশে অন্তত ১০ সেমি ফাঁকা রাখুন। ভেতর থেকে ধোঁয়া হলে আর চালাবেন না — সার্ভিস সেন্টার।</span><span class="en">Keep at least 10 cm clear around the vents. If smoke came from inside, don't use it again — service centre.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে নিরাপদ চেক (শুধু বাইরে থেকে)</span><span class="en">Step-by-step safe checks (outside only)</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>সকেট:</b> মিটারে AC V মোডে সকেটে ২০০–২৪০V আছে কিনা মাপুন, অথবা অন্য যন্ত্র লাগিয়ে দেখুন। মাইক্রোওয়েভ ১০০০–১৫০০W টানে — ১৫A (বড়) সকেটে সরাসরি লাগান, পাতলা এক্সটেনশনে নয়।</span><span class="en"><b>Socket:</b> measure 200–240V AC at the socket, or test with another appliance. A microwave draws 1000–1500W — plug straight into a 15A (large) socket, not a thin extension.</span></li>
+    <li><span class="bn"><b>কর্ড ও প্লাগ:</b> প্লাগের পিনে কালো দাগ, গলে যাওয়া প্লাস্টিক, কর্ডে কাটা বা গরম জায়গা আছে কিনা দেখুন।</span><span class="en"><b>Cord and plug:</b> look for black marks on the pins, melted plastic, cuts or hot spots on the cord.</span></li>
+    <li><span class="bn"><b>পানি টেস্ট:</b> মাইক্রোওয়েভ-নিরাপদ কাপে ২৫০ ml পানি ১ মিনিট হাই পাওয়ারে দিন। স্বাভাবিক হলে পানি ১৫–২০°C বা তার বেশি গরম হয় (হাতে বেশ গরম লাগবে)।</span><span class="en"><b>Water test:</b> heat 250 ml of water in a microwave-safe cup for 1 minute on high. Normally it warms by 15–20°C or more (clearly warm to the touch).</span></li>
+    <li><span class="bn"><b>প্লেট ও কাপলার:</b> প্লেট, রোলার রিং ও কাপলার বের করে দেখুন, ধুয়ে ঠিকভাবে বসান।</span><span class="en"><b>Plate and coupler:</b> remove the plate, roller ring and coupler, inspect, wash and seat them correctly.</span></li>
+    <li><span class="bn"><b>দরজা:</b> হুক, স্লট ও রাবার/কিনারা পরিষ্কার করুন; বন্ধ করলে পরিষ্কার ক্লিক হয় কিনা শুনুন।</span><span class="en"><b>Door:</b> clean the hooks, slots and edge seal; listen for a clean click on closing.</span></li>
+    <li><span class="bn"><b>এর বাইরে কিছু হলে থামুন</b> — ঢাকনার স্ক্রু খোলা আপনার কাজ নয়।</span><span class="en"><b>Anything beyond this — stop.</b> Removing the cover screws is not your job.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>লেবু-পানির ভাপ:</b> একটা বাটিতে পানি ও লেবুর টুকরা ৩–৪ মিনিট গরম করুন, ৫ মিনিট দরজা বন্ধ রাখুন — তারপর নরম কাপড়ে ময়লা সহজে উঠে যাবে।</span><span class="en"><b>Lemon-water steam:</b> heat a bowl of water with lemon slices for 3–4 minutes, leave the door shut 5 minutes — then grime wipes off easily.</span></li>
+    <li><span class="bn">খাবারের ছিটা সাথে সাথে মুছুন — জমা তেল পুড়ে স্পার্ক তৈরি করে।</span><span class="en">Wipe splashes immediately — built-up grease burns and causes sparks.</span></li>
+    <li><span class="bn">খাবার ঢেকে দিন (মাইক্রোওয়েভ-নিরাপদ ঢাকনা) — মাইকা কভার পরিষ্কার থাকে।</span><span class="en">Cover food (microwave-safe lid) — it keeps the mica cover clean.</span></li>
+  </ul>
+  <ul class="check cross">
+    <li><span class="bn">খালি অবস্থায় চালাবেন না — ম্যাগনেট্রন নষ্ট হয়।</span><span class="en">Never run it empty — it damages the magnetron.</span></li>
+    <li><span class="bn">ধাতু, ফয়েল, সোনালি বর্ডারের প্লেট, ডিম খোসাসহ দেবেন না।</span><span class="en">No metal, foil, gold-rim plates, or whole eggs in shell.</span></li>
+    <li><span class="bn">উপরে জিনিস রেখে ভেন্ট বন্ধ করবেন না।</span><span class="en">Don't block the vents by putting things on top.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">কে লাগাবে</span><span class="en">Who fits it</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">টার্নটেবল কাপলার / রোলার রিং</span><span class="en">Turntable coupler / roller ring</span></td><td><span class="bn">নিজে</span><span class="en">DIY</span></td><td>৳50–250</td></tr>
+    <tr><td><span class="bn">গ্লাস প্লেট</span><span class="en">Glass plate</span></td><td><span class="bn">নিজে (মাপ মিলিয়ে)</span><span class="en">DIY (match size)</span></td><td>৳300–800</td></tr>
+    <tr><td><span class="bn">মাইকা ওয়েভগাইড কভার</span><span class="en">Mica waveguide cover</span></td><td><span class="bn">টেকনিশিয়ান</span><span class="en">Technician</span></td><td>৳100–300</td></tr>
+    <tr><td><span class="bn">ডোর ইন্টারলক সুইচ + ফিউজ</span><span class="en">Door interlock switch + fuse</span></td><td><span class="bn">টেকনিশিয়ান</span><span class="en">Technician</span></td><td>৳300–800</td></tr>
+    <tr><td><span class="bn">ম্যাগনেট্রন</span><span class="en">Magnetron</span></td><td><span class="bn">টেকনিশিয়ান</span><span class="en">Technician</span></td><td>৳1,500–3,500</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">শুধু মেইন ফিউজ বদলালে চলবে না — ফিউজ সাধারণত ডোর সুইচ শর্ট হয়ে উড়ে। কারণ ঠিক না করলে নতুন ফিউজও উড়বে।</span><span class="en">Replacing only the main fuse is not enough — it usually blows because a door switch shorted. Fix the cause or the new fuse will blow too.</span></li>
+      <li><span class="bn">মেরামতের খরচ নতুন ওভেনের অর্ধেকের বেশি হলে নতুন কেনাই বুদ্ধিমানের কাজ।</span><span class="en">If the repair costs more than half the price of a new oven, buying new is wiser.</span></li>
+      <li><span class="bn">লো-ভোল্টেজ এলাকায় সন্ধ্যায় গরম হতে বেশি সময় লাগে — এটা নষ্ট নয়।</span><span class="en">In low-voltage areas heating takes longer in the evening — that's not a fault.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger">
+    <b>🚫 <span class="bn">কখন টেকনিশিয়ান ডাকবেন</span><span class="en">When to call a technician</span></b>
+    <p><span class="bn">গরম হয় না • ফিউজ উড়েছে • ভেতর থেকে ধোঁয়া • দরজা বাঁকা/ফাঁক • পোড়া মাইকা • কিপ্যাড নষ্ট — এসবের যেকোনোটা। মাইক্রোওয়েভের ঢাকনা খোলা পেশাদারের কাজ।</span><span class="en">No heating • blown fuse • smoke from inside • bent door/gap • burnt mica • dead keypad — any of these. Opening a microwave is a professional job.</span></p>
+    <p><span class="bn">আরও দেখুন: <a href="#f-method" data-section="f-method">ফল্ট খোঁজার পদ্ধতি</a>, <a href="#h-kitchen" data-section="h-kitchen">রান্নাঘরের যন্ত্র</a>, <a href="#c-capacitor" data-section="c-capacitor">ক্যাপাসিটর ডিসচার্জ</a>।</span><span class="en">See also: <a href="#f-method" data-section="f-method">fault-finding method</a>, <a href="#h-kitchen" data-section="h-kitchen">kitchen appliances</a>, <a href="#c-capacitor" data-section="c-capacitor">capacitor discharge</a>.</span></p>
+  </div>
+</section>
+
+<!-- ===================== WASHING MACHINE ===================== -->
+<section class="page" id="f-washing">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🧺 <span class="bn">ওয়াশিং মেশিন</span><span class="en">Washing machine</span></h2>
+    <p class="lead"><span class="bn">"চালু হয় না", "পানি নেয় না", "পানি বের হয় না", "ঝাঁকুনি দেয়" — ওয়াশিং মেশিনের বেশিরভাগ অভিযোগই ছোট ফিল্টার, পাইপ বা লোডের সমস্যা। মিস্ত্রি ডাকার আগে এগুলো নিজে দেখুন।</span><span class="en">"Won't start", "won't fill", "won't drain", "shakes" — most washing machine complaints are small filter, hose or load problems. Check these yourself before calling a technician.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V + পানি — বড়দের সাথে</span><span class="en">220V + water — adults only</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ–মাঝারি</span><span class="en">Easy–intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৬০ মিনিট</span><span class="en">20–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৩,০০০</span><span class="en">৳0–3,000</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">বিদ্যুৎ আর পানি একসাথে — কাজের আগে প্লাগ খুলুন, পানির ট্যাপ বন্ধ করুন।</span><span class="en">Electricity and water together — unplug and close the water tap before any work.</span></li>
+      <li><span class="bn">মেশিন অবশ্যই আর্থ করা ৩-পিন সকেটে লাগাবেন; সার্কিটে RCCB থাকলে সবচেয়ে ভালো।</span><span class="en">The machine must be on an earthed 3-pin socket; an RCCB on the circuit is best.</span></li>
+      <li><span class="bn">গরম পানির ওয়াশ শেষে ফিল্টার খুললে পানি গরম থাকতে পারে — ঠান্ডা হতে দিন।</span><span class="en">After a hot wash, water behind the filter can be hot — let it cool.</span></li>
+      <li><span class="bn">ঘুরন্ত ড্রাম/টাবে হাত দেবেন না; বাচ্চাদের মেশিনের ভেতরে খেলতে দেবেন না।</span><span class="en">Never reach into a spinning drum/tub; never let children play inside the machine.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">তিন ধরনের মেশিন</span><span class="en">Three kinds of machine</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 250" role="img" aria-label="Twin tub, top load and front load washing machines">
+      <g stroke="#334155" stroke-width="2">
+        <rect x="20" y="40" width="190" height="170" rx="10" fill="#e0f2fe"/>
+        <ellipse cx="70" cy="70" rx="38" ry="12" fill="#fff"/>
+        <ellipse cx="160" cy="70" rx="38" ry="12" fill="#fff"/>
+        <circle cx="70" cy="130" r="9" fill="#fff"/><circle cx="160" cy="130" r="9" fill="#fff"/>
+        <rect x="235" y="40" width="190" height="170" rx="10" fill="#f1f5f9"/>
+        <ellipse cx="330" cy="72" rx="70" ry="16" fill="#fff"/>
+        <rect x="260" y="112" width="140" height="22" rx="4" fill="#0f172a"/>
+        <rect x="450" y="40" width="190" height="170" rx="10" fill="#f1f5f9"/>
+        <circle cx="545" cy="130" r="55" fill="#fff"/>
+        <circle cx="545" cy="130" r="40" fill="#cbd5e1"/>
+        <rect x="470" y="52" width="80" height="16" rx="3" fill="#0f172a"/>
+        <rect x="600" y="188" width="28" height="16" rx="3" fill="#fde68a"/>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#0f172a">
+        <text x="70" y="98">WASH</text><text x="160" y="98">SPIN</text>
+        <text x="70" y="160">timer</text><text x="160" y="160">timer</text>
+        <text x="330" y="128" fill="#22c55e" font-family="monospace">PCB · E2</text>
+        <text x="614" y="182" font-size="10">filter</text>
+      </g>
+      <g font-size="14" font-weight="700" text-anchor="middle" fill="#1e3a8a">
+        <text x="115" y="30">Semi-auto twin tub</text>
+        <text x="330" y="30">Fully-auto top load</text>
+        <text x="545" y="30">Front load</text>
+      </g>
+      <g font-size="11" text-anchor="middle" fill="#475569">
+        <text x="115" y="232">timers + 2 motors, belt/direct</text>
+        <text x="330" y="232">PCB, inlet valve, drain valve/pump</text>
+        <text x="545" y="232">door lock, drain pump + filter</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাংলাদেশে সেমি-অটো টুইন টাব সবচেয়ে বেশি — দুই টাব, দুই টাইমার, দুই মোটর। ফুল-অটোতে কন্ট্রোল বোর্ড (PCB) সব চালায় ও এরর কোড দেখায়।</span><span class="en">In Bangladesh the semi-auto twin tub is most common — two tubs, two timers, two motors. In fully-auto machines a control board (PCB) runs everything and shows error codes.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-wm-top-2.jpg" alt="Top-load washing machine" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Toshiba_washing_machine_2024-12-22.jpg" target="_blank" rel="noopener">Asanagi</a> · CC0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">চালু হয় না</span><span class="en">Won't start</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ডিসপ্লে নেই, অথবা ডিসপ্লে আছে কিন্তু Start চাপলে কিছু হয় না।</span><span class="en">No display, or display on but Start does nothing.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সকেট/প্লাগ, ঢাকনা/দরজা পুরো বন্ধ হয়নি (লিড সুইচ), চাইল্ড লক, সেমি-অটোতে টাইমার নব "0"-তে, ভোল্টেজ গার্ডের ডিলে চলছে।</span><span class="en">Socket/plug, lid/door not fully closed (lid switch), child lock, semi-auto timer knob at "0", or the voltage guard's delay is still running.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অন্য যন্ত্র দিয়ে সকেট টেস্ট; ঢাকনা জোরে বন্ধ করে "ক্লিক" শুনুন; ম্যানুয়ালে চাইল্ড লক দেখুন; ৩–৫ মিনিট অপেক্ষা (গার্ড)।</span><span class="en">Test the socket with another appliance; shut the lid firmly and listen for the click; check child lock in the manual; wait 3–5 minutes (guard delay).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">লিড সুইচের প্লাস্টিক ট্যাব ভাঙা হলে বদলান (৳২০০–৫০০)। ঘুরিয়ে দেওয়া টাইমার নব "ক্লিক" ছাড়া ঘুরলে টাইমার নষ্ট — মিস্ত্রি।</span><span class="en">Replace a broken lid-switch tab (৳200–500). If the timer knob turns without its normal clicks, the timer is faulty — technician.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Inlet hose filter mesh clogged">
+          <rect x="190" y="40" width="90" height="120" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <circle cx="200" cy="80" r="16" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <text x="235" y="150" font-size="11" text-anchor="middle" fill="#0f172a">machine back</text>
+          <path d="M20,80 H184" stroke="#60a5fa" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="200" cy="80" r="11" fill="#fff" stroke="#334155"/>
+          <g stroke="#78716c" stroke-width="1.2">
+            <path d="M192,74 h16 M192,78 h16 M192,82 h16 M192,86 h16 M196,70 v20 M200,70 v20 M204,70 v20"/>
+          </g>
+          <g fill="#a16207"><circle cx="196" cy="76" r="2.5"/><circle cx="204" cy="84" r="3"/><circle cx="199" cy="88" r="2"/><circle cx="205" cy="74" r="2"/></g>
+          <path d="M200,100 L150,150" stroke="#334155" stroke-width="1.5"/>
+          <text x="110" y="165" font-size="12" fill="#a16207" font-weight="700">sand/rust in mesh</text>
+          <text x="40" y="62" font-size="12" fill="#1d4ed8">inlet hose</text>
+          <text x="40" y="115" font-size="11" fill="#475569">tap open?</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">পানি নেয় না / খুব ধীরে নেয়</span><span class="en">Won't fill / fills very slowly</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গুঞ্জন শোনা যায় কিন্তু পানি আসে না, বা এরর কোড (অনেক মডেলে E1/IE/4E)।</span><span class="en">A hum but no water, or an error code (on many models E1/IE/4E).</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ট্যাপ বন্ধ/ট্যাংকে পানি নেই, পাইপ বাঁকা, ইনলেট ভালভের জালিতে বালি-মরিচা (বাংলাদেশের পানিতে খুব সাধারণ), ইনলেট ভালভ কয়েল নষ্ট।</span><span class="en">Tap closed / tank empty, kinked hose, sand and rust in the inlet-valve mesh (very common with Bangladeshi water), or a failed inlet-valve coil.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে ট্যাপ বন্ধ করে মেশিনের পেছন থেকে পাইপ খুলুন — ভেতরের ছোট জালি দেখুন। মিটারে ভালভ কয়েল: সাধারণত কয়েক kΩ (প্রায় ১–৫kΩ); OL = কয়েল খোলা।</span><span class="en">Unplug, close the tap, unscrew the hose at the back — look at the small mesh inside. Valve coil on a meter: usually a few kΩ (about 1–5kΩ); OL = open coil.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">লম্বা নাকের প্লায়ার্সে জালি টেনে বের করে পুরোনো টুথব্রাশে ধুয়ে আবার বসান। কয়েল খোলা হলে ইনলেট ভালভ বদল (৳৫০০–১,২০০)।</span><span class="en">Pull the mesh out with long-nose pliers, scrub with an old toothbrush, refit. If the coil is open, replace the inlet valve (৳500–1,200).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Front-load drain filter cleaning with towel and tray">
+          <rect x="60" y="15" width="180" height="150" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <circle cx="150" cy="80" r="45" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="190" y="138" width="40" height="22" rx="3" fill="#fde68a" stroke="#92400e"/>
+          <circle cx="210" cy="149" r="7" fill="#fff" stroke="#92400e"/>
+          <rect x="170" y="168" width="90" height="14" rx="3" fill="#bfdbfe" stroke="#1d4ed8"/>
+          <path d="M20,176 h140" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>
+          <text x="90" y="160" font-size="11" text-anchor="middle" fill="#be185d">towel</text>
+          <text x="215" y="188" font-size="11" text-anchor="middle" fill="#1d4ed8">shallow tray</text>
+          <g fill="#facc15" stroke="#a16207"><circle cx="268" cy="120" r="7"/><circle cx="282" cy="130" r="6"/></g>
+          <path d="M262,140 q10,8 22,0" stroke="#78716c" stroke-width="3" fill="none"/>
+          <text x="275" y="108" font-size="10" text-anchor="middle" fill="#0f172a">coins, lint</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">পানি বের হয় না</span><span class="en">Won't drain</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ধোয়া শেষে টাবে পানি থেকে যায়, স্পিন শুরু হয় না, এরর কোড (অনেক মডেলে E2/OE/5E)।</span><span class="en">Water stays in the tub after washing, spin won't start, error code (on many models E2/OE/5E).</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ড্রেন পাইপ বাঁকা/চাপা পড়েছে বা মাটির চেয়ে খুব উঁচুতে; পাম্প ফিল্টারে পয়সা, চুলের ক্লিপ, সুতা, লিন্ট; সেমি-অটোতে ড্রেন নব "Drain"-এ নেই বা ড্রেন ভালভ আটকে আছে; ড্রেন পাম্প নষ্ট।</span><span class="en">Drain hose kinked/crushed or raised too high; coins, hair clips, threads and lint in the pump filter; in a semi-auto the knob isn't on "Drain" or the drain valve is stuck; failed drain pump.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ড্রেন পাইপ সোজা করুন, ভেতরে ময়লা আটকে আছে কিনা ফুঁ দিয়ে/পানি ঢেলে দেখুন। ফ্রন্ট-লোডে নিচের ছোট ঢাকনার পেছনে ফিল্টার আছে।</span><span class="en">Straighten the drain hose; blow or pour water through to check for blockage. Front-loaders have a filter behind a small flap at the bottom front.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ফিল্টার পরিষ্কার: প্লাগ খুলুন → মেঝেতে তোয়ালে, নিচে চ্যাপ্টা ট্রে → ছোট ইমার্জেন্সি পাইপ থাকলে আগে ওটা দিয়ে পানি বের করুন → ফিল্টার ধীরে বামে ঘুরিয়ে খুলুন → ময়লা পরিষ্কার → শক্ত করে লাগান (লিক না হয়)।</span><span class="en">Filter cleaning: unplug → towel on the floor, flat tray below → if there's a small emergency hose, drain through it first → slowly unscrew the filter anticlockwise → clean out debris → refit firmly (no leaks).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Unbalanced load in drum">
+          <rect x="70" y="15" width="160" height="160" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <circle cx="150" cy="95" r="60" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <path d="M100,120 q30,25 70,10 q20,-6 25,-25 q-40,30 -95,15z" fill="#60a5fa" stroke="#1d4ed8"/>
+          <circle cx="150" cy="95" r="5" fill="#334155"/>
+          <g stroke="#dc2626" stroke-width="3" fill="none">
+            <path d="M40,60 l-12,10 l12,10 M40,110 l-12,10 l12,10"/>
+            <path d="M260,60 l12,10 l-12,10 M260,110 l12,10 l-12,10"/>
+          </g>
+          <text x="150" y="187" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="700">all clothes on one side → shakes</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">স্পিন হয় না / প্রচণ্ড ঝাঁকুনি</span><span class="en">Won't spin / violent shaking</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">স্পিনে মেশিন লাফায়, হাঁটে, বা স্পিন বারবার থেমে যায় (UE/E4 ধরনের কোড)।</span><span class="en">Machine jumps or "walks" in spin, or spin keeps stopping (UE/E4-type codes).</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কাপড় এক পাশে জড়ো হয়েছে, একটা ভারী কম্বল একা, খুব কম কাপড়; মেশিন সমান জায়গায় নেই; সেমি-অটোর স্পিন টাবে ঢাকনা/ব্রেক ঠিকমতো বসেনি, বেল্ট ঢিলা বা স্পিন মোটরের ক্যাপাসিটর দুর্বল।</span><span class="en">Clothes bunched on one side, one heavy blanket alone, or too small a load; machine not level; in a semi-auto, spin-tub lid/brake not engaged, loose belt or weak spin-motor capacitor.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কাপড় সমানভাবে ছড়িয়ে দিন; মেশিনের উপর গ্লাসে পানি রেখে সমতা দেখুন; পা নাড়িয়ে দেখুন দোলে কিনা।</span><span class="en">Spread clothes evenly; put a glass of water on top to check level; rock the machine to see if a foot is loose.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">লেভেলিং পা ঘুরিয়ে সমান করুন। সেমি-অটোতে স্পিন মোটর গুনগুন করে কিন্তু না ঘুরলে ক্যাপাসিটর (৳১৫০–৩৫০) — মিস্ত্রি দিয়ে মাপিয়ে বদলান।</span><span class="en">Adjust the levelling feet. In a semi-auto, if the spin motor hums but won't turn, it's often the capacitor (৳150–350) — have it measured and replaced.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Transit bolts on back of new front-load machine">
+          <rect x="60" y="15" width="180" height="160" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <text x="150" y="35" font-size="12" text-anchor="middle" fill="#0f172a">BACK of new front-loader</text>
+          <g fill="#fde68a" stroke="#b45309" stroke-width="2">
+            <circle cx="95" cy="70" r="12"/><circle cx="205" cy="70" r="12"/>
+            <circle cx="95" cy="140" r="12"/><circle cx="150" cy="140" r="12"/>
+          </g>
+          <g stroke="#b45309" stroke-width="2"><path d="M89,70 h12 M199,70 h12 M89,140 h12 M144,140 h12"/></g>
+          <path d="M215,140 h45" stroke="#dc2626" stroke-width="2"/>
+          <text x="262" y="132" font-size="11" fill="#dc2626">remove</text>
+          <text x="262" y="146" font-size="11" fill="#dc2626">before</text>
+          <text x="262" y="160" font-size="11" fill="#dc2626">use!</text>
+          <text x="150" y="108" font-size="11" text-anchor="middle" fill="#92400e">transit bolts (3–4)</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">নতুন মেশিনে ভয়ংকর শব্দ ও কম্পন</span><span class="en">New machine: terrible noise and vibration</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">নতুন ফ্রন্ট-লোড মেশিন প্রথম স্পিনেই ধাতব ঠকঠক শব্দ ও প্রচণ্ড কাঁপুনি।</span><span class="en">A new front-loader makes metallic banging and shakes violently on its first spin.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পরিবহনের সময় ড্রাম আটকে রাখার ট্রানজিট বোল্ট খোলা হয়নি। পুরোনো মেশিনে: ড্রাম বিয়ারিং ক্ষয়, শক অ্যাবজর্বার নষ্ট, ড্রামে পয়সা/বোতাম।</span><span class="en">The transit bolts that lock the drum during transport were not removed. On older machines: worn drum bearing, failed shock absorbers, coins/buttons in the drum.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পেছনে ৩–৪টা বড় বোল্ট আছে কিনা দেখুন। পুরোনো মেশিনে খালি ড্রাম হাতে ঘুরিয়ে খড়খড় শব্দ শুনুন।</span><span class="en">Look for 3–4 big bolts on the back. On an old machine spin the empty drum by hand and listen for grinding.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বোল্ট খুলে প্লাস্টিক ক্যাপ লাগান, বোল্ট রেখে দিন (বাসা বদলের সময় লাগবে)। বিয়ারিং খড়খড় করলে মিস্ত্রি — দেরি করলে ড্রাম নষ্ট হয়।</span><span class="en">Remove the bolts, fit the plastic caps, keep the bolts (needed when moving house). A grinding bearing needs a technician — delay ruins the drum.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Leaking hose clamp and door gasket">
+          <rect x="20" y="20" width="150" height="150" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <circle cx="95" cy="95" r="52" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <circle cx="95" cy="95" r="44" fill="none" stroke="#475569" stroke-width="8"/>
+          <path d="M60,128 q-4,8 2,14" stroke="#16a34a" stroke-width="4" fill="none"/>
+          <text x="62" y="160" font-size="10" fill="#15803d">mould/tear</text>
+          <path d="M190,60 H280" stroke="#94a3b8" stroke-width="14"/>
+          <rect x="220" y="50" width="16" height="20" fill="#cbd5e1" stroke="#334155"/>
+          <g fill="#60a5fa"><path d="M228,74 q-5,10 0,14 q5,-4 0,-14z"/><path d="M228,96 q-5,10 0,14 q5,-4 0,-14z"/><path d="M228,118 q-5,10 0,14 q5,-4 0,-14z"/></g>
+          <text x="235" y="44" font-size="11" text-anchor="middle" fill="#0f172a">loose clamp</text>
+          <ellipse cx="230" cy="160" rx="45" ry="8" fill="#93c5fd" opacity=".7"/>
+          <text x="230" y="185" font-size="11" text-anchor="middle" fill="#1d4ed8">puddle under machine</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">নিচে পানি জমে / লিক</span><span class="en">Water under the machine / leaking</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ধোয়ার পর মেঝেতে পানি।</span><span class="en">Water on the floor after a wash.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ইনলেট পাইপের নাট/ওয়াশার ঢিলা বা ফাটা, ড্রেন পাইপ ঠিকমতো বসেনি, ফিল্টার ঢাকনা ঢিলা, দরজার রাবার গ্যাসকেট ফাটা/ছত্রাক, অতিরিক্ত সাবান-ফেনা।</span><span class="en">Loose or cracked inlet-hose nut/washer, drain hose not secured, loose filter cap, torn/mouldy door gasket, or too much detergent foam.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">শুকনো টিস্যু দিয়ে প্রতিটা জোড়া মুছে মেশিন চালান — যেখানে টিস্যু ভিজবে, সেখানে লিক।</span><span class="en">Wipe each joint with dry tissue, then run the machine — wherever the tissue gets wet is the leak.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নাট টাইট করুন, রাবার ওয়াশার বদলান (৳২০–৫০), ক্ল্যাম্প টাইট করুন। ফাটা গ্যাসকেট বদল ৳১,০০০–২,৫০০। সাবান কম দিন।</span><span class="en">Tighten nuts, replace the rubber washer (৳20–50), tighten clamps. A torn gasket costs ৳1,000–2,500. Use less detergent.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-wm-top-4.jpg" alt="Top-load washing machine with water-damaged panel" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Water_entered_a_washing_machine,_Sanyo_ASW-B60V(WG)_20060514.jpg" target="_blank" rel="noopener">jim212jim from Hyogo, Japan</a> · CC BY 2.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">কন্ট্রোল প্যানেলে পানি ঢুকেছে</span><span class="en">Water got into the control panel</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বন্যা/বৃষ্টির পানি বা ওভারফ্লোর পর ডিসপ্লে উল্টাপাল্টা, বোতাম নিজে নিজে চাপে, মেশিন মৃত।</span><span class="en">After flood/rain water or overflow: garbled display, buttons "press themselves", or a dead machine.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">PCB-তে পানি বা সাবান-পানি ঢুকে শর্ট/ক্ষয়।</span><span class="en">Water or soapy water on the PCB causing shorts/corrosion.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে প্লাগ খুলুন; চালু করে "দেখার" চেষ্টা করবেন না।</span><span class="en">Unplug at once; don't switch it on "to see".</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কয়েক দিন শুকাতে দিন; মিস্ত্রি দিয়ে বোর্ড খুলে IPA (আইসোপ্রোপাইল অ্যালকোহল) দিয়ে পরিষ্কার করান। বন্যাপ্রবণ এলাকায় মেশিন ইট/স্ট্যান্ডে উঁচু করে রাখুন।</span><span class="en">Let it dry for several days; have a technician open and clean the board with IPA (isopropyl alcohol). In flood-prone areas, raise the machine on bricks or a stand.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="RCCB trips because of leakage to earth">
+          <rect x="30" y="40" width="70" height="110" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="45" y="60" width="40" height="24" rx="3" fill="#1d4ed8"/>
+          <text x="65" y="77" font-size="11" fill="#fff" text-anchor="middle">RCCB</text>
+          <path d="M55,100 v20 h20" stroke="#dc2626" stroke-width="4" fill="none"/>
+          <text x="65" y="168" font-size="11" text-anchor="middle" fill="#dc2626">tripped</text>
+          <rect x="170" y="40" width="110" height="120" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <path d="M100,95 H170" stroke="#dc2626" stroke-width="3"/>
+          <path d="M225,160 v18 M212,178 h26 M216,183 h18 M220,188 h10" stroke="#16a34a" stroke-width="3"/>
+          <path d="M200,120 l10,-8 l6,10 l10,-8" stroke="#facc15" stroke-width="3" fill="none"/>
+          <text x="225" y="100" font-size="11" text-anchor="middle" fill="#0f172a">wet motor /</text>
+          <text x="225" y="114" font-size="11" text-anchor="middle" fill="#0f172a">heater leak</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">চালালেই RCCB/MCB পড়ে যায়, বা বডিতে শক</span><span class="en">RCCB/MCB trips, or shock from the body</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মেশিন চালু হতেই ব্রেকার পড়ে, বা ধাতব বডি ছুঁলে ঝিমঝিম।</span><span class="en">The breaker trips as soon as the machine starts, or the metal body tingles when touched.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">মোটর, হিটার (গরম পানির মডেল) বা তারে পানি ঢুকে আর্থে লিক; সকেটে আর্থ নেই।</span><span class="en">Water in the motor, heater (hot-wash models) or wiring leaking to earth; no earth at the socket.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে মিটারে Ω মোডে: প্লাগের L ও N পিন থেকে আর্থ পিনে (সুইচ অন অবস্থায়) — OL বা কয়েক MΩ হওয়া উচিত। কয়েক kΩ বা কম = লিক।</span><span class="en">Unplug; on Ω range measure from the plug's L and N pins to the earth pin (machine switch ON) — should read OL or several MΩ. A few kΩ or less = leakage.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">লিক পাওয়া গেলে আর চালাবেন না — মিস্ত্রি। আর্থ ঠিক আছে কিনা <a href="#f-earth-check" data-section="f-earth-check">আর্থিং চেক</a> পাতায় দেখুন। RCCB কখনো বাইপাস করবেন না।</span><span class="en">If there's leakage, stop using it — technician. Check your earth on the <a href="#f-earth-check" data-section="f-earth-check">earthing check</a> page. Never bypass the RCCB.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🔢 <span class="bn">এরর কোড বুঝবেন কীভাবে</span><span class="en">Understanding error codes</span></h3>
+  <p><span class="bn">প্রতিটা ব্র্যান্ডের কোড আলাদা — ম্যানুয়াল বা মেশিনের ঢাকনার ভেতরের স্টিকার দেখুন। তবে সাধারণ ধারণা:</span><span class="en">Every brand uses different codes — check the manual or the sticker inside the lid. As a general idea:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কোডের ধরন</span><span class="en">Code type</span></th><th><span class="bn">সাধারণ মানে</span><span class="en">Usual meaning</span></th><th><span class="bn">প্রথমে কী দেখবেন</span><span class="en">Check first</span></th></tr>
+    <tr><td>IE / 4E / E1</td><td><span class="bn">পানি আসছে না</span><span class="en">Water not coming in</span></td><td><span class="bn">ট্যাপ, পাইপ, ইনলেট জালি</span><span class="en">Tap, hose, inlet mesh</span></td></tr>
+    <tr><td>OE / 5E / E2</td><td><span class="bn">পানি বের হচ্ছে না</span><span class="en">Water not draining</span></td><td><span class="bn">ড্রেন পাইপ, পাম্প ফিল্টার</span><span class="en">Drain hose, pump filter</span></td></tr>
+    <tr><td>UE / UB / E4</td><td><span class="bn">লোড অসমান</span><span class="en">Unbalanced load</span></td><td><span class="bn">কাপড় ছড়ান, লেভেল</span><span class="en">Spread clothes, level</span></td></tr>
+    <tr><td>DE / dC / E3</td><td><span class="bn">দরজা/ঢাকনা লক হয়নি</span><span class="en">Door/lid not locked</span></td><td><span class="bn">জোরে বন্ধ করুন, কাপড় আটকে আছে কিনা</span><span class="en">Close firmly, clothes caught in door?</span></td></tr>
+  </table></div>
+  <div class="box note"><span class="bn">উপরের কোডগুলো শুধু উদাহরণ — আপনার মডেলের মানে ভিন্ন হতে পারে।</span><span class="en">The codes above are examples only — your model's meanings may differ.</span></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>বিদ্যুৎ:</b> সকেটে অন্য যন্ত্র চালিয়ে দেখুন; ভোল্টেজ গার্ড থাকলে তার ডিলে শেষ হতে দিন।</span><span class="en"><b>Power:</b> test the socket with another appliance; let any voltage guard finish its delay.</span></li>
+    <li><span class="bn"><b>ঢাকনা/দরজা:</b> শক্ত করে বন্ধ করুন; দরজার রাবারে কাপড় আটকে নেই তো?</span><span class="en"><b>Lid/door:</b> close it firmly; no clothes caught in the seal?</span></li>
+    <li><span class="bn"><b>পানি আসা:</b> ট্যাপ পুরো খোলা? ট্যাংকে পানি আছে? ইনলেট জালি পরিষ্কার?</span><span class="en"><b>Water in:</b> tap fully open? Water in the tank? Inlet mesh clean?</span></li>
+    <li><span class="bn"><b>পানি যাওয়া:</b> ড্রেন পাইপ সোজা ও মেঝে থেকে খুব উঁচু নয় (সাধারণত ৮০–১০০ সেমির নিচে); ফিল্টার পরিষ্কার।</span><span class="en"><b>Water out:</b> drain hose straight and not too high (usually below 80–100 cm); filter clean.</span></li>
+    <li><span class="bn"><b>লোড ও লেভেল:</b> কাপড় সমানভাবে; মেশিন সমতল ও চার পা মাটিতে শক্ত।</span><span class="en"><b>Load and level:</b> clothes spread evenly; machine level with all four feet firm.</span></li>
+    <li><span class="bn"><b>লিক টেস্ট:</b> প্লাগ খুলে L/N পিন থেকে আর্থ পিনে Ω — OL বা MΩ হওয়া উচিত।</span><span class="en"><b>Leakage test:</b> unplugged, Ω from L/N pins to earth pin — should be OL or MΩ.</span></li>
+    <li><span class="bn">এরপরও না হলে কোড/লক্ষণ লিখে মিস্ত্রিকে দেখান — সময় ও খরচ দুটোই বাঁচে।</span><span class="en">If it still fails, write down the code/symptom and show the technician — it saves time and money.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">মাসে একবার ফিল্টার/লিন্ট ব্যাগ পরিষ্কার করুন।</span><span class="en">Clean the filter / lint bag once a month.</span></li>
+    <li><span class="bn">ধোয়ার পর দরজা/ঢাকনা খোলা রাখুন যাতে ভেতর শুকায় — গন্ধ ও ছত্রাক হয় না।</span><span class="en">Leave the door/lid open after washing so it dries — no smell or mould.</span></li>
+    <li><span class="bn">মাসে একবার খালি মেশিনে গরম পানি + এক কাপ ভিনেগার/টাব ক্লিনার দিয়ে চালান।</span><span class="en">Monthly, run it empty with hot water + a cup of vinegar or tub cleaner.</span></li>
+    <li><span class="bn">কাপড় দেওয়ার আগে পকেট খালি করুন — পয়সা, চাবি, ক্লিপই ফিল্টারের প্রধান শত্রু।</span><span class="en">Empty pockets before loading — coins, keys and clips are the filter's main enemies.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ইনলেট/ড্রেন পাইপ</span><span class="en">Inlet / drain hose</span></td><td>৳200–600</td></tr>
+    <tr><td><span class="bn">রাবার ওয়াশার, ক্ল্যাম্প</span><span class="en">Rubber washer, clamp</span></td><td>৳20–100</td></tr>
+    <tr><td><span class="bn">ইনলেট ভালভ</span><span class="en">Inlet valve</span></td><td>৳500–1,200</td></tr>
+    <tr><td><span class="bn">ড্রেন পাম্প / ড্রেন মোটর</span><span class="en">Drain pump / drain motor</span></td><td>৳800–2,000</td></tr>
+    <tr><td><span class="bn">সেমি-অটো স্পিন ক্যাপাসিটর / টাইমার</span><span class="en">Semi-auto spin capacitor / timer</span></td><td>৳150–350 / ৳400–900</td></tr>
+    <tr><td><span class="bn">দরজার গ্যাসকেট (ফ্রন্ট-লোড)</span><span class="en">Door gasket (front-load)</span></td><td>৳1,000–2,500</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সেমি-অটো মেশিনে কাপড় বেশি দিলে ওয়াশ মোটর আর বেল্টের আয়ু কমে — লেবেলের কেজির ৮০% পর্যন্ত দিন।</span><span class="en">Overloading a semi-auto shortens the wash motor and belt life — load up to 80% of the rated kg.</span></li>
+      <li><span class="bn">ফ্রন্ট-লোডে শুধু "HE / ফ্রন্ট-লোড" ডিটারজেন্ট — সাধারণ পাউডারে অতিরিক্ত ফেনা হয়ে লিক ও এরর হয়।</span><span class="en">Use "HE / front-load" detergent in a front-loader — ordinary powder over-foams and causes leaks and errors.</span></li>
+      <li><span class="bn">বাড়িতে পানির চাপ কম হলে ছাদের ট্যাংক থেকে আলাদা লাইন বা ছোট বুস্টার পাম্প ভালো কাজ করে।</span><span class="en">With low water pressure, a separate line from the roof tank or a small booster pump helps.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a technician</span></b>
+    <p><span class="bn">বিয়ারিং খড়খড় • মোটর গুনগুন করে কিন্তু ঘোরে না • কন্ট্রোল বোর্ডে পানি • লিক টেস্টে kΩ • পোড়া গন্ধ • ড্রামের স্পাইডার/সাসপেনশন ভাঙা।</span><span class="en">Grinding bearing • motor hums but won't turn • water on the control board • leakage reading in kΩ • burning smell • broken drum spider/suspension.</span></p>
+    <p><span class="bn">আরও দেখুন: <a href="#f-method" data-section="f-method">ফল্ট খোঁজার পদ্ধতি</a>, <a href="#f-mcb-trip" data-section="f-mcb-trip">MCB/RCCB ট্রিপ</a>, <a href="#c-capacitor" data-section="c-capacitor">ক্যাপাসিটর</a>, <a href="#c-motor" data-section="c-motor">মোটর</a>।</span><span class="en">See also: <a href="#f-method" data-section="f-method">fault-finding method</a>, <a href="#f-mcb-trip" data-section="f-mcb-trip">MCB/RCCB trips</a>, <a href="#c-capacitor" data-section="c-capacitor">capacitor</a>, <a href="#c-motor" data-section="c-motor">motors</a>.</span></p>
+  </div>
+</section>
+
+<!-- ===================== WATER PUMP ===================== -->
+<section class="page" id="f-pump">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💧 <span class="bn">পানির পাম্প (মনোব্লক)</span><span class="en">Water pump (monoblock)</span></h2>
+    <p class="lead"><span class="bn">ছাদের ট্যাংকে পানি তোলার ০.৫–১ HP মনোব্লক পাম্প বাংলাদেশের প্রায় প্রতিটা বাড়িতে আছে। "গুনগুন করে কিন্তু চলে না" আর "চলে কিন্তু পানি ওঠে না" — এই দুই সমস্যাই সবচেয়ে বেশি, আর দুটোরই সহজ কারণ থাকে।</span><span class="en">A 0.5–1 HP monoblock pump that lifts water to the roof tank is in nearly every Bangladeshi home. "Hums but won't run" and "runs but no water" are the two most common problems — and both usually have simple causes.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V + পানি — বড়দের সাথে</span><span class="en">220V + water — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৯০ মিনিট</span><span class="en">30–90 min</span></span>
+      <span class="tag cost"><span class="bn">৳১০০–৪,০০০</span><span class="en">৳100–4,000</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">পাম্পের MCB/সুইচ বন্ধ করুন, টেস্টার দিয়ে নিশ্চিত হোন। পাম্পঘর প্রায়ই ভেজা — শুকনো স্যান্ডেল পরুন।</span><span class="en">Switch off the pump's MCB/switch and confirm with a tester. Pump rooms are often wet — wear dry sandals.</span></li>
+      <li><span class="bn">পাম্পের ক্যাপাসিটর চার্জ ধরে রাখে — তার খোলার আগে রেজিস্টর (১০k–১০০kΩ) দিয়ে ডিসচার্জ করুন।</span><span class="en">The pump capacitor holds charge — discharge it with a resistor (10k–100kΩ) before disconnecting.</span></li>
+      <li><span class="bn">চলন্ত শ্যাফট/ফ্যানে হাত বা ঢিলা কাপড় নেবেন না। লো-ভোল্টেজে বারবার চালু-বন্ধ করবেন না — মোটর পুড়ে যায়।</span><span class="en">Keep hands and loose clothes away from the running shaft/fan. Don't keep switching on and off in low voltage — the motor burns.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">পাম্প সিস্টেম কীভাবে কাজ করে</span><span class="en">How the pump system works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 290" role="img" aria-label="Pump with suction pipe, foot valve, priming plug and delivery pipe">
+      <rect x="20" y="190" width="180" height="90" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="110" y="270" font-size="12" text-anchor="middle" fill="#1e3a8a">underground tank / reservoir</text>
+      <path d="M110,250 V120 H300" fill="none" stroke="#64748b" stroke-width="12"/>
+      <rect x="98" y="248" width="24" height="18" fill="#94a3b8" stroke="#334155"/>
+      <g stroke="#334155"><path d="M100,256 h20 M100,261 h20"/></g>
+      <text x="130" y="262" font-size="11" fill="#0f172a">foot valve + strainer</text>
+      <text x="125" y="160" font-size="11" fill="#475569">suction pipe (airtight!)</text>
+      <path d="M125,175 V205" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="40" y="150" font-size="11" fill="#dc2626">lift ≤ 7–8 m</text>
+      <rect x="300" y="95" width="70" height="60" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="370" y="90" width="130" height="70" rx="10" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+      <rect x="405" y="70" width="44" height="20" rx="3" fill="#fde68a" stroke="#92400e"/>
+      <text x="427" y="84" font-size="10" text-anchor="middle" fill="#0f172a">box</text>
+      <text x="435" y="130" font-size="12" text-anchor="middle" fill="#fff">MOTOR</text>
+      <text x="335" y="130" font-size="11" text-anchor="middle" fill="#0f172a">impeller</text>
+      <rect x="322" y="78" width="22" height="16" fill="#facc15" stroke="#92400e"/>
+      <text x="333" y="70" font-size="11" text-anchor="middle" fill="#92400e">priming plug</text>
+      <path d="M335,95 V40 H620 V60" fill="none" stroke="#64748b" stroke-width="12"/>
+      <rect x="560" y="60" width="90" height="70" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="605" y="100" font-size="12" text-anchor="middle" fill="#1e3a8a">roof tank</text>
+      <text x="470" y="32" font-size="11" fill="#475569">delivery pipe</text>
+      <g stroke="#334155" stroke-width="2"><path d="M300,155 v25 M500,160 v20 M290,180 h220"/></g>
+      <text x="400" y="200" font-size="11" text-anchor="middle" fill="#475569">mechanical seal between pump and motor</text>
+    </svg>
+    <div class="caption"><span class="bn">সাকশন পাইপ আর পাম্প পানিতে পূর্ণ (প্রাইম) থাকলে তবেই পাম্প পানি টানতে পারে। ফুট ভালভ পানি নিচে নেমে যেতে দেয় না। সাকশন পাইপে সামান্য বাতাস ঢুকলেই পানি ওঠা বন্ধ।</span><span class="en">The pump can only pull water when the suction pipe and pump are full of water (primed). The foot valve stops water draining back. Even a tiny air leak in the suction pipe stops the flow.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-pump-cap-1.jpg" alt="Motor start/run capacitor (cylindrical)" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%9F_%D0%BA%D0%BE%D0%BD%D0%B4%D0%B5%D0%BD%D1%81%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9,_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD_2001_(01).jpg" target="_blank" rel="noopener">155LA3</a> · CC BY 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">গুনগুন করে, কিন্তু ঘোরে না</span><span class="en">Hums but won't start</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ দিলে জোরে গুনগুন, শ্যাফট ঘোরে না, কয়েক সেকেন্ডে মোটর গরম, কখনো MCB পড়ে যায়।</span><span class="en">Loud hum when switched on, shaft doesn't turn, motor gets hot within seconds, sometimes the MCB trips.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ক্যাপাসিটর দুর্বল/মৃত (সবচেয়ে বেশি), অনেক দিন বন্ধ থাকায় ইমপেলার মরিচা/শ্যাওলায় আটকে গেছে, খুব লো ভোল্টেজ, স্টার্ট ওয়াইন্ডিং খোলা।</span><span class="en">Weak/dead capacitor (most common), impeller stuck with rust or algae after long rest, very low voltage, or an open start winding.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে বন্ধ করুন। পাওয়ার বন্ধে মোটরের পেছনের ফ্যান কভারের ফাঁক দিয়ে স্ক্রু-ড্রাইভারে শ্যাফট ঘুরিয়ে দেখুন — শক্ত? ক্যাপাসিটর ডিসচার্জ করে µF মাপুন (গায়ে লেখা মানের সাথে মেলান; পাম্পে প্রায়ই ২০–৪০µF ধরনের হয়)। সকেটে ভোল্টেজ মাপুন।</span><span class="en">Switch off at once. With power off, turn the shaft through the rear fan cover with a screwdriver — stiff? Discharge the capacitor and measure µF (compare with the value printed on it; pumps often use around 20–40µF). Measure socket voltage.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">µF ৮০%-এর কম বা ফোলা হলে <b>একই µF ও একই/বেশি ভোল্ট</b> (৪৪০–৪৫০V AC) রেটিং-এর ক্যাপাসিটর লাগান (৳১৫০–৪০০)। আটকে থাকা শ্যাফট হাতে ঘুরিয়ে মুক্ত করুন। ভোল্টেজ ১৮০V-এর নিচে হলে স্ট্যাবিলাইজার বা অন্য সময় চালান।</span><span class="en">If µF is below 80% or the case is bulged, fit one with the <b>same µF and same or higher voltage</b> (440–450V AC) rating (৳150–400). Free a stuck shaft by turning it by hand. Below about 180V, use a stabilizer or run at another time.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Priming the pump through the priming plug">
+          <rect x="70" y="80" width="80" height="60" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <rect x="150" y="75" width="120" height="70" rx="10" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+          <text x="210" y="115" font-size="12" text-anchor="middle" fill="#fff">MOTOR</text>
+          <path d="M10,125 H70" stroke="#64748b" stroke-width="12"/>
+          <rect x="98" y="62" width="22" height="18" fill="#facc15" stroke="#92400e"/>
+          <path d="M80,20 l30,0 l-8,30 h-14z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <path d="M100,52 v10" stroke="#3b82f6" stroke-width="5"/>
+          <text x="60" y="18" font-size="11" fill="#0369a1">fill with water</text>
+          <g fill="#fff" stroke="#64748b"><circle cx="30" cy="125" r="3"/><circle cx="45" cy="122" r="2.5"/></g>
+          <text x="35" y="160" font-size="11" text-anchor="middle" fill="#dc2626">air bubbles?</text>
+          <text x="150" y="182" font-size="12" text-anchor="middle" fill="#0f172a" font-weight="700">open plug → fill → close → start</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">মোটর চলে, কিন্তু পানি ওঠে না</span><span class="en">Motor runs, but no water</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মোটর স্বাভাবিক শব্দে চলে, ডেলিভারি পাইপে পানি আসে না বা অল্প এসে থেমে যায়।</span><span class="en">The motor sounds normal, but no water at the delivery pipe, or a little comes and then stops.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্রাইম চলে গেছে (পাম্পে বাতাস), ফুট ভালভ লিক করে পানি নিচে নেমে যায়, সাকশন পাইপের জোড়ায় বাতাস ঢোকে, রিজার্ভারে পানি নেই, সাকশন উচ্চতা বেশি (৭–৮ মিটারের বেশি)।</span><span class="en">Lost prime (air in the pump), leaking foot valve lets water drain back, air leak at a suction-pipe joint, empty reservoir, or suction lift too high (over 7–8 m).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">রিজার্ভারে পানি আছে কিনা দেখুন। প্রাইমিং প্লাগ খুলে পানি ভরুন — পানি যদি দ্রুত নিচে নেমে যায় → ফুট ভালভ লিক। সাকশন পাইপের জোড়ায় বুদবুদ/হিস শব্দ খুঁজুন।</span><span class="en">Check there's water in the reservoir. Open the priming plug and fill — if the water quickly drains away → leaking foot valve. Look/listen for bubbles or hissing at suction joints.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">প্রাইম করুন: পাওয়ার বন্ধ → প্লাগ খুলুন → পাম্প ও পাইপ পানিতে ভরুন যতক্ষণ বুদবুদ বের হয় → প্লাগ টাইট → চালু। জোড়ায় টেফলন টেপ/সলিউশন দিন। ফুট ভালভ বদল ৳২০০–৮০০।</span><span class="en">Prime it: power off → open the plug → fill pump and pipe until no more bubbles → tighten plug → start. Seal joints with Teflon tape/solvent cement. A new foot valve costs ৳200–800.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/h-pump-0.jpg" alt="Old abandoned electric water pump" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Abandoned_electric_water_pump-IMG_1056.jpg" target="_blank" rel="noopener">Bijay Chaurasia</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">শুকনো চালানো (ড্রাই রান) — পোড়া ও আটকে যাওয়া</span><span class="en">Dry running — burnt and seized</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পাম্প বডি খুব গরম, রাবার/পোড়া গন্ধ, সিল দিয়ে পানি পড়ে, পরে আর ঘোরে না।</span><span class="en">Pump body very hot, rubber/burnt smell, water dripping from the seal, later it won't turn at all.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">রিজার্ভারে পানি ছাড়াই অনেকক্ষণ চলেছে — পানি না থাকলে সিল ঠান্ডা হয় না, পুড়ে যায়; ইমপেলার গলে বা আটকে যায়।</span><span class="en">It ran a long time with an empty reservoir — without water the seal isn't cooled and burns; the impeller can melt or seize.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাওয়ার বন্ধে হাতে শ্যাফট ঘোরে কিনা; সিলের কাছে পানি পড়ার দাগ; ওয়াইন্ডিং Ω (নিচের টেবিল)।</span><span class="en">With power off, does the shaft turn by hand? Water-drip marks near the seal? Winding Ω (table below).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">মেকানিক্যাল সিল/ইমপেলার বদল — মিস্ত্রি (৳৩০০–১,০০০)। ভবিষ্যতে <a href="#k-water-level" data-section="k-water-level">লেভেল কন্ট্রোলার/ড্রাই-রান প্রোটেকশন</a> লাগান।</span><span class="en">Mechanical seal/impeller replacement — technician (৳300–1,000). In future, fit a <a href="#k-water-level" data-section="k-water-level">level controller / dry-run protection</a>.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-pump-motor-0.jpg" alt="Centrifugal monoblock water pump" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Centrifugal_monoblock_pump.jpg" target="_blank" rel="noopener">KishanMalaviyaatCHETAK ELECTRICALS</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">পানি আসে, কিন্তু খুব কম চাপে</span><span class="en">Water comes, but very weak</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ট্যাংক ভরতে আগের চেয়ে অনেক বেশি সময় লাগে।</span><span class="en">The tank takes much longer to fill than before.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ফুট ভালভের জালিতে কাদা/পাতা, ইমপেলারে ময়লা, সাকশনে ছোট বাতাস লিক, লো ভোল্টেজে মোটর ধীরে ঘোরে, ভুল (সরু) পাইপ বা অনেক বাঁক।</span><span class="en">Mud/leaves on the foot-valve strainer, debris in the impeller, a small suction air leak, low voltage slowing the motor, or too-narrow pipe / too many bends.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">চলার সময় সকেটে ভোল্টেজ মাপুন; ফুট ভালভ তুলে জালি দেখুন; পাইপের সাইজ পাম্পের পোর্টের সমান কিনা (সাধারণত ১" সাকশন)।</span><span class="en">Measure socket voltage while running; pull up the foot valve and inspect the strainer; is the pipe size the same as the pump port (usually 1" suction)?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">জালি পরিষ্কার করুন, জোড়া সিল করুন। সাকশন পাইপ কখনো পোর্টের চেয়ে সরু করবেন না; বাঁক কম রাখুন। সন্ধ্যার লো-ভোল্টেজ এড়িয়ে চালান।</span><span class="en">Clean the strainer, seal joints. Never use a suction pipe narrower than the port; keep bends few. Avoid running during low evening voltage.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Insulation test from winding to pump body">
+          <rect x="60" y="40" width="160" height="90" rx="12" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+          <text x="140" y="90" font-size="13" text-anchor="middle" fill="#fff">MOTOR body</text>
+          <rect x="120" y="20" width="44" height="22" rx="3" fill="#fde68a" stroke="#92400e"/>
+          <g fill="#334155"><circle cx="130" cy="31" r="3"/><circle cx="142" cy="31" r="3"/><circle cx="154" cy="31" r="3"/></g>
+          <rect x="230" y="110" width="60" height="70" rx="6" fill="#fbbf24" stroke="#334155" stroke-width="2"/>
+          <rect x="238" y="118" width="44" height="18" fill="#d9f99d"/>
+          <text x="260" y="132" font-size="12" text-anchor="middle" fill="#0f172a" font-family="monospace">OL</text>
+          <path d="M142,28 C180,0 230,40 245,110" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+          <path d="M220,120 C235,140 250,150 270,180" stroke="#111827" stroke-width="2.5" fill="none"/>
+          <circle cx="218" cy="118" r="4" fill="#111827"/>
+          <text x="140" y="155" font-size="12" text-anchor="middle" fill="#166534">good: OL or many MΩ</text>
+          <text x="140" y="172" font-size="12" text-anchor="middle" fill="#dc2626">bad: a few kΩ or less</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">MCB পড়ে যায় / পাম্পে শক / পোড়া গন্ধ</span><span class="en">Trips the MCB / shock from pump / burnt smell</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চালু করলেই MCB/RCCB পড়ে, ধাতব বডিতে ঝিমঝিম, বার্নিশ পোড়া গন্ধ।</span><span class="en">The MCB/RCCB trips as soon as it starts, the metal body tingles, smell of burnt varnish.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সিল দিয়ে পানি মোটরে ঢুকেছে, ওয়াইন্ডিং শর্ট বা বডিতে লিক, টার্মিনাল বক্সে তার পুড়ে গেছে।</span><span class="en">Water entered the motor through the seal, shorted winding or winding leaking to the body, burnt wires in the terminal box.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাওয়ার বন্ধ, ক্যাপাসিটর ডিসচার্জ। Ω মোডে প্রতিটা টার্মিনাল থেকে রং-ছাড়া বডি/আর্থ স্ক্রুতে মাপুন — OL বা MΩ ভালো; kΩ বা কম = লিক। টার্মিনাল বক্সে পোড়া দাগ দেখুন।</span><span class="en">Power off, capacitor discharged. On Ω, measure from each terminal to bare body metal/earth screw — OL or MΩ is good; kΩ or less = leakage. Look for burn marks in the terminal box.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">টার্মিনাল ঢিলা/পোড়া হলে পরিষ্কার করে নতুন লাগ লাগান। ওয়াইন্ডিং লিক হলে রিওয়াইন্ডিং — মোটর মিস্ত্রি (০.৫–১ HP: আনুমানিক ৳১,৫০০–৩,৫০০)। পাম্প অবশ্যই আর্থ করবেন।</span><span class="en">If terminals are loose/burnt, clean and fit new lugs. A leaking winding needs rewinding — motor workshop (0.5–1 HP: approx ৳1,500–3,500). The pump must always be earthed.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Mechanical seal leaking between pump and motor">
+          <rect x="40" y="60" width="90" height="70" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <rect x="150" y="55" width="120" height="80" rx="10" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+          <rect x="130" y="85" width="20" height="20" fill="#fde68a" stroke="#92400e"/>
+          <text x="140" y="50" font-size="11" text-anchor="middle" fill="#92400e">seal</text>
+          <g fill="#3b82f6"><path d="M140,110 q-5,10 0,14 q5,-4 0,-14z"/><path d="M140,132 q-5,10 0,14 q5,-4 0,-14z"/><path d="M140,154 q-5,10 0,14 q5,-4 0,-14z"/></g>
+          <ellipse cx="140" cy="178" rx="40" ry="6" fill="#93c5fd" opacity=".7"/>
+          <text x="210" y="100" font-size="12" text-anchor="middle" fill="#fff">MOTOR</text>
+          <text x="85" y="100" font-size="11" text-anchor="middle" fill="#0f172a">pump</text>
+          <text x="230" y="170" font-size="11" text-anchor="middle" fill="#dc2626">drip → water enters motor</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">পাম্প আর মোটরের মাঝখান দিয়ে পানি পড়ে</span><span class="en">Water drips between pump and motor</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চালানোর সময় পাম্প আর মোটরের জোড়া থেকে ফোঁটা ফোঁটা পানি।</span><span class="en">Drops of water from the joint between pump and motor while running.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">মেকানিক্যাল সিল ক্ষয়/পোড়া (ড্রাই রান, বালু-ময়লা পানি)।</span><span class="en">Worn or burnt mechanical seal (dry running, sandy water).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পানি কোথা থেকে আসছে নিশ্চিত হোন — পাইপের জোড়া নাকি শ্যাফটের পাশ।</span><span class="en">Make sure where the water comes from — a pipe joint or beside the shaft.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">দেরি না করে সিল বদলান (৳১৫০–৫০০ + মজুরি) — নইলে পানি বিয়ারিং ও ওয়াইন্ডিং-এ ঢুকে মোটর নষ্ট করবে।</span><span class="en">Replace the seal without delay (৳150–500 + labour) — otherwise water reaches the bearing and winding and ruins the motor.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-fan-bearing-4.jpg" alt="Ball bearing parts" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Ball-bearing-numbered.png" target="_blank" rel="noopener">Niabot</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">ঘড়ঘড় / কর্কশ শব্দ</span><span class="en">Grinding / harsh noise</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চলার সময় ঘড়ঘড়, কিচকিচ বা ধাতব শব্দ; কম্পন বাড়ে।</span><span class="en">Grinding, squealing or metallic noise while running; more vibration.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">মোটরের বল বিয়ারিং ক্ষয় (সিলের পানি ঢুকলে দ্রুত হয়), ইমপেলারে পাথর/ময়লা, পাম্প মাউন্ট ঢিলা।</span><span class="en">Worn motor ball bearings (faster if seal water gets in), stones/debris in the impeller, loose pump mounting.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাওয়ার বন্ধে শ্যাফট হাতে ঘুরিয়ে খড়খড় ভাব আর উপর-নিচে খেলা (প্লে) আছে কিনা দেখুন; মাউন্টিং বোল্ট টাইট।</span><span class="en">With power off, turn the shaft by hand — rough feel or up-down play? Mounting bolts tight?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বিয়ারিং জোড়া বদল — মিস্ত্রি (৳৩০০–৮০০ সহ মজুরি)। রাবার প্যাডের উপর বসালে শব্দ-কম্পন কমে।</span><span class="en">Replace both bearings — technician (৳300–800 incl. labour). Mounting on rubber pads reduces noise and vibration.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-pump-cap-0.jpg" alt="Motor start capacitor (black)" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Motor-Start-Capacitor.jpg" target="_blank" rel="noopener">Elcap</a> · CC0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">অতিরিক্ত গরম হয়ে বন্ধ হয়ে যায়</span><span class="en">Overheats and cuts out</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কিছুক্ষণ চলার পর বন্ধ, ঠান্ডা হলে আবার চলে; বডিতে হাত রাখা যায় না।</span><span class="en">Stops after a while, runs again once cool; body too hot to touch.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">লো ভোল্টেজ (সন্ধ্যায় খুব সাধারণ), ভুল মানের ক্যাপাসিটর, একটানা অনেকক্ষণ চলা, পেছনের কুলিং ফ্যান ভাঙা/বাতাস আটকা, সাকশন সমস্যায় পাম্প অতিরিক্ত খাটছে।</span><span class="en">Low voltage (very common in the evening), wrong-value capacitor, very long continuous running, broken rear cooling fan or blocked airflow, or the pump straining from suction problems.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">চলার সময় ভোল্টেজ মাপুন; ক্ল্যাম্প মিটারে কারেন্ট দেখে নেমপ্লেটের রেটেড কারেন্টের সাথে মেলান; ক্যাপাসিটরের মান নেমপ্লেট/পুরোনোটার সাথে মেলে কিনা।</span><span class="en">Measure voltage while running; compare clamp-meter current with the nameplate rated current; does the capacitor value match the nameplate/original?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সঠিক মানের ক্যাপাসিটর লাগান (কখনো "বেশি জোর পেতে" বড় µF নয়)। ভোল্টেজ কম সময়ে চালাবেন না। পাম্পঘরে বাতাস চলাচল রাখুন। ট্যাংক ভরলে নিজে বন্ধ হতে <a href="#m-timer" data-section="m-timer">টাইমার</a> বা লেভেল কন্ট্রোলার লাগান।</span><span class="en">Fit the correct capacitor (never a bigger µF "for more power"). Don't run during low voltage. Keep the pump room ventilated. Add a <a href="#m-timer" data-section="m-timer">timer</a> or level controller so it stops when the tank is full.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>📏 <span class="bn">৩টা তার চিনুন ও ওয়াইন্ডিং মাপুন</span><span class="en">Identify the 3 wires and measure the windings</span></h3>
+  <p><span class="bn">সিঙ্গেল-ফেজ পাম্প মোটরে সিলিং ফ্যানের মতোই দুটো ওয়াইন্ডিং (রান ও স্টার্ট) আর তিনটা প্রান্ত থাকে — Common (C), Run (R), Start (S)। পাওয়ার বন্ধ, ক্যাপাসিটর ডিসচার্জ করে প্রতি জোড়ায় Ω মাপুন:</span><span class="en">A single-phase pump motor, like a ceiling fan, has two windings (run and start) and three ends — Common (C), Run (R), Start (S). Power off, capacitor discharged, measure Ω across each pair:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জোড়া</span><span class="en">Pair</span></th><th><span class="bn">রিডিং</span><span class="en">Reading</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th></tr>
+    <tr><td><span class="bn">সবচেয়ে বেশি Ω-এর জোড়া</span><span class="en">Pair with the highest Ω</span></td><td>R + S</td><td><span class="bn">এই দুইটা R ও S; বাকি তারটা C</span><span class="en">These two are R and S; the remaining wire is C</span></td></tr>
+    <tr><td>C – R</td><td><span class="bn">সবচেয়ে কম</span><span class="en">Lowest</span></td><td><span class="bn">রান ওয়াইন্ডিং (মোটা তার)</span><span class="en">Run winding (thicker wire)</span></td></tr>
+    <tr><td>C – S</td><td><span class="bn">মাঝারি</span><span class="en">Middle</span></td><td><span class="bn">স্টার্ট ওয়াইন্ডিং</span><span class="en">Start winding</span></td></tr>
+    <tr><td><span class="bn">যেকোনো জোড়া OL</span><span class="en">Any pair OL</span></td><td>OL</td><td><span class="bn">ওয়াইন্ডিং বা তার খোলা</span><span class="en">Open winding or wire</span></td></tr>
+    <tr><td><span class="bn">যেকোনো তার → বডি</span><span class="en">Any wire → body</span></td><td><span class="bn">OL / MΩ হওয়া উচিত</span><span class="en">Should be OL / MΩ</span></td><td><span class="bn">kΩ বা কম = লিক, চালাবেন না</span><span class="en">kΩ or less = leakage, don't run</span></td></tr>
+  </table></div>
+  <div class="box note"><span class="bn">০.৫–১ HP পাম্পে এই মানগুলো সাধারণত কয়েক Ω থেকে কয়েক দশ Ω — ঠিক সংখ্যার চেয়ে তিন জোড়ার <b>তুলনা</b> গুরুত্বপূর্ণ (R+S = C–R + C–S হবে)। একই পদ্ধতি <a href="#f-fan" data-section="f-fan">সিলিং ফ্যান</a> পাতায় আছে।</span><span class="en">On 0.5–1 HP pumps these values are usually a few Ω to a few tens of Ω — the <b>comparison</b> between the three pairs matters more than exact numbers (R+S should equal C–R + C–S). The same method is on the <a href="#f-fan" data-section="f-fan">ceiling fan</a> page.</span></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>পানি আছে?</b> রিজার্ভার/নিচের ট্যাংকে পানি আছে কিনা আগে দেখুন — অনেক "নষ্ট পাম্প" আসলে খালি ট্যাংক।</span><span class="en"><b>Is there water?</b> Check the reservoir/underground tank first — many "broken pumps" are really an empty tank.</span></li>
+    <li><span class="bn"><b>ভোল্টেজ:</b> পাম্পের সুইচবোর্ডে AC V মাপুন — ২০০–২৪০V ঠিক; ১৮০V-এর নিচে পাম্প চালাবেন না।</span><span class="en"><b>Voltage:</b> measure AC V at the pump switchboard — 200–240V is fine; don't run the pump below about 180V.</span></li>
+    <li><span class="bn"><b>শ্যাফট ঘোরে?</b> পাওয়ার বন্ধে পেছনের ফ্যান দিয়ে শ্যাফট হাতে ঘুরান — সহজে ঘোরা উচিত।</span><span class="en"><b>Does the shaft turn?</b> Power off, turn the shaft via the rear fan — it should turn freely.</span></li>
+    <li><span class="bn"><b>ক্যাপাসিটর:</b> ডিসচার্জ করে µF মাপুন, গায়ের লেখার সাথে মেলান।</span><span class="en"><b>Capacitor:</b> discharge and measure µF, compare with its label.</span></li>
+    <li><span class="bn"><b>ওয়াইন্ডিং ও লিক:</b> উপরের টেবিল অনুযায়ী C/R/S ও বডিতে Ω।</span><span class="en"><b>Windings and leakage:</b> C/R/S and body Ω per the table above.</span></li>
+    <li><span class="bn"><b>প্রাইম ও সাকশন:</b> প্লাগ খুলে পানি ভরুন; পানি দ্রুত নেমে গেলে ফুট ভালভ; জোড়াগুলো সিল।</span><span class="en"><b>Prime and suction:</b> fill through the plug; if water drains quickly, it's the foot valve; seal the joints.</span></li>
+    <li><span class="bn"><b>চালিয়ে দেখুন:</b> ১–২ মিনিটে পানি না উঠলে বন্ধ করুন — শুকনো চালাবেন না।</span><span class="en"><b>Test run:</b> if no water within 1–2 minutes, switch off — don't run it dry.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">বছরে ১–২ বার ফুট ভালভের জালি পরিষ্কার করুন।</span><span class="en">Clean the foot-valve strainer 1–2 times a year.</span></li>
+    <li><span class="bn">অনেক দিন বন্ধ রাখার পর চালানোর আগে শ্যাফট হাতে ঘুরিয়ে নিন।</span><span class="en">After a long idle period, turn the shaft by hand before starting.</span></li>
+    <li><span class="bn">পাম্পকে রোদ-বৃষ্টি থেকে ঢেকে রাখুন, কিন্তু বাতাস চলাচল যেন থাকে।</span><span class="en">Shelter the pump from sun and rain, but keep it ventilated.</span></li>
+    <li><span class="bn">ড্রাই-রান ও ওভারফ্লো বন্ধে লেভেল কন্ট্রোলার/ফ্লোট সুইচ লাগান — বিদ্যুৎ ও পাম্প দুটোই বাঁচে।</span><span class="en">Fit a level controller / float switch against dry running and overflow — saves both power and the pump.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">পাম্প ক্যাপাসিটর (৪৪০–৪৫০V AC)</span><span class="en">Pump capacitor (440–450V AC)</span></td><td>৳150–400</td></tr>
+    <tr><td><span class="bn">ফুট ভালভ (১")</span><span class="en">Foot valve (1")</span></td><td>৳200–800</td></tr>
+    <tr><td><span class="bn">মেকানিক্যাল সিল</span><span class="en">Mechanical seal</span></td><td>৳150–500 + <span class="bn">মজুরি</span><span class="en">labour</span></td></tr>
+    <tr><td><span class="bn">বিয়ারিং জোড়া</span><span class="en">Pair of bearings</span></td><td>৳300–800 <span class="bn">মজুরিসহ</span><span class="en">incl. labour</span></td></tr>
+    <tr><td><span class="bn">রিওয়াইন্ডিং (০.৫–১ HP)</span><span class="en">Rewinding (0.5–1 HP)</span></td><td>৳1,500–3,500</td></tr>
+    <tr><td><span class="bn">লেভেল কন্ট্রোলার / ফ্লোট সুইচ</span><span class="en">Level controller / float switch</span></td><td>৳600–2,500</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সাকশন পাইপে যত কম জোড়া আর বাঁক, তত ভালো — প্রতিটা জোড়া বাতাস ঢোকার সম্ভাব্য পথ।</span><span class="en">Fewer joints and bends in the suction pipe is better — every joint is a possible air leak.</span></li>
+      <li><span class="bn">পাম্প সরাসরি মোটা তারে (অন্তত ১.৫–২.৫ mm²) আলাদা MCB দিয়ে চালান; ১ HP বা বেশি হলে কন্টাক্টর/স্টার্টার ভালো।</span><span class="en">Run the pump on thick wire (at least 1.5–2.5 mm²) with its own MCB; for 1 HP or more a contactor/starter is better.</span></li>
+      <li><span class="bn">"গুনগুন করে না ঘোরা" অবস্থায় কখনো ১০ সেকেন্ডের বেশি সুইচ রাখবেন না — এক মিনিটেই ওয়াইন্ডিং পুড়তে পারে।</span><span class="en">Never leave a humming, stalled pump switched on for more than 10 seconds — the winding can burn within a minute.</span></li>
+    </ul>
+  </div>
+
+  <div class="box danger">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a technician</span></b>
+    <p><span class="bn">ওয়াইন্ডিং খোলা/লিক • সিল লিক • বিয়ারিং খড়খড় • পাম্প খুলে ইমপেলার পরিষ্কার • বারবার MCB পড়ে • পোড়া গন্ধ।</span><span class="en">Open or leaking winding • seal leak • grinding bearing • opening the pump to clean the impeller • repeated MCB trips • burnt smell.</span></p>
+    <p><span class="bn">আরও দেখুন: <a href="#f-fan" data-section="f-fan">ফ্যানের ওয়াইন্ডিং চেক</a>, <a href="#k-water-level" data-section="k-water-level">পানির ট্যাংক লেভেল ও পাম্প</a>, <a href="#m-timer" data-section="m-timer">টাইমার মডিউল</a>, <a href="#h-big-appliances" data-section="h-big-appliances">বড় যন্ত্র</a>, <a href="#e-clamp" data-section="e-clamp">ক্ল্যাম্প মিটার</a>।</span><span class="en">See also: <a href="#f-fan" data-section="f-fan">fan winding check</a>, <a href="#k-water-level" data-section="k-water-level">water tank level &amp; pump</a>, <a href="#m-timer" data-section="m-timer">timer modules</a>, <a href="#h-big-appliances" data-section="h-big-appliances">big appliances</a>, <a href="#e-clamp" data-section="e-clamp">clamp meter</a>.</span></p>
+  </div>
+</section>

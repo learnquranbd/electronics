@@ -1,0 +1,310 @@
+<!-- 63 · Home automation (b): two-way switch, motion light -->
+
+<!-- ================= ha-two-way ================= -->
+<section class="page" id="ha-two-way">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">হোম অটোমেশন</span><span class="en">Home automation</span></div>
+    <h2>🔀 <span class="bn">টু-ওয়ে সুইচ: দুই জায়গা থেকে এক বাতি</span><span class="en">Two-way switch: one light from two places</span></h2>
+    <p class="lead"><span class="bn">সিঁড়ির নিচে বাতি জ্বালান, উপরে উঠে নিভিয়ে দিন। লম্বা বারান্দা, বা দরজা আর খাটের পাশ — দুই জায়গা থেকেই একই বাতি।</span><span class="en">Switch the light on at the bottom of the stairs and off at the top. Long corridor, or bedroom door and bedside — the same lamp from both places.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৪০০–৮০০ (তার বাদে)</span><span class="en">approx ৳400–800 (wire extra)</span></span>
+      <span class="tag kids"><span class="bn">ব্যাটারি ডেমো: ১০+ বছর</span><span class="en">Battery demo: age 10+</span></span>
+      <span class="tag mains"><span class="bn">২২০V: বড়দের/ইলেকট্রিশিয়ান</span><span class="en">220V: adults/electrician</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">ওই লাইনের MCB বন্ধ করুন (না জানলে মেইন সুইচ), আর কেউ যেন চালু না করে — MCB-তে কাগজ লাগিয়ে দিন।</span><span class="en">Switch off that circuit's MCB (or the main switch if unsure), and make sure nobody turns it back on — tape a note on it.</span></li>
+      <li><span class="bn">টেস্টার দিয়ে প্রতিটা তার চেক করুন — "মরা" নিশ্চিত না হয়ে ছোঁবেন না। আগে একটা চালু সকেটে টেস্টার ঠিক আছে কিনা দেখে নিন।</span><span class="en">Check every wire with a tester — don't touch until you're sure it's dead. First prove the tester works on a live socket.</span></li>
+      <li><span class="bn">শিশুরা ২২০V অংশ একা করবে না — তারা নিচের ব্যাটারি ডেমো বানাবে। <a href="#safety" data-section="safety">নিরাপত্তা</a> পাতা পড়ে নিন।</span><span class="en">Children must not do the 220V part alone — they build the battery demo below. Read the <a href="#safety" data-section="safety">Safety</a> page.</span></li>
+    </ul>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <div class="flow">
+    <div class="node in">🔘 <span class="bn">সুইচ A (নিচে)</span><span class="en">Switch A (downstairs)</span><small><span class="bn">যেকোনো দিকে উল্টাও</span><span class="en">Flip either way</span></small></div>
+    <div class="arrow">⇄</div>
+    <div class="node cpu">〰️ <span class="bn">২টা ট্রাভেলার তার</span><span class="en">2 traveller wires</span><small>L1 · L2</small></div>
+    <div class="arrow">⇄</div>
+    <div class="node in">🔘 <span class="bn">সুইচ B (উপরে)</span><span class="en">Switch B (upstairs)</span><small><span class="bn">যেকোনো দিকে উল্টাও</span><span class="en">Flip either way</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">💡 <span class="bn">বাতি</span><span class="en">Lamp</span><small><span class="bn">যেকোনো সুইচে উল্টে যায়</span><span class="en">Toggles from either switch</span></small></div>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">Parts needed</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">টু-ওয়ে সুইচ (দোকানে "২-ওয়ে সুইচ"; ৩টা টার্মিনাল: C, L1, L2)</span><span class="en">Two-way switch (ask for "2-way switch"; 3 terminals: C, L1, L2)</span></td><td>6A/10A 250V</td><td>2</td><td>60–150 <span class="bn">প্রতিটা</span><span class="en">each</span></td></tr>
+    <tr><td><span class="bn">সুইচ বোর্ড/বক্স ও প্লেট</span><span class="en">Switch box &amp; plate</span></td><td><span class="bn">সিঙ্গেল/গ্যাং</span><span class="en">single/gang</span></td><td>2</td><td>80–200</td></tr>
+    <tr><td><span class="bn">তার — ২টা ট্রাভেলার (সুইচ A থেকে B)</span><span class="en">Wire — 2 travellers (switch A to B)</span></td><td>1.5 mm² (1.5 rm)</td><td><span class="bn">দূরত্ব × ২</span><span class="en">distance × 2</span></td><td>15–25/<span class="bn">মিটার</span><span class="en">metre</span></td></tr>
+    <tr><td><span class="bn">তার — ফেজ, সুইচড লাইন, নিউট্রাল, আর্থ</span><span class="en">Wire — phase, switched line, neutral, earth</span></td><td><span class="bn">১.৫ mm² (আর্থ সবুজ/সবুজ-হলুদ)</span><span class="en">1.5 mm² (earth green/green-yellow)</span></td><td><span class="bn">দরকারমতো</span><span class="en">as needed</span></td><td>15–25/<span class="bn">মিটার</span><span class="en">metre</span></td></tr>
+    <tr><td><span class="bn">বাতি + হোল্ডার</span><span class="en">Lamp + holder</span></td><td>LED 9–15W, B22</td><td>1</td><td>150–300</td></tr>
+    <tr><td><span class="bn">কন্ডুইট/চ্যানেল, ক্লিপ, স্ক্রু</span><span class="en">Conduit/channel, clips, screws</span></td><td>—</td><td>—</td><td>100–300</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ওয়্যারিং ডায়াগ্রাম</span><span class="en">Wiring diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Two-way switch wiring: phase to switch A common, two traveller wires L1 and L2 to switch B, switch B common to lamp, lamp to neutral">
+      <!-- neutral (top) -->
+      <path d="M40 30 H580 V48" fill="none" stroke="#111827" stroke-width="3"/>
+      <!-- lamp -->
+      <circle cx="580" cy="70" r="22" fill="#fde047" stroke="#334155" stroke-width="3"/>
+      <path d="M565 55 L595 85 M595 55 L565 85" stroke="#334155" stroke-width="2"/>
+      <!-- phase in -->
+      <line x1="40" y1="150" x2="126" y2="150" stroke="#dc2626" stroke-width="3"/>
+      <!-- switch boxes -->
+      <rect x="105" y="85" width="105" height="130" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="430" y="85" width="105" height="130" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+      <!-- travellers -->
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M190 110 H450 M190 190 H450"/>
+        <!-- B COM to lamp -->
+        <path d="M514 150 H580 V92"/>
+      </g>
+      <!-- levers: both UP (to L1) -> lamp ON -->
+      <line x1="130" y1="150" x2="186" y2="113" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <line x1="510" y1="150" x2="454" y2="113" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#334155" stroke-width="2">
+        <circle cx="130" cy="150" r="5"/><circle cx="190" cy="110" r="5"/><circle cx="190" cy="190" r="5"/>
+        <circle cx="510" cy="150" r="5"/><circle cx="450" cy="110" r="5"/><circle cx="450" cy="190" r="5"/>
+      </g>
+      <!-- earth -->
+      <path d="M40 270 H600" stroke="#16a34a" stroke-width="3" stroke-dasharray="10 5"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="40" y="22" font-weight="700">N</text>
+        <text x="40" y="142" fill="#dc2626" font-weight="700">L (phase)</text>
+        <text x="118" y="78" font-weight="700">SWITCH A</text><text x="443" y="78" font-weight="700">SWITCH B</text>
+        <text x="112" y="172" font-size="12">C</text><text x="520" y="172" font-size="12">C</text>
+        <text x="172" y="104" font-size="12">L1</text><text x="172" y="208" font-size="12">L2</text>
+        <text x="455" y="104" font-size="12">L1</text><text x="455" y="208" font-size="12">L2</text>
+        <text x="320" y="102" text-anchor="middle">traveller 1</text><text x="320" y="182" text-anchor="middle">traveller 2</text>
+        <text x="590" y="182" font-size="12" text-anchor="middle">switched L</text>
+        <text x="588" y="82" text-anchor="end">LAMP</text>
+        <text x="40" y="262" fill="#16a34a">E (earth) to boxes &amp; metal lamp body</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ফেজ যায় সুইচ A-এর C (কমন)-এ। A আর B-এর L1-L1 আর L2-L2 দুইটা ট্রাভেলার তার দিয়ে জোড়া। সুইচ B-এর C থেকে বাতি, বাতি থেকে নিউট্রাল। ছবিতে দুটোই L1-এ — পথ পূর্ণ, বাতি জ্বলছে।</span><span class="en">Phase goes to switch A's C (common). A and B are joined L1-to-L1 and L2-to-L2 by two traveller wires. Switch B's C goes to the lamp, lamp to neutral. In the picture both are on L1 — path complete, lamp ON.</span></div>
+  </div>
+
+  <h3>🧮 <span class="bn">৪টা অবস্থা — সত্যক সারণি</span><span class="en">The 4 positions — truth table</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সুইচ A</span><span class="en">Switch A</span></th><th><span class="bn">সুইচ B</span><span class="en">Switch B</span></th><th><span class="bn">পথ</span><span class="en">Path</span></th><th><span class="bn">বাতি</span><span class="en">Lamp</span></th></tr>
+    <tr><td>L1 (<span class="bn">উপরে</span><span class="en">up</span>)</td><td>L1 (<span class="bn">উপরে</span><span class="en">up</span>)</td><td><span class="bn">ট্রাভেলার ১ দিয়ে পূর্ণ</span><span class="en">complete via traveller 1</span></td><td>💡 ON</td></tr>
+    <tr><td>L1 (<span class="bn">উপরে</span><span class="en">up</span>)</td><td>L2 (<span class="bn">নিচে</span><span class="en">down</span>)</td><td><span class="bn">ভাঙা</span><span class="en">broken</span></td><td>⚫ OFF</td></tr>
+    <tr><td>L2 (<span class="bn">নিচে</span><span class="en">down</span>)</td><td>L1 (<span class="bn">উপরে</span><span class="en">up</span>)</td><td><span class="bn">ভাঙা</span><span class="en">broken</span></td><td>⚫ OFF</td></tr>
+    <tr><td>L2 (<span class="bn">নিচে</span><span class="en">down</span>)</td><td>L2 (<span class="bn">নিচে</span><span class="en">down</span>)</td><td><span class="bn">ট্রাভেলার ২ দিয়ে পূর্ণ</span><span class="en">complete via traveller 2</span></td><td>💡 ON</td></tr>
+  </table></div>
+  <div class="box kid"><b>🧠 <span class="bn">কিডস কর্নার: এটা একটা লজিক গেট!</span><span class="en">Kids corner: it's a logic gate!</span></b>
+    <span class="bn">যেকোনো <b>একটা</b> সুইচ উল্টালেই বাতির অবস্থা উল্টে যায় — এটাই XOR (এক্সক্লুসিভ-OR) গেটের মূল বুদ্ধি। (দুই সুইচ "একই দিকে" থাকলে জ্বলে, তাই সঠিক নাম XNOR — উপর/নিচ কোনটাকে ১ ধরছ তার উপর নির্ভর করে।) আরও দেখো <a href="#k-logic" data-section="k-logic">"যদি-তাহলে" ভাবনা</a>।</span>
+    <span class="en">Flipping <b>either one</b> switch flips the lamp — that's the key idea of an XOR (exclusive-OR) gate. (The lamp is ON when both are "the same", so strictly it's XNOR — depends which position you call 1.) See also <a href="#k-logic" data-section="k-logic">"If-then" thinking</a>.</span>
+  </div>
+
+  <h3>🔋 <span class="bn">ব্যাটারি ডেমো (শিশুদের জন্য নিরাপদ)</span><span class="en">Battery demo (safe for kids)</span></h3>
+  <div class="box kid"><b>👦 <span class="bn">টেবিলে বানাও</span><span class="en">Build it on the table</span></b>
+    <span class="bn">লাগবে: ২টা SPDT স্লাইড সুইচ (৩ পা — মাঝের পা-টা C), ৯V ব্যাটারি, একটা লাল LED, 470Ω রেজিস্টর, কয়েকটা জাম্পার তার। ৯V+ → 470Ω → সুইচ ১-এর মাঝের পা। সুইচ ১-এর দুই পাশের পা → সুইচ ২-এর দুই পাশের পা (বাম-বাম, ডান-ডান)। সুইচ ২-এর মাঝের পা → LED লম্বা পা, LED ছোট পা → ৯V−। এবার দুই সুইচ পালা করে নাড়াও — উপরের টেবিল মিলিয়ে দেখো! (২টা AA = ৩V হলে রেজিস্টর 100Ω।)</span>
+    <span class="en">You need: 2 SPDT slide switches (3 legs — the middle leg is C), 9V battery, a red LED, 470Ω resistor, some jumper wires. 9V+ → 470Ω → middle leg of switch 1. Switch 1's two outer legs → switch 2's two outer legs (left-left, right-right). Switch 2's middle leg → LED long leg, LED short leg → 9V−. Now flip the switches in turn — check the table above! (With 2×AA = 3V use 100Ω.)</span>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে (২২০V — বড়রা)</span><span class="en">Step by step (220V — adults)</span></h3>
+  <ol class="steps">
+    <li><span class="bn">MCB বন্ধ, টেস্টার দিয়ে নিশ্চিত। কাজ শেষ না হওয়া পর্যন্ত চালু নয়।</span><span class="en">MCB off, confirmed with a tester. It stays off until the job is done.</span></li>
+    <li><span class="bn">প্রতিটা সুইচের C টার্মিনাল খুঁজুন: পেছনে লেখা থাকে (C/COM/P)। না থাকলে মাল্টিমিটারের কন্টিনিউটিতে: যে টার্মিনালের সাথে লিভার উল্টালে একবার বাকি এক টার্মিনাল, আরেকবার অন্যটা বিপ দেয় — সেটাই C।</span><span class="en">Find each switch's C terminal: usually marked on the back (C/COM/P). If not, use continuity: the terminal that beeps to one of the others in one position and to the other in the flipped position is C.</span></li>
+    <li><span class="bn">সুইচ A আর B-এর মাঝে দুইটা ট্রাভেলার তার টানুন (কন্ডুইটে)। দুই মাথায় টেপ দিয়ে "১" আর "২" দাগ দিন।</span><span class="en">Run two traveller wires between switch A and B (in conduit). Mark both ends "1" and "2" with tape.</span></li>
+    <li><span class="bn">ট্রাভেলার ১ → A-এর L1 আর B-এর L1; ট্রাভেলার ২ → A-এর L2 আর B-এর L2।</span><span class="en">Traveller 1 → A's L1 and B's L1; traveller 2 → A's L2 and B's L2.</span></li>
+    <li><span class="bn">MCB থেকে আসা <b>ফেজ</b> → সুইচ A-এর C। সুইচ B-এর C → বাতির হোল্ডারের এক টার্মিনাল (বাল্বের মাঝের পিন)। নিউট্রাল সরাসরি হোল্ডারের অন্য টার্মিনালে।</span><span class="en">The <b>phase</b> from the MCB → switch A's C. Switch B's C → one lamp-holder terminal (the centre pin). Neutral goes straight to the holder's other terminal.</span></li>
+    <li><span class="bn">আর্থ তার মেটাল বক্স/মেটাল ফিটিংসে লাগান। সব স্ক্রু টাইট, কোনো খোলা তামা বাইরে নয়।</span><span class="en">Connect earth to metal boxes/metal fittings. All screws tight, no bare copper showing.</span></li>
+    <li><span class="bn">MCB চালু করে ৪টা অবস্থাই টেস্ট করুন। বাতি নেভা অবস্থায় হোল্ডারে টেস্টার জ্বলা উচিত নয়।</span><span class="en">Switch the MCB on and test all 4 positions. With the lamp off, the tester should not glow at the holder.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">টু-ওয়ে সুইচ আসলে একটা "রেলের লাইন বদলের" সুইচ (SPDT): কারেন্টকে C থেকে L1 <b>অথবা</b> L2 — যেকোনো একটা রাস্তায় পাঠায়, কখনো বন্ধ করে না। দুই সুইচের মাঝে দুইটা রাস্তা (ট্রাভেলার)। দুই সুইচ একই রাস্তা বেছে নিলে কারেন্ট বাতি পর্যন্ত পৌঁছায়; আলাদা রাস্তা বেছে নিলে কারেন্ট মাঝপথে আটকে যায়। তাই যে-কোনো প্রান্ত থেকে একটা সুইচ উল্টালেই বাতির অবস্থা বদলে যায়। সাধারণ ১-ওয়ে সুইচ (দুই টার্মিনাল) দিয়ে এটা হয় না। আরও জানতে <a href="#c-switch" data-section="c-switch">সুইচের প্রকারভেদ</a> দেখুন।</span><span class="en">A two-way switch is really a "railway points" switch (SPDT): it sends current from C to L1 <b>or</b> L2 — one road or the other, never off. Between the two switches there are two roads (travellers). If both switches pick the same road, current reaches the lamp; if they pick different roads, the current gets stuck halfway. So flipping either switch from either end changes the lamp. A normal one-way switch (two terminals) can't do this. See <a href="#c-switch" data-section="c-switch">Switch types</a> for more.</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কী করবেন</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">শুধু এক পাশের সুইচে কাজ করে, বা কিছু অবস্থায় কাজ করে না</span><span class="en">Works from one switch only, or only in some positions</span></td><td><span class="bn">কোনো সুইচে C আর একটা ট্রাভেলার উল্টো লাগানো</span><span class="en">At one switch, C and a traveller are swapped</span></td><td><span class="bn">MCB বন্ধ করে কন্টিনিউটিতে C খুঁজে আবার লাগান</span><span class="en">MCB off, find C with continuity, reconnect</span></td></tr>
+    <tr><td><span class="bn">বাতি কখনো জ্বলে না</span><span class="en">Lamp never lights</span></td><td><span class="bn">ট্রাভেলার ছেঁড়া/ঢিলা, বাল্ব নষ্ট, ফেজ আসছে না</span><span class="en">Traveller broken/loose, dead bulb, no phase arriving</span></td><td><span class="bn">টেস্টারে A-এর C-তে ফেজ দেখুন; MCB বন্ধ করে দুই ট্রাভেলারের কন্টিনিউটি মাপুন</span><span class="en">Check phase at A's C with a tester; MCB off, check both travellers for continuity</span></td></tr>
+    <tr><td><span class="bn">বাতি কখনো নেভে না</span><span class="en">Lamp never goes off</span></td><td><span class="bn">বক্সে ফেজ সরাসরি বাতির তারে জোড়া, বা দুই ট্রাভেলার একসাথে শর্ট</span><span class="en">Phase joined straight to the lamp wire in a box, or the two travellers shorted together</span></td><td><span class="bn">জয়েন্ট খুলে দেখুন; ট্রাভেলার ১ আর ২-এর মাঝে বিপ হওয়া উচিত নয়</span><span class="en">Open the joints; travellers 1 and 2 must not beep to each other</span></td></tr>
+    <tr><td><span class="bn">বাতি নেভা, কিন্তু হোল্ডারে টেস্টার জ্বলে</span><span class="en">Lamp off but the tester glows at the holder</span></td><td><span class="bn">ফেজের বদলে নিউট্রাল সুইচ হচ্ছে</span><span class="en">Neutral is being switched instead of phase</span></td><td><span class="bn">ফেজ আর নিউট্রাল অদলবদল করুন — ফেজ যাবে A-এর C-তে</span><span class="en">Swap phase and neutral — phase must go to A's C</span></td></tr>
+    <tr><td><span class="bn">নেভা অবস্থায় LED বাল্ব হালকা জ্বলে/মিটমিট করে</span><span class="en">LED bulb glows faintly/flickers when off</span></td><td><span class="bn">নিয়ন-ইন্ডিকেটর সুইচ, বা লম্বা ট্রাভেলারে লিকেজ</span><span class="en">Switch with built-in neon indicator, or leakage on long travellers</span></td><td><span class="bn">ইন্ডিকেটর ছাড়া সুইচ নিন; নিশ্চিত হোন নিউট্রাল নয়, ফেজ সুইচ হচ্ছে</span><span class="en">Use switches without an indicator; make sure phase, not neutral, is switched</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করুন</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">তিন বা বেশি জায়গা থেকে: দুই প্রান্তে টু-ওয়ে, মাঝে প্রতিটা জায়গায় একটা <b>ইন্টারমিডিয়েট সুইচ</b> (৪ টার্মিনাল) — এটা দুই ট্রাভেলারকে সোজা বা ক্রস করে দেয়।</span><span class="en">From three or more places: two-way at both ends, and an <b>intermediate switch</b> (4 terminals) at each middle spot — it connects the two travellers straight or crossed.</span></li>
+    <li><span class="bn">স্মার্ট টু-ওয়ে: ওয়াইফাই স্মার্ট সুইচ যেটা "2-way" সাপোর্ট করে, বা একটা ওয়্যারলেস রিমোট বোতাম। বেশিরভাগ স্মার্ট সুইচে বক্সে নিউট্রাল লাগে। দেখুন <a href="#m-relay" data-section="m-relay">রিলে মডিউল ও রিমোট সুইচ</a>।</span><span class="en">Smart two-way: a Wi-Fi smart switch that supports "2-way", or a wireless remote button. Most smart switches need neutral in the box. See <a href="#m-relay" data-section="m-relay">Relay module &amp; remote switch</a>.</span></li>
+    <li><span class="bn">সিঁড়িতে "চালু করে ভুলে যাওয়া" ঠেকাতে টাইমার — দেখুন <a href="#k-timer" data-section="k-timer">টাইমার / সিঁড়ির বাতি</a>।</span><span class="en">To stop the stair light being left on, add a timer — see <a href="#k-timer" data-section="k-timer">Timer / staircase light</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">সবসময় <b>ফেজ</b> সুইচ করুন, নিউট্রাল নয় — নইলে বাতি নেভা থাকলেও হোল্ডারে ২২০V থাকে, বাল্ব বদলাতে গিয়ে শক লাগে। আর লাগানোর আগে প্রতিটা সুইচের C টার্মিনাল মাল্টিমিটারের কন্টিনিউটি দিয়ে নিশ্চিত হয়ে নিন — বাজারের সব সুইচে C একই জায়গায় থাকে না।</span>
+    <span class="en">Always switch the <b>phase</b>, never the neutral — otherwise the holder stays at 220V even with the lamp off, and you get a shock changing the bulb. And before fitting, confirm each switch's C terminal with a continuity test — C is not in the same spot on every brand.</span>
+  </div>
+</section>
+
+<!-- ================= ha-motion-light ================= -->
+<section class="page" id="ha-motion-light">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">হোম অটোমেশন</span><span class="en">Home automation</span></div>
+    <h2>🚶 <span class="bn">মোশন সেন্সর লাইট (PIR)</span><span class="en">Motion-sensor light (PIR)</span></h2>
+    <p class="lead"><span class="bn">কেউ এলে বাতি নিজে জ্বলবে, চলে গেলে কিছুক্ষণ পর নিজেই নিভবে — বারান্দা, বাথরুম, সিঁড়ি, গেটের জন্য দারুণ, বিদ্যুৎও বাঁচে।</span><span class="en">The light turns on when someone comes and off a little after they leave — great for corridors, bathrooms, stairs and gates, and it saves electricity.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ (মডিউল)</span><span class="en">Beginner (module)</span></span>
+      <span class="tag time"><span class="bn">৩০ মিনিট–১ ঘণ্টা</span><span class="en">30 min–1 hour</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০–৯০০</span><span class="en">approx ৳150–900</span></span>
+      <span class="tag kids"><span class="bn">ব্যাটারি ভার্সন: ১০+ বছর</span><span class="en">Battery version: age 10+</span></span>
+      <span class="tag mains"><span class="bn">২২০V সুইচ: শুধু বড়রা</span><span class="en">220V switch: adults only</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <div class="flow">
+    <div class="node in">🔥 PIR<small><span class="bn">শরীরের তাপ নড়ছে?</span><span class="en">Body heat moving?</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">⏱️ <span class="bn">টাইমার</span><span class="en">Timer</span><small><span class="bn">কতক্ষণ জ্বলবে</span><span class="en">How long to stay on</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">💡 LED / <span class="bn">বাতি</span><span class="en">lamp</span><small><span class="bn">জ্বলে, পরে নিভে যায়</span><span class="en">ON, then OFF later</span></small></div>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">Parts needed</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">PIR মোশন সেন্সর মডিউল</span><span class="en">PIR motion sensor module</span></td><td>HC-SR501 (4.5–20V in, 3.3V out)</td><td>1</td><td>100–150</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল বা সাদা ৫ mm</span><span class="en">red or white 5 mm</span></td><td>1</td><td>2–5</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>220Ω</td><td>1</td><td>1</td></tr>
+    <tr><td><span class="bn">পাওয়ার</span><span class="en">Power</span></td><td><span class="bn">৯V ব্যাটারি বা ৫V USB (পাওয়ার ব্যাংক)</span><span class="en">9V battery or 5V USB (power bank)</span></td><td>1</td><td>60–150</td></tr>
+    <tr><td><span class="bn">১২V স্ট্রিপ ভার্সন: রিলে মডিউল (হাই-লেভেল ট্রিগার) + ১২V অ্যাডাপ্টার + LED স্ট্রিপ</span><span class="en">12V strip version: relay module (high-level trigger) + 12V adapter + LED strip</span></td><td>12V, 1–2A</td><td>1 set</td><td>350–550</td></tr>
+    <tr><td><span class="bn">২২০V রেডিমেড PIR মোশন সুইচ (সিলিং/দেয়াল)</span><span class="en">220V ready-made PIR motion switch (ceiling/wall)</span></td><td><span class="bn">৩ তার, LUX/TIME/SENS নব</span><span class="en">3-wire, LUX/TIME/SENS knobs</span></td><td>1</td><td>350–900</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">কিডস-সেফ ভার্সন: মডিউল + LED</span><span class="en">Kids-safe version: module + LED</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 290" role="img" aria-label="HC-SR501 PIR module powered by a 9V battery, OUT pin drives an LED through 220 ohm; back view shows Sx, Tx trimpots and H/L jumper">
+      <!-- module front -->
+      <rect x="200" y="40" width="180" height="150" rx="6" fill="#15803d" stroke="#334155" stroke-width="2"/>
+      <circle cx="290" cy="105" r="52" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+      <g stroke="#cbd5e1" stroke-width="1.5" fill="none"><circle cx="290" cy="105" r="34"/><circle cx="290" cy="105" r="16"/><path d="M238 105 H342 M290 53 V157"/></g>
+      <!-- pins -->
+      <g stroke="#94a3b8" stroke-width="4"><line x1="250" y1="190" x2="250" y2="214"/><line x1="290" y1="190" x2="290" y2="214"/><line x1="330" y1="190" x2="330" y2="214"/></g>
+      <!-- battery -->
+      <rect x="40" y="230" width="90" height="36" rx="4" fill="#1f2937"/>
+      <!-- wires -->
+      <g fill="none" stroke-width="3">
+        <path d="M130 248 H250 V214" stroke="#dc2626"/>
+        <path d="M40 248 H25 V276 H480 V266 M330 214 V276" stroke="#111827"/>
+        <path d="M290 214 V236 H322 A8 8 0 0 1 338 236 H370 M420 236 H480 V244" stroke="#334155"/>
+      </g>
+      <rect x="370" y="227" width="50" height="18" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <polygon points="468,244 492,244 480,262" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="468" y1="264" x2="492" y2="264" stroke="#334155" stroke-width="3"/>
+      <g stroke="#fde047" stroke-width="3"><line x1="498" y1="246" x2="516" y2="236"/><line x1="498" y1="258" x2="516" y2="252"/></g>
+      <g fill="#334155"><circle cx="330" cy="276" r="4"/></g>
+      <!-- back view -->
+      <rect x="440" y="40" width="180" height="150" rx="6" fill="#15803d" stroke="#334155" stroke-width="2"/>
+      <circle cx="485" cy="95" r="16" fill="#f59e0b" stroke="#334155" stroke-width="2"/><line x1="477" y1="95" x2="493" y2="95" stroke="#334155" stroke-width="3"/>
+      <circle cx="545" cy="95" r="16" fill="#f59e0b" stroke="#334155" stroke-width="2"/><line x1="545" y1="87" x2="545" y2="103" stroke="#334155" stroke-width="3"/>
+      <g fill="#facc15" stroke="#334155"><rect x="582" y="80" width="12" height="12"/><rect x="582" y="96" width="12" height="12"/><rect x="582" y="112" width="12" height="12"/></g>
+      <rect x="580" y="78" width="16" height="30" fill="none" stroke="#111827" stroke-width="2"/>
+      <g font-size="12" fill="#fff" text-anchor="middle">
+        <text x="250" y="182">VCC</text><text x="290" y="182">OUT</text><text x="330" y="182">GND</text>
+        <text x="485" y="130">Sx</text><text x="485" y="145">SENS</text><text x="545" y="130">Tx</text><text x="545" y="145">TIME</text>
+        <text x="608" y="91" text-anchor="start" font-size="11">H</text><text x="608" y="123" text-anchor="start" font-size="11">L</text>
+        <text x="85" y="253" font-weight="700">9V</text>
+      </g>
+      <g font-size="13" fill="#0f172a">
+        <text x="200" y="30" font-weight="700">HC-SR501 front</text><text x="440" y="30" font-weight="700">back</text>
+        <text x="476" y="178" fill="#fff" font-size="11">clockwise = more</text>
+        <text x="372" y="220">220Ω</text><text x="520" y="270">LED</text>
+        <text x="132" y="242" fill="#dc2626">+</text><text x="28" y="242">−</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">VCC → ব্যাটারির +, GND → −। OUT পিন নড়াচড়া দেখলে ৩.৩V দেয় → 220Ω → LED জ্বলে (~৬ mA)। পেছনে Sx = দূরত্ব/সেনসিটিভিটি (~৩–৭ মিটার), Tx = কতক্ষণ জ্বলবে (~৩ সেকেন্ড থেকে ~৫ মিনিট)। লেন্সের ঢাকনা খুলে বোর্ডে লেখা পিনের নাম মিলিয়ে নাও — কিছু বোর্ডে ক্রম আলাদা।</span><span class="en">VCC → battery +, GND → −. The OUT pin gives 3.3V on motion → 220Ω → LED lights (~6 mA). On the back, Sx = range/sensitivity (~3–7 m), Tx = on-time (~3 s to ~5 min). Pop off the lens and check the pin names printed on the board — some boards differ.</span></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জাম্পার</span><span class="en">Jumper</span></th><th><span class="bn">নাম</span><span class="en">Name</span></th><th><span class="bn">কী হয়</span><span class="en">What happens</span></th></tr>
+    <tr><td>H</td><td><span class="bn">রি-ট্রিগার (বারবার)</span><span class="en">Retrigger (repeat)</span></td><td><span class="bn">যতক্ষণ নড়াচড়া চলছে, টাইমার নতুন করে শুরু হয় — বাতি জ্বলেই থাকে। ঘরের বাতির জন্য এটাই ভালো।</span><span class="en">While motion continues the timer restarts — the light stays on. Best for room lights.</span></td></tr>
+    <tr><td>L</td><td><span class="bn">সিঙ্গেল ট্রিগার</span><span class="en">Single trigger</span></td><td><span class="bn">একবার জ্বলে Tx সময় পর নিভে যায়, নড়াচড়া চললেও। তারপর আবার ট্রিগার হয়।</span><span class="en">Turns on once and off after Tx time even if motion continues, then triggers again.</span></td></tr>
+  </table></div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: ১২V LED স্ট্রিপ চালাও</span><span class="en">Kids corner: drive a 12V LED strip</span></b>
+    <span class="bn">মডিউল ১২V অ্যাডাপ্টার থেকেও চলে (৪.৫–২০V)। OUT → ১২V রিলে মডিউলের IN (হাই-লেভেল ট্রিগার), রিলের COM-এ +12V, NO থেকে স্ট্রিপের +, স্ট্রিপের − → GND। সবই ১২V — শক লাগার ভয় নেই। রিলের কাজ জানতে দেখো <a href="#c-relay" data-section="c-relay">রিলে</a>।</span>
+    <span class="en">The module also runs from a 12V adapter (4.5–20V). OUT → IN of a 12V relay module (high-level trigger), +12V to relay COM, NO to strip +, strip − → GND. All 12V — no shock risk. To learn how relays work see <a href="#c-relay" data-section="c-relay">Relay</a>.</span>
+  </div>
+
+  <h3>⚙️ <span class="bn">PIR কীভাবে কাজ করে</span><span class="en">How a PIR works</span></h3>
+  <p><span class="bn">আমাদের শরীর সবসময় ইনফ্রারেড (তাপ) ছড়ায়। PIR মানে প্যাসিভ ইনফ্রারেড — নিজে কিছু পাঠায় না, শুধু তাপ "দেখে"। ভেতরে দুইটা পাইরোইলেকট্রিক সেন্সর পাশাপাশি থাকে। সাদা গম্বুজটা <b>ফ্রেনেল লেন্স</b> — সামনের জায়গাকে অনেকগুলো "জোনে" ভাগ করে। মানুষ এক জোন থেকে আরেক জোনে গেলে দুই সেন্সর আলাদা তাপ পায় — এই <b>পরিবর্তনটাই</b> সিগন্যাল। তাই PIR নড়াচড়া ধরে, স্থির মানুষকে নয়। চালুর পর প্রায় ১ মিনিট "গরম হতে" দিন — এই সময় এলোমেলো ট্রিগার হতে পারে।</span><span class="en">Our bodies always give off infrared (heat). PIR means Passive InfraRed — it sends nothing, it only "sees" heat. Inside are two pyroelectric elements side by side. The white dome is a <b>Fresnel lens</b> — it splits the view into many "zones". When a person moves from one zone to the next, the two elements see different heat — that <b>change</b> is the signal. So a PIR detects movement, not a person sitting still. Give it about 1 minute to warm up after power-on — it may trigger randomly during that time.</span></p>
+
+  <h3>🏠 <span class="bn">রেডিমেড ২২০V মোশন সুইচ</span><span class="en">Ready-made 220V motion switch</span></h3>
+  <div class="box danger"><b>⚠️ <span class="bn">২২০V — শুধু বড়রা/ইলেকট্রিশিয়ান</span><span class="en">220V — adults/electrician only</span></b>
+    <ul>
+      <li><span class="bn">MCB বন্ধ করুন, টেস্টার দিয়ে নিশ্চিত হোন। শিশুরা একা এটা করবে না।</span><span class="en">Switch off the MCB and confirm with a tester. Children must not do this alone.</span></li>
+      <li><span class="bn">সব জয়েন্ট টার্মিনাল ব্লক/কানেক্টরে, বক্সের ভেতরে — টেপ পেঁচানো খোলা জয়েন্ট নয়। বাথরুম/বাইরে হলে IP44 বা বেশি রেটেড সেন্সর নিন।</span><span class="en">All joints in terminal blocks/connectors inside a box — no taped open joints. For bathrooms/outdoors use an IP44 or higher rated sensor.</span></li>
+    </ul>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 640 270" role="img" aria-label="220V PIR motion switch wiring: phase into L, neutral into N, L-out to lamp, lamp back to neutral">
+      <g fill="none" stroke-width="3">
+        <path d="M40 70 H200" stroke="#dc2626"/>
+        <path d="M40 240 H560 V182 M170 240 V150 H200" stroke="#111827"/>
+        <path d="M400 100 H560 V138" stroke="#334155"/>
+      </g>
+      <g fill="#111827"><circle cx="170" cy="240" r="4"/></g>
+      <rect x="200" y="40" width="200" height="175" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <circle cx="300" cy="100" r="40" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
+      <g stroke="#cbd5e1" stroke-width="1.5" fill="none"><circle cx="300" cy="100" r="24"/><circle cx="300" cy="100" r="10"/></g>
+      <g fill="#94a3b8" stroke="#334155" stroke-width="2"><circle cx="250" cy="170" r="11"/><circle cx="300" cy="170" r="11"/><circle cx="350" cy="170" r="11"/></g>
+      <g stroke="#334155" stroke-width="2"><line x1="250" y1="170" x2="250" y2="161"/><line x1="300" y1="170" x2="307" y2="164"/><line x1="350" y1="170" x2="343" y2="163"/></g>
+      <circle cx="560" cy="160" r="22" fill="#fde047" stroke="#334155" stroke-width="3"/>
+      <path d="M545 145 L575 175 M575 145 L545 175" stroke="#334155" stroke-width="2"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="40" y="60" fill="#dc2626" font-weight="700">L from MCB</text>
+        <text x="40" y="230" font-weight="700">N</text>
+        <text x="206" y="64" font-size="12">L in</text><text x="206" y="144" font-size="12">N</text>
+        <text x="342" y="94" font-size="12">L out</text>
+        <text x="410" y="92">to lamp</text>
+        <text x="250" y="200" text-anchor="middle" font-size="11">TIME</text><text x="300" y="200" text-anchor="middle" font-size="11">LUX</text><text x="350" y="200" text-anchor="middle" font-size="11">SENS</text>
+        <text x="590" y="165">LAMP</text>
+        <text x="420" y="30" font-size="12" fill="#64748b">common colours: L brown,</text>
+        <text x="420" y="46" font-size="12" fill="#64748b">N blue, L-out red — check label</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সাধারণ সুইচের জায়গায় বসে: ফেজ ঢোকে "L in"-এ, "L out" থেকে বাতিতে যায়, নিউট্রাল সেন্সর আর বাতি দুটোতেই লাগে (সেন্সরের নিজের চলার জন্য)। TIME = কতক্ষণ জ্বলবে, LUX = কতটা অন্ধকারে কাজ করবে, SENS = দূরত্ব।</span><span class="en">It takes the place of a normal switch: phase goes into "L in", "L out" goes to the lamp, and neutral goes to both the sensor (to power itself) and the lamp. TIME = how long it stays on, LUX = how dark it must be to work, SENS = range.</span></div>
+  </div>
+  <div class="box warn"><b>💡 <span class="bn">লোড (ওয়াট) সীমা দেখুন</span><span class="en">Check the load (watt) limits</span></b>
+    <span class="bn">সেন্সরের গায়ে সর্বোচ্চ লোড লেখা থাকে (যেমন "৮০০W ইনক্যান্ডেসেন্ট / ২০০W LED")। LED বাল্ব চালুর মুহূর্তে বড় ইনরাশ কারেন্ট টানে, তাই LED-এর সীমা কম। আবার খুব ছোট LED লোডে (১–৩W) কিছু ট্রায়াক/২-তার টাইপ সেন্সরে বাতি মিটমিট করে বা নেভা অবস্থায় হালকা জ্বলে — সর্বনিম্ন ওয়াট দেখুন, বা রিলে-টাইপ ৩-তারের সেন্সর নিন।</span>
+    <span class="en">The sensor label shows the maximum load (e.g. "800W incandescent / 200W LED"). LED bulbs draw a big inrush current at switch-on, so the LED limit is lower. And with very small LED loads (1–3W), some triac/2-wire sensors make the lamp flicker or glow when off — check the minimum watts, or choose a relay-type 3-wire sensor.</span>
+  </div>
+
+  <h3>📍 <span class="bn">কোথায় লাগাবেন</span><span class="en">Where to mount it</span></h3>
+  <ul class="check">
+    <li><span class="bn">দেয়ালে ২–২.৫ মিটার উঁচুতে, বা সিলিংয়ের মাঝখানে।</span><span class="en">On a wall 2–2.5 m high, or in the middle of the ceiling.</span></li>
+    <li><span class="bn">মানুষ যেন সেন্সরের <b>সামনে দিয়ে আড়াআড়ি</b> হাঁটে — সোজা সেন্সরের দিকে হাঁটলে দেরিতে ধরে।</span><span class="en">People should walk <b>across</b> its view — walking straight towards it is detected later.</span></li>
+    <li><span class="bn">AC-র বাতাস, জানালার রোদ, হিটার/গিজার, চলন্ত পর্দা বা গাছের দিকে মুখ করে নয়।</span><span class="en">Not facing AC airflow, window sunlight, heaters/geysers, moving curtains or trees.</span></li>
+    <li><span class="bn">কাচের পেছনে PIR কাজ করে না — কাচ দূর-ইনফ্রারেড আটকায়।</span><span class="en">A PIR does not work behind glass — glass blocks far infrared.</span></li>
+    <li><span class="bn">গ্রীষ্মে ঘরের তাপমাত্রা শরীরের কাছাকাছি (৩৫°C+) হলে দূরত্ব কমে যায় — এটা স্বাভাবিক।</span><span class="en">In summer, when the room is close to body temperature (35°C+), the range drops — that's normal.</span></li>
+  </ul>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কী করবেন</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">কেউ নেই, তবু জ্বলে ওঠে</span><span class="en">Turns on with nobody there</span></td><td><span class="bn">AC/ফ্যানের বাতাস, রোদ, পোষা প্রাণী, চালুর পর ১ মিনিট, দুর্বল পাওয়ার সাপ্লাই</span><span class="en">AC/fan airflow, sunlight, pets, first minute after power-on, noisy power supply</span></td><td><span class="bn">সেন্সর ঘোরান; SENS কমান; ১ মিনিট অপেক্ষা; ভালো অ্যাডাপ্টার</span><span class="en">Re-aim; lower SENS; wait 1 min; better adapter</span></td></tr>
+    <tr><td><span class="bn">কখনো নেভে না</span><span class="en">Never turns off</span></td><td><span class="bn">TIME অনেক বেশি; H মোডে নড়াচড়া চলছে (পর্দা/ফ্যান/গাছ)</span><span class="en">TIME set very long; H mode with constant motion (curtain/fan/tree)</span></td><td><span class="bn">TIME কমিয়ে টেস্ট; সেন্সরের সামনে থেকে চলন্ত জিনিস সরান</span><span class="en">Shorten TIME to test; move moving things out of view</span></td></tr>
+    <tr><td><span class="bn">দিনে একদম কাজ করে না</span><span class="en">Doesn't work at all in daytime</span></td><td><span class="bn">LUX নব "রাত/চাঁদ" দিকে — শুধু অন্ধকারে চালু হবে</span><span class="en">LUX knob on "night/moon" — only works in the dark</span></td><td><span class="bn">টেস্টের জন্য LUX পুরো "সূর্য" দিকে ঘোরান, পরে ঠিক করুন</span><span class="en">Turn LUX fully to "sun" for testing, then set it</span></td></tr>
+    <tr><td><span class="bn">বাথরুমে বসে থাকলে বাতি নিভে যায়</span><span class="en">Light goes off while sitting still in the bathroom</span></td><td><span class="bn">স্থির মানুষকে PIR ধরে না</span><span class="en">PIR doesn't see a still person</span></td><td><span class="bn">TIME বাড়ান (৩–৫ মিনিট), সেন্সর এমন জায়গায় দিন যেখান থেকে বসা জায়গা দেখা যায়</span><span class="en">Increase TIME (3–5 min), mount where it can see the seat</span></td></tr>
+    <tr><td><span class="bn">নেভা অবস্থায় LED বাল্ব মিটমিট করে</span><span class="en">LED bulb flickers/glows when off</span></td><td><span class="bn">খুব ছোট লোড, ট্রায়াক-টাইপ সেন্সর</span><span class="en">Very small load, triac-type sensor</span></td><td><span class="bn">বড় ওয়াটের বাল্ব বা রিলে-টাইপ সেন্সর</span><span class="en">Higher-watt bulb or relay-type sensor</span></td></tr>
+    <tr><td><span class="bn">মডিউলের LED কখনো জ্বলে না</span><span class="en">Module LED never lights</span></td><td><span class="bn">পিন ভুল, LED উল্টো, ব্যাটারি শেষ</span><span class="en">Wrong pins, LED reversed, flat battery</span></td><td><span class="bn">OUT-এ মাল্টিমিটার: হাত নাড়লে ~৩.৩V, স্থির থাকলে ০V</span><span class="en">Multimeter on OUT: ~3.3V when you wave, 0V when still</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করুন</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">শুধু রাতে জ্বলুক: HC-SR501 বোর্ডে একটা LDR বসানোর জায়গা (RL) আছে — LDR সোল্ডার করলে দিনের আলোয় ট্রিগার হবে না। বা <a href="#k-auto-light" data-section="k-auto-light">LDR সার্কিট</a>-এর সাথে মেলান।</span><span class="en">Only at night: the HC-SR501 board has a spot (RL) for an LDR — solder one and it won't trigger in daylight. Or combine with the <a href="#k-auto-light" data-section="k-auto-light">LDR circuit</a>.</span></li>
+    <li><span class="bn">আরডুইনো দিয়ে কতজন ঢুকল গোনো, বা রাতে কেউ এলে বাজার বাজাও (চোর অ্যালার্ম)।</span><span class="en">Count how many people entered with an Arduino, or sound a buzzer when someone comes at night (intruder alarm).</span></li>
+    <li><span class="bn">অন্যান্য সেন্সর মডিউল দেখুন: <a href="#c-sensors" data-section="c-sensors">সেন্সর মডিউল</a>।</span><span class="en">See other sensor modules: <a href="#c-sensors" data-section="c-sensors">Sensor modules</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">সিঁড়িতে দুইটা PIR (উপরে-নিচে) লাগালে দুটোর "L out" একসাথে বাতিতে দিলেই হয় (প্যারালাল) — যেকোনোটা মানুষ দেখলে বাতি জ্বলবে। আর সেন্সরের সাথে প্যারালালে একটা সাধারণ সুইচ রাখুন — অনুষ্ঠান বা মেরামতের সময় বাতি টানা জ্বালিয়ে রাখা যাবে।</span>
+    <span class="en">For stairs, two PIRs (top and bottom) can have their "L out" wires joined to the lamp (in parallel) — either one seeing someone lights the lamp. And put a normal switch in parallel with the sensor — so you can keep the light on during events or repairs.</span>
+  </div>
+</section>

@@ -1,0 +1,456 @@
+
+<!-- 46 · Ready-made modules (c): lithium BMS & balance charging, 18650 pack building with spot welding -->
+
+<!-- ================= m-bms ================= -->
+<section class="page" id="m-bms">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔋 <span class="bn">লিথিয়াম ব্যাটারি প্যাক: BMS ও ব্যালান্স চার্জ (1S–4S)</span><span class="en">Lithium packs: BMS &amp; balance charging (1S–4S)</span></h2>
+    <p class="lead"><span class="bn">চার্জার ফ্যান, ড্রিল, পাওয়ার ব্যাংক, সোলার লাইট — সবার ভেতরে কয়েকটা লিথিয়াম সেল সিরিজে বসানো, আর একটা ছোট পাহারাদার বোর্ড: BMS। এই পাতায় শিখবেন 2S, 3S, 4S মানে কী, কোন চার্জার লাগবে, আর BMS কীভাবে প্যাককে আগুন আর অকালমৃত্যু থেকে বাঁচায়।</span><span class="en">Rechargeable fans, drills, power banks, solar lights — inside all of them a few lithium cells sit in series with a small guard board: the BMS. Learn what 2S, 3S, 4S mean, which charger you need, and how a BMS saves the pack from fire and early death.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০ মিনিট পড়া</span><span class="en">30 min read</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০–৳৮০০ (BMS + চার্জার)</span><span class="en">approx ৳150–৳800 (BMS + charger)</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>🔥 <span class="bn">লিথিয়াম সেল = বোতলে ভরা আগুন</span><span class="en">A lithium cell is fire in a bottle</span></b>
+    <ul>
+      <li><span class="bn">সেলের + আর − কখনো সরাসরি শর্ট করবেন না — শত শত অ্যাম্প চলে, তার গলে, সেল ফেটে আগুন ধরে।</span><span class="en">Never short a cell's + and − — hundreds of amps flow, wires melt, the cell can vent and catch fire.</span></li>
+      <li><span class="bn">ফোলা, টোল খাওয়া, মোড়ক ছেঁড়া, গরম হয়ে থাকা বা পানিতে ভেজা সেল ব্যবহার করবেন না।</span><span class="en">Do not use swollen, dented, torn-wrap, hot or water-damaged cells.</span></li>
+      <li><span class="bn">চার্জ দিন মেঝে/সিমেন্ট/টাইলসের মতো অদাহ্য জায়গায়, বিছানা-সোফায় নয়। চার্জে রেখে ঘুমাবেন না বা বাইরে যাবেন না।</span><span class="en">Charge on a non-flammable surface (floor, cement, tiles), never on a bed or sofa. Don't leave it charging while asleep or away.</span></li>
+      <li><span class="bn">পুরোনো ল্যাপটপ ব্যাটারির সেল আগে আলাদা করে টেস্ট করুন (ভোল্টেজ, ক্যাপাসিটি, গরম হয় কিনা)।</span><span class="en">Cells from old laptop batteries must be tested one by one first (voltage, capacity, self-heating).</span></li>
+      <li><span class="bn">শিশুরা লিথিয়াম প্যাক বানাবে না — বড়দের সাথে শুধু দেখবে ও মাপবে।</span><span class="en">Kids should not build lithium packs — only watch and measure with an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">S আর P মানে কী?</span><span class="en">What do S and P mean?</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Three cells in series add voltage; two cells in parallel add capacity">
+      <g font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700"><text x="160" y="28">SERIES (3S)</text><text x="485" y="28">PARALLEL (2P)</text></g>
+      <g fill="#1d4ed8" stroke="#334155" stroke-width="2">
+        <rect x="30" y="70" width="70" height="30" rx="5"/><rect x="125" y="70" width="70" height="30" rx="5"/><rect x="220" y="70" width="70" height="30" rx="5"/>
+        <rect x="430" y="55" width="70" height="30" rx="5"/><rect x="430" y="120" width="70" height="30" rx="5"/>
+      </g>
+      <g fill="#94a3b8"><rect x="100" y="79" width="6" height="12"/><rect x="195" y="79" width="6" height="12"/><rect x="290" y="79" width="6" height="12"/><rect x="500" y="64" width="6" height="12"/><rect x="500" y="129" width="6" height="12"/></g>
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M106 85 H125 M201 85 H220"/>
+        <path d="M10 85 H30 M296 85 H316" stroke-width="3"/>
+        <path d="M430 70 H410 V135 H430 M390 102 H410 M506 70 H525 V135 H506 M525 102 H545"/>
+      </g>
+      <g font-size="12" fill="#ffffff" text-anchor="middle"><text x="65" y="90">3.7V</text><text x="160" y="90">3.7V</text><text x="255" y="90">3.7V</text><text x="465" y="75">3.7V</text><text x="465" y="140">3.7V</text></g>
+      <g font-size="14" fill="#0f172a" text-anchor="middle">
+        <text x="10" y="72" fill="#111827">−</text><text x="316" y="72" fill="#dc2626">+</text>
+        <text x="160" y="135">3.7 + 3.7 + 3.7</text>
+        <text x="160" y="160" font-weight="700">= 11.1V, 2500mAh</text>
+        <text x="465" y="178" font-weight="700">= 3.7V, 5000mAh</text>
+        <text x="465" y="196" font-size="12">(2 × 2500mAh)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সিরিজ (S) = ভোল্টেজ যোগ হয়, ক্যাপাসিটি একই থাকে। প্যারালাল (P) = ভোল্টেজ একই, ক্যাপাসিটি (mAh) যোগ হয়। "3S2P" মানে ৩টা গ্রুপ সিরিজে, প্রতিটা গ্রুপে ২টা সেল প্যারালালে — মোট ৬টা সেল।</span><span class="en">Series (S) = voltages add, capacity stays the same. Parallel (P) = voltage stays, capacity (mAh) adds. "3S2P" means 3 groups in series, each group 2 cells in parallel — 6 cells total.</span></div>
+  </div>
+  <p><span class="bn">উপমা: সিরিজ মানে পানির ট্যাংক একটার উপর আরেকটা বসানো — চাপ (ভোল্টেজ) বাড়ে। প্যারালাল মানে পাশাপাশি ট্যাংক — পানি (ক্যাপাসিটি) বেশি, চাপ একই।</span><span class="en">Analogy: series is tanks stacked on top of each other — more pressure (voltage). Parallel is tanks side by side — more water (capacity), same pressure.</span></p>
+
+  <h3>📏 <span class="bn">সেল ও প্যাকের ভোল্টেজ টেবিল</span><span class="en">Cell &amp; pack voltage table</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">প্যাক</span><span class="en">Pack</span></th><th><span class="bn">Li-ion ফুল</span><span class="en">Li-ion full</span></th><th><span class="bn">Li-ion নমিনাল</span><span class="en">Li-ion nominal</span></th><th><span class="bn">Li-ion খালি</span><span class="en">Li-ion empty</span></th><th><span class="bn">LiFePO4 ফুল</span><span class="en">LiFePO4 full</span></th><th><span class="bn">LiFePO4 নমিনাল</span><span class="en">LiFePO4 nominal</span></th><th><span class="bn">LiFePO4 খালি</span><span class="en">LiFePO4 empty</span></th></tr>
+    <tr><td>1S</td><td>4.2V</td><td>3.6–3.7V</td><td>3.0V</td><td>3.65V</td><td>3.2V</td><td>2.5V</td></tr>
+    <tr><td>2S</td><td>8.4V</td><td>7.2–7.4V</td><td>6.0V</td><td>7.3V</td><td>6.4V</td><td>5.0V</td></tr>
+    <tr><td>3S</td><td>12.6V</td><td>10.8–11.1V</td><td>9.0V</td><td>10.95V</td><td>9.6V</td><td>7.5V</td></tr>
+    <tr><td>4S</td><td>16.8V</td><td>14.4–14.8V</td><td>12.0V</td><td>14.6V</td><td>12.8V</td><td>10.0V</td></tr>
+  </table></div>
+  <p><span class="bn">মনে রাখার কৌশল: Li-ion = প্রতি সেল ৪.২ (ফুল) – ৩.৭ (মাঝামাঝি) – ৩.০ (খালি)। শুধু S দিয়ে গুণ করুন। 4S LiFePO4 (১২.৮V) পুরোনো ১২V লেড-অ্যাসিড ব্যাটারির জায়গায় বসে।</span><span class="en">Memory trick: Li-ion = 4.2 (full) – 3.7 (middle) – 3.0 (empty) per cell. Just multiply by S. 4S LiFePO4 (12.8V) is the drop-in replacement for an old 12V lead-acid battery.</span></p>
+
+  <h3>⚙️ <span class="bn">লিথিয়াম চার্জ হয় কীভাবে: CC/CV</span><span class="en">How lithium charges: CC/CV</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 260" role="img" aria-label="CC/CV charging graph: current constant while voltage rises to 4.2V, then voltage constant while current falls">
+      <line x1="60" y1="30" x2="60" y2="220" stroke="#334155" stroke-width="2"/>
+      <line x1="60" y1="220" x2="610" y2="220" stroke="#334155" stroke-width="2"/>
+      <line x1="300" y1="30" x2="300" y2="220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="60" y1="60" x2="610" y2="60" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M60 160 C120 110, 220 80, 300 60 H600" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M60 100 H300 C380 160, 470 195, 560 200" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <circle cx="560" cy="200" r="5" fill="#1d4ed8"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="20" y="64" fill="#dc2626">4.2V</text><text x="20" y="164" fill="#dc2626">3.0V</text>
+        <text x="110" y="24" font-weight="700">CC: current fixed</text>
+        <text x="330" y="24" font-weight="700">CV: voltage fixed, current falls</text>
+        <text x="140" y="135" fill="#1d4ed8">charge current (e.g. 0.5C)</text>
+        <text x="380" y="52" fill="#dc2626">cell voltage</text>
+        <text x="470" y="185" fill="#1d4ed8">stop at ~C/10</text>
+        <text x="300" y="240" text-anchor="middle">time →</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">প্রথমে কারেন্ট স্থির (CC), ভোল্টেজ বাড়ে। প্রতি সেলে ৪.২V ছুঁলে ভোল্টেজ স্থির থাকে (CV), কারেন্ট ধীরে কমে। কারেন্ট শুরুর ১/১০ ভাগে নামলে চার্জ শেষ — লিথিয়ামে লেড-অ্যাসিডের মতো "ফ্লোট চার্জ" নেই।</span><span class="en">First the current is fixed (CC) while voltage rises. At 4.2V per cell the voltage is held (CV) and current slowly falls. When current drops to about 1/10, charging ends — lithium has no "float charge" like lead-acid.</span></div>
+  </div>
+
+  <h3>⚖️ <span class="bn">ব্যালান্স কেন দরকার?</span><span class="en">Why balancing matters</span></h3>
+  <p><span class="bn">সিরিজে সব সেলে একই কারেন্ট যায়, কিন্তু সব সেল হুবহু একরকম নয়। একটা দুর্বল সেল আগে ভরে যায় আর আগে খালি হয়। 3S চার্জার শুধু মোট ১২.৬V দেখে — হতে পারে একটা সেল ৪.৪V (বিপজ্জনক ওভারচার্জ) আর বাকি দুটো ৪.১V। প্রতিটা চক্রে পার্থক্য বাড়ে। <b>প্যাক ততটাই ভালো যতটা তার সবচেয়ে দুর্বল সেল</b> — শিকলের সবচেয়ে দুর্বল আংটার মতো।</span><span class="en">In series every cell gets the same current, but no two cells are identical. A weak cell fills first and empties first. A 3S charger only sees the 12.6V total — one cell could be at 4.4V (dangerous overcharge) while the other two sit at 4.1V. The gap grows every cycle. <b>A pack is only as good as its weakest cell</b> — like the weakest link in a chain.</span></p>
+  <p><span class="bn">ব্যালান্সিং মানে যে সেল আগে ৪.২V ছোঁয়, BMS-এর ছোট রেজিস্টর তার থেকে একটু কারেন্ট সরিয়ে (bleed) দেয়, যাতে বাকিরা ধরতে পারে। সস্তা BMS-এ এই কারেন্ট মাত্র ৩০–৬০mA — ছোট পার্থক্য ঠিক করে, বড় পার্থক্য নয়। তাই শুরুতেই সমান সেল দিয়ে প্যাক বানাতে হয়।</span><span class="en">Balancing means that when a cell reaches 4.2V first, small resistors on the BMS bleed a little current from it so the others can catch up. Cheap BMS boards bleed only 30–60mA — enough for small differences, not big ones. That is why a pack must start with matched cells.</span></p>
+
+  <h3>🛡️ <span class="bn">BMS বোর্ড কী কী করে</span><span class="en">What a BMS board does</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সুরক্ষা</span><span class="en">Protection</span></th><th><span class="bn">কখন কাটে (প্রতি সেল, Li-ion, সাধারণ)</span><span class="en">When it cuts (per cell, Li-ion, typical)</span></th><th><span class="bn">কী বাঁচায়</span><span class="en">What it saves</span></th></tr>
+    <tr><td><span class="bn">ওভারচার্জ</span><span class="en">Overcharge</span></td><td>≈ 4.25–4.30V</td><td><span class="bn">সেল ফোলা, আগুন</span><span class="en">Swelling, fire</span></td></tr>
+    <tr><td><span class="bn">ওভার-ডিসচার্জ</span><span class="en">Over-discharge</span></td><td>≈ 2.5–2.8V</td><td><span class="bn">সেলের স্থায়ী ক্ষতি</span><span class="en">Permanent cell damage</span></td></tr>
+    <tr><td><span class="bn">ওভারকারেন্ট</span><span class="en">Overcurrent</span></td><td><span class="bn">বোর্ডের রেটিং ছাড়ালে</span><span class="en">Above the board's rating</span></td><td><span class="bn">তার, MOSFET, সেল গরম হওয়া</span><span class="en">Hot wires, MOSFETs, cells</span></td></tr>
+    <tr><td><span class="bn">শর্ট সার্কিট</span><span class="en">Short circuit</span></td><td><span class="bn">মাইক্রোসেকেন্ডে কাটে</span><span class="en">Cuts within microseconds</span></td><td><span class="bn">বিস্ফোরণ, আগুন</span><span class="en">Explosion, fire</span></td></tr>
+    <tr><td><span class="bn">ব্যালান্স (সব বোর্ডে নেই)</span><span class="en">Balance (not on every board)</span></td><td>≈ 4.18–4.20V</td><td><span class="bn">সেলগুলোকে সমান রাখে</span><span class="en">Keeps cells equal</span></td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">ব্যালান্স বনাম নন-ব্যালান্স BMS</span><span class="en">Balance vs non-balance BMS</span></h4>
+      <p><span class="bn">বোর্ডে প্রতি সেলের জন্য একটা করে বড় SMD রেজিস্টর (সাধারণত "100" বা "680" লেখা) আর ছোট চিপ থাকলে সেটা ব্যালান্স বোর্ড। বিজ্ঞাপনে "with balance" দেখে কিনুন। নতুন মেলানো সেলে নন-ব্যালান্সও চলে, কিন্তু দীর্ঘমেয়াদে ব্যালান্স ভালো।</span><span class="en">If the board has one large SMD resistor per cell (often marked "100" or "680") plus small chips, it's a balance board. Buy listings that say "with balance". Non-balance works with freshly matched cells, but balance is better long-term.</span></p></div>
+    <div class="card"><h4><span class="bn">"Enhanced / activation" সংস্করণ</span><span class="en">"Enhanced / activation" version</span></h4>
+      <p><span class="bn">কিছু BMS শর্ট বা ওভারকারেন্টে কাটার পর নিজে থেকে চালু হয় না — আউটপুটে ০V। চার্জার লাগালে "জেগে" ওঠে। ড্রিল/টুলের জন্য এটাই নিরাপদ। অবাক হবেন না: "প্যাক মরে গেছে" ভাবার আগে চার্জার লাগিয়ে দেখুন।</span><span class="en">Some BMS boards don't recover by themselves after a short or overcurrent trip — the output reads 0V. Connecting the charger "wakes" them. This is the safer type for drills/tools. Don't panic: before calling a pack dead, plug in the charger.</span></p></div>
+  </div>
+
+  <h3>🔌 <span class="bn">3S BMS ওয়্যারিং (2S/4S একই নিয়মে)</span><span class="en">3S BMS wiring (2S/4S follow the same rule)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 320" role="img" aria-label="Three cells in series wired to a 3S BMS: B minus, B1, B2, B plus, with P minus and P plus outputs">
+      <g fill="#1d4ed8" stroke="#334155" stroke-width="2">
+        <rect x="60" y="100" width="50" height="120" rx="6"/><rect x="140" y="100" width="50" height="120" rx="6"/><rect x="220" y="100" width="50" height="120" rx="6"/>
+      </g>
+      <g fill="#94a3b8"><rect x="77" y="93" width="16" height="7"/><rect x="157" y="220" width="16" height="7"/><rect x="237" y="93" width="16" height="7"/></g>
+      <g fill="#cbd5e1" stroke="#64748b" stroke-width="1">
+        <rect x="76" y="84" width="98" height="9"/><rect x="230" y="84" width="30" height="9"/>
+        <rect x="156" y="227" width="98" height="9"/><rect x="70" y="227" width="30" height="9"/>
+      </g>
+      <g font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">
+        <text x="85" y="122">+</text><text x="85" y="212">−</text><text x="165" y="122">−</text><text x="165" y="212">+</text><text x="245" y="122">+</text><text x="245" y="212">−</text>
+        <text x="85" y="166" font-size="12">C1</text><text x="165" y="166" font-size="12">C2</text><text x="245" y="166" font-size="12">C3</text>
+      </g>
+      <rect x="380" y="90" width="130" height="150" rx="6" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+      <g fill="#facc15"><rect x="380" y="104" width="10" height="12"/><rect x="380" y="139" width="10" height="12"/><rect x="380" y="174" width="10" height="12"/><rect x="380" y="209" width="10" height="12"/><rect x="500" y="209" width="10" height="12"/></g>
+      <g fill="none" stroke-linejoin="round">
+        <path d="M245 84 V40 H610 M365 40 V110 H380" stroke="#dc2626" stroke-width="4"/>
+        <path d="M205 236 V258 H325 V145 H380" stroke="#334155" stroke-width="2.5"/>
+        <path d="M125 84 V275 H340 V180 H380" stroke="#334155" stroke-width="2.5"/>
+        <path d="M85 236 V292 H355 V215 H380" stroke="#111827" stroke-width="4"/>
+        <path d="M510 215 H610" stroke="#111827" stroke-width="4"/>
+      </g>
+      <g font-size="12" fill="#ffffff"><text x="396" y="115">B+</text><text x="396" y="150">B2</text><text x="396" y="185">B1</text><text x="396" y="220">B−</text><text x="470" y="220">P−</text><text x="415" y="135" font-size="13" font-weight="700">3S BMS</text></g>
+      <g font-size="12" fill="#0f172a">
+        <text x="630" y="30" text-anchor="end" fill="#dc2626">P+ (load / charger +)</text>
+        <text x="630" y="235" text-anchor="end">P− (load / charger −)</text>
+        <text x="320" y="314" text-anchor="middle" font-weight="700">connect order: B− → B1 → B2 → B+ (remove in reverse)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">C1-এর − হলো B− (মোটা কালো তার)। C1+ আর C2− এর জোড়া = B1, C2+ আর C3− এর জোড়া = B2, C3+ = B+। প্যাকের + সরাসরি বাইরে যায় (P+), কিন্তু − সবসময় BMS-এর P− দিয়ে — BMS মাইনাস লাইনেই কাটে। চার্জার আর লোড দুটোই P+ / P− তে।</span><span class="en">C1's − is B− (thick black wire). The C1+/C2− joint = B1, C2+/C3− joint = B2, C3+ = B+. The pack + goes straight out (P+), but − always goes through the BMS's P− — the BMS switches the negative line. Charger and load both connect to P+ / P−.</span></div>
+  </div>
+  <ol class="steps">
+    <li><span class="bn">লাগানোর আগে প্রতিটা সেল/গ্রুপ মাপুন — একটার থেকে আরেকটার পার্থক্য ০.০৫V এর কম হওয়া উচিত।</span><span class="en">Measure each cell/group before connecting — they should be within 0.05V of each other.</span></li>
+    <li><span class="bn">প্রথমে মোটা B− তার, তারপর ব্যালান্স তার নিচ থেকে উপরে: B1, B2, শেষে B+। ভুল ক্রমে লাগালে অনেক BMS-এর চিপ পুড়ে যায়।</span><span class="en">First the thick B− wire, then balance wires from low to high: B1, B2, finally B+. Wrong order kills the chip on many boards.</span></li>
+    <li><span class="bn">প্রতিটা ব্যালান্স পয়েন্টে মাপুন: B− থেকে B1 ≈ ১ সেল, B2 ≈ ২ সেল, B+ ≈ ৩ সেল (যেমন ৩.৮ / ৭.৬ / ১১.৪V)।</span><span class="en">Check each balance point: B− to B1 ≈ 1 cell, B2 ≈ 2 cells, B+ ≈ 3 cells (e.g. 3.8 / 7.6 / 11.4V).</span></li>
+    <li><span class="bn">P+ আর P− তে মাপুন — প্যাকের পুরো ভোল্টেজ আসা উচিত। ০V হলে চার্জার লাগিয়ে বোর্ড জাগান।</span><span class="en">Measure across P+ and P− — you should see the full pack voltage. If 0V, connect the charger to wake the board.</span></li>
+  </ol>
+
+  <h3>📐 <span class="bn">কত অ্যাম্পের BMS কিনবেন?</span><span class="en">How many amps of BMS to buy?</span></h3>
+  <ul class="check">
+    <li><span class="bn">লোডের স্থায়ী কারেন্টের ১.৫–২ গুণ রেটিং নিন। ১২V ২০W LED ≈ ১.৭A → ৫–১০A BMS যথেষ্ট।</span><span class="en">Pick 1.5–2× the load's continuous current. A 12V 20W LED ≈ 1.7A → a 5–10A BMS is plenty.</span></li>
+    <li><span class="bn">ড্রিল, ব্লোয়ার, প্রেশার ওয়াশারের মোটর চালুর মুহূর্তে অনেক কারেন্ট টানে — ৪০A+ BMS লাগে, না হলে চাপ দিলেই কেটে যায়।</span><span class="en">Drill, blower and pressure-washer motors pull huge current at start-up — they need a 40A+ BMS or it cuts out under load.</span></li>
+    <li><span class="bn">সস্তা বোর্ডে লেখা "40A" অনেক সময় পিক কারেন্ট, স্থায়ী নয়। MOSFET-এর সংখ্যা আর হিটসিংক দেখুন।</span><span class="en">"40A" on cheap boards is often the peak, not continuous. Look at the number of MOSFETs and the heatsink.</span></li>
+    <li><span class="bn">সেলও সেই কারেন্ট দিতে পারতে হবে — সাধারণ ২৫০০mAh সেল ~৫A, "হাই-ড্রেইন" সেল ১৫–২০A।</span><span class="en">The cells must handle that current too — a normal 2500mAh cell ~5A, a "high-drain" cell 15–20A.</span></li>
+  </ul>
+
+  <h3>🔌 <span class="bn">সঠিক চার্জার বাছাই</span><span class="en">Choosing the right charger</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">প্যাক</span><span class="en">Pack</span></th><th><span class="bn">চার্জারের CV ভোল্টেজ</span><span class="en">Charger CV voltage</span></th><th><span class="bn">যা দিয়ে চার্জ করা যায়</span><span class="en">What can charge it</span></th></tr>
+    <tr><td>1S</td><td>4.2V</td><td><span class="bn">TP4056 বোর্ড (দেখুন <a href="#m-dcdc" data-section="m-dcdc">TP4056</a>) — শুধু 1S!</span><span class="en">TP4056 board (see <a href="#m-dcdc" data-section="m-dcdc">TP4056</a>) — 1S only!</span></td></tr>
+    <tr><td>2S</td><td>8.4V</td><td><span class="bn">৮.৪V লিথিয়াম চার্জার, বা USB-C 2S বুস্ট চার্জ বোর্ড (যেমন IP2326 চিপ)</span><span class="en">8.4V lithium charger, or a USB-C 2S boost charge board (e.g. IP2326 chip)</span></td></tr>
+    <tr><td>3S</td><td>12.6V</td><td><span class="bn">১২.৬V লিথিয়াম চার্জার, বা CC/CV বাক মডিউল (XL4015) ১২.৬V এ সেট করে</span><span class="en">12.6V lithium charger, or a CC/CV buck module (XL4015) set to 12.6V</span></td></tr>
+    <tr><td>4S</td><td>16.8V</td><td><span class="bn">১৬.৮V লিথিয়াম চার্জার; ড্রিলের নিজস্ব চার্জার</span><span class="en">16.8V lithium charger; the drill's own charger</span></td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ <span class="bn">সাধারণ ১২V অ্যাডাপ্টার ≠ 3S চার্জার</span><span class="en">A plain 12V adapter ≠ a 3S charger</span></b>
+    <p><span class="bn">সাধারণ ১২V অ্যাডাপ্টারে কারেন্ট লিমিট নেই, আর ১২V এ 3S কখনো পুরো ভরে না (১২.৬V লাগে)। উল্টো দিকে ১৩–১৪V এর "১২V" অ্যাডাপ্টার ওভারচার্জ করবে — তখন শুধু BMS-এর ভরসা। সবসময় "Li-ion 12.6V" লেখা চার্জার বা CC/CV মডিউল নিন।</span><span class="en">A plain 12V adapter has no current limit, and at 12V a 3S pack never fills (it needs 12.6V). On the other hand a "12V" adapter that actually gives 13–14V will overcharge — then you rely on the BMS alone. Always use a charger marked "Li-ion 12.6V" or a CC/CV module.</span></p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">CC/CV বাক মডিউল (XL4015 / LM2596 CC-CV)</span><span class="en">CC/CV buck module (XL4015 / LM2596 CC-CV)</span></h4>
+      <ol class="steps">
+        <li><span class="bn">ইনপুট: আউটপুটের চেয়ে অন্তত ১.৫–২V বেশি (3S এর জন্য ১৫–১৯V, যেমন পুরোনো ল্যাপটপ অ্যাডাপ্টার)।</span><span class="en">Input: at least 1.5–2V above the output (15–19V for 3S, e.g. an old laptop adapter).</span></li>
+        <li><span class="bn">ব্যাটারি ছাড়া CV পট ঘুরিয়ে আউটপুট ঠিক ১২.৬V।</span><span class="en">With no battery, turn the CV pot until the output reads exactly 12.6V.</span></li>
+        <li><span class="bn">আউটপুট মাল্টিমিটারের ১০A রেঞ্জে শর্ট করে CC পট দিয়ে কারেন্ট সেট (যেমন ১A = ২৫০০mAh প্যাকের ০.৪C)।</span><span class="en">Short the output through the multimeter's 10A range and set the current with the CC pot (e.g. 1A = 0.4C for a 2500mAh pack).</span></li>
+        <li><span class="bn">আউটপুটে একটা ডায়োড (যেমন 1N5822) দিলে অ্যাডাপ্টার বন্ধ থাকলে ব্যাটারি মডিউলে ফেরত যায় না — তখন CV একটু বাড়িয়ে ডায়োডের ড্রপ পুষিয়ে নিন।</span><span class="en">A diode on the output (e.g. 1N5822) stops the battery back-feeding the module when the adapter is off — then raise CV slightly to make up the diode drop.</span></li>
+      </ol></div>
+    <div class="card"><h4><span class="bn">হবি ব্যালান্স চার্জার (iMAX B6 ধরনের)</span><span class="en">Hobby balance charger (iMAX B6 type)</span></h4>
+      <p><span class="bn">RC/ড্রোনের লোকেরা ব্যবহার করে (আনুমানিক ৳২০০০–৩৫০০)। প্রধান তার + আলাদা ব্যালান্স প্লাগ দুটোই লাগে; প্রতিটা সেল আলাদা দেখায় ও সমান করে। প্যাকের ব্যালান্স তার (JST-XH) বাইরে আনা থাকলে মাঝে মাঝে এটা দিয়ে "ব্যালান্স চার্জ" দিলে প্যাক অনেক দিন ভালো থাকে। LiPo/LiIon/LiFe মোড সঠিক বাছুন।</span><span class="en">Used by RC/drone hobbyists (approx ৳2000–3500). Both the main lead and a separate balance plug connect; it shows and equalises every cell. If your pack has its balance wires brought out (JST-XH), an occasional "balance charge" keeps it healthy much longer. Select the correct LiPo/LiIon/LiFe mode.</span></p></div>
+  </div>
+
+  <h3>🧰 <span class="bn">পার্টস ও আনুমানিক দাম</span><span class="en">Parts &amp; approx prices</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">নোট</span><span class="en">Note</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">2S BMS ৫–১০A</span><span class="en">2S BMS 5–10A</span></td><td><span class="bn">ফ্যান, লাইট</span><span class="en">fans, lights</span></td><td>100–200</td></tr>
+    <tr><td><span class="bn">3S BMS ২০A (ব্যালান্স)</span><span class="en">3S BMS 20A (balance)</span></td><td><span class="bn">১২V প্যাক, রাউটার UPS</span><span class="en">12V packs, router UPS</span></td><td>150–350</td></tr>
+    <tr><td><span class="bn">3S/4S BMS ৪০A</span><span class="en">3S/4S BMS 40A</span></td><td><span class="bn">ড্রিল, ব্লোয়ার</span><span class="en">drills, blowers</span></td><td>300–700</td></tr>
+    <tr><td><span class="bn">18650 সেল</span><span class="en">18650 cell</span></td><td><span class="bn">আসল ব্র্যান্ডের দাম বেশি; খুব সস্তা "৯৯০০mAh" = ভুয়া</span><span class="en">genuine brands cost more; very cheap "9900mAh" = fake</span></td><td><span class="bn">১৫০–৪৫০ প্রতিটি</span><span class="en">150–450 each</span></td></tr>
+    <tr><td><span class="bn">18650 হোল্ডার/স্পেসার</span><span class="en">18650 holder/spacer</span></td><td>—</td><td><span class="bn">২০–৫০ প্রতিটি</span><span class="en">20–50 each</span></td></tr>
+    <tr><td><span class="bn">১২.৬V ১–২A লিথিয়াম চার্জার</span><span class="en">12.6V 1–2A lithium charger</span></td><td>—</td><td>400–800</td></tr>
+    <tr><td><span class="bn">XL4015 CC/CV মডিউল</span><span class="en">XL4015 CC/CV module</span></td><td><span class="bn">৫A পর্যন্ত</span><span class="en">up to 5A</span></td><td>250–450</td></tr>
+  </table></div>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">বাজারে এখন "স্মার্ট" BMS, অ্যাকটিভ ব্যালান্সার আর নতুন কেমিস্ট্রির সেল এসেছে। কোনটা আপনার প্যাকে কাজে লাগবে দেখে নিন।</span><span class="en">Smart BMS boards, active balancers and new cell chemistries are now common in the market. Here is which ones actually help your pack.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th><span class="bn">~৳</span><span class="en">~৳</span></th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">সাধারণ BMS — শুধু প্রোটেকশন, কিছু দেখা যায় না</span><span class="en">Basic BMS — protection only, shows nothing</span></td><td><span class="bn">স্মার্ট BMS + ব্লুটুথ অ্যাপ (JK / Daly / JBD ধরনের)</span><span class="en">Smart BMS with Bluetooth app (JK / Daly / JBD class)</span></td><td><span class="bn">ফোনে প্রতিটা সেলের ভোল্ট, কারেন্ট, তাপমাত্রা, চার্জ % আর সাইকেল সংখ্যা দেখা যায়; কাট-অফ ভোল্টেজ নিজে সেট করা যায়</span><span class="en">Phone shows every cell's voltage, current, temperature, charge % and cycle count; cut-off voltages are adjustable</span></td><td><span class="bn">১৫০০–৬০০০</span><span class="en">1500–6000</span></td><td><span class="bn">IPS, সোলার বা ই-বাইকের বড় প্যাক — যেখানে একটা দুর্বল সেল আগে ধরা জরুরি</span><span class="en">Big IPS, solar or e-bike packs — where spotting one weak cell early matters</span></td></tr>
+    <tr><td><span class="bn">প্যাসিভ ব্যালান্স (~৩০–৬০mA, বাড়তি শক্তি রেজিস্টরে তাপ হয়ে যায়)</span><span class="en">Passive balance (~30–60mA, extra energy burned as heat in resistors)</span></td><td><span class="bn">অ্যাকটিভ ব্যালান্সার (ক্যাপাসিটর/কয়েল টাইপ, ~০.৫–২A)</span><span class="en">Active balancer (capacitor/inductor type, ~0.5–2A)</span></td><td><span class="bn">বেশি-চার্জ সেল থেকে কম-চার্জ সেলে শক্তি সরিয়ে দেয় — অনেক দ্রুত সমান করে, অপচয় কম; অনেকগুলো ডিসচার্জের সময়ও কাজ করে</span><span class="en">Moves energy from the fullest cell to the emptiest — balances far faster with little waste; many also work while discharging</span></td><td><span class="bn">৫০০–২৫০০</span><span class="en">500–2500</span></td><td><span class="bn">৫০Ah+ বড় প্যাক বা পুরোনো/অমিল সেলের প্যাক। মনে রাখুন: এটা BMS-এর বদলি নয়, সাথে লাগে</span><span class="en">50Ah+ packs or packs of used/mismatched cells. Remember: it adds to a BMS, it does not replace one</span></td></tr>
+    <tr><td><span class="bn">১২V লেড-এসিড IPS ব্যাটারি</span><span class="en">12V lead-acid IPS battery</span></td><td><span class="bn">৪S LiFePO4 (১২.৮V) প্যাক, বিল্ট-ইন BMS সহ</span><span class="en">4S LiFePO4 (12.8V) pack with built-in BMS</span></td><td><span class="bn">অনেক বেশি সাইকেল (সাধারণত ২০০০+ বনাম কয়েকশো), ওজন প্রায় এক-তৃতীয়াংশ, ক্ষমতার ~৮০–৯০% ব্যবহারযোগ্য, পানি দিতে হয় না</span><span class="en">Many more cycles (typically 2000+ vs a few hundred), about one-third the weight, ~80–90% of capacity usable, no water topping</span></td><td><span class="bn">১২V ১০০Ah ≈ ৩০,০০০–৫০,০০০ (আনুমানিক)</span><span class="en">12V 100Ah ≈ 30,000–50,000 (approx)</span></td><td><span class="bn">IPS-এ "লিথিয়াম মোড" আছে বা চার্জ ভোল্টেজ ~১৪.২–১৪.৬V-এ সেট করা যায়</span><span class="en">Your IPS has a "lithium mode" or its charge voltage can be set to ~14.2–14.6V</span></td></tr>
+    <tr><td><span class="bn">18650 সেল (২৫০০–৩৫০০mAh)</span><span class="en">18650 cells (2500–3500mAh)</span></td><td><span class="bn">21700 সেল (৪০০০–৫০০০mAh)</span><span class="en">21700 cells (4000–5000mAh)</span></td><td><span class="bn">একই ক্ষমতায় কম সেল, কম জোড়া, বেশি কারেন্ট দিতে পারে; BMS-এর নিয়ম একই</span><span class="en">Fewer cells and joints for the same capacity, higher current capability; BMS rules stay the same</span></td><td><span class="bn">আসল সেল প্রতি ৪০০–৮০০</span><span class="en">genuine cell 400–800 each</span></td><td><span class="bn">নতুন প্যাক যেখানে একটু বড় (২১×৭০mm) সেলের জায়গা আছে</span><span class="en">New packs with room for the slightly bigger (21×70mm) cell</span></td></tr>
+    <tr><td><span class="bn">লিথিয়াম-আয়ন / LiFePO4</span><span class="en">Li-ion / LiFePO4</span></td><td><span class="bn">সোডিয়াম-আয়ন (Na-ion) সেল — নমিনাল ~৩.০V</span><span class="en">Sodium-ion (Na-ion) cells — ~3.0V nominal</span></td><td><span class="bn">লিথিয়াম লাগে না, ঠান্ডায় ভালো, বেশি নিরাপদ; তবে শক্তি-ঘনত্ব কম আর ভোল্টেজ রেঞ্জ আলাদা</span><span class="en">No lithium, better in cold, safer; but lower energy density and a different voltage range</span></td><td><span class="bn">এখনো কম পাওয়া যায়, দাম বেশি</span><span class="en">still scarce, costly</span></td><td><span class="bn">শুধু শেখার/পরীক্ষার জন্য — নিজস্ব চার্জার ও BMS সেটিং লাগে, অন্য সেলের সাথে মেশাবেন না</span><span class="en">Experiments only for now — needs its own charger and BMS settings; never mix with other cells</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনা ও বসানোর আগে</span><span class="en">Before you buy and fit</span></b>
+    <ul>
+      <li><span class="bn">LiFePO4 দিয়ে IPS চালাতে: লেড-এসিডের "ইকুয়ালাইজ" চার্জ (১৫V+) বন্ধ রাখতে হবে। সন্দেহ হলে IPS-এর চার্জ ভোল্টেজ মাল্টিমিটারে মেপে নিন।</span><span class="en">Running an IPS on LiFePO4: lead-acid "equalise" charging (15V+) must be off. If unsure, measure the IPS charge voltage with a multimeter.</span></li>
+      <li><span class="bn">LiFePO4 ০°C-এর নিচে চার্জ করা যায় না — বাংলাদেশে বিরল, তবে ঠান্ডা ঘর/কোল্ড স্টোরেজে মাথায় রাখুন। ভালো স্মার্ট BMS নিজেই এটা আটকায়।</span><span class="en">LiFePO4 must not be charged below 0°C — rare in Bangladesh, but remember it for cold rooms/cold storage. A good smart BMS blocks it automatically.</span></li>
+      <li><span class="bn">অ্যাপে কাট-অফ ভোল্টেজ সেলের কেমিস্ট্রি অনুযায়ী দিন (Li-ion ৪.২V/৩.০V, LiFePO4 ৩.৬৫V/২.৫V)। ভুল প্রোফাইল = প্রোটেকশন অকেজো।</span><span class="en">Set the app cut-offs for the chemistry (Li-ion 4.2V/3.0V, LiFePO4 3.65V/2.5V). Wrong profile = no real protection.</span></li>
+      <li><span class="bn">খুব সস্তা "১০০Ah" প্যাকের ওজন আর আসল ক্ষমতা পরীক্ষা করুন — নকল লেবেল খুব সাধারণ।</span><span class="en">Check the weight and real capacity of very cheap "100Ah" packs — fake labels are common.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">চেক / সমাধান</span><span class="en">Check / fix</span></th></tr>
+    <tr><td><span class="bn">প্যাক খালি হওয়ার পর P+/P− তে ০V</span><span class="en">0V at P+/P− after running flat</span></td><td><span class="bn">BMS ওভার-ডিসচার্জে কেটেছে (ঘুমিয়ে আছে)</span><span class="en">BMS tripped on over-discharge (asleep)</span></td><td><span class="bn">B− থেকে B+ মাপুন; ঠিক থাকলে চার্জার লাগিয়ে জাগান। কোনো গ্রুপ ২.০V এর নিচে দীর্ঘদিন থাকলে সেটা বদলান</span><span class="en">Measure B− to B+; if fine, connect the charger to wake it. Replace any group that sat below 2.0V for long</span></td></tr>
+    <tr><td><span class="bn">একটা গ্রুপ সবসময় কম</span><span class="en">One group always low</span></td><td><span class="bn">দুর্বল/নষ্ট সেল, ঢিলা ওয়েল্ড, বা ব্যালান্স তার ছেঁড়া</span><span class="en">Weak/dead cell, loose weld, or broken balance wire</span></td><td><span class="bn">গ্রুপের সেল আলাদা করে ক্যাপাসিটি টেস্ট; ব্যালান্স চার্জার দিয়ে সমান করুন</span><span class="en">Separate and capacity-test the group's cells; equalise with a balance charger</span></td></tr>
+    <tr><td><span class="bn">BMS খুব গরম</span><span class="en">BMS gets very hot</span></td><td><span class="bn">লোড রেটিংয়ের বেশি, বা ব্যালান্স রেজিস্টর অনেকক্ষণ কাজ করছে (বড় অসমতা)</span><span class="en">Load above rating, or balance resistors working for long (big imbalance)</span></td><td><span class="bn">বড় BMS নিন; সেলগুলো আগে আলাদা করে সমান করুন</span><span class="en">Use a bigger BMS; equalise the cells separately first</span></td></tr>
+    <tr><td><span class="bn">3S চার্জার ১১.x V এ থেমে যায়</span><span class="en">3S charger stops at 11.x V</span></td><td><span class="bn">চার্জার আসলে ১২V অ্যাডাপ্টার; বা একটা সেল আগে ৪.২৫V ছুঁয়ে BMS কেটে দিচ্ছে</span><span class="en">Charger is really a 12V adapter; or one cell hits 4.25V early and the BMS cuts</span></td><td><span class="bn">চার্জারের খোলা ভোল্টেজ মাপুন (১২.৬V হওয়া চাই); চার্জের শেষে প্রতিটা গ্রুপ মাপুন</span><span class="en">Measure the charger's open voltage (should be 12.6V); measure each group at end of charge</span></td></tr>
+    <tr><td><span class="bn">লোড দিলেই কেটে যায়</span><span class="en">Cuts out as soon as load is applied</span></td><td><span class="bn">মোটরের স্টার্ট কারেন্ট BMS-এর ওভারকারেন্ট সীমার বেশি; সেল দুর্বল</span><span class="en">Motor start current exceeds BMS overcurrent limit; weak cells</span></td><td><span class="bn">বেশি অ্যাম্পের BMS, হাই-ড্রেইন সেল, মোটা তার</span><span class="en">Higher-amp BMS, high-drain cells, thicker wire</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">প্রতিদিন ব্যবহারে ৪.১V/সেল পর্যন্ত চার্জ করলে (3S = ১২.৩V) সেলের আয়ু প্রায় দ্বিগুণ হয়, ক্যাপাসিটি সামান্য কম।</span><span class="en">Charging only to 4.1V/cell for daily use (3S = 12.3V) roughly doubles cycle life for a small capacity loss.</span></li>
+      <li><span class="bn">অনেকদিন রেখে দিলে ৩.৭–৩.৯V/সেল (প্রায় অর্ধেক চার্জ) অবস্থায় রাখুন, পুরো ভরা বা একদম খালি নয়।</span><span class="en">For long storage keep cells at 3.7–3.9V (about half charge), not full and not empty.</span></li>
+      <li><span class="bn">প্যাকের ব্যালান্স তার একটা JST-XH প্লাগে বাইরে আনুন — পরে প্রতিটা সেল মাপা আর ব্যালান্স করা সহজ হয়।</span><span class="en">Bring the pack's balance wires out to a JST-XH plug — later it's easy to measure and balance every cell.</span></li>
+    </ul>
+  </div>
+  <p><span class="bn">নিজে প্যাক বানাতে চান? দেখুন <a href="#m-battery-pack" data-section="m-battery-pack">18650 প্যাক বানানো (স্পট ওয়েল্ডিং)</a> · আরও: <a href="#c-battery" data-section="c-battery">ব্যাটারি ও সেল</a></span><span class="en">Want to build a pack? See <a href="#m-battery-pack" data-section="m-battery-pack">Build an 18650 pack (spot welding)</a> · Also: <a href="#c-battery" data-section="c-battery">Batteries &amp; cells</a></span></p>
+</section>
+
+<!-- ================= m-battery-pack ================= -->
+<section class="page" id="m-battery-pack">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔧 <span class="bn">নিজে বানাই 18650 ব্যাটারি প্যাক (স্পট ওয়েল্ডিং)</span><span class="en">Build an 18650 pack (spot welding)</span></h2>
+    <p class="lead"><span class="bn">৬টা 18650 সেল, নিকেল স্ট্রিপ আর একটা 3S BMS দিয়ে ১১.১V ৫০০০mAh প্যাক — রাউটার UPS, ১২V LED, পোর্টেবল ফ্যান বা ছোট টুলের জন্য। সঙ্গে শিখুন স্পট ওয়েল্ডার কিট কীভাবে কাজ করে।</span><span class="en">Six 18650 cells, nickel strip and a 3S BMS make an 11.1V 5000mAh pack — for a router UPS, 12V LEDs, a portable fan or a small tool. Also learn how a spot-welder kit works.</span></p>
+    <div class="tags">
+      <span class="tag lvl3"><span class="bn">কঠিন</span><span class="en">Advanced</span></span>
+      <span class="tag time"><span class="bn">২–৩ ঘণ্টা</span><span class="en">2–3 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০০–৩০০০ (ওয়েল্ডার ছাড়া)</span><span class="en">approx ৳1500–3000 (without welder)</span></span>
+      <span class="tag kids"><span class="bn">১৬+ বছর, বড়দের সাথে</span><span class="en">Age 16+, with an adult</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚡ <span class="bn">স্পট ওয়েল্ডিং আর লিথিয়াম — দুটোই বিপজ্জনক</span><span class="en">Spot welding and lithium — both dangerous</span></b>
+    <ul>
+      <li><span class="bn">স্পট ওয়েল্ডার এক মুহূর্তে শত শত থেকে হাজার অ্যাম্প চালায় — আংটি, ঘড়ি, ধাতব ব্রেসলেট খুলে রাখুন। চোখে সেফটি গ্লাস পরুন, স্ফুলিঙ্গ ছিটকায়।</span><span class="en">A spot welder pushes hundreds to a thousand amps in a blink — remove rings, watches and metal bracelets. Wear safety glasses; sparks fly.</span></li>
+      <li><span class="bn">গাড়ির ব্যাটারি থেকে হাইড্রোজেন গ্যাস বের হয় — খোলা বাতাসে কাজ করুন, ব্যাটারির পাশে স্ফুলিঙ্গ নয়। ব্যাটারির টার্মিনাল শর্ট হলে তার লাল হয়ে যায়।</span><span class="en">A car battery gives off hydrogen — work in open air, no sparks near the battery. A shorted battery terminal turns cables red-hot.</span></li>
+      <li><span class="bn">প্রতিটা সেলের মোড়ক অক্ষত রাখুন — 18650 এর পুরো বাইরের খোলসটাই − (নেগেটিভ)। মোড়ক ছিঁড়লে + এর কাছে খোলস ছুঁয়ে শর্ট হয়।</span><span class="en">Keep every cell's wrap intact — the whole outer can of an 18650 is − (negative). A torn wrap near the + end means a short.</span></li>
+      <li><span class="bn">ধাতব টুল সেলের উপর রাখবেন না। কাজের টেবিলে বালির বালতি বা ধাতব ট্রে রাখুন।</span><span class="en">Never rest metal tools on the cells. Keep a bucket of sand or a metal tray at the bench.</span></li>
+    </ul>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <div class="flow">
+    <div class="node in">🔋 6 × 18650<small><span class="bn">মেলানো সেল</span><span class="en">matched cells</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">⚡ <span class="bn">স্পট ওয়েল্ড</span><span class="en">Spot weld</span><small><span class="bn">নিকেল স্ট্রিপ, 3S2P</span><span class="en">nickel strip, 3S2P</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">🛡️ 3S BMS<small><span class="bn">সুরক্ষা + ব্যালান্স</span><span class="en">protection + balance</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">📦 11.1V 5000mAh<small><span class="bn">≈ ৫৫Wh</span><span class="en">≈ 55Wh</span></small></div>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">Parts needed</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">18650 সেল (একই মডেল ও ব্যাচ)</span><span class="en">18650 cells (same model &amp; batch)</span></td><td>2500mAh</td><td>6</td><td>900–2700</td></tr>
+    <tr><td><span class="bn">বিশুদ্ধ নিকেল স্ট্রিপ</span><span class="en">Pure nickel strip</span></td><td>0.1–0.15mm × 8mm</td><td><span class="bn">১ মিটার</span><span class="en">1 metre</span></td><td>150–500</td></tr>
+    <tr><td><span class="bn">3S BMS (ব্যালান্স)</span><span class="en">3S BMS (balance)</span></td><td>10–20A</td><td>1</td><td>150–350</td></tr>
+    <tr><td><span class="bn">ফিশ পেপার / ইনসুলেটর রিং</span><span class="en">Fish paper / insulator rings</span></td><td><span class="bn">18650 মাপের</span><span class="en">18650 size</span></td><td>6+</td><td>50–100</td></tr>
+    <tr><td><span class="bn">18650 স্পেসার/হোল্ডার</span><span class="en">18650 spacers/holders</span></td><td><span class="bn">২×৩</span><span class="en">2×3</span></td><td>1 set</td><td>50–150</td></tr>
+    <tr><td><span class="bn">ক্যাপটন টেপ, বড় হিট-শ্রিংক</span><span class="en">Kapton tape, wide heat-shrink</span></td><td>—</td><td>—</td><td>100–250</td></tr>
+    <tr><td><span class="bn">সিলিকন তার + XT60 কানেক্টর</span><span class="en">Silicone wire + XT60 connector</span></td><td>16–18 AWG</td><td>—</td><td>80–200</td></tr>
+    <tr><td><span class="bn">ব্যালান্স তার (পাতলা, সিলিকন)</span><span class="en">Balance wires (thin silicone)</span></td><td>22–24 AWG</td><td>4</td><td>30–60</td></tr>
+  </table></div>
+  <div class="box note"><b>🔎 <span class="bn">আসল নিকেল নাকি নিকেল-প্লেটেড স্টিল?</span><span class="en">Pure nickel or nickel-plated steel?</span></b>
+    <p><span class="bn">সস্তা স্ট্রিপ প্রায়ই নিকেল-প্লেটেড স্টিল — রেজিস্ট্যান্স ৩–৪ গুণ বেশি, বেশি কারেন্টে গরম হয়। টেস্ট: একটা টুকরো লবণ-পানিতে একদিন রাখুন — স্টিল হলে মরিচা ধরবে, বিশুদ্ধ নিকেল চকচকে থাকবে। (চুম্বক দিয়ে বোঝা যায় না — নিকেলও চুম্বকে লাগে।) ০.১৫mm × ৮mm বিশুদ্ধ নিকেলের এক স্তর মোটামুটি ৫–৭A বহন করে; বেশি কারেন্টে দুই স্তর দিন।</span><span class="en">Cheap strip is often nickel-plated steel — 3–4× the resistance, heats up at high current. Test: leave a piece in salt water for a day — steel rusts, pure nickel stays shiny. (A magnet won't tell you — nickel is magnetic too.) One layer of 0.15mm × 8mm pure nickel carries roughly 5–7A; double it for more current.</span></p>
+  </div>
+
+  <h3>⚖️ <span class="bn">সেল মেলানো (সবচেয়ে জরুরি ধাপ)</span><span class="en">Matching cells (the most important step)</span></h3>
+  <ul class="check">
+    <li><span class="bn">সব সেল একই ব্র্যান্ড, মডেল, সম্ভব হলে একই ব্যাচ।</span><span class="en">All cells the same brand, model, and if possible the same batch.</span></li>
+    <li><span class="bn">ক্যাপাসিটি টেস্ট করুন (ক্যাপাসিটি দেখানো চার্জার বা টেস্টার দিয়ে)। প্রতিটা প্যারালাল গ্রুপের মোট mAh প্রায় সমান রাখুন।</span><span class="en">Capacity-test them (with a capacity-reading charger or tester). Keep the total mAh of each parallel group about equal.</span></li>
+    <li><span class="bn">প্যারালালে জোড়ার আগে ভোল্টেজ ০.০৫V এর মধ্যে আনুন — না হলে জোড়ার মুহূর্তে এক সেল থেকে আরেকটায় বড় কারেন্ট দৌড়ায়।</span><span class="en">Bring voltages within 0.05V before joining in parallel — otherwise a big current rushes from one cell to the other at the moment of joining.</span></li>
+    <li><span class="bn">চার্জ দিয়ে ২–৩ দিন রেখে আবার মাপুন — যে সেলের ভোল্টেজ অনেক কমে যায় (সেলফ-ডিসচার্জ) সেটা বাদ।</span><span class="en">Charge, wait 2–3 days and measure again — reject any cell whose voltage drops a lot (self-discharge).</span></li>
+  </ul>
+
+  <h3>📐 <span class="bn">3S2P লেআউট</span><span class="en">3S2P layout</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Top and bottom views of a 3S2P pack showing nickel strips and balance taps B minus, B1, B2, B plus">
+      <g font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700"><text x="150" y="26">TOP side</text><text x="480" y="26">BOTTOM side (same positions)</text></g>
+      <g font-size="12" fill="#64748b" text-anchor="middle"><text x="80" y="62">G1</text><text x="150" y="62">G2</text><text x="220" y="62">G3</text><text x="410" y="62">G1</text><text x="480" y="62">G2</text><text x="550" y="62">G3</text></g>
+      <g stroke="#334155" stroke-width="2">
+        <circle cx="80" cy="100" r="26" fill="#1d4ed8"/><circle cx="80" cy="160" r="26" fill="#1d4ed8"/>
+        <circle cx="150" cy="100" r="26" fill="#cbd5e1"/><circle cx="150" cy="160" r="26" fill="#cbd5e1"/>
+        <circle cx="220" cy="100" r="26" fill="#1d4ed8"/><circle cx="220" cy="160" r="26" fill="#1d4ed8"/>
+        <circle cx="410" cy="100" r="26" fill="#cbd5e1"/><circle cx="410" cy="160" r="26" fill="#cbd5e1"/>
+        <circle cx="480" cy="100" r="26" fill="#1d4ed8"/><circle cx="480" cy="160" r="26" fill="#1d4ed8"/>
+        <circle cx="550" cy="100" r="26" fill="#cbd5e1"/><circle cx="550" cy="160" r="26" fill="#cbd5e1"/>
+      </g>
+      <g stroke="#94a3b8" stroke-width="10" stroke-linecap="square" opacity="0.95">
+        <path d="M80 100 V160 M150 100 V160 M80 130 H150 M220 100 V160"/>
+        <path d="M410 100 V160 M480 100 V160 M550 100 V160 M480 130 H550"/>
+      </g>
+      <g font-size="14" font-weight="700" text-anchor="middle">
+        <text x="62" y="92" fill="#ffffff">+</text><text x="62" y="152" fill="#ffffff">+</text><text x="132" y="92" fill="#111827">−</text><text x="132" y="152" fill="#111827">−</text><text x="202" y="92" fill="#ffffff">+</text><text x="202" y="152" fill="#ffffff">+</text>
+        <text x="392" y="92" fill="#111827">−</text><text x="392" y="152" fill="#111827">−</text><text x="462" y="92" fill="#ffffff">+</text><text x="462" y="152" fill="#ffffff">+</text><text x="532" y="92" fill="#111827">−</text><text x="532" y="152" fill="#111827">−</text>
+      </g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="115" y="210">B1 tap</text><text x="220" y="210" fill="#dc2626">B+ → P+</text>
+        <text x="410" y="210">B− → BMS B−</text><text x="515" y="210">B2 tap</text>
+        <text x="320" y="240" fill="#64748b">blue = + end (fish-paper ring!) · grey = − end · strip = nickel</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">প্রতিটা গ্রুপে ২টা সেল একই দিকে মুখ করে (প্যারালাল)। গ্রুপগুলো পালাক্রমে উল্টো (সিরিজ)। উপরে: G1+ আর G2− জোড়া = B1, G3+ = প্যাকের +। নিচে: G1− = প্যাকের −, G2+ আর G3− জোড়া = B2। প্রতিটা + মাথায় ফিশ পেপার রিং দিন।</span><span class="en">Each group has 2 cells facing the same way (parallel). Groups alternate direction (series). Top: G1+ and G2− joined = B1, G3+ = pack +. Bottom: G1− = pack −, G2+ and G3− joined = B2. Put a fish-paper ring on every + end.</span></div>
+  </div>
+
+  <h3>⚡ <span class="bn">কেন সোল্ডার নয়, স্পট ওয়েল্ড?</span><span class="en">Why spot weld instead of solder?</span></h3>
+  <p><span class="bn">সোল্ডারিং আয়রন সেকেন্ডের পর সেকেন্ড তাপ দেয় — সেই তাপ সেলের ভেতরের পাতলা সেপারেটর আর সেফটি ভেন্টে পৌঁছে ক্ষতি করে। স্পট ওয়েল্ডার মাত্র ১০–৩০ মিলিসেকেন্ডে বিশাল কারেন্ট দিয়ে স্ট্রিপ আর সেলের খোলসের মাঝে ছোট্ট একটা বিন্দু গলিয়ে জোড়ে — সেল গরম হওয়ার সময়ই পায় না। একান্ত সোল্ডার করতেই হলে: ৮০W+ মোটা টিপের আয়রন, ফ্লাক্স, ২–৩ সেকেন্ডের মধ্যে কাজ শেষ, আর সোল্ডার সেলে নয় — স্ট্রিপের উপর। তবুও এটা সুপারিশ করা হয় না।</span><span class="en">A soldering iron applies heat for seconds — that heat reaches the cell's thin internal separator and safety vent and damages them. A spot welder pushes a huge current for only 10–30 milliseconds, melting a tiny dot between strip and can — the cell has no time to heat up. If you absolutely must solder: an 80W+ iron with a big tip, flux, done within 2–3 seconds, and solder onto the strip, not the cell. Still not recommended.</span></p>
+
+  <h3>🔩 <span class="bn">স্পট ওয়েল্ডার কিট কীভাবে কাজ করে</span><span class="en">How a spot-welder kit works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Spot welder kit: 12V car battery, control board with pulse setting, thick leads to two copper tips pressing nickel strip on a cell">
+      <rect x="25" y="70" width="120" height="90" rx="6" fill="#1f2937"/>
+      <rect x="40" y="58" width="18" height="12" fill="#dc2626"/><rect x="112" y="58" width="18" height="12" fill="#111827" stroke="#94a3b8"/>
+      <rect x="235" y="65" width="150" height="100" rx="6" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+      <rect x="252" y="80" width="70" height="30" rx="3" fill="#0f172a"/>
+      <circle cx="350" cy="95" r="12" fill="#1d4ed8"/><line x1="350" y1="95" x2="358" y2="87" stroke="#fff" stroke-width="2"/>
+      <g fill="none" stroke-width="7" stroke-linecap="round">
+        <path d="M49 58 V40 H200 V95 H235" stroke="#dc2626"/>
+        <path d="M121 58 V48 H185 V140 H235" stroke="#111827"/>
+        <path d="M385 95 C440 95, 470 80, 500 110" stroke="#dc2626"/>
+        <path d="M385 140 C450 140, 520 70, 550 110" stroke="#111827"/>
+      </g>
+      <g stroke="#b45309" stroke-width="6" stroke-linecap="round"><line x1="505" y1="115" x2="505" y2="158"/><line x1="545" y1="115" x2="545" y2="158"/></g>
+      <rect x="470" y="162" width="110" height="8" fill="#94a3b8"/>
+      <rect x="475" y="170" width="100" height="45" rx="4" fill="#1d4ed8"/>
+      <rect x="270" y="185" width="60" height="25" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <path d="M300 185 V165" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="85" y="110" fill="#ffffff" font-weight="700">12V car</text><text x="85" y="128" fill="#ffffff">battery</text><text x="85" y="180">high CCA (45Ah+)</text>
+        <text x="287" y="100" fill="#22c55e" font-size="14">20ms</text>
+        <text x="310" y="158" fill="#ffffff">welder board</text>
+        <text x="350" y="125" fill="#ffffff" font-size="11">pulse</text>
+        <text x="300" y="225">foot switch / auto</text>
+        <text x="636" y="136" text-anchor="end">copper tips</text><text x="636" y="152" text-anchor="end">3–5 mm apart</text>
+        <text x="525" y="198" fill="#ffffff">18650</text>
+        <text x="215" y="30" fill="#64748b">thick cables, short as possible</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">কন্ট্রোল বোর্ডের MOSFET গুলো ঠিক কয়েক মিলিসেকেন্ডের জন্য গাড়ির ব্যাটারির পুরো কারেন্ট দুই তামার টিপে পাঠায়। কারেন্ট একটা টিপ থেকে নিকেলের ভেতর দিয়ে সেলের খোলস হয়ে আরেক টিপে যায় — যেখানে রেজিস্ট্যান্স বেশি (স্ট্রিপ-খোলসের সংযোগ) সেখানে গলে জোড়া লাগে।</span><span class="en">The control board's MOSFETs send the car battery's full current to the two copper tips for just a few milliseconds. Current flows from one tip through the nickel and the cell can to the other tip — where resistance is highest (the strip-to-can contact) it melts and fuses.</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কিটের ধরন</span><span class="en">Kit type</span></th><th><span class="bn">পাওয়ার</span><span class="en">Power</span></th><th><span class="bn">সুবিধা / অসুবিধা</span><span class="en">Pros / cons</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">১২V কন্ট্রোল বোর্ড কিট</span><span class="en">12V control-board kit</span></td><td><span class="bn">গাড়ির ব্যাটারি বা বড় LiPo</span><span class="en">Car battery or a big LiPo</span></td><td><span class="bn">সস্তা, ০.১৫mm পর্যন্ত ভালো; দুর্বল ব্যাটারিতে ওয়েল্ড দুর্বল</span><span class="en">Cheap, good up to 0.15mm; weak battery = weak welds</span></td><td>1500–4000</td></tr>
+    <tr><td><span class="bn">সুপার-ক্যাপাসিটর কিট</span><span class="en">Super-capacitor kit</span></td><td><span class="bn">ক্যাপাসিটর ব্যাংক চার্জ হয়ে ছাড়ে</span><span class="en">Capacitor bank charges then dumps</span></td><td><span class="bn">গাড়ির ব্যাটারি লাগে না; প্রতিটা ওয়েল্ডের মাঝে চার্জের সময়</span><span class="en">No car battery needed; recharge time between welds</span></td><td>3000–7000</td></tr>
+    <tr><td><span class="bn">হ্যান্ডহেল্ড পেন ওয়েল্ডার (বিল্ট-ইন ব্যাটারি)</span><span class="en">Handheld pen welder (built-in battery)</span></td><td><span class="bn">ভেতরের LiPo</span><span class="en">Internal LiPo</span></td><td><span class="bn">ছোট কাজে সুবিধাজনক; মোটা স্ট্রিপে দুর্বল</span><span class="en">Handy for small jobs; weak on thick strip</span></td><td>2500–6000</td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">সব সেল ৩.৭–৩.৮V এ এনে মিলিয়ে নিন (০.০৫V এর মধ্যে)। গ্রুপ ভাগ করুন যাতে প্রতিটা গ্রুপের মোট mAh সমান হয়।</span><span class="en">Bring all cells to 3.7–3.8V and match them (within 0.05V). Split into groups so each group's total mAh is equal.</span></li>
+    <li><span class="bn">প্রতিটা + মাথায় ফিশ পেপার রিং লাগান। স্পেসারে লেআউট মতো সাজান — ছবির সাথে বারবার মিলিয়ে দেখুন, + আর − উল্টো হলে শর্ট।</span><span class="en">Put a fish-paper ring on every + end. Arrange in the spacers per the layout — check against the drawing repeatedly; a reversed cell means a short.</span></li>
+    <li><span class="bn">ওয়েল্ডার টেস্ট: একটা পুরোনো/নষ্ট সেলে বা স্টিলের টুকরোয় স্ট্রিপ ওয়েল্ড করে টেনে দেখুন। কম পালস থেকে শুরু করুন (যেমন ০.১mm এ ১০–১৫ms, ০.১৫mm এ ১৫–২৫ms), ধীরে বাড়ান।</span><span class="en">Welder test: weld strip onto an old/dead cell or a steel scrap and pull it. Start with a low pulse (e.g. 10–15ms for 0.1mm, 15–25ms for 0.15mm) and step up.</span></li>
+    <li><span class="bn">টিপ দুটো স্ট্রিপে শক্ত করে, সোজা চেপে ধরুন, তারপর পালস। প্রতি জোড়ায় ২–৪টা বিন্দু (দুই জোড়া ওয়েল্ড)।</span><span class="en">Press both tips firmly and straight on the strip, then pulse. 2–4 spots per joint (two pairs of welds).</span></li>
+    <li><span class="bn">উপরের স্ট্রিপ, তারপর প্যাক উল্টে নিচের স্ট্রিপ। প্রতিটা গ্রুপের ভোল্টেজ মাপুন: B−→B1 ≈ ৩.৮V, B−→B2 ≈ ৭.৬V, B−→B+ ≈ ১১.৪V।</span><span class="en">Top strips, then flip and do the bottom. Measure groups: B−→B1 ≈ 3.8V, B−→B2 ≈ 7.6V, B−→B+ ≈ 11.4V.</span></li>
+    <li><span class="bn">ব্যালান্স তার স্ট্রিপে সোল্ডার করুন (সেলে নয়, স্ট্রিপের যে অংশ সেলের বাইরে)। তারপর BMS: B− আগে, তারপর B1, B2, B+।</span><span class="en">Solder balance wires to the strip (on a tab off the cell, not over it). Then the BMS: B− first, then B1, B2, B+.</span></li>
+    <li><span class="bn">P+ আর P− তে মোটা তার + XT60। কার্ডবোর্ড/ফিশ পেপারে মুড়ে, ক্যাপটন টেপ, শেষে বড় হিট-শ্রিংক।</span><span class="en">Thick wires + XT60 on P+ and P−. Wrap in card/fish paper, Kapton tape, finally wide heat-shrink.</span></li>
+    <li><span class="bn">প্রথম চার্জ ১২.৬V চার্জারে, চোখের সামনে। শেষে প্রতিটা গ্রুপ মাপুন (৪.১৫–৪.২V, পার্থক্য ০.০৫V এর মধ্যে)।</span><span class="en">First charge with a 12.6V charger, while you watch. At the end measure each group (4.15–4.2V, within 0.05V).</span></li>
+  </ol>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">প্যাক বানানো এখন আগের চেয়ে সহজ: বড় সেল, হাতে-ধরা ওয়েল্ডার, আর সেল মাপার স্মার্ট চার্জার।</span><span class="en">Pack building is easier than before: bigger cells, handheld welders and smart chargers that measure cells.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th><span class="bn">~৳</span><span class="en">~৳</span></th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">3S2P — ছয়টা 18650 (~৫০০০mAh)</span><span class="en">3S2P — six 18650s (~5000mAh)</span></td><td><span class="bn">3S1P — তিনটা ৫০০০mAh 21700</span><span class="en">3S1P — three 5000mAh 21700s</span></td><td><span class="bn">একই ক্ষমতায় অর্ধেক সেল আর অর্ধেক ওয়েল্ড; প্যারালাল ম্যাচিং-এর ঝামেলা নেই</span><span class="en">Same capacity with half the cells and half the welds; no parallel matching needed</span></td><td><span class="bn">আসল সেল প্রতি ৪০০–৮০০</span><span class="en">genuine cell 400–800 each</span></td><td><span class="bn">নতুন প্যাক, যেখানে কেসে একটু বেশি জায়গা আছে</span><span class="en">New packs where the case has a bit more room</span></td></tr>
+    <tr><td><span class="bn">গাড়ির ব্যাটারি + স্পট-ওয়েল্ডার বোর্ড</span><span class="en">Car battery + spot-welder board</span></td><td><span class="bn">হাতে-ধরা ব্যাটারি স্পট ওয়েল্ডার (ডিসপ্লে, অটো-ট্রিগার, USB-C চার্জ)</span><span class="en">Handheld battery spot welder (display, auto-trigger, USB-C charging)</span></td><td><span class="bn">আলাদা ব্যাটারি লাগে না, বহন সহজ; দুই টিপ ছুঁলেই নিজে পালস দেয়, লেভেল নম্বর দিয়ে সেট</span><span class="en">No separate battery, easy to carry; fires by itself when both tips touch, set by level number</span></td><td><span class="bn">২৫০০–৬০০০</span><span class="en">2500–6000</span></td><td><span class="bn">মাঝে মাঝে ছোট প্যাক বানান। ০.১–০.১৫mm নিকেলের জন্য যথেষ্ট — মোটা স্ট্রিপের দাবি আগে পরীক্ষা করুন</span><span class="en">Occasional small packs. Fine for 0.1–0.15mm nickel — test any claim of thicker strip first</span></td></tr>
+    <tr><td><span class="bn">শুধু ভোল্টমিটারে সেল মেলানো</span><span class="en">Matching cells with a voltmeter only</span></td><td><span class="bn">ক্যাপাসিটি-টেস্ট চার্জার (LiitoKala Lii-500 ধরনের)</span><span class="en">Capacity-testing charger (LiitoKala Lii-500 class)</span></td><td><span class="bn">প্রতিটা সেলের আসল mAh মাপে; কিছু মডেল ইন্টারনাল রেজিস্ট্যান্সও দেখায় — দুর্বল সেল সহজে বাদ</span><span class="en">Measures each cell's real mAh; some models also show internal resistance — weak cells are easy to reject</span></td><td><span class="bn">২০০০–৩৫০০</span><span class="en">2000–3500</span></td><td><span class="bn">পুরোনো ল্যাপটপ সেল দিয়ে প্যাক বানালে প্রায় বাধ্যতামূলক</span><span class="en">Practically a must when building from old laptop cells</span></td></tr>
+    <tr><td><span class="bn">নিকেল-প্লেটেড স্টিল স্ট্রিপ</span><span class="en">Nickel-plated steel strip</span></td><td><span class="bn">খাঁটি নিকেল (বেশি কারেন্টে ২ লেয়ার)</span><span class="en">Pure nickel (2 layers for high current)</span></td><td><span class="bn">৩–৪ গুণ কম রেজিস্ট্যান্স, কম গরম; উপরের লবণ-পানি টেস্টে চিনুন — চুম্বকে চেনা যায় না</span><span class="en">3–4× lower resistance, runs cooler; identify it with the salt-water test above — a magnet cannot tell them apart</span></td><td><span class="bn">মিটার প্রতি ১৫০–৫০০</span><span class="en">150–500 per metre</span></td><td><span class="bn">৫A-এর বেশি কারেন্টের যেকোনো প্যাক</span><span class="en">Any pack drawing more than ~5A</span></td></tr>
+    <tr><td><span class="bn">ওয়েল্ড বা সোল্ডার করা প্যাক</span><span class="en">Welded or soldered pack</span></td><td><span class="bn">সোল্ডার-ছাড়া স্ক্রু/ক্লিপ হোল্ডার বক্স</span><span class="en">Solderless screw/clip holder box</span></td><td><span class="bn">সেলে তাপ লাগে না, সেল খুলে বদলানো যায় — শেখার জন্য সবচেয়ে নিরাপদ</span><span class="en">No heat on the cells, cells can be swapped — the safest way to learn</span></td><td><span class="bn">১০০–৬০০</span><span class="en">100–600</span></td><td><span class="bn">কম কারেন্টের প্রজেক্ট (~৩–৫A পর্যন্ত) আর বাচ্চাদের শেখা (বড়দের সাথে)</span><span class="en">Low-current projects (up to ~3–5A) and kids learning (with an adult)</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনার টিপস</span><span class="en">Buying tips</span></b>
+    <ul>
+      <li><span class="bn">"৯৯০০mAh" লেখা 18650 বা 21700 নকল — আসল 18650 সর্বোচ্চ ~৩৫০০mAh, 21700 ~৫০০০mAh।</span><span class="en">"9900mAh" 18650 or 21700 cells are fake — a real 18650 tops out around 3500mAh, a 21700 around 5000mAh.</span></li>
+      <li><span class="bn">21700 বা 18650 যা-ই নিন, একটা প্যাকে একই ব্র্যান্ড, মডেল আর বয়সের সেল রাখুন।</span><span class="en">Whichever size you choose, keep one brand, model and age of cell in a pack.</span></li>
+      <li><span class="bn">হাতে-ধরা ওয়েল্ডারেও শুধু লিথিয়াম সেলে কাজ — চোখে চশমা আর পাশে বালির বালতি রাখুন।</span><span class="en">Even with a handheld welder you are working on lithium cells — wear glasses and keep a bucket of sand nearby.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">ওয়েল্ড টানলেই খুলে যায়</span><span class="en">Weld peels off easily</span></td><td><span class="bn">পালস কম, দুর্বল/অর্ধেক চার্জের ব্যাটারি, স্ট্রিপে ময়লা/তেল</span><span class="en">Pulse too short, weak/half-charged battery, dirty/oily strip</span></td><td><span class="bn">পালস বাড়ান, ব্যাটারি পুরো চার্জ, স্ট্রিপ আইসোপ্রোপাইল অ্যালকোহলে মুছুন</span><span class="en">Increase pulse, fully charge the battery, wipe strip with isopropyl alcohol</span></td></tr>
+    <tr><td><span class="bn">স্ট্রিপে ফুটো হয়ে যায়</span><span class="en">Burns a hole in the strip</span></td><td><span class="bn">পালস বেশি, স্ট্রিপ পাতলা</span><span class="en">Pulse too long, strip too thin</span></td><td><span class="bn">পালস কমান; নিচে সেলের খোলস ফুটো হলে সেলটা বাদ</span><span class="en">Reduce pulse; if the can underneath got pierced, discard that cell</span></td></tr>
+    <tr><td><span class="bn">বড় স্ফুলিঙ্গ, কালো দাগ</span><span class="en">Big sparks, black marks</span></td><td><span class="bn">টিপ হালকা চাপে, টিপ বাঁকা/ময়লা</span><span class="en">Tips pressed lightly, tips bent/dirty</span></td><td><span class="bn">শক্ত চাপ, টিপ ঘষে সমান ও পরিষ্কার করুন</span><span class="en">Press firmly; file the tips flat and clean</span></td></tr>
+    <tr><td><span class="bn">একটা গ্রুপ লোডে গরম</span><span class="en">One group gets warm under load</span></td><td><span class="bn">ওই জোড়ায় খারাপ ওয়েল্ড (বেশি রেজিস্ট্যান্স) বা স্টিলের স্ট্রিপ</span><span class="en">Bad weld (high resistance) at that joint or steel strip</span></td><td><span class="bn">আরও ওয়েল্ড বিন্দু/দ্বিতীয় স্তর; বিশুদ্ধ নিকেল ব্যবহার</span><span class="en">Add weld spots/second layer; use pure nickel</span></td></tr>
+    <tr><td><span class="bn">প্যাকে ভোল্টেজ আছে, আউটপুটে নেই</span><span class="en">Pack has voltage, output has none</span></td><td><span class="bn">BMS ঘুমিয়ে আছে বা B− তার ঢিলা</span><span class="en">BMS asleep or B− wire loose</span></td><td><span class="bn">চার্জার লাগিয়ে জাগান; B− জোড়া চেক</span><span class="en">Wake with the charger; check the B− joint</span></td></tr>
+  </table></div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">প্যাক ক্যালকুলেটর</span><span class="en">Pack calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">সিরিজ (S)</span><span class="en">Series (S)</span><input id="m-battery-pack-s" type="number" min="1" max="20" value="3"></label>
+      <label><span class="bn">প্যারালাল (P)</span><span class="en">Parallel (P)</span><input id="m-battery-pack-p" type="number" min="1" max="20" value="2"></label>
+      <label><span class="bn">প্রতি সেল mAh</span><span class="en">mAh per cell</span><input id="m-battery-pack-mah" type="number" step="any" value="2500"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label><span class="bn">প্রতি সেল সর্বোচ্চ A</span><span class="en">Max A per cell</span><input id="m-battery-pack-a" type="number" step="any" value="5"></label>
+      <label><span class="bn">লোড (ওয়াট, ঐচ্ছিক)</span><span class="en">Load (watts, optional)</span><input id="m-battery-pack-w" type="number" step="any" placeholder="20"></label>
+      <label><span class="bn">কেমিস্ট্রি</span><span class="en">Chemistry</span><select id="m-battery-pack-chem"><option value="li">Li-ion (4.2 / 3.7 / 3.0)</option><option value="lfp">LiFePO4 (3.65 / 3.2 / 2.5)</option></select></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="m-battery-pack-go"><span class="bn">হিসাব করুন</span><span class="en">Calculate</span></button></div>
+    <div class="result" id="m-battery-pack-out">—</div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">চলার সময় আনুমানিক — বাস্তবে ৮০–৯০% ধরুন (কনভার্টার ক্ষতি, BMS কাট-অফ)।</span><span class="en">Runtime is approximate — expect 80–90% in practice (converter losses, BMS cut-off).</span></p>
+  </div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করুন</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">প্যাকের সাথে একটা ছোট ভোল্টমিটার বা ব্যাটারি-লেভেল ইন্ডিকেটর বোর্ড লাগান।</span><span class="en">Add a small voltmeter or battery-level indicator board to the pack.</span></li>
+    <li><span class="bn">একটা ১২V → ৫V USB বাক মডিউল দিয়ে প্যাককে পাওয়ার ব্যাংক বানান।</span><span class="en">Turn the pack into a power bank with a 12V → 5V USB buck module.</span></li>
+    <li><span class="bn">ক্যাপাসিটি টেস্টার দিয়ে পুরো প্যাকের আসল Wh মাপুন।</span><span class="en">Measure the pack's real Wh with a capacity tester.</span></li>
+  </ul>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ওয়েল্ডারের গাড়ির ব্যাটারি পুরো চার্জ রাখুন — অর্ধেক চার্জে ওয়েল্ড দুর্বল আর অসমান হয়।</span><span class="en">Keep the welder's car battery fully charged — at half charge welds become weak and uneven.</span></li>
+      <li><span class="bn">সেলের + মাথায় (ক্যাপে) বেশি পালস দেবেন না — সেখানে ভেন্ট আর PTC আছে। নিচের − মাথা বেশি সহনশীল।</span><span class="en">Don't overdo the pulse on the + cap — the vent and PTC are there. The − bottom is more tolerant.</span></li>
+      <li><span class="bn">লেআউট একটা কাগজে আঁকুন, প্রতিটা গ্রুপের পাশে প্রত্যাশিত ভোল্টেজ লিখে রাখুন — প্রতিটা ওয়েল্ডের পর মাপুন।</span><span class="en">Draw the layout on paper with the expected voltage next to each group — measure after every weld.</span></li>
+    </ul>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#m-bms" data-section="m-bms">BMS ও ব্যালান্স চার্জ</a> · <a href="#c-battery" data-section="c-battery">ব্যাটারি ও সেল</a></span><span class="en">See also: <a href="#m-bms" data-section="m-bms">BMS &amp; balance charging</a> · <a href="#c-battery" data-section="c-battery">Batteries &amp; cells</a></span></p>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    $('m-battery-pack-go').addEventListener('click', function () {
+      var s = parseInt($('m-battery-pack-s').value, 10), p = parseInt($('m-battery-pack-p').value, 10),
+          mah = parseFloat($('m-battery-pack-mah').value), a = parseFloat($('m-battery-pack-a').value),
+          w = parseFloat($('m-battery-pack-w').value), lfp = $('m-battery-pack-chem').value === 'lfp', out = $('m-battery-pack-out');
+      if (!(s >= 1) || !(p >= 1) || !(mah > 0)) { out.innerHTML = '<span class="bn">S, P আর mAh ঠিকমতো লিখুন।</span><span class="en">Enter valid S, P and mAh.</span>'; return; }
+      var vf = lfp ? 3.65 : 4.2, vn = lfp ? 3.2 : 3.7, ve = lfp ? 2.5 : 3.0;
+      var r = function (x) { return Math.round(x * 100) / 100; };
+      var cap = mah * p, wh = s * vn * cap / 1000;
+      var html = '<b>' + s + 'S' + p + 'P</b> = ' + (s * p) + ' <span class="bn">সেল</span><span class="en">cells</span>' +
+        ' &nbsp;|&nbsp; <span class="bn">ফুল</span><span class="en">Full</span> ' + r(s * vf) + 'V · <span class="bn">নমিনাল</span><span class="en">Nominal</span> ' + r(s * vn) +
+        'V · <span class="bn">খালি</span><span class="en">Empty</span> ' + r(s * ve) + 'V<br>' +
+        cap + ' mAh &nbsp;|&nbsp; ≈ <b>' + r(wh) + ' Wh</b>' +
+        ' &nbsp;|&nbsp; <span class="bn">চার্জার CV</span><span class="en">Charger CV</span> ' + r(s * vf) + 'V';
+      if (a > 0) html += ' &nbsp;|&nbsp; <span class="bn">সর্বোচ্চ কারেন্ট</span><span class="en">Max current</span> ≈ ' + r(a * p) + 'A (<span class="bn">লোড এর নিচে রাখুন</span><span class="en">keep the load below this</span>)';
+      if (w > 0) html += '<br><span class="bn">লোডে আনুমানিক সময়</span><span class="en">Approx runtime at load</span>: ' + r(wh * 0.85 / w) + ' h (85%)';
+      out.innerHTML = html;
+    });
+  })();
+  </script>
+</section>

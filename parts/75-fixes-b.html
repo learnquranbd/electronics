@@ -1,0 +1,744 @@
+<!-- ===================== f-charger ===================== -->
+<section class="page" id="f-charger">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔌 <span class="bn">মোবাইল চার্জার ও ক্যাবল</span><span class="en">Phone charger &amp; cable</span></h2>
+    <p class="lead"><span class="bn">"চার্জ হচ্ছে না" — ৮০% ক্ষেত্রে সমস্যা ক্যাবলে বা ফোনের পোর্টে ময়লায়, চার্জারে নয়। আগে সহজ জিনিস চেক করুন।</span><span class="en">"Not charging" — in about 80% of cases the problem is the cable or lint in the phone's port, not the charger. Check the easy things first.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">১০–৩০ মিনিট</span><span class="en">10–30 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৪০০</span><span class="en">৳0–400</span></span>
+      <span class="tag mains"><span class="bn">চার্জারের ভেতর ২২০V</span><span class="en">220V inside the charger</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">চার্জার খোলার আগে অবশ্যই সকেট থেকে খুলুন। ভেতরের বড় ক্যাপাসিটরে আনপ্লাগ করার পরেও ~৩১০V DC থাকতে পারে — শক লাগলে মারাত্মক।</span><span class="en">Always unplug before opening a charger. The big capacitor inside can hold ~310V DC even after unplugging — a dangerous shock.</span></li>
+      <li><span class="bn">ফোলা, পোড়া গন্ধ, ফাটা কেস বা গরম হয়ে যাওয়া চার্জার আর ব্যবহার করবেন না — ফেলে দিন।</span><span class="en">Never use a swollen, burnt-smelling, cracked or overheating charger — throw it away.</span></li>
+      <li><span class="bn">কিডস: চার্জারের ভেতর খোলা বড়দের কাজ। তোমরা শুধু ক্যাবল ও পোর্ট চেক করো (চার্জার আনপ্লাগ অবস্থায়)।</span><span class="en">Kids: opening a charger is an adult job. You can check the cable and port (with the charger unplugged).</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">একদম চার্জ হয় না, অথবা ক্যাবল নাড়লে চার্জ আসে-যায়</span><span class="en">No charging at all, or charging turns on/off when the cable is moved</span></li>
+    <li><span class="bn">খুব ধীরে চার্জ হয় ("Slow charging" দেখায়)</span><span class="en">Very slow charging ("Slow charging" message)</span></li>
+    <li><span class="bn">ফোন চার্জ নেয় কিন্তু কম্পিউটারে ডাটা যায় না</span><span class="en">Phone charges but no data connection to a PC</span></li>
+    <li><span class="bn">চার্জার খুব গরম, ঝিঁ ঝিঁ শব্দ করে</span><span class="en">Charger gets very hot or makes a whining noise</span></li>
+  </ul>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কীভাবে চেক</span><span class="en">How to check</span></th></tr>
+    <tr><td><span class="bn">নাড়লে চার্জ আসে-যায়</span><span class="en">Charges only at certain angles</span></td><td><span class="bn">কানেক্টরের কাছে ক্যাবলের তার ভাঙা</span><span class="en">Wire broken near the connector</span></td><td><span class="bn">উইগল টেস্ট + প্রতিটি তারে কন্টিনিউটি</span><span class="en">Wiggle test + continuity per wire</span></td></tr>
+    <tr><td><span class="bn">প্লাগ ঢিলা, পুরো ঢোকে না</span><span class="en">Plug feels loose / doesn't go fully in</span></td><td><span class="bn">ফোনের পোর্টে ধুলা/লিন্ট জমেছে</span><span class="en">Lint/dust packed in the phone's port</span></td><td><span class="bn">টর্চ দিয়ে পোর্টে দেখুন</span><span class="en">Look inside with a torch</span></td></tr>
+    <tr><td><span class="bn">কোনো ক্যাবলেই চার্জ হয় না</span><span class="en">No cable works with this charger</span></td><td><span class="bn">চার্জার নষ্ট</span><span class="en">Charger dead</span></td><td><span class="bn">আউটপুটে ৫V মাপুন</span><span class="en">Measure 5V at output</span></td></tr>
+    <tr><td><span class="bn">ধীরে চার্জ</span><span class="en">Slow charging</span></td><td><span class="bn">দুর্বল/লম্বা ক্যাবল, কম অ্যাম্প চার্জার, পোর্টে ময়লা, চার্জ করতে করতে ব্যবহার</span><span class="en">Thin/long cable, low-amp charger, dirty port, using phone while charging</span></td><td><span class="bn">USB টেস্টারে অ্যাম্প দেখুন</span><span class="en">Read amps on a USB tester</span></td></tr>
+    <tr><td><span class="bn">চার্জ হয়, ডাটা যায় না</span><span class="en">Charges but no data</span></td><td><span class="bn">"চার্জ-অনলি" ক্যাবল বা D+/D− তার ছেঁড়া</span><span class="en">Charge-only cable or broken D+/D− wire</span></td><td><span class="bn">সাদা ও সবুজ তারে কন্টিনিউটি</span><span class="en">Continuity on white &amp; green wires</span></td></tr>
+  </table></div>
+
+  <h3>🔍 <span class="bn">ক্যাবলের ভেতর কী আছে</span><span class="en">What's inside the cable</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 360 200" role="img" aria-label="USB-A pinout and wire colours">
+        <rect x="40" y="40" width="280" height="70" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+        <rect x="55" y="55" width="250" height="25" fill="#1f2937"/>
+        <rect x="70" y="80" width="40" height="18" fill="#b45309"/>
+        <rect x="130" y="85" width="30" height="13" fill="#b45309"/>
+        <rect x="200" y="85" width="30" height="13" fill="#b45309"/>
+        <rect x="250" y="80" width="40" height="18" fill="#b45309"/>
+        <text x="90" y="128" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">1 VBUS</text>
+        <text x="145" y="128" text-anchor="middle" font-size="14" fill="#64748b" font-weight="700">2 D−</text>
+        <text x="215" y="128" text-anchor="middle" font-size="14" fill="#16a34a" font-weight="700">3 D+</text>
+        <text x="270" y="128" text-anchor="middle" font-size="14" fill="#111827" font-weight="700">4 GND</text>
+        <circle cx="90" cy="160" r="10" fill="#dc2626"/><text x="90" y="190" text-anchor="middle" font-size="13" fill="#0f172a">red +5V</text>
+        <circle cx="145" cy="160" r="10" fill="#fff" stroke="#334155" stroke-width="2"/><text x="145" y="190" text-anchor="middle" font-size="13" fill="#0f172a">white</text>
+        <circle cx="215" cy="160" r="10" fill="#16a34a"/><text x="215" y="190" text-anchor="middle" font-size="13" fill="#0f172a">green</text>
+        <circle cx="270" cy="160" r="10" fill="#111827"/><text x="270" y="190" text-anchor="middle" font-size="13" fill="#0f172a">black</text>
+        <text x="180" y="25" text-anchor="middle" font-size="14" fill="#0f172a">USB-A plug (front view)</text>
+      </svg>
+      <div class="caption"><span class="bn">USB-A পিন ও সাধারণ তারের রং: লাল = +৫V, কালো = GND, সাদা/সবুজ = ডাটা। (সস্তা ক্যাবলে রং আলাদা হতে পারে — মিটারে মিলিয়ে নিন।)</span><span class="en">USB-A pins and typical wire colours: red = +5V, black = GND, white/green = data. (Cheap cables may differ — confirm with a meter.)</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 360 200" role="img" aria-label="Wiggle test: cable breaks near the connector">
+        <rect x="20" y="80" width="70" height="40" rx="5" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+        <rect x="90" y="88" width="30" height="24" rx="4" fill="#1f2937"/>
+        <path d="M120 100 Q160 60 200 100 T290 100" fill="none" stroke="#1f2937" stroke-width="10"/>
+        <circle cx="135" cy="92" r="18" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="135" y="55" text-anchor="middle" font-size="13" fill="#dc2626">breaks here</text>
+        <path d="M150 140 l-15 15 l15 15" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <path d="M190 140 l15 15 l-15 15" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <text x="170" y="195" text-anchor="middle" font-size="13" fill="#0f172a">wiggle gently while charging</text>
+        <rect x="290" y="85" width="45" height="30" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+        <text x="312" y="140" text-anchor="middle" font-size="12" fill="#0f172a">Type-C</text>
+      </svg>
+      <div class="caption"><span class="bn">ক্যাবল সবচেয়ে বেশি ভাঙে কানেক্টরের ঠিক গোড়ায় — যেখানে বারবার বাঁকা হয়।</span><span class="en">Cables usually break right at the base of the connector, where they bend the most.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>অন্য ক্যাবল + অন্য চার্জার দিয়ে ট্রাই করুন।</b> কোনটা বদলালে ঠিক হয় — সেটাই নষ্ট। এটাই সবচেয়ে দ্রুত টেস্ট।</span><span class="en"><b>Swap test:</b> try another cable and another charger. Whichever swap fixes it is the faulty part. This is the fastest test.</span></li>
+    <li><span class="bn"><b>পোর্ট পরিষ্কার:</b> ফোন বন্ধ করুন। টর্চ দিয়ে দেখুন। কাঠের টুথপিক বা প্লাস্টিকের সিম-পিন দিয়ে আলতো করে লিন্ট খুঁচে বের করুন। লোহার পিন/সুই নয় — পিন শর্ট বা বেঁকে যেতে পারে।</span><span class="en"><b>Clean the port:</b> switch the phone off. Look in with a torch. Gently pick out lint with a wooden toothpick. No metal pins or needles — they can short or bend the contacts.</span></li>
+    <li><span class="bn"><b>উইগল টেস্ট:</b> চার্জ দিতে দিতে কানেক্টরের গোড়ায় ক্যাবল আলতো নাড়ুন। চার্জিং আইকন আসা-যাওয়া করলে তার ভাঙা।</span><span class="en"><b>Wiggle test:</b> while charging, gently bend the cable at the connector base. If the charging icon flickers on/off, a wire is broken.</span></li>
+    <li><span class="bn"><b>কন্টিনিউটি টেস্ট</b> (মাল্টিমিটার বিপ মোডে): USB-A এর প্রতিটি পিন থেকে অন্য প্রান্তের মিলানো পিনে। প্রতিটি তারে বিপ ও &lt;১Ω হওয়া উচিত। মাপার সময় ক্যাবল বাঁকান — বিপ কেটে গেলে ওই তার ভাঙা।</span><span class="en"><b>Continuity test</b> (meter on beep mode): from each USB-A pin to the matching pin at the other end. Each wire should beep and read &lt;1Ω. Bend the cable while testing — if the beep drops out, that wire is broken.</span></li>
+    <li><span class="bn"><b>চার্জার আউটপুট:</b> মিটার DC 20V রেঞ্জে। চার্জার সকেটে লাগিয়ে USB পোর্টের ভেতর ১ নং (VBUS) ও ৪ নং (GND) পিনে প্রোব ছোঁয়ান (শর্ট যেন না হয়)। লোড ছাড়া <b>৫.০–৫.৩V</b> পেলে ঠিক। ০V = নষ্ট। ৪.৫V এর নিচে = দুর্বল।</span><span class="en"><b>Charger output:</b> meter on DC 20V. Plug the charger in and carefully touch probes to pin 1 (VBUS) and pin 4 (GND) inside the USB port (don't short them). <b>5.0–5.3V</b> with no load = OK. 0V = dead. Below 4.5V = weak.</span></li>
+    <li><span class="bn"><b>লোডে টেস্ট (সেরা উপায়):</b> USB টেস্টার (৳২৫০–৪০০) চার্জার ও ক্যাবলের মাঝে লাগান। ফোন চার্জ নিলে ভোল্ট ও অ্যাম্প দেখাবে। সাধারণ ৫V চার্জে ১–২A স্বাভাবিক। ৫V থেকে নেমে ৪.৫V এর নিচে গেলে চার্জার/ক্যাবল দুর্বল।</span><span class="en"><b>Test under load (best way):</b> put a USB tester (৳250–400) between charger and cable. It shows volts and amps while the phone charges. 1–2A at 5V is normal for basic charging. If voltage sags below 4.5V, the charger or cable is weak.</span></li>
+  </ol>
+
+  <div class="box note">
+    <b>ℹ️ <span class="bn">ফাস্ট চার্জার নিয়ে</span><span class="en">About fast chargers</span></b>
+    <p><span class="bn">QC/PD ফাস্ট চার্জার শুরুতে ৫V দেয়, ফোনের সাথে "কথা বলে" তারপর ৯V বা তার বেশি দিতে পারে। তাই মিটারে খালি অবস্থায় ৫V দেখানো স্বাভাবিক। ফাস্ট চার্জ পেতে চার্জার, ক্যাবল ও ফোন — তিনটিই সাপোর্ট করতে হবে।</span><span class="en">QC/PD fast chargers start at 5V, "talk" to the phone, then may raise to 9V or more. So 5V on an unloaded meter is normal. For fast charging, the charger, cable and phone must all support it.</span></p>
+  </div>
+
+  <h3>📦 <span class="bn">চার্জারের ভেতরে কী আছে (SMPS)</span><span class="en">Inside the charger (SMPS)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Block diagram of a switch-mode phone charger">
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <rect x="10" y="70" width="70" height="50" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="45" y="92">220V</text><text x="45" y="110">AC in</text>
+        <rect x="100" y="70" width="80" height="50" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><text x="140" y="92">Fuse /</text><text x="140" y="110">fusible R</text>
+        <rect x="200" y="70" width="70" height="50" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><text x="235" y="92">Bridge</text><text x="235" y="110">4 diodes</text>
+        <rect x="290" y="70" width="80" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="330" y="92">Bulk cap</text><text x="330" y="110" fill="#dc2626">~310V DC!</text>
+        <rect x="390" y="70" width="80" height="50" rx="8" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/><text x="430" y="92">Switch IC</text><text x="430" y="110">/ MOSFET</text>
+        <rect x="490" y="70" width="70" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="525" y="92">Small</text><text x="525" y="110">transformer</text>
+        <rect x="580" y="70" width="90" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="625" y="92">Diode + cap</text><text x="625" y="110">→ 5V USB</text>
+        <rect x="470" y="170" width="110" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="525" y="195">Optocoupler</text>
+      </g>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <path d="M80 95 H100 M180 95 H200 M270 95 H290 M370 95 H390 M470 95 H490 M560 95 H580"/>
+        <path d="M625 120 V190 H580 M470 190 H430 V120" stroke="#7c3aed" stroke-dasharray="6 4"/>
+      </g>
+      <line x1="540" y1="20" x2="540" y2="220" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="300" y="40" font-size="13" fill="#dc2626" text-anchor="middle">HIGH VOLTAGE side</text>
+      <text x="610" y="40" font-size="13" fill="#16a34a" text-anchor="middle">safe 5V side</text>
+      <text x="430" y="160" font-size="12" fill="#7c3aed" text-anchor="middle">feedback</text>
+    </svg>
+    <div class="caption"><span class="bn">২২০V AC → ফিউজ → ব্রিজ (DC বানায়) → বড় ক্যাপাসিটর (~৩১০V) → সুইচিং IC খুব দ্রুত অন-অফ করে → ছোট ট্রান্সফরমার ভোল্ট নামায় → ডায়োড+ক্যাপাসিটর → ৫V। অপটোকাপলার আউটপুট দেখে IC-কে জানায় "বেশি/কম হচ্ছে"।</span><span class="en">220V AC → fuse → bridge (makes DC) → big capacitor (~310V) → switching IC turns on/off very fast → small transformer steps down → diode + capacitor → 5V. The optocoupler watches the output and tells the IC "too high / too low".</span></div>
+  </div>
+  <div class="box warn">
+    <b>🤔 <span class="bn">খুলবেন নাকি বদলাবেন?</span><span class="en">Open it or replace it?</span></b>
+    <p><span class="bn">বেশিরভাগ চার্জার আঠা দিয়ে সিল করা; খুললে কেস আর আগের মতো শক্ত থাকে না, ভেতরের ২২০V অংশ বের হয়ে পড়ার ঝুঁকি থাকে। ৳২০০–৫০০ এর চার্জারের জন্য নতুন কেনাই নিরাপদ ও সস্তা। মেরামত শুধু শেখার জন্য বা দামি ল্যাপটপ অ্যাডাপ্টারে — অভিজ্ঞ কারো তত্ত্বাবধানে।</span><span class="en">Most chargers are glued shut; once opened the case is never as strong and the 220V part may become exposed. For a ৳200–500 charger, replacing is safer and cheaper. Repair only for learning or for costly laptop adapters — under experienced supervision.</span></p>
+    <p><span class="bn">সাধারণ ফল্ট (অভিজ্ঞদের জন্য): ফিউজ/ফিউজিবল রেজিস্টর ওপেন (মিটারে OL), ব্রিজ ডায়োড শর্ট, ফোলা আউটপুট ক্যাপাসিটর (৫V কাঁপে/কমে), সুইচিং IC পোড়া।</span><span class="en">Common faults (for experienced hands): fuse/fusible resistor open (OL on meter), shorted bridge diode, bulging output capacitor (5V unstable/low), burnt switching IC.</span></p>
+  </div>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">ভালো মানের USB ক্যাবল (Type-C/Micro)</span><span class="en">Good USB cable (Type-C/Micro)</span></td><td>৳১৫০–৪০০</td></tr>
+    <tr><td><span class="bn">সাধারণ ২A চার্জার</span><span class="en">Basic 2A charger</span></td><td>৳২৫০–৫০০</td></tr>
+    <tr><td><span class="bn">USB ভোল্ট-অ্যাম্প টেস্টার</span><span class="en">USB volt-amp tester</span></td><td>৳২৫০–৪০০</td></tr>
+    <tr><td><span class="bn">হিট-শ্রিংক টিউব (সেট)</span><span class="en">Heat-shrink tube (set)</span></td><td>৳৮০–১৫০</td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ক্যাবল টেনে না, প্লাগ ধরে খুলুন। নতুন ক্যাবলের গোড়ায় একটু হিট-শ্রিংক বা স্প্রিং দিলে অনেকদিন টেকে।</span><span class="en">Pull by the plug, never the cable. A bit of heat-shrink or a spring at the base of a new cable makes it last much longer.</span></li>
+      <li><span class="bn">ছোট (১ মিটার) মোটা ক্যাবল = দ্রুত চার্জ। লম্বা পাতলা ক্যাবলে ভোল্ট নেমে যায়।</span><span class="en">Short (1 m) thick cable = faster charging. Long thin cables drop voltage.</span></li>
+      <li><span class="bn">ভাঙা ক্যাবল জোড়া দেওয়া সম্ভব, কিন্তু Type-C তে ভেতরে অনেক তার — নতুন কেনাই লাভজনক।</span><span class="en">A broken cable can be spliced, but Type-C has many tiny wires inside — buying new is usually worth it.</span></li>
+      <li><span class="bn">"চার্জ হয়, ডাটা যায় না" হলে প্রথমে বুঝুন ক্যাবলটা "চার্জ-অনলি" কিনা (অনেক সস্তা ক্যাবলে সাদা-সবুজ তারই থাকে না)।</span><span class="en">"Charges but no data"? First check if it's a charge-only cable (many cheap cables have no white/green wires at all).</span></li>
+      <li><span class="bn">রাতে বালিশের নিচে চার্জ দেবেন না — গরম জমে আগুনের ঝুঁকি।</span><span class="en">Never charge under a pillow at night — trapped heat is a fire risk.</span></li>
+    </ul>
+  </div>
+
+  <h3>🚫 <span class="bn">কখন প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">পরিষ্কার করার পরেও ফোনের পোর্ট ঢিলা বা পিন বাঁকা — মোবাইল সার্ভিসিং দোকানে চার্জিং পোর্ট/সাব-বোর্ড বদলাতে হবে (সাধারণত ৳৩০০–১০০০)।</span><span class="en">Phone port still loose or a pin is bent after cleaning — a phone repair shop must replace the charging port/sub-board (usually ৳300–1000).</span></li>
+    <li><span class="bn">ফোনের ব্যাটারি ফুলে গেছে বা ফোন গরম হয়ে যায় — সাথে সাথে চার্জ বন্ধ, সার্ভিস সেন্টারে নিন।</span><span class="en">Phone battery is swelling or the phone gets hot — stop charging at once, take it to a service centre.</span></li>
+  </ul>
+</section>
+
+<!-- ===================== f-extension ===================== -->
+<section class="page" id="f-extension">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔌 <span class="bn">এক্সটেনশন বোর্ড ও প্লাগ</span><span class="en">Extension board &amp; plug</span></h2>
+    <p class="lead"><span class="bn">ঘরে আগুন লাগার একটা বড় কারণ — সস্তা মাল্টিপ্লাগে বেশি লোড আর ঢিলা সকেট। ঠিক করা সহজ, কিন্তু নিয়ম মেনে।</span><span class="en">A major cause of house fires: overloaded cheap multiplugs and loose sockets. Fixing is easy — if you follow the rules.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৪৫ মিনিট</span><span class="en">20–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳৫০–৮০০</span><span class="en">৳50–800</span></span>
+      <span class="tag mains"><span class="bn">২২০V</span><span class="en">220V mains</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">বোর্ড খোলার আগে দেয়ালের সকেট থেকে প্লাগ <b>পুরোপুরি খুলে</b> নিন। শুধু সুইচ অফ করা যথেষ্ট নয়।</span><span class="en"><b>Pull the plug out</b> of the wall before opening the board. Just switching off is not enough.</span></li>
+      <li><span class="bn">পোড়া, গলে যাওয়া বা কালো দাগওয়ালা বোর্ড মেরামত না করে বদলে দিন।</span><span class="en">If the board is burnt, melted or blackened — replace it, don't repair it.</span></li>
+      <li><span class="bn">কিডস: এই কাজ শুধু বড়দের সাথে। তুমি স্ক্রু খুলে দেখতে ও তারের রং চিনতে সাহায্য করতে পারো।</span><span class="en">Kids: only with an adult. You can help unscrew and identify wire colours.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">প্লাগ ঢিলা লাগে, নাড়লে যন্ত্র বন্ধ হয়ে যায়</span><span class="en">Plug feels loose; appliance cuts out when touched</span></li>
+    <li><span class="bn">সকেটের চারপাশে কালো/বাদামি দাগ, প্লাস্টিক পোড়া গন্ধ</span><span class="en">Black/brown marks around a socket, burning plastic smell</span></li>
+    <li><span class="bn">সুইচ দিলে লাইট জ্বলে কিন্তু বিদ্যুৎ আসে না (বা উল্টো)</span><span class="en">Switch lamp glows but no power at sockets (or the reverse)</span></li>
+    <li><span class="bn">বোর্ড বা তার গরম হয়, MCB/ফিউজ বারবার কেটে যায়</span><span class="en">Board or cord gets warm; MCB/fuse keeps tripping</span></li>
+  </ul>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কীভাবে চেক</span><span class="en">How to check</span></th></tr>
+    <tr><td><span class="bn">কোনো সকেটে বিদ্যুৎ নেই</span><span class="en">No power at any socket</span></td><td><span class="bn">প্লাগের ভেতর তার খোলা, ফিউজ/মিনি-MCB কাটা, কর্ড ভাঙা</span><span class="en">Loose wire in plug, fuse/mini-MCB tripped, broken cord</span></td><td><span class="bn">আনপ্লাগ করে প্লাগ পিন থেকে সকেট পর্যন্ত কন্টিনিউটি</span><span class="en">Unplugged: continuity from plug pin to socket</span></td></tr>
+    <tr><td><span class="bn">একটা সকেট কাজ করে না</span><span class="en">One socket dead</span></td><td><span class="bn">ভেতরের পিতলের কন্টাক্ট ঢিলা/বাঁকা</span><span class="en">Brass contact loose/spread</span></td><td><span class="bn">খুলে দেখুন; কন্টাক্ট চেপে টাইট বা স্ট্রিপ বদল</span><span class="en">Open and inspect; tighten or replace strip</span></td></tr>
+    <tr><td><span class="bn">সুইচ দিলে কিছুই হয় না</span><span class="en">Switch does nothing</span></td><td><span class="bn">সুইচের ভেতরের কন্টাক্ট পোড়া</span><span class="en">Switch contacts burnt</span></td><td><span class="bn">সুইচ ON অবস্থায় দুই টার্মিনালে বিপ হবে, OFF এ OL</span><span class="en">ON = beep across terminals, OFF = OL</span></td></tr>
+    <tr><td><span class="bn">গরম/পোড়া দাগ</span><span class="en">Heat / burn marks</span></td><td><span class="bn">ঢিলা সংযোগ (স্পার্ক) বা অতিরিক্ত লোড</span><span class="en">Loose connection (arcing) or overload</span></td><td><span class="bn">মোট ওয়াট যোগ করুন; স্ক্রু টাইট</span><span class="en">Add up total watts; tighten screws</span></td></tr>
+  </table></div>
+
+  <h3>🔍 <span class="bn">ভেতরের ওয়্যারিং</span><span class="en">Internal wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 240" role="img" aria-label="Extension board internal wiring">
+      <rect x="10" y="80" width="70" height="80" rx="8" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <text x="45" y="125" text-anchor="middle" font-size="14" fill="#0f172a">PLUG</text>
+      <rect x="120" y="40" width="60" height="40" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <text x="150" y="65" text-anchor="middle" font-size="12" fill="#0f172a">Fuse/MCB</text>
+      <rect x="210" y="40" width="60" height="40" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <text x="240" y="65" text-anchor="middle" font-size="12" fill="#0f172a">Switch</text>
+      <g fill="#f8fafc" stroke="#334155" stroke-width="2">
+        <rect x="320" y="30" width="90" height="180" rx="10"/><rect x="430" y="30" width="90" height="180" rx="10"/><rect x="540" y="30" width="90" height="180" rx="10"/>
+      </g>
+      <g stroke-width="3" fill="none">
+        <path d="M80 100 H100 V60 H120 M180 60 H210 M270 60 H640" stroke="#dc2626"/>
+        <path d="M80 130 H640" stroke="#111827"/>
+        <path d="M80 150 H100 V195 H640" stroke="#16a34a"/>
+      </g>
+      <g fill="#b45309"><circle cx="365" cy="60" r="7"/><circle cx="475" cy="60" r="7"/><circle cx="585" cy="60" r="7"/>
+        <circle cx="365" cy="130" r="7"/><circle cx="475" cy="130" r="7"/><circle cx="585" cy="130" r="7"/>
+        <circle cx="365" cy="195" r="7"/><circle cx="475" cy="195" r="7"/><circle cx="585" cy="195" r="7"/></g>
+      <text x="100" y="35" font-size="13" fill="#dc2626">L (phase)</text>
+      <text x="200" y="125" font-size="13" fill="#111827">N (neutral)</text>
+      <text x="200" y="190" font-size="13" fill="#16a34a">E (earth)</text>
+      <text x="475" y="230" text-anchor="middle" font-size="13" fill="#0f172a">sockets (all in parallel)</text>
+    </svg>
+    <div class="caption"><span class="bn">ফেজ (L) সবসময় ফিউজ/MCB ও সুইচের ভেতর দিয়ে যাবে। নিউট্রাল (N) ও আর্থ (E) সরাসরি সব সকেটে। সব সকেট প্যারালালে — তাই সব লোডের কারেন্ট যোগ হয়ে একই কর্ড দিয়ে যায়।</span><span class="en">Phase (L) must always pass through the fuse/MCB and the switch. Neutral (N) and earth (E) go straight to all sockets. Sockets are in parallel — so all load currents add up in the same cord.</span></div>
+  </div>
+
+  <h3>📏 <span class="bn">কোন তার কত লোড নিতে পারে</span><span class="en">Wire size vs load</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">তারের সাইজ (কপার)</span><span class="en">Wire size (copper)</span></th><th><span class="bn">নিরাপদ কারেন্ট (আনুমানিক)</span><span class="en">Safe current (approx)</span></th><th><span class="bn">২২০V এ মোট ওয়াট</span><span class="en">Total watts at 220V</span></th><th><span class="bn">কিসের জন্য</span><span class="en">Good for</span></th></tr>
+    <tr><td>0.75 mm²</td><td>~6A</td><td>~1300W</td><td><span class="bn">চার্জার, টিভি, ল্যাপটপ</span><span class="en">Chargers, TV, laptop</span></td></tr>
+    <tr><td>1.5 mm²</td><td>~10A</td><td>~2200W</td><td><span class="bn">লাইট, ফ্যান, কম্পিউটার, ফ্রিজ</span><span class="en">Lights, fans, PC, fridge</span></td></tr>
+    <tr><td>2.5 mm²</td><td>~16A</td><td>~3500W</td><td><span class="bn">ইস্ত্রি, হিটার, গিজার, মাইক্রোওয়েভ</span><span class="en">Iron, heater, geyser, microwave</span></td></tr>
+  </table></div>
+  <div class="box danger">
+    <b>🔥 <span class="bn">সস্তা মাল্টিপ্লাগে এগুলো কখনো নয়</span><span class="en">Never on a cheap multiplug</span></b>
+    <p><span class="bn">এসি (১–২ টন), রুম হিটার, ইস্ত্রি, ইলেকট্রিক চুলা, গিজার — এগুলো সরাসরি দেয়ালের ১৫/১৬A পাওয়ার সকেটে লাগান। সস্তা বোর্ডের পাতলা তার ও পাতলা পিতল এত কারেন্ট নিলে গরম হয়ে গলে যায়।</span><span class="en">AC (1–2 ton), room heater, iron, electric stove, geyser — plug these straight into a 15/16A wall power socket. A cheap board's thin wire and thin brass melt under that current.</span></p>
+    <p><span class="bn">হিসাব: ইস্ত্রি ১০০০W + হিটার ১৫০০W = ২৫০০W ÷ ২২০V ≈ <b>১১.৪A</b> — ০.৭৫ mm² তারের জন্য বিপজ্জনক।</span><span class="en">Example: iron 1000W + heater 1500W = 2500W ÷ 220V ≈ <b>11.4A</b> — dangerous for 0.75 mm² cord.</span></p>
+  </div>
+
+  <h3>🔌 <span class="bn">৩-পিন প্লাগ ওয়্যারিং</span><span class="en">Wiring a 3-pin plug</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 260" role="img" aria-label="BS 1363 plug wiring viewed from the back">
+        <rect x="40" y="20" width="220" height="220" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+        <rect x="135" y="40" width="30" height="45" rx="4" fill="#b45309"/><text x="150" y="105" text-anchor="middle" font-size="14" fill="#16a34a" font-weight="700">E</text>
+        <rect x="70" y="120" width="45" height="28" rx="4" fill="#b45309"/><text x="92" y="170" text-anchor="middle" font-size="14" fill="#2563eb" font-weight="700">N</text>
+        <rect x="185" y="120" width="45" height="28" rx="4" fill="#b45309"/><text x="207" y="170" text-anchor="middle" font-size="14" fill="#92400e" font-weight="700">L</text>
+        <rect x="195" y="70" width="22" height="45" rx="8" fill="#e5e7eb" stroke="#334155" stroke-width="2"/><text x="240" y="95" font-size="12" fill="#0f172a">fuse</text>
+        <path d="M150 240 V200 M150 200 Q150 120 150 85" stroke="#16a34a" stroke-width="5" fill="none"/>
+        <path d="M140 240 V205 Q92 200 92 148" stroke="#2563eb" stroke-width="5" fill="none"/>
+        <path d="M160 240 V205 Q207 200 207 148" stroke="#92400e" stroke-width="5" fill="none"/>
+        <rect x="120" y="200" width="60" height="18" rx="3" fill="#94a3b8"/><text x="150" y="213" text-anchor="middle" font-size="11" fill="#0f172a">cord grip</text>
+      </svg>
+      <div class="caption"><span class="bn">BS 1363 (চ্যাপ্টা ৩-পিন, ১৩A) পেছন থেকে: <b>বাদামি = L</b> (ডানে, ফিউজের সাথে), <b>নীল = N</b> (বামে), <b>সবুজ-হলুদ = E</b> (উপরে)। মনে রাখুন: <b>B</b>rown <b>R</b>ight, <b>B</b>lue <b>L</b>eft।</span><span class="en">BS 1363 (flat 3-pin, 13A) from the back: <b>brown = L</b> (right, to fuse), <b>blue = N</b> (left), <b>green-yellow = E</b> (top). Remember: <b>Br</b>own <b>R</b>ight, <b>Bl</b>ue <b>L</b>eft.</span></div>
+    </div>
+    <div class="card">
+      <h4>🇧🇩 <span class="bn">বাংলাদেশে তারের রং</span><span class="en">Wire colours in Bangladesh</span></h4>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th><span class="bn">কাজ</span><span class="en">Role</span></th><th><span class="bn">নতুন (IEC)</span><span class="en">New (IEC)</span></th><th><span class="bn">পুরোনো</span><span class="en">Old</span></th></tr>
+        <tr><td>L <span class="bn">ফেজ</span><span class="en">Phase</span></td><td><span class="bn">বাদামি</span><span class="en">Brown</span></td><td><span class="bn">লাল</span><span class="en">Red</span></td></tr>
+        <tr><td>N <span class="bn">নিউট্রাল</span><span class="en">Neutral</span></td><td><span class="bn">নীল</span><span class="en">Blue</span></td><td><span class="bn">কালো</span><span class="en">Black</span></td></tr>
+        <tr><td>E <span class="bn">আর্থ</span><span class="en">Earth</span></td><td><span class="bn">সবুজ-হলুদ</span><span class="en">Green-yellow</span></td><td><span class="bn">সবুজ</span><span class="en">Green</span></td></tr>
+      </table></div>
+      <p><span class="bn">বাংলাদেশে গোল ২-পিন, গোল ৩-পিন (৫A/১৫A) ও চ্যাপ্টা ৩-পিন (১৩A) — সবই চলে। গোল ৩-পিনে মোটা উপরের পিন = আর্থ; সামনে থেকে তাকালে (আর্থ উপরে) ডান নিচে L, বাম নিচে N — প্লাগের গায়ে L/N/E লেখা দেখে মিলিয়ে নিন।</span><span class="en">BD uses round 2-pin, round 3-pin (5A/15A) and flat 3-pin (13A). On round 3-pin the thick top pin = earth; terminals are marked L/N/E — always follow the markings.</span></p>
+      <p><span class="bn">ছোট লোডে (চার্জার, টিভি) প্লাগে ৩A ফিউজ, ইস্ত্রি/হিটারে ১৩A।</span><span class="en">Use a 3A fuse in the plug for small loads (charger, TV), 13A for iron/heater.</span></p>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে: প্লাগ নতুন করে লাগানো</span><span class="en">Step by step: rewiring a plug</span></h3>
+  <ol class="steps">
+    <li><span class="bn">আনপ্লাগ করুন। পুরোনো প্লাগের পোড়া/ভাঙা অংশসহ কর্ডের ২–৩ সেমি কেটে ফেলুন।</span><span class="en">Unplug. Cut off 2–3 cm of cord along with any burnt/broken part.</span></li>
+    <li><span class="bn">বাইরের জ্যাকেট ~৪ সেমি ছাড়ান (ভেতরের তার না কেটে)। প্রতিটি তারের মাথা ~৮ মিমি ছাড়ান।</span><span class="en">Strip ~4 cm of outer jacket (without nicking the inner wires). Strip ~8 mm from each wire end.</span></li>
+    <li><span class="bn">তারের মিহি সুতাগুলো ঘুরিয়ে পাকিয়ে নিন। চাইলে হালকা সোল্ডার দিন — কিন্তু স্ক্রু টার্মিনালে শুধু টিন করা তার সময়ের সাথে ঢিলা হতে পারে, তাই পাকানো তারই ভালো বা ফেরুল ব্যবহার করুন।</span><span class="en">Twist the fine strands tightly. Avoid fully tinning ends for screw terminals (solder creeps and loosens over time) — twisted strands or a crimp ferrule are better.</span></li>
+    <li><span class="bn">কর্ড গ্রিপ দিয়ে জ্যাকেট শক্ত করে আটকান — টানলে যেন তার নয়, গ্রিপ টান খায়।</span><span class="en">Clamp the outer jacket under the cord grip — a pull must strain the grip, not the wires.</span></li>
+    <li><span class="bn">L, N, E সঠিক টার্মিনালে লাগিয়ে স্ক্রু টাইট করুন। কোনো খোলা সুতা যেন বাইরে না থাকে। আর্থ তার একটু লম্বা রাখুন (টান পড়লে শেষে খুলবে)।</span><span class="en">Fit L, N, E to the right terminals and tighten. No stray strands. Leave earth slightly longer (so it's the last to pull out).</span></li>
+    <li><span class="bn">বন্ধ করার আগে মিটারে চেক: L পিন ↔ যন্ত্রের L = বিপ; L ↔ N = শর্ট নয় (যন্ত্র বন্ধ থাকলে OL বা যন্ত্রের রেজিস্ট্যান্স); E ↔ যন্ত্রের ধাতব বডি = বিপ।</span><span class="en">Before closing, meter check: L pin ↔ appliance L = beep; L ↔ N = not a dead short (OL or the appliance's resistance); E ↔ metal body = beep.</span></li>
+  </ol>
+
+  <h3>🔧 <span class="bn">ঢিলা সকেট ঠিক করা</span><span class="en">Fixing a loose socket</span></h3>
+  <ol class="steps">
+    <li><span class="bn">আনপ্লাগ করে নিচের স্ক্রু খুলে বোর্ড খুলুন। ছবি তুলে রাখুন — কোন তার কোথায়।</span><span class="en">Unplug, remove the bottom screws, open the board. Take a photo of the wiring first.</span></li>
+    <li><span class="bn">পিতলের কন্টাক্ট স্ট্রিপ দেখুন। ফাঁক বেড়ে গেলে প্লায়ার্স দিয়ে আলতো চেপে কাছাকাছি আনুন।</span><span class="en">Inspect the brass contact strips. If spread apart, gently squeeze them closer with pliers.</span></li>
+    <li><span class="bn">কালো/পোড়া কন্টাক্ট হলে — পুরো বোর্ড বদলান। পোড়া পিতল আর ভালো সংযোগ দেয় না, আবার গরম হবে।</span><span class="en">If contacts are black/burnt — replace the whole board. Burnt brass never makes good contact again and will reheat.</span></li>
+    <li><span class="bn">সব টার্মিনাল স্ক্রু টাইট করুন, বন্ধ করুন, মিটারে L-N শর্ট নেই নিশ্চিত হয়ে প্লাগ দিন।</span><span class="en">Tighten all terminal screws, close, confirm no L-N short on the meter, then plug in.</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">৩-পিন প্লাগ (ভালো ব্র্যান্ড)</span><span class="en">3-pin plug (good brand)</span></td><td>৳৬০–১৮০</td></tr>
+    <tr><td><span class="bn">ভালো মাল্টিপ্লাগ (সুইচ + ফিউজ/ওভারলোড)</span><span class="en">Good multiplug (switch + fuse/overload)</span></td><td>৳৪০০–৯০০</td></tr>
+    <tr><td><span class="bn">১.৫ mm² ৩-কোর ফ্লেক্সিবল তার (প্রতি গজ)</span><span class="en">1.5 mm² 3-core flexible cord (per yard)</span></td><td>৳৮০–১৫০</td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn"><b>হাতের পিঠ টেস্ট:</b> ভারী লোড ১৫ মিনিট চালিয়ে (আনপ্লাগ করে) প্লাগ ও বোর্ড ছুঁয়ে দেখুন। হালকা উষ্ণ ঠিক আছে; গরম লাগলে সংযোগ ঢিলা বা লোড বেশি।</span><span class="en"><b>Back-of-hand test:</b> after 15 min of heavy load, unplug and touch the plug and board. Slightly warm is OK; hot means a loose joint or overload.</span></li>
+      <li><span class="bn">ঘূর্ণি করা (কয়েল করা) এক্সটেনশন রিলে পুরো খুলে ব্যবহার করুন — পেঁচানো তার ভারী লোডে গরম হয়।</span><span class="en">Fully unroll a cable reel before heavy use — coiled cable overheats under load.</span></li>
+      <li><span class="bn">মাল্টিপ্লাগে মাল্টিপ্লাগ লাগাবেন না ("ডেইজি চেইন")।</span><span class="en">Never plug a multiplug into another multiplug ("daisy-chaining").</span></li>
+      <li><span class="bn">কেনার সময় বোর্ড হাতে ভারী লাগছে কিনা দেখুন — ভারী = মোটা পিতল ও তার।</span><span class="en">When buying, feel the weight — heavier usually means thicker brass and wire.</span></li>
+    </ul>
+  </div>
+
+  <h3>🚫 <span class="bn">কখন ইলেকট্রিশিয়ান ডাকবেন</span><span class="en">When to call an electrician</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">দেয়ালের সকেট পোড়া/গরম, বা সুইচবোর্ডে স্পার্ক — এটা ঘরের ওয়্যারিংয়ের সমস্যা।</span><span class="en">Wall socket burnt/hot or sparking in the switchboard — that's house wiring.</span></li>
+    <li><span class="bn">টেস্টার দিয়ে যন্ত্রের বডিতে কারেন্ট পাওয়া যায় বা আর্থ নেই।</span><span class="en">Tester shows current on an appliance body, or there's no earth.</span></li>
+    <li><span class="bn">MCB বা মেইন ফিউজ বারবার কাটে।</span><span class="en">The MCB or main fuse keeps tripping.</span></li>
+  </ul>
+</section>
+
+<!-- ===================== f-remote ===================== -->
+<section class="page" id="f-remote">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>📺 <span class="bn">টিভি / এসি রিমোট</span><span class="en">TV / AC remote</span></h2>
+    <p class="lead"><span class="bn">রিমোট সবচেয়ে সহজ মেরামতের জিনিস — ব্যাটারিতে চলে (মাত্র ৩V), তাই কিডসরাও নিরাপদে শিখতে পারে।</span><span class="en">A remote is the easiest thing to fix — it runs on just 3V batteries, so even kids can learn on it safely.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag kids"><span class="bn">কিডস-বান্ধব</span><span class="en">Kid-friendly</span></span>
+      <span class="tag time"><span class="bn">১০–৩০ মিনিট</span><span class="en">10–30 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–৩০০</span><span class="en">৳0–300</span></span>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <b>⚠️ <span class="bn">সাবধানতা</span><span class="en">Be careful</span></b>
+    <ul>
+      <li><span class="bn">রিমোট নিরাপদ (৩V), কিন্তু লিক করা ব্যাটারির সাদা গুঁড়া ক্ষারীয় — চোখে/মুখে নয়; গ্লাভস পরুন, পরে হাত ধুয়ে নিন।</span><span class="en">The remote is safe (3V), but the white crust from leaked batteries is caustic — keep it off eyes/mouth; wear gloves, wash hands after.</span></li>
+      <li><span class="bn">টিভি বা এসির ভেতরের রিসিভার খুলবেন না — সেখানে ২২০V।</span><span class="en">Don't open the TV or AC to check the receiver — that has 220V.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">কোনো বোতামেই কাজ করে না</span><span class="en">No button works</span></li>
+    <li><span class="bn">খুব কাছ থেকে বা জোরে চাপলে কাজ করে</span><span class="en">Works only very close, or only when pressed hard</span></li>
+    <li><span class="bn">কিছু বোতাম কাজ করে, কিছু করে না</span><span class="en">Some buttons work, others don't</span></li>
+    <li><span class="bn">ব্যাটারির ঘরে সাদা/সবুজ গুঁড়া</span><span class="en">White/green crust in the battery compartment</span></li>
+  </ul>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কীভাবে চেক</span><span class="en">How to check</span></th></tr>
+    <tr><td><span class="bn">কিছুই কাজ করে না</span><span class="en">Nothing works</span></td><td><span class="bn">দুর্বল ব্যাটারি, ক্ষয়ে যাওয়া টার্মিনাল</span><span class="en">Weak batteries, corroded terminals</span></td><td><span class="bn">মিটারে ব্যাটারি; ফোন ক্যামেরা টেস্ট</span><span class="en">Meter the batteries; phone camera test</span></td></tr>
+    <tr><td><span class="bn">শুধু কাছ থেকে কাজ করে</span><span class="en">Works only up close</span></td><td><span class="bn">দুর্বল ব্যাটারি বা নোংরা IR জানালা</span><span class="en">Weak batteries or dirty IR window</span></td><td><span class="bn">নতুন ব্যাটারি, সামনের অংশ মুছুন</span><span class="en">Fresh batteries, wipe the front</span></td></tr>
+    <tr><td><span class="bn">কিছু বোতাম কাজ করে না</span><span class="en">Some buttons dead</span></td><td><span class="bn">রাবার প্যাডের কালো কন্টাক্ট ক্ষয়ে গেছে / ময়লা</span><span class="en">Worn or dirty black pads on the rubber keypad</span></td><td><span class="bn">খুলে পরিষ্কার করুন</span><span class="en">Open and clean</span></td></tr>
+    <tr><td><span class="bn">ক্যামেরায় আলো দেখা যায় কিন্তু টিভি সাড়া দেয় না</span><span class="en">Camera sees light but TV ignores it</span></td><td><span class="bn">ভুল মোড/কোড (ইউনিভার্সাল রিমোট), টিভির রিসিভারে সমস্যা বা সরাসরি রোদ/LED বাতির বাধা</span><span class="en">Wrong mode/code (universal remote), TV receiver issue, or sunlight/LED-lamp interference</span></td><td><span class="bn">অন্য রিমোট বা মোবাইলের IR অ্যাপ দিয়ে টিভি টেস্ট</span><span class="en">Test the TV with another remote or a phone IR app</span></td></tr>
+  </table></div>
+
+  <h3>📱 <span class="bn">ফোন ক্যামেরা IR টেস্ট (জাদুর মতো!)</span><span class="en">Phone camera IR test (like magic!)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 230" role="img" aria-label="Using a phone camera to see the remote's infrared LED">
+      <rect x="30" y="50" width="90" height="170" rx="20" fill="#1f2937"/>
+      <circle cx="75" cy="75" r="9" fill="#7f1d1d"/>
+      <g fill="#475569"><rect x="50" y="100" width="20" height="14" rx="4"/><rect x="80" y="100" width="20" height="14" rx="4"/><rect x="50" y="125" width="20" height="14" rx="4"/><rect x="80" y="125" width="20" height="14" rx="4"/><rect x="50" y="150" width="20" height="14" rx="4"/><rect x="80" y="150" width="20" height="14" rx="4"/></g>
+      <rect x="62" y="36" width="26" height="16" rx="5" fill="#334155"/>
+      <text x="75" y="30" text-anchor="middle" font-size="12" fill="#0f172a">IR LED</text>
+      <g stroke="#a855f7" stroke-width="3" stroke-dasharray="6 6"><line x1="120" y1="44" x2="330" y2="80"/><line x1="120" y1="44" x2="330" y2="120"/></g>
+      <rect x="330" y="20" width="130" height="200" rx="16" fill="#0f172a"/>
+      <rect x="340" y="40" width="110" height="160" rx="6" fill="#334155"/>
+      <circle cx="395" cy="120" r="26" fill="#c084fc" opacity="0.45"/>
+      <circle cx="395" cy="120" r="12" fill="#f5f3ff"/>
+      <text x="395" y="185" text-anchor="middle" font-size="12" fill="#e2e8f0">camera screen</text>
+      <text x="530" y="100" text-anchor="middle" font-size="14" fill="#16a34a">flashing = OK</text>
+      <text x="530" y="140" text-anchor="middle" font-size="14" fill="#dc2626">nothing = fault</text>
+    </svg>
+    <div class="caption"><span class="bn">IR আলো আমাদের চোখে দেখা যায় না, কিন্তু ফোনের ক্যামেরায় বেগুনি-সাদা ঝিকিমিকি দেখা যায়। ক্যামেরা অন করুন, রিমোট লেন্সের দিকে তাক করে বোতাম চাপুন।</span><span class="en">Our eyes can't see IR light, but a phone camera shows it as a purple-white flicker. Open the camera, point the remote at the lens, press a button.</span></div>
+  </div>
+  <div class="box tip">
+    <b>✅ <span class="bn">ছোট্ট কৌশল</span><span class="en">Little trick</span></b>
+    <p><span class="bn">অনেক ফোনের পেছনের ক্যামেরায় IR ফিল্টার থাকে — দেখা না গেলে <b>সামনের (সেলফি) ক্যামেরা</b> দিয়ে চেষ্টা করুন।</span><span class="en">Many phones' rear cameras block IR — if you see nothing, try the <b>front (selfie) camera</b>.</span></p>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক ও মেরামত</span><span class="en">Step-by-step check &amp; repair</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>ব্যাটারি মাপুন</b> (DC 20V): নতুন AA/AAA সেল ১.৫–১.৬V। প্রতিটি ১.২V এর নিচে হলে বদলান। দুটো মিলে (সিরিজে) ৩V; ২.৪V এর নিচে হলে রিমোট দুর্বল হয়।</span><span class="en"><b>Measure batteries</b> (DC 20V): a fresh AA/AAA cell reads 1.5–1.6V. Replace if below 1.2V each. Two in series give 3V; below 2.4V total, the remote gets weak.</span></li>
+    <li><span class="bn"><b>ক্যামেরা টেস্ট</b> করুন। আলো দেখা গেলে রিমোট ঠিক আছে — সমস্যা টিভিতে বা সেটিংসে।</span><span class="en"><b>Camera test.</b> If you see light, the remote is fine — the problem is the TV or a setting.</span></li>
+    <li><span class="bn"><b>লিক পরিষ্কার:</b> সাদা গুঁড়া (অ্যালকালাইন লিক) কটন বাডে একটু সাদা ভিনেগার বা লেবুর রস দিয়ে মুছুন, তারপর IPA (আইসোপ্রোপাইল অ্যালকোহল) দিয়ে শুকনো করুন। সবুজ মরিচা হলে পুরোনো টুথব্রাশ/সূক্ষ্ম শিরিষ দিয়ে ঘষে চকচকে করুন।</span><span class="en"><b>Clean leakage:</b> wipe white crust (alkaline leak) with a cotton bud dipped in a little white vinegar or lemon juice, then dry with IPA (isopropyl alcohol). For green corrosion, scrub shiny with an old toothbrush or fine sandpaper.</span></li>
+    <li><span class="bn"><b>রিমোট খুলুন:</b> পেছনের স্ক্রু (ব্যাটারির ঘরেও থাকতে পারে) খুলে, প্লাস্টিক কার্ড/গিটার পিক দিয়ে কিনারা আলতো ফাঁক করুন। ক্লিপ ভাঙবেন না।</span><span class="en"><b>Open the remote:</b> remove rear screws (some hide in the battery bay), then gently pry the edge with a plastic card or guitar pick. Don't snap the clips.</span></li>
+    <li><span class="bn"><b>রাবার কীপ্যাড ও PCB পরিষ্কার:</b> রাবার প্যাড সাবান-পানিতে ধুয়ে পুরো শুকিয়ে নিন। PCB এর সোনালি/কার্বন ট্র্যাক IPA দিয়ে মুছুন। চা, তেলের চিটচিটে দাগই সবচেয়ে বড় শত্রু।</span><span class="en"><b>Clean keypad &amp; PCB:</b> wash the rubber pad in soapy water and dry completely. Wipe the gold/carbon tracks on the PCB with IPA. Sticky tea/oil residue is the main enemy.</span></li>
+    <li><span class="bn"><b>ক্ষয়ে যাওয়া বোতাম:</b> রাবারের নিচের কালো কন্টাক্ট ক্ষয়ে গেলে — রিমোট রিপেয়ার কিট (কন্ডাক্টিভ প্যাড/রাবার পেইন্ট) লাগান, অথবা অ্যালুমিনিয়াম ফয়েলের ছোট গোল টুকরো আঠা দিয়ে প্যাডের নিচে লাগান (চকচকে দিক নিচে)।</span><span class="en"><b>Worn buttons:</b> if the black contact under the rubber is worn — use a remote repair kit (conductive pads/rubber paint), or glue a tiny circle of aluminium foil under the pad (shiny side down).</span></li>
+    <li><span class="bn"><b>IR LED চেক</b> (মিটার ডায়োড মোডে): লাল প্রোব লম্বা পায়ে (অ্যানোড) → ~১.০–১.২V দেখাবে; উল্টালে OL। দুদিকেই OL = LED ওপেন; দুদিকেই ০ = শর্ট। মোটা কালো/বেগুনি লেন্সের LED (৩ বা ৫ মিমি) বাজারে ৳৫–১০।</span><span class="en"><b>IR LED check</b> (meter diode mode): red probe on the long leg (anode) → about 1.0–1.2V; reversed → OL. OL both ways = open; ~0 both ways = shorted. A replacement 3/5 mm IR LED costs ৳5–10.</span></li>
+    <li><span class="bn"><b>ক্রিস্টাল/রেজোনেটর:</b> LED ঠিক, ব্যাটারি ঠিক, কিন্তু আলো নেই — ছোট রেজোনেটর (প্রায়ই ৪৫৫kHz, ২–৩ পা) পড়ে গিয়ে ফেটে যেতে পারে। একই মানের নতুন রেজোনেটর সোল্ডার করুন।</span><span class="en"><b>Crystal/resonator:</b> LED and batteries OK, still no light — the small resonator (often 455 kHz, 2–3 legs) cracks when the remote is dropped. Solder in a same-value replacement.</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">AA/AAA ব্যাটারি (জোড়া)</span><span class="en">AA/AAA batteries (pair)</span></td><td>৳৪০–১২০</td></tr>
+    <tr><td><span class="bn">IR LED</span><span class="en">IR LED</span></td><td>৳৫–১০</td></tr>
+    <tr><td><span class="bn">৪৫৫kHz রেজোনেটর</span><span class="en">455 kHz resonator</span></td><td>৳১০–২০</td></tr>
+    <tr><td><span class="bn">রিমোট রিপেয়ার কিট / কন্ডাক্টিভ পেইন্ট</span><span class="en">Remote repair kit / conductive paint</span></td><td>৳১৫০–৩০০</td></tr>
+    <tr><td><span class="bn">ইউনিভার্সাল রিমোট</span><span class="en">Universal remote</span></td><td>৳২৫০–৬০০</td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">রিমোট বেশিদিন ব্যবহার না করলে ব্যাটারি খুলে রাখুন — লিক থেকে রক্ষা।</span><span class="en">Remove batteries if the remote won't be used for a while — prevents leaks.</span></li>
+      <li><span class="bn">পাতলা প্লাস্টিক কভার (রিমোট কভার বা সাধারণ ক্লিং-র‍্যাপ) দিলে তেল-ময়লা ঢোকে না।</span><span class="en">A thin plastic sleeve (remote cover or cling-wrap) keeps out oil and dirt.</span></li>
+      <li><span class="bn"><b>ইউনিভার্সাল রিমোট:</b> ম্যানুয়ালে ব্র্যান্ড কোড দেখে সেট করুন, না থাকলে "অটো সার্চ" মোড (সাধারণত SET + POWER চেপে ধরে) ব্যবহার করুন।</span><span class="en"><b>Universal remote:</b> set it with the brand code from its manual, or use auto-search mode (usually hold SET + POWER).</span></li>
+      <li><span class="bn">অনেক অ্যান্ড্রয়েড ফোনে IR ব্লাস্টার আছে (Xiaomi/Redmi ইত্যাদি) — "Mi Remote" জাতীয় অ্যাপে ফোনই রিমোট হয়ে যায়।</span><span class="en">Many Android phones (e.g. Xiaomi/Redmi) have an IR blaster — with a remote app, the phone becomes a remote.</span></li>
+      <li><span class="bn">স্মার্ট টিভির ব্লুটুথ রিমোট "পেয়ার" হারালে — টিভির ম্যানুয়াল অনুযায়ী পেয়ার বোতাম (প্রায়ই Home + Back চেপে ধরা) দিয়ে আবার জুড়ুন। ক্যামেরা টেস্টে ব্লুটুথ সিগন্যাল দেখা যায় না।</span><span class="en">Smart-TV Bluetooth remote lost pairing? Re-pair per the TV manual (often hold Home + Back). The camera test can't see Bluetooth signals.</span></li>
+    </ul>
+  </div>
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">অন্ধকার ঘরে ফোনের ক্যামেরা দিয়ে রিমোটের "অদৃশ্য আলো" দেখো! তারপর রিমোট আয়নার দিকে তাক করে টিভি চালানোর চেষ্টা করো — IR আলো আয়নায় প্রতিফলিত হয়।</span><span class="en">In a dark room, see the remote's "invisible light" through a phone camera! Then try switching the TV on by aiming the remote at a mirror — IR light reflects too.</span></p>
+  </div>
+
+  <h3>🚫 <span class="bn">কখন প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">কোনো রিমোটেই (মোবাইল IR সহ) টিভি/এসি সাড়া দেয় না — যন্ত্রের রিসিভার বা বোর্ডে সমস্যা।</span><span class="en">The TV/AC responds to no remote at all (including a phone IR app) — the receiver or main board is faulty.</span></li>
+    <li><span class="bn">এসির অরিজিনাল রিমোট হারিয়েছে ও ইউনিভার্সাল কাজ করছে না — ব্র্যান্ড সার্ভিস সেন্টার থেকে মডেল অনুযায়ী রিমোট নিন।</span><span class="en">Original AC remote lost and no universal works — get a model-matched one from the brand service centre.</span></li>
+  </ul>
+</section>
+
+<!-- ===================== f-ips ===================== -->
+<section class="page" id="f-ips">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔋 <span class="bn">IPS/UPS ও ব্যাটারি</span><span class="en">IPS/UPS &amp; battery</span></h2>
+    <p class="lead"><span class="bn">লোডশেডিংয়ের সাথী IPS। ব্যাকআপ কমে গেলে বেশিরভাগ সময় দোষ ব্যাটারির — আর সেটা ঠিক রাখা আপনার হাতেই।</span><span class="en">The IPS is our load-shedding companion. When backup drops, it's usually the battery — and keeping it healthy is in your hands.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳৫০–২০,০০০</span><span class="en">৳50–20,000</span></span>
+      <span class="tag mains"><span class="bn">২২০V + বড় ব্যাটারি</span><span class="en">220V + big battery</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">IPS বন্ধ করুন <b>এবং</b> মেইন থেকে খুলুন। ব্যাটারি লাগানো থাকলে IPS এর আউটপুটে মেইন ছাড়াও ২২০V থাকে!</span><span class="en">Switch the IPS off <b>and</b> unplug from mains. With the battery connected, the IPS output is 220V even without mains!</span></li>
+      <li><span class="bn">১২V ব্যাটারি শক দেয় না, কিন্তু টার্মিনাল শর্ট হলে শত শত অ্যাম্প যায় — রেঞ্চ লাল হয়ে যায়, আগুন লাগে। আংটি/ঘড়ি খুলুন, ইনসুলেটেড রেঞ্চ ব্যবহার করুন।</span><span class="en">A 12V battery won't shock you, but a short across its terminals passes hundreds of amps — spanners glow red, fires start. Remove rings/watches; use an insulated spanner.</span></li>
+      <li><span class="bn">ব্যাটারির ভেতরে সালফিউরিক অ্যাসিড — চোখে গেলে অন্ধ হতে পারে। চশমা ও গ্লাভস পরুন। চার্জ হওয়ার সময় হাইড্রোজেন গ্যাস বের হয় — কাছে আগুন, সিগারেট, স্পার্ক নয়।</span><span class="en">Batteries contain sulphuric acid — it can blind. Wear glasses and gloves. Charging releases hydrogen gas — no flames, cigarettes or sparks nearby.</span></li>
+      <li><span class="bn">কিডস: ব্যাটারি ও IPS থেকে দূরে থাকো; শুধু বড়দের সাথে মিটার রিডিং দেখতে পারো।</span><span class="en">Kids: keep away from the battery and IPS; you may watch meter readings with an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">ব্যাকআপ আগের চেয়ে অনেক কম (আগে ৪ ঘণ্টা, এখন ১ ঘণ্টা)</span><span class="en">Backup much shorter than before (was 4 hours, now 1)</span></li>
+    <li><span class="bn">কারেন্ট গেলেই সাথে সাথে বিপ করে বন্ধ হয়ে যায়</span><span class="en">Beeps and shuts down the moment mains fails</span></li>
+    <li><span class="bn">ব্যাটারি ফুলে গেছে, টার্মিনালে সাদা-নীল গুঁড়া, পচা ডিমের গন্ধ</span><span class="en">Battery bulging, white-blue crust on terminals, rotten-egg smell</span></li>
+    <li><span class="bn">IPS চলে কিন্তু চার্জ হয় না / ফ্যান ঘোরে না</span><span class="en">IPS runs but doesn't charge / its fan doesn't spin</span></li>
+  </ul>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কীভাবে চেক</span><span class="en">How to check</span></th></tr>
+    <tr><td><span class="bn">ব্যাকআপ কম</span><span class="en">Short backup</span></td><td><span class="bn">পানি কম, পুরোনো/সালফেটেড ব্যাটারি, লোড বেশি</span><span class="en">Low water, old/sulphated battery, too much load</span></td><td><span class="bn">পানির লেভেল, রেস্ট ভোল্টেজ, মোট ওয়াট</span><span class="en">Water level, rest voltage, total watts</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট গেলেই বন্ধ</span><span class="en">Shuts at once on outage</span></td><td><span class="bn">ব্যাটারি মৃত বা টার্মিনাল ঢিলা/ময়লা</span><span class="en">Dead battery or loose/corroded terminal</span></td><td><span class="bn">লোডে ভোল্টেজ দ্রুত ১০.৫V এর নিচে নামে কিনা</span><span class="en">Does voltage crash below 10.5V under load?</span></td></tr>
+    <tr><td><span class="bn">চার্জ হয় না</span><span class="en">Not charging</span></td><td><span class="bn">চার্জিং সার্কিট/ফিউজ, মেইন ইনপুট</span><span class="en">Charging circuit/fuse, mains input</span></td><td><span class="bn">মেইন থাকা অবস্থায় ব্যাটারিতে ১৩.৮–১৪.৪V আছে কিনা</span><span class="en">With mains on, is battery 13.8–14.4V?</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি ফোলা/খুব গরম</span><span class="en">Battery swollen/very hot</span></td><td><span class="bn">ওভারচার্জ বা ভেতরের সেল শর্ট</span><span class="en">Overcharging or internal cell short</span></td><td><span class="bn">সাথে সাথে বন্ধ — প্রফেশনাল</span><span class="en">Stop at once — professional</span></td></tr>
+  </table></div>
+
+  <h3>🔍 <span class="bn">IPS কীভাবে কাজ করে</span><span class="en">How an IPS works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="IPS block diagram: mains, charger, battery, inverter, changeover relay, load">
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <rect x="10" y="40" width="90" height="50" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="55" y="62">Mains</text><text x="55" y="80">220V AC</text>
+        <rect x="150" y="140" width="100" height="50" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><text x="200" y="162">Charger</text><text x="200" y="180">AC → 14V DC</text>
+        <rect x="290" y="140" width="100" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="340" y="162">Battery</text><text x="340" y="180">12V / 24V</text>
+        <rect x="430" y="140" width="100" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="480" y="162">Inverter</text><text x="480" y="180">DC → 220V AC</text>
+        <rect x="430" y="40" width="100" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="480" y="62">Changeover</text><text x="480" y="80">relay</text>
+        <rect x="575" y="40" width="95" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="622" y="62">Load</text><text x="622" y="80">fans, lights</text>
+      </g>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <path d="M100 65 H430" stroke="#dc2626"/>
+        <path d="M120 65 V165 H150" stroke="#dc2626"/>
+        <path d="M250 165 H290 M390 165 H430"/>
+        <path d="M480 140 V90"/>
+        <path d="M530 65 H575"/>
+      </g>
+      <text x="270" y="55" font-size="12" fill="#dc2626" text-anchor="middle">mains ON: direct to load + charge battery</text>
+      <text x="340" y="230" font-size="12" fill="#b45309" text-anchor="middle">mains OFF: relay clicks → battery → inverter → load</text>
+    </svg>
+    <div class="caption"><span class="bn">কারেন্ট থাকলে মেইন সরাসরি লোডে যায় ও চার্জার ব্যাটারি চার্জ করে। কারেন্ট গেলে রিলে "ক্লিক" করে সুইচ বদলায় — ইনভার্টার ব্যাটারির DC থেকে ২২০V AC বানায়।</span><span class="en">With mains, power goes straight to the load and the charger fills the battery. On an outage the relay clicks over — the inverter makes 220V AC from battery DC.</span></div>
+  </div>
+
+  <h3>📏 <span class="bn">১২V লেড-অ্যাসিড ব্যাটারির ভোল্টেজ চার্ট</span><span class="en">12V lead-acid voltage chart</span></h3>
+  <p><span class="bn">মাপার নিয়ম: চার্জ ও লোড দুটোই বন্ধ রেখে অন্তত ২–৪ ঘণ্টা রেস্ট দিন (সম্ভব হলে), তারপর DC 20V রেঞ্জে মাপুন। ২৪V সিস্টেমে (দুটো ব্যাটারি সিরিজে) সংখ্যা দ্বিগুণ।</span><span class="en">How to measure: rest the battery (no charging, no load) for at least 2–4 hours if possible, then measure on DC 20V. For 24V systems (two batteries in series) double the numbers.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">রেস্ট ভোল্টেজ</span><span class="en">Rest voltage</span></th><th><span class="bn">চার্জ অবস্থা (আনুমানিক)</span><span class="en">State of charge (approx)</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th></tr>
+    <tr><td>≈ 12.7V +</td><td>100%</td><td><span class="bn">ফুল চার্জ, সুস্থ</span><span class="en">Full, healthy</span></td></tr>
+    <tr><td>≈ 12.4V</td><td>~75%</td><td><span class="bn">ঠিক আছে</span><span class="en">OK</span></td></tr>
+    <tr><td>≈ 12.2V</td><td>~50%</td><td><span class="bn">চার্জ দেওয়া দরকার</span><span class="en">Needs charging</span></td></tr>
+    <tr><td>≈ 12.0V</td><td>~25%</td><td><span class="bn">কম — এভাবে রাখলে সালফেশন হয়</span><span class="en">Low — sulphation sets in if left like this</span></td></tr>
+    <tr><td>&lt; 11.8V</td><td><span class="bn">ডিপ ডিসচার্জড</span><span class="en">Deeply discharged</span></td><td><span class="bn">ক্ষতি হচ্ছে; বারবার হলে আয়ু কমে</span><span class="en">Damage occurring; repeated = short life</span></td></tr>
+    <tr><td><span class="bn">চার্জিং চলাকালীন</span><span class="en">While charging</span></td><td>13.8–14.4V</td><td><span class="bn">স্বাভাবিক চার্জিং ভোল্টেজ; ১৪.৮V এর বেশি = ওভারচার্জ সন্দেহ</span><span class="en">Normal charging voltage; above ~14.8V = suspect overcharging</span></td></tr>
+  </table></div>
+  <div class="box note">
+    <b>ℹ️ <span class="bn">ভোল্টেজ ঠিক, তবু ব্যাকআপ নেই?</span><span class="en">Voltage fine but no backup?</span></b>
+    <p><span class="bn">পুরোনো ব্যাটারি খালি অবস্থায় ১২.৬V দেখাতে পারে, কিন্তু লোড দিলেই ধপ করে ১১V/১০.৫V এ নেমে যায় — ভেতরের "ক্ষমতা" শেষ। লোড চালু রেখে (যেমন ২টা ফ্যান) মাপুন: ১০ মিনিট পরেও ১২V এর কাছে থাকলে ভালো; দ্রুত ১১V এর নিচে গেলে ব্যাটারি দুর্বল।</span><span class="en">An old battery may read 12.6V idle but collapse to 11V/10.5V as soon as a load is applied — its capacity is gone. Measure with a load running (e.g. 2 fans): staying near 12V after 10 minutes is good; dropping below 11V fast means a weak battery.</span></p>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে রক্ষণাবেক্ষণ ও চেক</span><span class="en">Step-by-step maintenance &amp; check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>পানির লেভেল (টিউবুলার/ফ্ল্যাট প্লেট ব্যাটারি):</b> প্রতিটি ঢাকনা খুলুন বা ফ্লোট ইন্ডিকেটর দেখুন। লেভেল "MIN" এর কাছে হলে শুধু <b>ডিস্টিলড/ব্যাটারি পানি</b> দিন "MAX" পর্যন্ত। কখনো ট্যাপের পানি বা অ্যাসিড নয়। গরমকালে প্রতি ১–২ মাসে দেখুন। (সিলড/SMF ব্যাটারিতে পানি দেওয়া যায় না।)</span><span class="en"><b>Water level (tubular/flat plate):</b> open each cap or check the float indicators. If near "MIN", top up with <b>distilled/battery water only</b> to "MAX". Never tap water, never acid. Check every 1–2 months in summer. (Sealed/SMF batteries can't be topped up.)</span></li>
+    <li><span class="bn"><b>টার্মিনাল পরিষ্কার:</b> আগে নেগেটিভ (−) খুলুন, পরে পজিটিভ (+)। এক কাপ গরম পানিতে ১ চামচ বেকিং সোডা গুলে পুরোনো টুথব্রাশ দিয়ে সাদা-নীল গুঁড়া ঘষে ফেলুন (ফেনা হবে — এটাই অ্যাসিড নিষ্ক্রিয় হচ্ছে)। পরিষ্কার পানিতে মুছে শুকান। লাগানোর সময় আগে + পরে −। টাইট করে পেট্রোলিয়াম জেলি (ভ্যাসলিন) মাখিয়ে দিন। ঢাকনার ভেতরে যেন সোডা-পানি না ঢোকে।</span><span class="en"><b>Clean terminals:</b> remove negative (−) first, then positive (+). Mix 1 spoon baking soda in a cup of hot water and scrub off the white-blue crust with an old toothbrush (it fizzes — that's acid being neutralised). Wipe with clean water and dry. Reconnect + first, then −. Tighten and coat with petroleum jelly. Don't let soda water enter the vent caps.</span></li>
+    <li><span class="bn"><b>রেস্ট ভোল্টেজ মাপুন</b> ও উপরের চার্টের সাথে মেলান।</span><span class="en"><b>Measure rest voltage</b> and compare with the chart above.</span></li>
+    <li><span class="bn"><b>চার্জিং চেক:</b> মেইন চালু রেখে ব্যাটারিতে মাপুন — ১৩.৮–১৪.৪V পেলে চার্জার কাজ করছে। ১২.৫V এর নিচে থেকে বাড়ছে না = চার্জিং সমস্যা (ফিউজ/বোর্ড)।</span><span class="en"><b>Charging check:</b> with mains on, measure at the battery — 13.8–14.4V means the charger works. Stuck below 12.5V = charging fault (fuse/board).</span></li>
+    <li><span class="bn"><b>লোড হিসাব করুন</b> (নিচের ক্যালকুলেটর) — বাস্তবে যা চালাচ্ছেন তা ব্যাটারি কতক্ষণ টানতে পারবে।</span><span class="en"><b>Work out the load</b> (calculator below) — how long the battery can really run what you've connected.</span></li>
+    <li><span class="bn"><b>বাতাস চলাচল:</b> IPS ও ব্যাটারি খোলা, শুকনো, বাতাস চলাচলের জায়গায় রাখুন — আলমারি/বন্ধ বাক্সে নয়। চার্জের সময় হাইড্রোজেন গ্যাস জমে বিস্ফোরণের ঝুঁকি।</span><span class="en"><b>Ventilation:</b> keep the IPS and battery in an open, dry, airy place — not inside a cupboard or closed box. Hydrogen released during charging can build up and explode.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">ব্যাকআপ সময় ক্যালকুলেটর</span><span class="en">Backup time calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">ব্যাটারি (Ah)</span><span class="en">Battery (Ah)</span><input id="f-ips-ah" type="number" min="1" value="150"></label>
+      <label><span class="bn">সিস্টেম ভোল্ট</span><span class="en">System volts</span>
+        <select id="f-ips-v"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select></label>
+      <label><span class="bn">মোট লোড (ওয়াট)</span><span class="en">Total load (W)</span><input id="f-ips-w" type="number" min="1" value="200"></label>
+      <label><span class="bn">দক্ষতা × ব্যবহারযোগ্য অংশ</span><span class="en">Efficiency × usable</span><input id="f-ips-eff" type="number" min="0.3" max="1" step="0.05" value="0.7"></label>
+    </div>
+    <div class="result" id="f-ips-out"></div>
+    <p style="font-size:14px;margin:10px 0 0"><span class="bn">লোডের উদাহরণ: সিলিং ফ্যান ~৬০–৭৫W, LED বাল্ব ~১০W, টিভি (৩২") ~৫০–৭০W, রাউটার ~১০W, ডেস্কটপ PC ~১৫০–২৫০W।</span><span class="en">Load examples: ceiling fan ~60–75W, LED bulb ~10W, 32" TV ~50–70W, router ~10W, desktop PC ~150–250W.</span></p>
+  </div>
+  <div class="box note">
+    <b>ℹ️ <span class="bn">হিসাবটা কীভাবে</span><span class="en">How the maths works</span></b>
+    <p><span class="bn">ঘণ্টা ≈ Ah × ভোল্ট × ০.৭ ÷ লোড ওয়াট। ০.৭ ধরা হয় কারণ ইনভার্টার ১০০% দক্ষ নয় আর ব্যাটারি একদম শূন্য পর্যন্ত চালানো উচিত নয়। উদাহরণ: ১৫০Ah × ১২V × ০.৭ ÷ ২০০W ≈ <b>৬.৩ ঘণ্টা</b>। বেশি লোডে লেড-অ্যাসিড ব্যাটারি আরো দ্রুত ফুরায়, পুরোনো ব্যাটারিতে আরো কম — তাই এটা "সর্বোচ্চ আশা" হিসেবে ধরুন।</span><span class="en">Hours ≈ Ah × volts × 0.7 ÷ load watts. The 0.7 covers inverter losses and not draining the battery flat. Example: 150Ah × 12V × 0.7 ÷ 200W ≈ <b>6.3 hours</b>. Lead-acid gives less at high loads, and old batteries less again — treat it as a best-case estimate.</span></p>
+  </div>
+
+  <h3>📢 <span class="bn">বিপ শব্দের সাধারণ মানে</span><span class="en">What the beeps usually mean</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিপ</span><span class="en">Beep</span></th><th><span class="bn">সাধারণ মানে</span><span class="en">Usual meaning</span></th><th><span class="bn">কী করবেন</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">কারেন্ট যাওয়ার সময় একবার/মাঝে মাঝে</span><span class="en">Once / occasionally on outage</span></td><td><span class="bn">ব্যাটারি মোডে চলছে</span><span class="en">Running on battery</span></td><td><span class="bn">কিছু না</span><span class="en">Nothing</span></td></tr>
+    <tr><td><span class="bn">দ্রুত ঘন ঘন বিপ</span><span class="en">Fast repeated beeps</span></td><td><span class="bn">ব্যাটারি কম — শীঘ্রই বন্ধ হবে</span><span class="en">Battery low — shutting down soon</span></td><td><span class="bn">লোড কমান</span><span class="en">Reduce load</span></td></tr>
+    <tr><td><span class="bn">একটানা লম্বা বিপ</span><span class="en">Continuous long beep</span></td><td><span class="bn">ওভারলোড বা শর্ট সার্কিট</span><span class="en">Overload or short circuit</span></td><td><span class="bn">ভারী লোড (ইস্ত্রি, মোটর) খুলুন</span><span class="en">Remove heavy loads (iron, motor)</span></td></tr>
+  </table></div>
+  <p><span class="bn">ব্র্যান্ড অনুযায়ী বিপ প্যাটার্ন আলাদা — নিশ্চিত হতে আপনার IPS এর ম্যানুয়াল দেখুন।</span><span class="en">Patterns vary by brand — check your IPS manual to be sure.</span></p>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">ডিস্টিলড/ব্যাটারি পানি (৫ লিটার)</span><span class="en">Distilled/battery water (5 L)</span></td><td>৳৮০–১৫০</td></tr>
+    <tr><td><span class="bn">ব্যাটারি টার্মিনাল/ক্ল্যাম্প</span><span class="en">Battery terminal clamp</span></td><td>৳৫০–১৫০</td></tr>
+    <tr><td><span class="bn">নতুন ১৫০Ah টিউবুলার ব্যাটারি</span><span class="en">New 150Ah tubular battery</span></td><td>৳১৪,০০০–২২,০০০</td></tr>
+    <tr><td><span class="bn">IPS বোর্ড মেরামত (দোকানে)</span><span class="en">IPS board repair (shop)</span></td><td>৳৫০০–৩,০০০</td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">IPS এ কখনো ইস্ত্রি, হিটার, রাইস কুকার, এসি, পানির মোটর চালাবেন না — এগুলো IPS এর ক্ষমতার বাইরে ও ব্যাটারি মেরে ফেলে।</span><span class="en">Never run an iron, heater, rice cooker, AC or water pump on the IPS — they exceed its capacity and kill the battery.</span></li>
+      <li><span class="bn">ব্যাটারি বেশিদিন খালি ফেলে রাখবেন না; কারেন্ট আসার পর পুরো চার্জ হতে দিন।</span><span class="en">Don't leave the battery flat; let it fully recharge after each outage.</span></li>
+      <li><span class="bn">লোডশেডিং কম থাকলে মাসে একবার মেইন বন্ধ করে ব্যাটারি ~৫০% পর্যন্ত চালান — ব্যাটারি "সচল" থাকে।</span><span class="en">If outages are rare, run on battery to ~50% once a month (mains off) — it keeps the battery active.</span></li>
+      <li><span class="bn">IPS এর ফ্যান ও ভেন্ট থেকে ধুলা ব্লোয়ার/ব্রাশ দিয়ে সরান — গরমেই বোর্ড নষ্ট হয়।</span><span class="en">Blow/brush dust out of the IPS fan and vents — heat is what kills boards.</span></li>
+      <li><span class="bn">ব্যাটারি মেঝে থেকে কাঠ/রাবারের উপর রাখুন, শিশু ও পানির নাগাল থেকে দূরে।</span><span class="en">Stand the battery on wood/rubber, away from children and water.</span></li>
+    </ul>
+  </div>
+
+  <h3>🚫 <span class="bn">কখন প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">IPS এর ভেতরের বোর্ড (ইনভার্টার/চার্জার) — বড় MOSFET, ট্রান্সফরমার, ২২০V; প্রশিক্ষিত IPS মেকানিক ছাড়া খুলবেন না।</span><span class="en">The IPS's internal inverter/charger board — big MOSFETs, transformer, 220V; don't open without a trained IPS technician.</span></li>
+    <li><span class="bn">ব্যাটারি ফুলে গেছে, খুব গরম, ফাটা বা অ্যাসিড লিক করছে।</span><span class="en">Battery swollen, very hot, cracked or leaking acid.</span></li>
+    <li><span class="bn">পোড়া গন্ধ, ধোঁয়া বা বারবার ফিউজ কাটা।</span><span class="en">Burning smell, smoke or repeatedly blowing fuses.</span></li>
+  </ul>
+
+  <script>
+  (function () {
+    var ids = ['f-ips-ah', 'f-ips-v', 'f-ips-w', 'f-ips-eff'];
+    var out = document.getElementById('f-ips-out');
+    function calc() {
+      var ah = parseFloat(document.getElementById('f-ips-ah').value);
+      var v = parseFloat(document.getElementById('f-ips-v').value);
+      var w = parseFloat(document.getElementById('f-ips-w').value);
+      var eff = parseFloat(document.getElementById('f-ips-eff').value);
+      if (!(ah > 0 && v > 0 && w > 0 && eff > 0)) {
+        out.innerHTML = '<span class="bn">সঠিক সংখ্যা দিন</span><span class="en">Enter valid numbers</span>';
+        return;
+      }
+      var hours = ah * v * eff / w;
+      var h = Math.floor(hours);
+      var m = Math.round((hours - h) * 60);
+      if (m === 60) { h += 1; m = 0; }
+      var amps = w / (v * 0.85);
+      out.innerHTML = '⏱️ ≈ ' + hours.toFixed(1) + ' h (' + h + ' h ' + m + ' min)'
+        + '<span class="bn" style="display:block;font-size:14px;font-weight:400">ব্যাটারি থেকে কারেন্ট ≈ ' + amps.toFixed(1) + 'A' + (amps > ah / 5 ? ' — লোড বেশি, বাস্তবে সময় আরো কম হবে' : '') + '</span>'
+        + '<span class="en" style="display:block;font-size:14px;font-weight:400">Battery current ≈ ' + amps.toFixed(1) + 'A' + (amps > ah / 5 ? ' — heavy load, real time will be shorter' : '') + '</span>';
+    }
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== f-tubelight ===================== -->
+<section class="page" id="f-tubelight">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💡 <span class="bn">টিউবলাইট / LED টিউব</span><span class="en">Tube light / LED tube</span></h2>
+    <p class="lead"><span class="bn">পুরোনো চোক-স্টার্টার টিউবলাইট এখনো অনেক বাড়িতে আছে। এটা বুঝলে ঠিকও করতে পারবেন, আর LED টিউবে বদলে বিদ্যুৎ বিলও কমাতে পারবেন।</span><span class="en">Old choke-and-starter tube lights are still in many homes. Understand it, and you can fix it — or convert to LED and cut the electricity bill.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১৫–৪৫ মিনিট</span><span class="en">15–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳৩০–৬০০</span><span class="en">৳30–600</span></span>
+      <span class="tag mains"><span class="bn">২২০V</span><span class="en">220V mains</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">সুইচ অফ যথেষ্ট নয় (সুইচ নিউট্রালে লাগানো থাকতে পারে) — ওই লাইনের MCB/মেইন বন্ধ করুন, টেস্টার দিয়ে নিশ্চিত হোন।</span><span class="en">Switching off isn't enough (the switch may be on neutral) — turn off that circuit's MCB/main and confirm with a tester.</span></li>
+      <li><span class="bn">শুকনো কাঠের/ফাইবারের মই ব্যবহার করুন; কাউকে মই ধরতে বলুন।</span><span class="en">Use a dry wooden/fibreglass ladder; have someone hold it.</span></li>
+      <li><span class="bn">ফ্লুরোসেন্ট টিউবে সামান্য পারদ থাকে — ভাঙবেন না; ভাঙলে জানালা খুলে, হাতে নয় — শক্ত কাগজ দিয়ে তুলে প্যাকেটে ভরে আলাদা ফেলুন।</span><span class="en">Fluorescent tubes contain a little mercury — don't break them; if one breaks, open windows and scoop (not by hand) with stiff card into a bag, dispose separately.</span></li>
+      <li><span class="bn">কিডস: মই ও ২২০V — শুধু বড়দের কাজ। তুমি স্টার্টার ঘুরিয়ে খোলা দেখতে পারো (টিউব নামানোর পরে, মেইন বন্ধ অবস্থায়)।</span><span class="en">Kids: ladders and 220V are adult jobs. You can watch how the starter twists out (after it's taken down, mains off).</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">টিউব একদম জ্বলে না</span><span class="en">Tube doesn't light at all</span></li>
+    <li><span class="bn">বারবার ঝিকমিক করে কিন্তু পুরো জ্বলে না</span><span class="en">Keeps flickering but never fully starts</span></li>
+    <li><span class="bn">শুধু দুই মাথায় লাল/কমলা আভা</span><span class="en">Only the two ends glow orange/red</span></li>
+    <li><span class="bn">দুই মাথা কালো, আলো কম</span><span class="en">Ends blackened, light dim</span></li>
+    <li><span class="bn">গুনগুন শব্দ, চোক খুব গরম</span><span class="en">Humming noise, choke very hot</span></li>
+  </ul>
+
+  <h3>🔍 <span class="bn">পুরোনো টিউবলাইট কীভাবে কাজ করে</span><span class="en">How the old tube light works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Fluorescent tube wiring with choke and starter">
+      <rect x="150" y="40" width="360" height="44" rx="22" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+      <text x="330" y="67" text-anchor="middle" font-size="14" fill="#0f172a">fluorescent tube (36/40W)</text>
+      <path d="M160 50 l8 8 l-8 8 l8 8" stroke="#b45309" stroke-width="3" fill="none"/>
+      <path d="M500 50 l-8 8 l8 8 l-8 8" stroke="#b45309" stroke-width="3" fill="none"/>
+      <rect x="40" y="130" width="70" height="40" rx="6" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <path d="M50 150 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0" stroke="#b45309" stroke-width="3" fill="none"/>
+      <text x="75" y="190" text-anchor="middle" font-size="13" fill="#0f172a">choke</text>
+      <circle cx="330" cy="190" r="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="330" y="195" text-anchor="middle" font-size="12" fill="#0f172a">starter</text>
+      <g stroke-width="3" fill="none">
+        <path d="M10 150 H40" stroke="#dc2626"/>
+        <path d="M110 150 H130 V50 H160" stroke="#dc2626"/>
+        <path d="M160 74 H140 V190 H304" stroke="#334155"/>
+        <path d="M356 190 H530 V74 H508" stroke="#334155"/>
+        <path d="M508 50 H560 V240 H10" stroke="#111827"/>
+      </g>
+      <text x="10" y="140" font-size="13" fill="#dc2626">L</text>
+      <text x="10" y="232" font-size="13" fill="#111827">N</text>
+      <text x="160" y="110" font-size="12" fill="#b45309">filament 1</text>
+      <text x="440" y="110" font-size="12" fill="#b45309">filament 2</text>
+    </svg>
+    <div class="caption"><span class="bn">ফেজ → চোক → ফিলামেন্ট ১ → স্টার্টার → ফিলামেন্ট ২ → নিউট্রাল। স্টার্টার প্রথমে বন্ধ হয়ে ফিলামেন্ট গরম করে, তারপর খুলে যায় — তখন চোক একটা বড় ভোল্টেজ "ধাক্কা" দেয় আর টিউবের গ্যাস জ্বলে ওঠে। জ্বলার পর চোক কারেন্ট সীমিত রাখে।</span><span class="en">Phase → choke → filament 1 → starter → filament 2 → neutral. The starter first closes to heat the filaments, then opens — the choke gives a high-voltage "kick" and the gas in the tube strikes. Once lit, the choke limits the current.</span></div>
+  </div>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কীভাবে চেক</span><span class="en">How to check</span></th></tr>
+    <tr><td><span class="bn">ঝিকমিক করে, জ্বলে না</span><span class="en">Flickers, won't start</span></td><td><span class="bn">স্টার্টার দুর্বল বা টিউব শেষ, ভোল্টেজ কম</span><span class="en">Weak starter or worn tube, low voltage</span></td><td><span class="bn">ভালো স্টার্টার দিয়ে বদলে দেখুন</span><span class="en">Swap in a known-good starter</span></td></tr>
+    <tr><td><span class="bn">শুধু দুই মাথা জ্বলে</span><span class="en">Only ends glow</span></td><td><span class="bn">স্টার্টার শর্ট (ভেতরের ক্যাপাসিটর/কন্টাক্ট লেগে গেছে)</span><span class="en">Starter shorted (internal capacitor/contacts stuck)</span></td><td><span class="bn">স্টার্টার বদলান</span><span class="en">Replace starter</span></td></tr>
+    <tr><td><span class="bn">একদম কিছু না</span><span class="en">Nothing at all</span></td><td><span class="bn">টিউব ফিলামেন্ট ছেঁড়া, চোক ওপেন, তার/হোল্ডার ঢিলা, সাপ্লাই নেই</span><span class="en">Broken filament, open choke, loose wire/holder, no supply</span></td><td><span class="bn">টেস্টারে সাপ্লাই; মিটারে ফিলামেন্ট ও চোক</span><span class="en">Tester for supply; meter filaments &amp; choke</span></td></tr>
+    <tr><td><span class="bn">দুই মাথা কালো</span><span class="en">Blackened ends</span></td><td><span class="bn">টিউবের আয়ু শেষ</span><span class="en">Tube at end of life</span></td><td><span class="bn">টিউব বদলান (বা LED তে যান)</span><span class="en">Replace tube (or go LED)</span></td></tr>
+    <tr><td><span class="bn">গুনগুন, চোক গরম</span><span class="en">Hum, hot choke</span></td><td><span class="bn">চোক ঢিলা/ক্ষতিগ্রস্ত, ভেতরে শর্ট</span><span class="en">Loose/damaged choke, internal short</span></td><td><span class="bn">চোক বদলান</span><span class="en">Replace choke</span></td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক (মিটার রিডিংসহ)</span><span class="en">Step-by-step check (with meter readings)</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>সাপ্লাই আছে কিনা:</b> সুইচ অন করে টেস্টার দিয়ে হোল্ডারে ফেজ দেখুন। না থাকলে সমস্যা সুইচ/ওয়্যারিংয়ে। তারপর মেইন বন্ধ করুন।</span><span class="en"><b>Is there supply?</b> Switch on and use a tester at the holder for phase. If none, it's the switch/wiring. Then turn the mains off.</span></li>
+    <li><span class="bn"><b>স্টার্টার সোয়াপ:</b> স্টার্টার ঘড়ির কাঁটার উল্টো দিকে ঘুরিয়ে খুলুন, ভালো জানা আরেকটা (৳৩০–৫০) লাগান। সবচেয়ে সস্তা ও প্রথম টেস্ট।</span><span class="en"><b>Starter swap:</b> twist the starter anticlockwise to remove; fit a known-good one (৳30–50). Cheapest, first test.</span></li>
+    <li><span class="bn"><b>টিউব ফিলামেন্ট:</b> টিউব নামিয়ে প্রতিটি মাথার দুই পিনের মাঝে রেজিস্ট্যান্স (২০০Ω রেঞ্জ) মাপুন। সাধারণত কয়েক ওহম (প্রায় ২–১০Ω) = ঠিক। OL = ফিলামেন্ট ছেঁড়া, টিউব বাতিল।</span><span class="en"><b>Tube filaments:</b> take the tube down and measure across the two pins at each end (200Ω range). A few ohms (about 2–10Ω) = OK. OL = broken filament, tube is finished.</span></li>
+    <li><span class="bn"><b>চোক:</b> চোকের দুই তারে রেজিস্ট্যান্স মাপুন। কপারের চোকে সাধারণত কয়েক দশ ওহম (প্রায় ২০–৬০Ω) = ঠিক। OL = ওপেন (নষ্ট)। প্রায় ০Ω = শর্ট সন্দেহ। চোকের বডি থেকে তারে OL হওয়া উচিত।</span><span class="en"><b>Choke:</b> measure across its two wires. A copper choke usually reads a few tens of ohms (roughly 20–60Ω) = OK. OL = open (dead). Near 0Ω = suspect short. Choke body to wires should read OL.</span></li>
+    <li><span class="bn"><b>হোল্ডার ও তার:</b> হোল্ডারের পিতল কন্টাক্ট কালো হলে ঘষে পরিষ্কার করুন, টিউব ঘুরিয়ে ঠিকমতো বসেছে কিনা দেখুন।</span><span class="en"><b>Holders &amp; wires:</b> if the brass contacts are black, scrape them clean; make sure the tube is rotated and seated properly.</span></li>
+  </ol>
+
+  <div class="card">
+    <h4>⚡ <span class="bn">ইলেকট্রনিক ব্যালাস্ট</span><span class="en">Electronic ballast</span></h4>
+    <p><span class="bn">নতুন ফিটিংয়ে চোক-স্টার্টারের বদলে একটা ছোট ইলেকট্রনিক ব্যালাস্ট বাক্স থাকে — স্টার্টার থাকে না, টিউব সাথে সাথে জ্বলে, ঝিকমিক কম। এটা নষ্ট হলে সাধারণত পুরো ব্যালাস্ট বদলাতে হয় (৳১৫০–৩৫০) — গায়ে আঁকা ওয়্যারিং ডায়াগ্রাম অনুসারে লাগান। এখন অবশ্য ব্যালাস্ট কেনার চেয়ে LED টিউবে যাওয়াই ভালো।</span><span class="en">Newer fittings use a small electronic ballast box instead of a choke and starter — no starter, instant start, little flicker. When it fails, usually replace the whole ballast (৳150–350), wired per the diagram printed on it. Today, converting to LED is usually the better buy.</span></p>
+  </div>
+
+  <h3>🔄 <span class="bn">LED T8 টিউবে বদলানো</span><span class="en">Converting to an LED T8 tube</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 170" role="img" aria-label="Direct-wire LED tube: choke and starter removed">
+        <rect x="60" y="30" width="200" height="34" rx="17" fill="#fefce8" stroke="#334155" stroke-width="3"/>
+        <text x="160" y="52" text-anchor="middle" font-size="13" fill="#0f172a">LED T8 (direct wire)</text>
+        <g stroke-width="3" fill="none">
+          <path d="M10 120 H40 V47 H60" stroke="#dc2626"/>
+          <path d="M260 47 H290 V140 H10" stroke="#111827"/>
+        </g>
+        <rect x="120" y="95" width="80" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+        <line x1="120" y1="95" x2="200" y2="125" stroke="#dc2626" stroke-width="2"/>
+        <text x="160" y="160" text-anchor="middle" font-size="12" fill="#0f172a">choke + starter removed</text>
+        <text x="10" y="112" font-size="12" fill="#dc2626">L</text><text x="10" y="155" font-size="12" fill="#111827">N</text>
+      </svg>
+      <div class="caption"><span class="bn">উদাহরণ: "ডাইরেক্ট-ওয়্যার" টিউব — ফেজ এক মাথায়, নিউট্রাল অন্য মাথায় (কিছু টিউবে দুটোই এক মাথায়!)। সবসময় টিউবের গায়ের ডায়াগ্রাম মানুন।</span><span class="en">Example: a "direct-wire" tube — phase to one end, neutral to the other (some tubes take both on one end!). Always follow the diagram printed on the tube.</span></div>
+    </div>
+    <div class="card">
+      <h4>🏷️ <span class="bn">কোন ধরনের LED টিউব?</span><span class="en">Which LED tube type?</span></h4>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">কী করতে হয়</span><span class="en">What to do</span></th></tr>
+        <tr><td><span class="bn">ব্যালাস্ট-কম্প্যাটিবল (Type A / plug &amp; play)</span><span class="en">Ballast-compatible (Type A / plug &amp; play)</span></td><td><span class="bn">পুরোনো ফিটিংয়েই লাগে; কপার চোকে সাথে দেওয়া "LED স্টার্টার/ফিউজ স্টার্টার" লাগাতে হয়</span><span class="en">Fits the existing fitting; with copper chokes fit the supplied "LED/fuse starter"</span></td></tr>
+        <tr><td><span class="bn">ডাইরেক্ট-ওয়্যার (Type B)</span><span class="en">Direct-wire (Type B)</span></td><td><span class="bn">চোক/ব্যালাস্ট ও স্টার্টার সার্কিট থেকে বাদ দিয়ে সরাসরি ২২০V দিতে হয়</span><span class="en">Remove/bypass choke/ballast and starter, feed 220V directly</span></td></tr>
+        <tr><td><span class="bn">LED ব্যাটেন (পুরো ফিটিং)</span><span class="en">LED batten (whole fitting)</span></td><td><span class="bn">সবচেয়ে সহজ: পুরোনো ফিটিং খুলে নতুন ব্যাটেন লাগান — শুধু L ও N দুটো তার</span><span class="en">Easiest: remove the old fitting, mount a batten — just L and N</span></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="box warn">
+    <b>⚠️ <span class="bn">ভুল করলে কী হয়</span><span class="en">If you get it wrong</span></b>
+    <p><span class="bn">ডাইরেক্ট-ওয়্যার টিউব চোক রেখে লাগালে কম আলো বা নষ্ট হয়; আবার কিছু টিউবে ভুল মাথায় ২২০V দিলে ভেতরে শর্ট হয়ে MCB কাটে বা টিউব পুড়ে যায়। ফিটিং বদলের পর ফিটিংয়ের গায়ে "LED — চোক বাদ দেওয়া হয়েছে" লিখে লেবেল দিন, যাতে কেউ ভুল করে ফ্লুরোসেন্ট টিউব না লাগায়।</span><span class="en">A direct-wire tube left on a choke gives dim light or fails; on some tubes, 220V to the wrong end shorts inside, trips the MCB or burns the tube. After converting, label the fitting "LED — choke removed" so nobody refits a fluorescent tube.</span></p>
+  </div>
+
+  <h3>〰️ <span class="bn">ঝিকমিক (ফ্লিকার) এর কারণ</span><span class="en">Causes of flicker</span></h3>
+  <ul class="check">
+    <li><span class="bn">ফ্লুরোসেন্ট: দুর্বল স্টার্টার, টিউবের আয়ু শেষ, কম ভোল্টেজ, ঠান্ডা আবহাওয়া।</span><span class="en">Fluorescent: weak starter, worn tube, low voltage, cold weather.</span></li>
+    <li><span class="bn">LED: ঢিলা তার/হোল্ডার, ড্রাইভার নষ্ট, সস্তা ড্রাইভারে ভোল্টেজ ওঠানামা, ডিমার সুইচ বা আলোকিত সুইচ (ছোট লিকেজ কারেন্টে অফ অবস্থায় হালকা জ্বলে/ঝিকমিক করে)।</span><span class="en">LED: loose wire/holder, failing driver, voltage swings with a cheap driver, a dimmer or illuminated switch (tiny leakage makes it glow/flicker when off).</span></li>
+    <li><span class="bn">সুইচ যদি নিউট্রালে থাকে, অফ অবস্থাতেও LED হালকা জ্বলতে পারে — ইলেকট্রিশিয়ান দিয়ে সুইচ ফেজে আনান।</span><span class="en">If the switch is on neutral, an LED may glow faintly when off — have an electrician move the switch to phase.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">স্টার্টার</span><span class="en">Starter</span></td><td>৳৩০–৫০</td></tr>
+    <tr><td><span class="bn">কপার চোক (৪০W)</span><span class="en">Copper choke (40W)</span></td><td>৳২০০–৩৫০</td></tr>
+    <tr><td><span class="bn">৪ ফুট ফ্লুরোসেন্ট টিউব</span><span class="en">4 ft fluorescent tube</span></td><td>৳১২০–২০০</td></tr>
+    <tr><td><span class="bn">৪ ফুট LED T8 টিউব (১৮–২০W)</span><span class="en">4 ft LED T8 tube (18–20W)</span></td><td>৳২৫০–৫০০</td></tr>
+    <tr><td><span class="bn">LED ব্যাটেন ফিটিং (২০W)</span><span class="en">LED batten fitting (20W)</span></td><td>৳৩৫০–৬০০</td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ঘরে সবসময় একটা ভালো স্টার্টার রাখুন — টিউবলাইটের ৭০% সমস্যা স্টার্টার সোয়াপেই ধরা পড়ে।</span><span class="en">Keep one good starter at home — swapping it diagnoses about 70% of tube light faults.</span></li>
+      <li><span class="bn">বিল হিসাব: ৪০W টিউব + চোক (~৪৮W) এর জায়গায় ২০W LED = প্রায় অর্ধেক বিদ্যুৎ। দিনে ৬ ঘণ্টা চালালে বছরে ~৬০ ইউনিট সাশ্রয়।</span><span class="en">Bill maths: a 20W LED replacing a 40W tube + choke (~48W) uses about half the power. At 6 h/day that saves ~60 units a year.</span></li>
+      <li><span class="bn">ছাদ বা কাঠের ফিটিংয়ে চোক গরম হয় — ভেতরে ধুলা/তেলাপোকার বাসা পরিষ্কার রাখুন।</span><span class="en">Chokes run hot in ceiling/wooden fittings — keep dust and cockroach nests out.</span></li>
+      <li><span class="bn">নতুন LED টিউব কেনার সময় প্যাকেটে "Type A / Type B / single-end / double-end" লেখা দেখে কিনুন।</span><span class="en">When buying an LED tube, read "Type A / Type B / single-end / double-end" on the box.</span></li>
+    </ul>
+  </div>
+
+  <h3>🚫 <span class="bn">কখন ইলেকট্রিশিয়ান ডাকবেন</span><span class="en">When to call an electrician</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">ফিটিংয়ে সাপ্লাই নেই অথচ সুইচ ঠিক — দেয়ালের ভেতরের ওয়্যারিং।</span><span class="en">No supply at the fitting though the switch is fine — wiring inside the wall.</span></li>
+    <li><span class="bn">পোড়া গন্ধ, গলা তার, ফিটিং কালো।</span><span class="en">Burning smell, melted wire, blackened fitting.</span></li>
+    <li><span class="bn">উঁচু ছাদ/কঠিন জায়গা, অথবা বহু ফিটিং একসাথে LED তে বদল।</span><span class="en">High ceilings/awkward spots, or converting many fittings at once.</span></li>
+  </ul>
+</section>

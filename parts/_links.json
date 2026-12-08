@@ -1,0 +1,211 @@
+{
+  "_sites": {
+    "ebd": {
+      "name": "ElectronicsBD (Farmgate)",
+      "url": "https://electronics.com.bd"
+    },
+    "tsbd": {
+      "name": "TechShop BD",
+      "url": "https://techshopbd.com"
+    },
+    "bdt": {
+      "name": "BDTronics",
+      "url": "https://www.bdtronics.com"
+    },
+    "ctbd": {
+      "name": "City Tech BD (Nawabpur)",
+      "url": "https://citytechbd.com"
+    },
+    "rcs": {
+      "name": "RC Shop BD",
+      "url": "https://www.rcshopbd.com"
+    },
+    "stall": {
+      "name": "BDStall — price compare",
+      "url": "https://www.bdstall.com"
+    },
+    "daraz": {
+      "name": "Daraz",
+      "url": "https://www.daraz.com.bd"
+    },
+    "othoba": {
+      "name": "Othoba",
+      "url": "https://www.othoba.com"
+    },
+    "startech": {
+      "name": "Star Tech",
+      "url": "https://www.startech.com.bd"
+    },
+    "blog": {
+      "name": "alltypecircuit (বাংলা সার্কিট ব্লগ)",
+      "url": "https://alltypecircuit.blogspot.com"
+    }
+  },
+  "_groups": {
+    "c-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "ctbd",
+      "stall"
+    ],
+    "m-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "ctbd",
+      "rcs",
+      "stall"
+    ],
+    "e-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "ctbd",
+      "stall"
+    ],
+    "p-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "ctbd",
+      "blog"
+    ],
+    "k-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "blog"
+    ],
+    "h-": [
+      "startech",
+      "stall",
+      "daraz",
+      "othoba"
+    ],
+    "f-": [
+      "stall",
+      "daraz",
+      "othoba"
+    ],
+    "ha-": [
+      "ebd",
+      "tsbd",
+      "bdt",
+      "stall",
+      "daraz"
+    ]
+  },
+  "pages": {
+    "e-multimeter": [
+      {
+        "name": "DT830D — ElectronicsBD",
+        "url": "https://electronics.com.bd/power-tools/dt830d-lcd-display-digital-multimeter-dc-ac-voltage-currenta-resistance-ohm-test"
+      },
+      {
+        "name": "DT830D — BDTronics",
+        "url": "https://www.bdtronics.com/dt830d-digital-multimeter-dc-ac-voltage-current-a-resistance-ohm-test.html"
+      },
+      {
+        "name": "DT830D — City Tech BD",
+        "url": "https://www.citytechbd.com/dt830d-digital-multimeter-ac-dc-voltage"
+      },
+      {
+        "name": "DT 830 — Rokomari",
+        "url": "https://www.rokomari.com/electronics/485601/dt-830-digital-voltage-multimeter"
+      }
+    ],
+    "e-clamp": [
+      {
+        "name": "Clamp-type multimeter MC40 — TechShop BD",
+        "url": "https://techshopbd.com/product/clamp-type-digital-multimeter-mc-40-fnirsi"
+      }
+    ],
+    "m-charge-ctrl": [
+      {
+        "name": "XH-M603 — ElectronicsBD",
+        "url": "https://electronics.com.bd/modules-shields/charging-control-module-xh-m603-12-24v-lithium-battery-charger-protect-board"
+      },
+      {
+        "name": "XH-M604 (6–60V) — ElectronicsBD",
+        "url": "https://electronics.com.bd/modules-shields/charging-control-module-xh-m604-dc-6-60v"
+      },
+      {
+        "name": "XH-M602 / HW-631 — Othoba",
+        "url": "https://othoba.com/hw-631-xh-m602-digital-battery-charging-control-module-adapters-hw-631-xh-m602-both-are-same-udvabony-bd-475085"
+      },
+      {
+        "name": "XH-M601 — Daraz",
+        "url": "https://www.daraz.com.bd/products/xh-m601-battery-charging-control-board-12v-intelligent-charger-power-supply-panel-automatic-chargingstop-power-regulator-solar-charge-controller-module-i321969489.html"
+      }
+    ],
+    "m-thermostat": [
+      {
+        "name": "W1209 — ElectronicsBD",
+        "url": "https://electronics.com.bd/modules-shields/digital-thermostat-temperature-control-switch-sensor-module-w1209"
+      },
+      {
+        "name": "W1209 — TechShop BD",
+        "url": "https://techshopbd.com/product/thermometer-temperature-controller-w1209"
+      }
+    ],
+    "m-dcdc": [
+      {
+        "name": "LM2596 buck — ElectronicsBD",
+        "url": "https://electronics.com.bd/modules-shields/lm2596-buck-converter-module"
+      },
+      {
+        "name": "LM2596 with display — BDTronics",
+        "url": "https://bdtronics.com/lm2596-dc-dc-step-down-converter-buck-module-with-led-digital-display.html"
+      },
+      {
+        "name": "TP4056 Type-C — BDTronics",
+        "url": "https://www.bdtronics.com/tp4056-1a-usb-type-c-li-ion-lithium-battery-charging-module-with-current-protection.html"
+      }
+    ],
+    "m-relay": [
+      {
+        "name": "1-channel 5V relay module — TechShop BD",
+        "url": "https://techshopbd.com/product/relay-module-1-channel-5v"
+      }
+    ],
+    "m-motor-ac": [
+      {
+        "name": "L298N — ElectronicsBD",
+        "url": "https://electronics.com.bd/motor-driver-module/l298n-motor-driver-board"
+      },
+      {
+        "name": "L298 dual motor controller — TechShop BD",
+        "url": "https://techshopbd.com/product/l298-dual-dc-motor-controller"
+      }
+    ],
+    "h-mini-ups": [
+      {
+        "name": "Power banks — Star Tech",
+        "url": "https://www.startech.com.bd/power-bank"
+      },
+      {
+        "name": "UPS / IPS — Star Tech",
+        "url": "https://www.startech.com.bd/ups-ips"
+      }
+    ],
+    "h-ips-stabilizer": [
+      {
+        "name": "UPS / IPS — Star Tech",
+        "url": "https://www.startech.com.bd/ups-ips"
+      }
+    ],
+    "h-network-cctv": [
+      {
+        "name": "Routers — Star Tech",
+        "url": "https://www.startech.com.bd/networking/router"
+      }
+    ],
+    "c-relay": [
+      {
+        "name": "1-channel 5V relay module — TechShop BD",
+        "url": "https://techshopbd.com/product/relay-module-1-channel-5v"
+      }
+    ]
+  }
+}

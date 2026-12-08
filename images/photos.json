@@ -1,0 +1,1269 @@
+{
+ "e-multimeter": [
+  {
+   "file": "images/e-multimeter-0.jpg",
+   "bn": "পকেট ডিজিটাল মাল্টিমিটার ও প্রোব",
+   "en": "Pocket digital multimeter with probes",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg",
+   "title": "File:2017 Cyfrowy miernik uniwersalny.jpg"
+  },
+  {
+   "file": "images/e-multimeter-5.jpg",
+   "bn": "হলুদ বডির সস্তা মিটার — বাজারে সবচেয়ে বেশি দেখা যায়",
+   "en": "Budget yellow meters — the most common type in shops",
+   "artist": "Emspangler at English Wikiversity",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:SE_MM2003_Digital_Multimeter_VoltandAmp.jpg",
+   "title": "File:SE MM2003 Digital Multimeter VoltandAmp.jpg"
+  }
+ ],
+ "e-clamp": [
+  {
+   "file": "images/e-clamp-0.jpg",
+   "bn": "ডিজিটাল ক্ল্যাম্প মিটার — চোয়াল খুলে একটি তার ঢোকান",
+   "en": "Digital clamp meter — open the jaw around one wire",
+   "artist": "Harke",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Clampmeter_Fluke_337.jpg",
+   "title": "File:Clampmeter Fluke 337.jpg"
+  },
+  {
+   "file": "images/e-clamp-5.jpg",
+   "bn": "পুরোনো এনালগ (কাঁটাওয়ালা) ক্ল্যাম্প মিটার",
+   "en": "Older analogue (needle) clamp meter",
+   "artist": "K. Krallis SV1XV",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Clamp-on_ammeter.jpg",
+   "title": "File:Clamp-on ammeter.jpg"
+  }
+ ],
+ "e-tester": [
+  {
+   "file": "images/e-tester-0.jpg",
+   "bn": "টেস্টার স্ক্রু-ড্রাইভার (নিয়ন টেস্টার)",
+   "en": "Neon tester screwdriver",
+   "artist": "August Geyler",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Screwdriver_test_light.jpg",
+   "title": "File:Screwdriver test light.jpg"
+  },
+  {
+   "file": "images/e-tester-2.jpg",
+   "bn": "সকেটের ফেজে লাগালে টেস্টারের বাতি জ্বলে",
+   "en": "The bulb glows when it touches phase in a socket",
+   "artist": "Simon A. Eugster",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Voltage_test_light_active.jpg",
+   "title": "File:Voltage test light active.jpg"
+  },
+  {
+   "file": "images/e-testlamp-2.jpg",
+   "bn": "প্রোবসহ টেস্ট ল্যাম্প — সিরিজ বাতির মতো একই ধারণা",
+   "en": "Test lamp with probes — the same idea as a series lamp",
+   "artist": "Andy Dingley",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:GS38_test_lamp.jpg",
+   "title": "File:GS38 test lamp.jpg"
+  },
+  {
+   "file": "images/e-ncv-1.jpg",
+   "bn": "নন-কন্টাক্ট ভোল্টেজ টেস্টার — তার না ছুঁয়েই জ্বলে ওঠে",
+   "en": "Non-contact voltage tester — lights up without touching the wire",
+   "artist": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kopp_GVD-505A_wireless_tester.JPG",
+   "title": "File:Kopp GVD-505A wireless tester.JPG"
+  }
+ ],
+ "e-soldering": [
+  {
+   "file": "images/e-soldering-3.jpg",
+   "bn": "সাধারণ পেন্সিল সোল্ডারিং আয়রন",
+   "en": "Basic pencil soldering iron",
+   "artist": "Soldering_iron_and_accessories.jpg: oomlout\nderivative wo…",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Soldering_iron_(UK_Plug).jpg",
+   "title": "File:Soldering iron (UK Plug).jpg"
+  },
+  {
+   "file": "images/e-soldering-0.jpg",
+   "bn": "আয়রন স্ট্যান্ড ও ভেজা স্পঞ্জ",
+   "en": "Iron stand with a damp sponge",
+   "artist": "Suyash Dwivedi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Soldering_Iron_Stand_made_with_China_clay_-2_(cropped).jpg",
+   "title": "File:Soldering Iron Stand made with China clay -2 (cropped).jpg"
+  },
+  {
+   "file": "images/e-solderstation-3.jpg",
+   "bn": "তাপমাত্রা-নিয়ন্ত্রিত সোল্ডারিং স্টেশন",
+   "en": "Temperature-controlled soldering station",
+   "artist": "YuriyTer",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Accta_301_Soldering_Station.png",
+   "title": "File:Accta 301 Soldering Station.png"
+  },
+  {
+   "file": "images/e-desolder-0.jpg",
+   "bn": "ডিসোল্ডারিং পাম্প (সাকার)",
+   "en": "Desoldering pump (solder sucker)",
+   "artist": "Andy / Andrew Fogg",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sucker_(for_solder).jpg",
+   "title": "File:Sucker (for solder).jpg"
+  },
+  {
+   "file": "images/e-desolder-3.jpg",
+   "bn": "সোল্ডার উইক (তামার বেণি)",
+   "en": "Solder wick (copper braid)",
+   "artist": "R. Henrik Nilsson",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:1990s_Soder_Wick_Rosin_SD_desoldering_braid_size_4_by_Chemtronics_ITW_Contamination_Control_Electronics_Kennesaw_Georgia_USA.jpg",
+   "title": "File:1990s Soder Wick Rosin SD desoldering braid size 4 by Chemtronics ITW Contamination Control Electronics Kennesaw Georgia USA.jpg"
+  },
+  {
+   "file": "images/o-solder-use-5.jpg",
+   "bn": "বোর্ডে সোল্ডারিং করা হচ্ছে",
+   "en": "Soldering on a circuit board",
+   "artist": "shalf",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/99525316@N00/2500468767",
+   "title": "Heat & Pry",
+   "site": "Flickr"
+  }
+ ],
+ "e-breadboard": [
+  {
+   "file": "images/e-breadboard-0.jpg",
+   "bn": "হাফ-সাইজ ব্রেডবোর্ড",
+   "en": "Half-size breadboard",
+   "artist": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:400_points_breadboard.jpg",
+   "title": "File:400 points breadboard.jpg"
+  },
+  {
+   "file": "images/e-breadboard-5.jpg",
+   "bn": "ব্রেডবোর্ডে সার্কিট মাপা হচ্ছে",
+   "en": "Measuring a circuit built on a breadboard",
+   "artist": "Zeroping",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Multimeter_probes_on_breadboard.jpg",
+   "title": "File:Multimeter probes on breadboard.jpg"
+  }
+ ],
+ "e-power": [
+  {
+   "file": "images/e-adapter-2.jpg",
+   "bn": "দেয়ালে লাগানো DC অ্যাডাপ্টার",
+   "en": "Plug-in DC wall adapter",
+   "artist": "Evan-Amos",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Wall-Wart-AC-Adapter.jpg",
+   "title": "File:Wall-Wart-AC-Adapter.jpg"
+  },
+  {
+   "file": "images/e-power-3.jpg",
+   "bn": "অ্যাডাপ্টারের লেবেল — INPUT ও OUTPUT পড়ুন",
+   "en": "Adapter label — read INPUT and OUTPUT",
+   "artist": "Mkennedy7536",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Test_Power_Supply_Specs.jpeg",
+   "title": "File:Test Power Supply Specs.jpeg"
+  },
+  {
+   "file": "images/e-power-5.jpg",
+   "bn": "খোলা SMPS অ্যাডাপ্টারের ভেতর",
+   "en": "Inside an opened SMPS adapter",
+   "artist": "1-1111",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:1-1111_broken_power_supply_FLY36-5-12_20060919_1211_4868.jpg",
+   "title": "File:1-1111 broken power supply FLY36-5-12 20060919 1211 4868.jpg"
+  }
+ ],
+ "e-handtools": [
+  {
+   "file": "images/e-pliers-0.jpg",
+   "bn": "নোজ প্লায়ার্স",
+   "en": "Needle-nose pliers",
+   "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Long-nosePliers.jpg",
+   "title": "File:Long-nosePliers.jpg"
+  },
+  {
+   "file": "images/e-stripper-5.jpg",
+   "bn": "অটো ওয়্যার স্ট্রিপার",
+   "en": "Automatic wire stripper",
+   "artist": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wire_stripper_amtech_B4285.JPG",
+   "title": "File:Wire stripper amtech B4285.JPG"
+  }
+ ],
+ "c-thermistor": [
+  {
+   "file": "images/c-thermistor-4.jpg",
+   "bn": "ডিস্ক টাইপ NTC থার্মিস্টর",
+   "en": "Disc-type NTC thermistor",
+   "artist": "Abbasbkz",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:(%D8%AA%D8%B1%D9%85%DB%8C%D8%B3%D8%AA%D9%88%D8%B1_%D8%A7%D9%86_%D8%AA%DB%8C_%D8%B3%DB%8C)NTC_Thermistor.jpg",
+   "title": "File:(ترمیستور ان تی سی)NTC Thermistor.jpg"
+  },
+  {
+   "file": "images/c-thermistor-1.jpg",
+   "bn": "তারসহ থার্মিস্টর প্রোব",
+   "en": "Thermistor probe on wires",
+   "artist": "Ansgar Hellwig",
+   "license": "CC BY-SA 2.0 de",
+   "source": "https://commons.wikimedia.org/wiki/File:NTC_bead.jpg",
+   "title": "File:NTC bead.jpg"
+  }
+ ],
+ "c-capacitor": [
+  {
+   "file": "images/c-capacitor-0.jpg",
+   "bn": "নানা ধরনের ক্যাপাসিটর",
+   "en": "Many kinds of capacitors",
+   "artist": "Elcap",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors-P1090328.JPG",
+   "title": "File:Electrolytic capacitors-P1090328.JPG"
+  },
+  {
+   "file": "images/c-capacitor-1.jpg",
+   "bn": "বোর্ডে ইলেক্ট্রোলাইটিক ক্যাপাসিটর",
+   "en": "Electrolytic capacitors on a board",
+   "artist": "Giovanna 27",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors_mounted_on_a_circuit_board.jpg",
+   "title": "File:Electrolytic capacitors mounted on a circuit board.jpg"
+  }
+ ],
+ "c-inductor": [
+  {
+   "file": "images/c-inductor-1.jpg",
+   "bn": "টরয়েড, ড্রাম ও ছোট কয়েল",
+   "en": "Toroid, drum and small coils",
+   "artist": "Miguel",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electronic_component_inductors.jpg",
+   "title": "File:Electronic component inductors.jpg"
+  },
+  {
+   "file": "images/c-inductor-0.jpg",
+   "bn": "রেজিস্টরের মতো দেখতে অক্ষীয় ইন্ডাক্টর",
+   "en": "Axial inductors — they look like resistors",
+   "artist": "Retired electrician",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:EC24_miniature_axial_inductors.jpg",
+   "title": "File:EC24 miniature axial inductors.jpg"
+  }
+ ],
+ "c-transformer": [
+  {
+   "file": "images/c-transformer-1.jpg",
+   "bn": "ছোট PCB ট্রান্সফরমার (220V → 2×6V)",
+   "en": "Small PCB transformer (220V → 2×6V)",
+   "artist": "Retired electrician",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Small_1.5VA_EI_transformer_(%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BB%D0%B5%D0%B4_%D0%A2%D0%9F%D0%93-1)_01(DXO).jpg",
+   "title": "File:Small 1.5VA EI transformer (Транслед ТПГ-1) 01(DXO).jpg"
+  }
+ ],
+ "c-fuse": [
+  {
+   "file": "images/c-fuse-0.jpg",
+   "bn": "গ্লাস কার্ট্রিজ ফিউজ",
+   "en": "Glass cartridge fuse",
+   "artist": "SLXViper",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:G-Sicherung_ausgel%C3%B6st.png",
+   "title": "File:G-Sicherung ausgelöst.png"
+  },
+  {
+   "file": "images/c-mcb-0.jpg",
+   "bn": "DIN রেলে MCB",
+   "en": "MCB on a DIN rail",
+   "artist": "Kae",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Circuit_breaker_2_pole_on_DIN_rail.JPG",
+   "title": "File:Circuit breaker 2 pole on DIN rail.JPG"
+  },
+  {
+   "file": "images/c-mcb-3.jpg",
+   "bn": "৪-পোল সার্কিট ব্রেকার",
+   "en": "4-pole circuit breaker",
+   "artist": "MebaMCB China",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Circuit_Breaker_3.png",
+   "title": "File:Circuit Breaker 3.png"
+  },
+  {
+   "file": "images/o-electric-panel-0.jpg",
+   "bn": "বাসার ডিস্ট্রিবিউশন বোর্ডে MCB সারি",
+   "en": "A row of MCBs in a home distribution board",
+   "artist": "Project Kei",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Residential_distribution_board.jpg",
+   "title": "File:Residential distribution board.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "c-switch": [
+  {
+   "file": "images/c-switch-4.jpg",
+   "bn": "নানা ধরনের সুইচ — টগল, পুশ, রকার, স্লাইড",
+   "en": "Many switch types — toggle, push, rocker, slide",
+   "artist": "en:User:ArnoldReinhold",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Switches-electrical.agr.jpg",
+   "title": "File:Switches-electrical.agr.jpg"
+  }
+ ],
+ "c-diode": [
+  {
+   "file": "images/c-diode-0.jpg",
+   "bn": "1N400x ডায়োড — রুপালি দাগ = ক্যাথোড",
+   "en": "1N400x diodes — silver band = cathode",
+   "artist": "Nevit Dilmen (talk)",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:1N4007_Diode_1480378_79_80_HDR_Enhancer_cr.jpg",
+   "title": "File:1N4007 Diode 1480378 79 80 HDR Enhancer cr.jpg"
+  },
+  {
+   "file": "images/c-diode-4.jpg",
+   "bn": "ডায়োড ও ব্রিজ রেক্টিফায়ার",
+   "en": "Diodes and bridge rectifiers",
+   "artist": "User DaRy on sv.wikipedia",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dioder.jpg",
+   "title": "File:Dioder.jpg"
+  }
+ ],
+ "c-zener": [
+  {
+   "file": "images/c-zener-1.jpg",
+   "bn": "কাচের বডির জেনার ডায়োড",
+   "en": "Glass-body zener diode",
+   "artist": "Teravolt (talk) (Transferred by Nk/Originally uploaded by…",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Zener_Diode.JPG",
+   "title": "File:Zener Diode.JPG"
+  }
+ ],
+ "c-led": [
+  {
+   "file": "images/c-led-2.jpg",
+   "bn": "৫mm LED — ভেতরে ছোট চিপ দেখা যায়",
+   "en": "5 mm LED — you can see the tiny chip inside",
+   "artist": "Mister rf",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:RGB_LED_5mm.jpg",
+   "title": "File:RGB LED 5mm.jpg"
+  },
+  {
+   "file": "images/c-led-0.jpg",
+   "bn": "৪ পায়ের RGB LED",
+   "en": "4-leg RGB LED",
+   "artist": "Mister rf",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:LED_5mm_RGB.jpg",
+   "title": "File:LED 5mm RGB.jpg"
+  }
+ ],
+ "c-transistor": [
+  {
+   "file": "images/c-transistor-1.jpg",
+   "bn": "BC547 ট্রানজিস্টর",
+   "en": "BC547 transistor",
+   "artist": "Warddr",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:BC547_transistor_pinout.png",
+   "title": "File:BC547 transistor pinout.png"
+  },
+  {
+   "file": "images/c-transistor-2.jpg",
+   "bn": "TO-92 প্যাকেজের ছোট ট্রানজিস্টর",
+   "en": "Small TO-92 transistors",
+   "artist": "Pxchanh",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Transistor_-_1.jpg",
+   "title": "File:Transistor - 1.jpg"
+  }
+ ],
+ "c-mosfet": [
+  {
+   "file": "images/c-mosfet-1.jpg",
+   "bn": "TO-220 প্যাকেজ MOSFET",
+   "en": "MOSFET in a TO-220 package",
+   "artist": "Suyash Dwivedi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Power_MOSFET.jpg",
+   "title": "File:Power MOSFET.jpg"
+  }
+ ],
+ "c-regulator": [
+  {
+   "file": "images/c-regulator-0.jpg",
+   "bn": "বোর্ডে 7805 রেগুলেটর",
+   "en": "7805 regulator on a board",
+   "artist": "Raimond Spekking",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auerswald_COMfort_2000_Base_-_controller_-_7805-0250.jpg",
+   "title": "File:Auerswald COMfort 2000 Base - controller - 7805-0250.jpg"
+  },
+  {
+   "file": "images/c-regulator-3.jpg",
+   "bn": "7805 (বড়) ও 78L05 (ছোট)",
+   "en": "7805 (big) and 78L05 (small)",
+   "artist": "Christoph D at German Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Voltage_Regulator.png",
+   "title": "File:Voltage Regulator.png"
+  }
+ ],
+ "c-ic555": [
+  {
+   "file": "images/c-ic555-0.jpg",
+   "bn": "NE555 — DIP ও SMD প্যাকেজ",
+   "en": "NE555 in DIP and SMD packages",
+   "artist": "Swift.Hg",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:NE555_DIP_%26_SOIC.jpg",
+   "title": "File:NE555 DIP & SOIC.jpg"
+  },
+  {
+   "file": "images/c-ic555-3.jpg",
+   "bn": "সার্কিট বোর্ডে NE555",
+   "en": "NE555 on a circuit board",
+   "artist": "Raimond Spekking",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:U2_Photon_2004_Moving_Flash_Light_-_controller_-_Texas_Instruments_NE555P-92612.jpg",
+   "title": "File:U2 Photon 2004 Moving Flash Light - controller - Texas Instruments NE555P-92612.jpg"
+  }
+ ],
+ "c-relay": [
+  {
+   "file": "images/c-relay-0.jpg",
+   "bn": "রিলের ভেতর — তামার কয়েল ও কন্টাক্ট",
+   "en": "Inside a relay — copper coil and contacts",
+   "artist": "Raimond Spekking",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Delta_Electronics_DPS-350FB_A_-_board_1_-_OEG_SDT-SS-112M_-_case_removed-3045.jpg",
+   "title": "File:Delta Electronics DPS-350FB A - board 1 - OEG SDT-SS-112M - case removed-3045.jpg"
+  }
+ ],
+ "c-battery": [
+  {
+   "file": "images/c-battery-1.jpg",
+   "bn": "18650, AA ও AAA আকারের তুলনা",
+   "en": "18650 vs AA vs AAA size",
+   "artist": "JayCubby",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:18650,_AA,_and_AAA_battery_with_penny.jpg",
+   "title": "File:18650, AA, and AAA battery with penny.jpg"
+  },
+  {
+   "file": "images/c-battery-3.jpg",
+   "bn": "ব্যাটারি হোল্ডার",
+   "en": "Battery holders",
+   "artist": "Retired electrician",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Comparison_of_18650_and_21700_battery_compartments_02.jpg",
+   "title": "File:Comparison of 18650 and 21700 battery compartments 02.jpg"
+  },
+  {
+   "file": "images/o-18650pack-0.jpg",
+   "bn": "একটি 18650 লিথিয়াম সেল",
+   "en": "A single 18650 lithium cell",
+   "artist": "Myself248",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/30661753@N00/3305848294",
+   "title": "B&D VPX battery is A123 inside",
+   "site": "Flickr"
+  },
+  {
+   "file": "images/o-18650pack-2.jpg",
+   "bn": "ব্যাটারি প্যাকের সাথে BMS/কন্ট্রোল বোর্ড",
+   "en": "Battery pack with its BMS / control board",
+   "artist": "kasparsdambis",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/87890875@N06/26585653602",
+   "title": "E-Wheelin electric skateboard battery and controller",
+   "site": "Flickr"
+  }
+ ],
+ "c-motor": [
+  {
+   "file": "images/c-motor-0.jpg",
+   "bn": "DC মোটরের আর্মেচার (কয়েল ও কমিউটেটর)",
+   "en": "DC motor armature (coils and commutator)",
+   "artist": "Jjmontero9",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Small_DC_Motor_Rotor.JPG",
+   "title": "File:Small DC Motor Rotor.JPG"
+  },
+  {
+   "file": "images/c-motor-4.jpg",
+   "bn": "ছোট কোরলেস DC মোটর",
+   "en": "Tiny coreless DC motor",
+   "artist": "Evan-Amos",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Electronic-Component-Screw-DC-Motor.jpg",
+   "title": "File:Electronic-Component-Screw-DC-Motor.jpg"
+  }
+ ],
+ "c-buzzer": [
+  {
+   "file": "images/c-buzzer-2.jpg",
+   "bn": "পিজো ডিস্ক",
+   "en": "Piezo discs",
+   "artist": "Stefan Riepl (Quark48)",
+   "license": "CC BY-SA 2.0 de",
+   "source": "https://commons.wikimedia.org/wiki/File:Piezo.jpg",
+   "title": "File:Piezo.jpg"
+  },
+  {
+   "file": "images/o-speaker-0.jpg",
+   "bn": "বড় স্পিকার (সাবউফার) — কোন ও চুম্বক",
+   "en": "Big speaker (subwoofer) — cone and magnet",
+   "artist": "rick",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/35034361412@N01/793522243",
+   "title": "subwoofer",
+   "site": "Flickr"
+  }
+ ],
+ "c-sensors": [
+  {
+   "file": "images/c-sensors-1.jpg",
+   "bn": "HC-SR04 আল্ট্রাসনিক সেন্সর",
+   "en": "HC-SR04 ultrasonic sensor",
+   "artist": "Nevit Dilmen (talk)",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_sensor_1480322_3_4_HDR_Enhancer.jpg",
+   "title": "File:HC SR04 Ultrasonic sensor 1480322 3 4 HDR Enhancer.jpg"
+  }
+ ],
+ "c-arduino": [
+  {
+   "file": "images/c-arduino-0.jpg",
+   "bn": "আরডুইনো Uno বোর্ড",
+   "en": "Arduino Uno board",
+   "artist": "SparkFun Electronics from Boulder, USA",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg",
+   "title": "File:Arduino Uno - R3.jpg"
+  }
+ ],
+ "m-dcdc": [
+  {
+   "file": "images/m-dcdc-0.jpg",
+   "bn": "বাক ও বুস্ট কনভার্টার মডিউল",
+   "en": "Buck and boost converter modules",
+   "artist": "Matthew Berardi",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:LM2596_buck_converter_module,_MP1584_buck_converter_module,_and_SDB628_boost_converter_module.jpg",
+   "title": "File:LM2596 buck converter module, MP1584 buck converter module, and SDB628 boost converter module.jpg"
+  }
+ ],
+ "m-motor-ac": [
+  {
+   "file": "images/m-motor-1.jpg",
+   "bn": "L298N মোটর ড্রাইভার মডিউল",
+   "en": "L298N motor driver module",
+   "artist": "Luiz Augusto Souza de Mesquita",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Superior).png",
+   "title": "File:Módulo Driver de Motor Ponte H L298N (Vista Superior).png"
+  }
+ ],
+ "f-fan": [
+  {
+   "file": "images/f-fan-1.jpg",
+   "bn": "৩-ব্লেডের সিলিং ফ্যান",
+   "en": "Three-blade ceiling fan",
+   "artist": "Muthukumaran Esakkiappan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fan_2024.jpg",
+   "title": "File:Fan 2024.jpg"
+  },
+  {
+   "file": "images/o-fancap-0.jpg",
+   "bn": "সিলিং ফ্যানের ক্যাপাসিটর",
+   "en": "Ceiling fan capacitors",
+   "artist": "The Channel of Random",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ceiling_fan_capacitor.png",
+   "title": "File:Ceiling fan capacitor.png",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/bd-fan-1.jpg",
+   "bn": "কুমিল্লার একটি পুরোনো ভবনে সিলিং ফ্যান",
+   "en": "Ceiling fan in an old building in Cumilla",
+   "artist": "Ibrahim Husain Meraj",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Interior_of_old_Pubali_bank_building,_Kandirpar,_Cumilla_15.jpg",
+   "title": "File:Interior of old Pubali bank building, Kandirpar, Cumilla 15.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-iron": [
+  {
+   "file": "images/f-iron-0.jpg",
+   "bn": "স্টিম আয়রন (ইস্ত্রি)",
+   "en": "Steam iron",
+   "artist": "Colin",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electric_steam_iron.jpg",
+   "title": "File:Electric steam iron.jpg"
+  },
+  {
+   "file": "images/f-iron-1.jpg",
+   "bn": "সাধারণ ড্রাই আয়রন",
+   "en": "Basic dry iron",
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Strykj%C3%A4rn._Ett_stort_gr%C3%B6nt_och_ett_litet_gult_-_Hallwylska_museet_-_85981.tif",
+   "title": "File:Strykjärn. Ett stort grönt och ett litet gult - Hallwylska museet - 85981.tif"
+  }
+ ],
+ "f-kettle": [
+  {
+   "file": "images/f-kettle-0.jpg",
+   "bn": "ইলেকট্রিক কেটলি",
+   "en": "Electric kettle",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N%27OVEEN.jpg",
+   "title": "File:2023 Czajnik elektryczny N'OVEEN.jpg"
+  }
+ ],
+ "f-ledbulb": [
+  {
+   "file": "images/f-ledbulb-3.jpg",
+   "bn": "খোলা LED বাল্ব — LED বোর্ড ও ড্রাইভার",
+   "en": "Opened LED bulb — LED board and driver",
+   "artist": "Kottakkalnet",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Inside_of_chaina_led_bulb_(lamp)IMG_0548.JPG",
+   "title": "File:Inside of chaina led bulb (lamp)IMG 0548.JPG"
+  },
+  {
+   "file": "images/f-ledbulb-5.jpg",
+   "bn": "LED বোর্ডের চিপ ও ড্রাইভার IC",
+   "en": "LED chips and driver IC on the board",
+   "artist": "Kai Kemmann",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Daytrends_LED_Components_AC_LED_module_DOB_Driverless_LED_Light_Engine_75mm_3000K_18W.jpg",
+   "title": "File:Daytrends LED Components AC LED module DOB Driverless LED Light Engine 75mm 3000K 18W.jpg"
+  }
+ ],
+ "f-tubelight": [
+  {
+   "file": "images/f-tubelight-0.jpg",
+   "bn": "টিউবলাইটের স্টার্টার",
+   "en": "Fluorescent tube starter",
+   "artist": "User:Effib",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Starter_Of_Fluorescent_Lamp.JPG",
+   "title": "File:Starter Of Fluorescent Lamp.JPG"
+  }
+ ],
+ "f-remote": [
+  {
+   "file": "images/f-remote-1.jpg",
+   "bn": "ক্যামেরায় রিমোটের IR LED বেগুনি দেখায়",
+   "en": "A camera shows the remote's IR LED as purple",
+   "artist": "Michael Malak",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Remote-Control-Infrared-Higher-Contrast.jpg",
+   "title": "File:Remote-Control-Infrared-Higher-Contrast.jpg"
+  },
+  {
+   "file": "images/f-remote-3.jpg",
+   "bn": "বোতাম চাপলে IR LED জ্বলে — ফোন ক্যামেরা টেস্ট",
+   "en": "Press a button and the IR LED lights — phone camera test",
+   "artist": "Peter Hebels",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Remote_infrared.jpg",
+   "title": "File:Remote infrared.jpg"
+  }
+ ],
+ "f-extension": [
+  {
+   "file": "images/f-extension-0.jpg",
+   "bn": "মাল্টিপ্লাগ / এক্সটেনশন বোর্ড",
+   "en": "Multiplug / extension board",
+   "artist": "Roy Zuo",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:(20241007)_APC_power_strip.jpg",
+   "title": "File:(20241007) APC power strip.jpg"
+  },
+  {
+   "file": "images/o-burntsocket-3.jpg",
+   "bn": "ঢিলা সংযোগে পুড়ে যাওয়া সকেট — এমন দেখলে সাথে সাথে বদলান",
+   "en": "Socket burnt by a loose connection — replace it at once",
+   "artist": "comedy_nose",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/23408922@N07/40701948384",
+   "title": "Project 365 #102: 120418 Burnt Out",
+   "site": "Flickr"
+  }
+ ],
+ "h-kitchen": [
+  {
+   "file": "images/h-ricecooker-1.jpg",
+   "bn": "রাইস কুকার",
+   "en": "Rice cooker",
+   "artist": "Taken by User:Aarchiba; detoured by Rama",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Rice-cooker.jpg",
+   "title": "File:Rice-cooker.jpg"
+  },
+  {
+   "file": "images/h-induction-2.jpg",
+   "bn": "ইনডাকশন কুকারে স্টিলের পাতিল",
+   "en": "Steel pot on an induction cooker",
+   "artist": "Wtshymanski",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Induction_Cooktop_Rolling_Boil_Cropped.jpg",
+   "title": "File:Induction Cooktop Rolling Boil Cropped.jpg"
+  },
+  {
+   "file": "images/h-blender-3.jpg",
+   "bn": "ব্লেন্ডার",
+   "en": "Blender",
+   "artist": "Infrogmation of New Orleans",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Old_blender_on_shelf_in_New_Orleans_kitchen.jpg",
+   "title": "File:Old blender on shelf in New Orleans kitchen.jpg"
+  },
+  {
+   "file": "images/o-induction-1.jpg",
+   "bn": "ইনডাকশন কুকারে ভাত রান্না",
+   "en": "Cooking rice on an induction cooker",
+   "artist": "fukapon",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/37259551@N00/16973012796",
+   "title": "An induction cooktop with a pot for cooking rice. I'll cook with it tomorrow.",
+   "site": "Flickr"
+  }
+ ],
+ "h-solar": [
+  {
+   "file": "images/h-solarpanel-0.jpg",
+   "bn": "ছাদে সোলার প্যানেল",
+   "en": "Solar panels on a flat roof",
+   "artist": "Dr. Chinchu C.",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rooftop_Solar_Panels_3KW.jpg",
+   "title": "File:Rooftop Solar Panels 3KW.jpg"
+  },
+  {
+   "file": "images/h-solarpanel-2.jpg",
+   "bn": "ছাদের সোলার প্যানেল — ছায়া যেন না পড়ে",
+   "en": "Rooftop panels — keep them out of shade",
+   "artist": "Marta Victoria",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg",
+   "title": "File:Rooftop solar photovoltaic installation.jpg"
+  },
+  {
+   "file": "images/bd-solar2-1.jpg",
+   "bn": "টিনের চালে সোলার প্যানেল",
+   "en": "Solar panel on a tin roof",
+   "artist": "Helena Wright",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Solar_on_the_Rooftop_(18868464374).jpg",
+   "title": "File:Solar on the Rooftop (18868464374).jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/bd-solar2-4.jpg",
+   "bn": "ঢাকার বসুন্ধরায় ছাদে সোলার প্যানেল",
+   "en": "Rooftop solar in Bashundhara, Dhaka",
+   "artist": "A S M Jobaer",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_array_and_apartment_buildings_in_Bashundhara_Residential_Area,_Dhaka.jpg",
+   "title": "File:Rooftop solar photovoltaic array and apartment buildings in Bashundhara Residential Area, Dhaka.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/bd-solar2-5.jpg",
+   "bn": "সোলার প্যানেল পরিষ্কার করা হচ্ছে — ধুলা কমালে আউটপুট বাড়ে",
+   "en": "Cleaning solar panels — less dust, more output",
+   "artist": "Ayman Nakib Badhan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Powering_Progress_2.jpg",
+   "title": "File:Powering Progress 2.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "h-network-cctv": [
+  {
+   "file": "images/h-router-3.jpg",
+   "bn": "ফাইবার সংযোগসহ ওয়াইফাই রাউটার/ONU",
+   "en": "Wi-Fi router / ONU with a fibre connection",
+   "artist": "Solijon Solayev",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Wi-fi_router.jpg",
+   "title": "File:Wi-fi router.jpg"
+  },
+  {
+   "file": "images/h-cctv-0.jpg",
+   "bn": "নানা ধরনের CCTV ক্যামেরা — ডোম, বুলেট, PTZ",
+   "en": "CCTV camera types — dome, bullet, PTZ",
+   "artist": "Tamasflex",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CCTV_Cameras.png",
+   "title": "File:CCTV Cameras.png"
+  },
+  {
+   "file": "images/o-router-0.jpg",
+   "bn": "অ্যান্টেনাসহ ওয়াইফাই রাউটার",
+   "en": "Wi-Fi router with antennas",
+   "artist": "thms.nl",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/81203773@N00/220018901",
+   "title": "My Fon router",
+   "site": "Flickr"
+  }
+ ],
+ "h-big-appliances": [
+  {
+   "file": "images/h-fridge-1.jpg",
+   "bn": "রেফ্রিজারেটর",
+   "en": "Refrigerator",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Panasonic_HOME_REFRIGERATOR_NR-C320WP-N.jpg",
+   "title": "File:Panasonic HOME REFRIGERATOR NR-C320WP-N.jpg"
+  },
+  {
+   "file": "images/h-ac-0.jpg",
+   "bn": "স্প্লিট AC-র ইনডোর ইউনিট",
+   "en": "Split AC indoor unit",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_INDOOR_UNIT_CS-C10KJ2_(2).jpg",
+   "title": "File:Panasonic AIR CONDITIONER INDOOR UNIT CS-C10KJ2 (2).jpg"
+  },
+  {
+   "file": "images/h-pump-0.jpg",
+   "bn": "ইলেকট্রিক পানির পাম্প",
+   "en": "Electric water pump",
+   "artist": "Bijay Chaurasia",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Abandoned_electric_water_pump-IMG_1056.jpg",
+   "title": "File:Abandoned electric water pump-IMG 1056.jpg"
+  }
+ ],
+ "starter-kit": [
+  {
+   "file": "images/o-servo-1.jpg",
+   "bn": "স্টার্টার কিটের পার্টস — জাম্পার তার, LED, বোতাম, মোটর",
+   "en": "Starter kit parts — jumper wires, LEDs, buttons, motor",
+   "artist": "SparkFunElectronics",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/41898857@N04/15226025129",
+   "title": "SparkFun Inventor's Kit Parts Refill Pack",
+   "site": "Flickr"
+  }
+ ],
+ "b-acdc": [
+  {
+   "file": "images/o-earth-1.jpg",
+   "bn": "আর্থিং রড — সবুজ-হলুদ আর্থ তার মাটিতে পোঁতা রডে",
+   "en": "Earth rod — the green-yellow earth wire goes to a rod in the ground",
+   "artist": "Unknown",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:HomeEarthRodAustralia1.jpg",
+   "title": "File:HomeEarthRodAustralia1.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/o-electric-panel-0.jpg",
+   "bn": "বাসার ডিস্ট্রিবিউশন বোর্ড — MCB ও RCCB",
+   "en": "Home distribution board — MCBs and RCCB",
+   "artist": "Project Kei",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Residential_distribution_board.jpg",
+   "title": "File:Residential distribution board.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "p-first-led": [
+  {
+   "file": "images/o-breadboard-kid-0.jpg",
+   "bn": "ব্রেডবোর্ডে LED সার্কিট — বাচ্চাদের প্রথম প্রজেক্টের মতো",
+   "en": "An LED circuit on a breadboard — like a first kids project",
+   "artist": "psd",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/45581782@N00/5908284128",
+   "title": "RGB Mixer",
+   "site": "Flickr"
+  }
+ ],
+ "m-charge-ctrl": [
+  {
+   "file": "images/bd-rickshaw-0.jpg",
+   "bn": "খুলনার ইজিবাইক — এদের ব্যাটারিতে চার্জ কন্ট্রোলার খুব কাজের",
+   "en": "Easy-bikes in Khulna — charge controllers really help their batteries",
+   "artist": "TanvirSdq",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electric_easy_bikes_and_tomtoms_at_market_junction_Khulna.jpg",
+   "title": "File:Electric easy bikes and tomtoms at market junction Khulna.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "m-solar": [
+  {
+   "file": "images/o-solarctrl-0.jpg",
+   "bn": "PWM সোলার চার্জ কন্ট্রোলার (20A)",
+   "en": "PWM solar charge controller (20A)",
+   "artist": "kasparsdambis",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/87890875@N06/32933991946",
+   "title": "BSV20A Solar Charge Controller",
+   "site": "Flickr"
+  },
+  {
+   "file": "images/o-solarctrl-2.jpg",
+   "bn": "কন্ট্রোলারের ভেতরের বোর্ড ও হিটসিংক",
+   "en": "Inside the controller — board and heatsink",
+   "artist": "kasparsdambis",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/87890875@N06/32131144084",
+   "title": "BSV20A Solar Charge Controller",
+   "site": "Flickr"
+  }
+ ],
+ "f-method": [
+  {
+   "file": "images/bd-shop-1.jpg",
+   "bn": "বাংলাদেশের একটি ইলেকট্রনিক্স মেরামতের দোকান",
+   "en": "An electronics repair shop in Bangladesh",
+   "artist": "WKA Zisan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electronics_Component_Shop_Table.jpg",
+   "title": "File:Electronics Component Shop Table.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/bd-shop-0.jpg",
+   "bn": "মেরামতের টেবিল — কেটলি, ফ্যান, তার, টুলস",
+   "en": "Repair bench — kettle, fan, wires, tools",
+   "artist": "WKA Zisan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Electronics_Component_Shop_Table_Bangladesh.jpg",
+   "title": "File:Electronics Component Shop Table Bangladesh.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-charger": [
+  {
+   "file": "images/o-usbcable-2.jpg",
+   "bn": "কানেক্টরের কাছে ছিঁড়ে যাওয়া ক্যাবল",
+   "en": "Cable frayed near the connector",
+   "artist": "comedy_nose",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/23408922@N07/50707016503",
+   "title": "Project 366 #346: 111220 Frayed At The Edges",
+   "site": "Flickr"
+  }
+ ],
+ "f-ips": [
+  {
+   "file": "images/o-leadacid-0.jpg",
+   "bn": "12V লেড-এসিড ব্যাটারি",
+   "en": "12V lead-acid battery",
+   "artist": "Engineering for Change",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/44221799@N08/4795506684",
+   "title": "Uganda II 456",
+   "site": "Flickr"
+  }
+ ],
+ "h-overview": [
+  {
+   "file": "images/bd-shop-3.jpg",
+   "bn": "ঢাকার IDB ভবনে একটি কম্পিউটার শো-রুম",
+   "en": "A computer showroom at IDB Bhaban, Dhaka",
+   "artist": "Md Shuvo Sheikh",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ryans_Computers_IDB_Branch_Front_View.jpg",
+   "title": "File:Ryans Computers IDB Branch Front View.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "h-mini-ups": [
+  {
+   "file": "images/o-powerbank-3.jpg",
+   "bn": "পাওয়ার ব্যাংক দিয়ে ফোন চার্জ",
+   "en": "Charging phones from a power bank",
+   "artist": "Unknown",
+   "license": "CC0",
+   "source": "https://www.rawpixel.com/image/5910321/image-background-phone-public-domain",
+   "title": "Free phone charging power bank",
+   "site": "Rawpixel"
+  }
+ ],
+ "h-rechargeable": [
+  {
+   "file": "images/o-emlight-0.jpg",
+   "bn": "সোলার রিচার্জেবল লণ্ঠন",
+   "en": "Solar rechargeable lantern",
+   "artist": "Global X",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/25601791@N00/4303871807",
+   "title": "D.light design: bringing light to the poor",
+   "site": "Flickr"
+  }
+ ],
+ "p-bristlebot": [
+  {
+   "file": "images/n-bristlebot-1.jpg",
+   "bn": "টুথব্রাশ মাথা দিয়ে বানানো ব্রিসলবট",
+   "en": "Bristlebots made from toothbrush heads",
+   "artist": "fdecomite",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/21649179@N00/2166476315",
+   "title": "Bristlebot version II",
+   "site": "Flickr"
+  }
+ ],
+ "p-solar-charger": [
+  {
+   "file": "images/n-solar-small-4.jpg",
+   "bn": "ছোট 6V সোলার প্যানেল — পেছনে Voc, Isc লেখা থাকে",
+   "en": "Small 6V solar panel — Voc and Isc are printed on the back",
+   "artist": "SparkFunElectronics",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/41898857@N04/51684795191",
+   "title": "Small Solar Panel - 0.6 Watt, 6 Volt (ETFE)",
+   "site": "Flickr"
+  }
+ ],
+ "p-power-bank": [
+  {
+   "file": "images/n-powerbank-diy-1.jpg",
+   "bn": "18650 সেলের হোল্ডার",
+   "en": "18650 cell holder",
+   "artist": "SparkFunElectronics",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/41898857@N04/15207924349",
+   "title": "Battery Holder - 18650 (PTH)",
+   "site": "Flickr"
+  }
+ ],
+ "p-robot-car": [
+  {
+   "file": "images/n-robotcar-3.jpg",
+   "bn": "মোটর ও কন্ট্রোলার বোর্ডসহ ছোট রোবট",
+   "en": "Small robot with motors and a controller board",
+   "artist": "Pete Prodoehl",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/35237092540@N01/5350497139",
+   "title": "Friday Night Drawbot",
+   "site": "Flickr"
+  }
+ ],
+ "f-switchboard": [
+  {
+   "file": "images/n-regulator-0.jpg",
+   "bn": "মডুলার সুইচবোর্ড — সুইচ, রেগুলেটর ও ৩-পিন সকেট",
+   "en": "Modular switchboard — switches, regulators and a 3-pin socket",
+   "artist": "Swethasakthivel",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Switch_box_with_fan_regulator.jpg",
+   "title": "File:Switch box with fan regulator.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-mcb-trip": [
+  {
+   "file": "images/n-mcb-0.jpg",
+   "bn": "সারি করে বসানো MCB",
+   "en": "A row of MCBs",
+   "artist": "Pfnicholls",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Circuit_Breakers.JPG",
+   "title": "File:Circuit Breakers.JPG",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/n-mcb-2.jpg",
+   "bn": "খোলা ডিস্ট্রিবিউশন বোর্ডের ভেতরের তার",
+   "en": "Wiring inside an open distribution board",
+   "artist": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Linnam%C3%A4e_37_-_fuse_box_is_wired.JPG",
+   "title": "File:Linnamäe 37 - fuse box is wired.JPG",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-regulator": [
+  {
+   "file": "images/n-regulator-0.jpg",
+   "bn": "সুইচবোর্ডে ফ্যান রেগুলেটর",
+   "en": "Fan regulators in a switchboard",
+   "artist": "Swethasakthivel",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Switch_box_with_fan_regulator.jpg",
+   "title": "File:Switch box with fan regulator.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/n-regulator-4.jpg",
+   "bn": "পুরোনো ধরনের বড় ফ্যান রেগুলেটর",
+   "en": "Old-style big fan regulator",
+   "artist": "Bindydad123",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Usha_Ceiling_fan_regulator_(1).jpg",
+   "title": "File:Usha Ceiling fan regulator (1).jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-doorbell": [
+  {
+   "file": "images/n-doorbell-3.jpg",
+   "bn": "দরজার পাশে বেলের সুইচ",
+   "en": "Bell push beside a door",
+   "artist": "lmorchard",
+   "license": "CC BY 2.0",
+   "source": "https://www.flickr.com/photos/35034355597@N01/27552846446",
+   "title": "Wireless doorbell button mounted",
+   "site": "Flickr"
+  }
+ ],
+ "f-blender": [
+  {
+   "file": "images/n-mixer-0.jpg",
+   "bn": "মিক্সার গ্রাইন্ডারের জার ও ব্লেড",
+   "en": "Mixer-grinder jars and blades",
+   "artist": "Smart Home Guide",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mixer-grinder-blades.jpg",
+   "title": "File:Mixer-grinder-blades.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/n-brushes-0.jpg",
+   "bn": "মোটরের কার্বন ব্রাশ (স্প্রিংসহ)",
+   "en": "Motor carbon brushes (with springs)",
+   "artist": "Stan Zurek",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Carbon_brushes.jpg",
+   "title": "File:Carbon brushes.jpg",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-igniter": [
+  {
+   "file": "images/n-gasstove-0.jpg",
+   "bn": "গ্যাস চুলার বার্নার — নীল শিখা মানে ঠিকমতো জ্বলছে",
+   "en": "Gas stove burner — a blue flame means good burning",
+   "artist": "D Coetzee",
+   "license": "CC0",
+   "source": "https://www.flickr.com/photos/29507259@N02/7541231178",
+   "title": "Burning gas stovetop in darkened room - closeup",
+   "site": "Flickr"
+  }
+ ],
+ "f-trimmer": [
+  {
+   "file": "images/n-trimmer-1.jpg",
+   "bn": "রিচার্জেবল হেয়ার ট্রিমার",
+   "en": "Rechargeable hair trimmer",
+   "artist": "ToddMorris",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/10014693@N05/4325247363",
+   "title": "33.365_silver_hair_clippers",
+   "site": "Flickr"
+  }
+ ],
+ "f-headphone": [
+  {
+   "file": "images/n-jack-2.jpg",
+   "bn": "2.5mm, 3.5mm ও 6.35mm জ্যাক — TS ও TRS",
+   "en": "2.5 mm, 3.5 mm and 6.35 mm jacks — TS and TRS",
+   "artist": "Em3rgent0rdr",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Phone-connectors-labeled.jpg",
+   "title": "File:Phone-connectors-labeled.jpg",
+   "site": "Wikimedia Commons"
+  },
+  {
+   "file": "images/n-headphone-2.jpg",
+   "bn": "ইয়ারফোন",
+   "en": "Earphones",
+   "artist": "TalAtlas",
+   "license": "CC BY-SA 2.0",
+   "source": "https://www.flickr.com/photos/21447112@N06/2339825670",
+   "title": "Headphones",
+   "site": "Flickr"
+  }
+ ],
+ "f-earth-check": [
+  {
+   "file": "images/n-socket3-0.jpg",
+   "bn": "৩-পিন প্লাগ ও সকেট — উপরের বড় পিন আর্থ",
+   "en": "3-pin plug and socket — the top big pin is earth",
+   "artist": "Ukpluggerrr",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:UK_BS_1363_plug_and_socket_(IEC_Type_G).png",
+   "title": "File:UK BS 1363 plug and socket (IEC Type G).png",
+   "site": "Wikimedia Commons"
+  }
+ ],
+ "f-ricecooker": [
+  {
+   "file": "images/h-ricecooker-1.jpg",
+   "bn": "সাধারণ রাইস কুকার — ভেতরের পাত্র ও ঢাকনা",
+   "en": "A common rice cooker — inner pot and lid",
+   "artist": "Taken by User:Aarchiba; detoured by Rama",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Rice-cooker.jpg",
+   "title": "File:Rice-cooker.jpg"
+  }
+ ],
+ "f-pump": [
+  {
+   "file": "images/a-pump-motor-1.jpg",
+   "bn": "মনোব্লক পানির পাম্প",
+   "en": "Monoblock water pumps",
+   "artist": "KishanMalaviyaatCHETAK ELECTRICALS",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Centrifugal_monoblock_pumps.jpg",
+   "site": "Wikimedia Commons",
+   "title": "Monoblock pumps"
+  }
+ ],
+ "f-ac": [
+  {
+   "file": "images/h-ac-0.jpg",
+   "bn": "স্প্লিট AC-র ইনডোর ইউনিট",
+   "en": "Split AC indoor unit",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_INDOOR_UNIT_CS-C10KJ2_(2).jpg",
+   "title": "File:Panasonic AIR CONDITIONER INDOOR UNIT CS-C10KJ2 (2).jpg"
+  },
+  {
+   "file": "images/a-ac-outdoor-3.jpg",
+   "bn": "খাঁচায় বসানো আউটডোর ইউনিট — চারপাশে বাতাস চলাচল দরকার",
+   "en": "Caged outdoor unit — it needs free airflow around it",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_OUTDOOR_UNIT_(381).jpg",
+   "site": "Wikimedia Commons",
+   "title": "AC outdoor unit in a metal cage"
+  }
+ ]
+}

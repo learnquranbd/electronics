@@ -1,0 +1,476 @@
+
+<!-- 47 · Ready-made modules (e): distance, sound, touch, Wi-Fi switch -->
+
+<!-- ================= m-distance ================= -->
+<section class="page" id="m-distance">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>📏 <span class="bn">দূরত্ব মাপার মডিউল (আল্ট্রাসনিক, IR, লেজার)</span><span class="en">Distance modules (ultrasonic, IR, laser)</span></h2>
+    <p class="lead"><span class="bn">না ছুঁয়েই দূরত্ব মাপে — পানির ট্যাংকের লেভেল, গাড়ির পার্কিং সেন্সর, হাত কাছে আনলে খুলে যাওয়া ডাস্টবিন।</span><span class="en">Measures distance without touching — water tank level, car parking sensor, a dustbin that opens when your hand comes near.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১০০–৯০০</span><span class="en">approx ৳100–900</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 220" role="img" aria-label="Ultrasonic sensor sends a sound ping to a wall and hears the echo">
+      <rect x="30" y="70" width="120" height="70" rx="6" fill="#1d4ed8"/>
+      <circle cx="65" cy="105" r="24" fill="#94a3b8" stroke="#e2e8f0" stroke-width="3"/>
+      <circle cx="115" cy="105" r="24" fill="#94a3b8" stroke="#e2e8f0" stroke-width="3"/>
+      <rect x="520" y="30" width="30" height="160" fill="#a8a29e"/>
+      <g fill="none" stroke-width="3">
+        <path d="M150 90 H510" stroke="#16a34a"/>
+        <path d="M510 120 H150" stroke="#f59e0b" stroke-dasharray="8 5"/>
+      </g>
+      <polygon points="510,90 498,84 498,96" fill="#16a34a"/>
+      <polygon points="150,120 162,114 162,126" fill="#f59e0b"/>
+      <g fill="none" stroke="#16a34a" stroke-width="2"><path d="M180 78 q8 12 0 24"/><path d="M192 72 q12 18 0 36"/></g>
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="65" y="60">T (send)</text><text x="115" y="160">R (hear)</text>
+        <text x="330" y="80" fill="#16a34a">40 kHz ping →</text>
+        <text x="330" y="142" fill="#b45309">← echo comes back</text>
+        <text x="535" y="210">wall / water</text>
+        <text x="330" y="200" font-weight="700">distance = time × 0.034 ÷ 2  (cm)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">কুয়ায় "হ্যালো" বললে প্রতিধ্বনি ফিরে আসে — যত গভীর, তত দেরি। বাদুড়ও এভাবেই দেখে। শব্দ যায় আর ফেরে, তাই সময়কে ২ দিয়ে ভাগ।</span><span class="en">Shout "hello" into a well and the echo comes back — the deeper, the later. Bats "see" the same way. Sound goes and returns, so divide the time by 2.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">HC-SR04 এক ঝলক ৪০kHz শব্দ (কানে শোনা যায় না) পাঠায়, তারপর প্রতিধ্বনি ফিরতে কত মাইক্রোসেকেন্ড লাগল সেটা ECHO পিনে একটা পালসের দৈর্ঘ্য হিসেবে দেয়। শব্দের গতি ≈ ০.০৩৪ cm/µs। তাই ৫৮০µs পালস = ৫৮০ × ০.০৩৪ ÷ ২ ≈ ১০ cm। IR আর লেজার মডিউল একই কাজ আলো দিয়ে করে।</span><span class="en">The HC-SR04 sends a short 40kHz sound burst (too high to hear), then reports on its ECHO pin a pulse as long as the echo took to return. Speed of sound ≈ 0.034 cm/µs. So a 580µs pulse = 580 × 0.034 ÷ 2 ≈ 10 cm. IR and laser modules do the same job with light.</span></p>
+
+  <h3>📋 <span class="bn">কোনটা কখন</span><span class="en">Which one when</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">পরিসর</span><span class="en">Range</span></th><th><span class="bn">আউটপুট</span><span class="en">Output</span></th><th><span class="bn">ভালো দিক / খেয়াল</span><span class="en">Good at / watch out</span></th><th>~৳</th></tr>
+    <tr><td>HC-SR04</td><td>2–400 cm</td><td><span class="bn">TRIG/ECHO পালস, ৫V</span><span class="en">TRIG/ECHO pulse, 5V</span></td><td><span class="bn">সস্তা, শেখার জন্য সেরা; ভেজা জায়গায় নষ্ট হয়</span><span class="en">Cheap, best for learning; dies in damp places</span></td><td>100–150</td></tr>
+    <tr><td>JSN-SR04T</td><td>25–450 cm</td><td><span class="bn">HC-SR04-এর মতোই</span><span class="en">Same as HC-SR04</span></td><td><span class="bn">ওয়াটারপ্রুফ প্রোব — <b>পানির ট্যাংকের জন্য</b>; ২০–২৫ cm এর কাছে অন্ধ</span><span class="en">Waterproof probe — <b>for water tanks</b>; blind closer than 20–25 cm</span></td><td>450–700</td></tr>
+    <tr><td>Sharp GP2Y0A21</td><td>10–80 cm</td><td><span class="bn">অ্যানালগ ভোল্টেজ (সোজা রেখা নয়)</span><span class="en">Analog voltage (not linear)</span></td><td><span class="bn">দ্রুত, ছোট রোবটে; রোদে ও কালো জিনিসে ভুল করে</span><span class="en">Fast, for small robots; confused by sunlight and black objects</span></td><td>600–900</td></tr>
+    <tr><td>VL53L0X / VL53L1X</td><td><span class="bn">~১২০ cm / ~৪ m</span><span class="en">~120 cm / ~4 m</span></td><td>I2C (0x29)</td><td><span class="bn">লেজার "টাইম অফ ফ্লাইট", ছোট ও নিখুঁত; লাইব্রেরি লাগে</span><span class="en">Laser "time of flight", tiny and precise; needs a library</span></td><td>350–1000</td></tr>
+    <tr><td>E18-D80NK</td><td><span class="bn">৩–৮০ cm (স্ক্রু দিয়ে সেট)</span><span class="en">3–80 cm (set by screw)</span></td><td><span class="bn">শুধু হ্যাঁ/না (NPN)</span><span class="en">Yes/no only (NPN)</span></td><td><span class="bn">দূরত্ব বলে না, শুধু "কিছু আছে"; পুল-আপ রেজিস্টর লাগে</span><span class="en">Doesn't give distance, only "something is there"; needs a pull-up</span></td><td>400–600</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: HC-SR04 → আরডুইনো</span><span class="en">Wiring: HC-SR04 → Arduino</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 200" role="img" aria-label="HC-SR04 wired to Arduino: VCC to 5V, TRIG to D9, ECHO to D10, GND to GND">
+      <rect x="30" y="40" width="160" height="110" rx="6" fill="#1d4ed8"/>
+      <circle cx="75" cy="80" r="22" fill="#94a3b8"/><circle cx="145" cy="80" r="22" fill="#94a3b8"/>
+      <text x="110" y="135" font-size="13" fill="#fff" text-anchor="middle">HC-SR04</text>
+      <rect x="400" y="30" width="170" height="140" rx="8" fill="#0e7490"/>
+      <text x="485" y="105" font-size="15" fill="#fff" text-anchor="middle">Arduino</text>
+      <g fill="none" stroke-width="3">
+        <path d="M190 55 H400" stroke="#dc2626"/><path d="M190 85 H400" stroke="#16a34a"/>
+        <path d="M190 115 H400" stroke="#f59e0b"/><path d="M190 145 H400" stroke="#111827"/>
+      </g>
+      <g font-size="12" fill="#0f172a">
+        <text x="200" y="50">VCC</text><text x="200" y="80">TRIG</text><text x="200" y="110">ECHO</text><text x="200" y="140">GND</text>
+        <text x="390" y="50" text-anchor="end">5V</text><text x="390" y="80" text-anchor="end">D9</text><text x="390" y="110" text-anchor="end">D10</text><text x="390" y="140" text-anchor="end">GND</text>
+        <text x="300" y="190" text-anchor="middle" fill="#64748b">ESP32 / 3.3V board: ECHO via 1k + 2k divider</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">চারটা তার। ECHO পিন ৫V দেয় — ESP32/ESP8266 এর মতো ৩.৩V বোর্ডে সরাসরি দেবেন না, ১k আর ২k রেজিস্টরের <a href="#b-divider" data-section="b-divider">ভোল্টেজ ডিভাইডার</a> দিয়ে ~৩.৩V বানান।</span><span class="en">Four wires. ECHO gives 5V — don't feed it straight into a 3.3V board like ESP32/ESP8266; use a 1k + 2k <a href="#b-divider" data-section="b-divider">voltage divider</a> to get ~3.3V.</span></div>
+  </div>
+  <pre class="code"><code><span class="k">const int</span> TRIG = <span class="n">9</span>, ECHO = <span class="n">10</span>;
+<span class="k">void</span> <span class="f">setup</span>() { <span class="f">pinMode</span>(TRIG, OUTPUT); <span class="f">pinMode</span>(ECHO, INPUT); Serial.<span class="f">begin</span>(<span class="n">9600</span>); }
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(TRIG, LOW);  <span class="f">delayMicroseconds</span>(<span class="n">2</span>);
+  <span class="f">digitalWrite</span>(TRIG, HIGH); <span class="f">delayMicroseconds</span>(<span class="n">10</span>);  <span class="c">// 10 µs "shout"</span>
+  <span class="f">digitalWrite</span>(TRIG, LOW);
+  <span class="k">long</span> t = <span class="f">pulseIn</span>(ECHO, HIGH, <span class="n">30000</span>);          <span class="c">// wait max 30 ms (~5 m)</span>
+  <span class="k">if</span> (t &gt; <span class="n">0</span>) { Serial.<span class="f">print</span>(t * <span class="n">0.034</span> / <span class="n">2</span>); Serial.<span class="f">println</span>(" cm"); }
+  <span class="k">else</span> Serial.<span class="f">println</span>("no echo");
+  <span class="f">delay</span>(<span class="n">100</span>);                                     <span class="c">// let old echoes die out</span>
+}</code></pre>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">উপরের মতো তার লাগান, কোড আপলোড করে Serial Monitor (৯৬০০) খুলুন।</span><span class="en">Wire as above, upload the code and open the Serial Monitor (9600).</span></li>
+    <li><span class="bn">একটা বই সেন্সরের সামনে ১০, ২০, ৫০ cm এ ধরে স্কেল দিয়ে মিলিয়ে দেখুন।</span><span class="en">Hold a book at 10, 20 and 50 cm and compare with a ruler.</span></li>
+    <li><span class="bn">সেন্সর সোজা সামনের দিকে রাখুন — শব্দ ~১৫° কোণে ছড়ায়, পাশের দেয়াল থেকেও প্রতিধ্বনি আসতে পারে।</span><span class="en">Point the sensor straight ahead — the sound spreads in a ~15° cone, so side walls can echo too.</span></li>
+    <li><span class="bn">ট্যাংকে: JSN-SR04T ঢাকনায় নিচমুখী, সর্বোচ্চ পানির লেভেল থেকে অন্তত ২৫–৩০ cm উপরে। পানির লেভেল = ট্যাংকের উচ্চতা − মাপা দূরত্ব।</span><span class="en">In a tank: JSN-SR04T in the lid facing down, at least 25–30 cm above the highest water level. Water level = tank height − measured distance.</span></li>
+  </ol>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">পানির ট্যাংক % — প্রোব পানিতে নেই, তাই মরিচাও নেই (তুলনা: <a href="#k-water-level" data-section="k-water-level">প্রোব দিয়ে লেভেল</a>)।</span><span class="en">Tank % — nothing in the water, so no corrosion (compare: <a href="#k-water-level" data-section="k-water-level">probe level</a>).</span></li>
+    <li><span class="bn">গ্যারেজ পার্কিং সেন্সর: দূরত্ব কমলে সবুজ → হলুদ → লাল LED আর বিপ।</span><span class="en">Garage parking sensor: green → yellow → red LEDs and beeps as distance shrinks.</span></li>
+    <li><span class="bn">হাত না ছুঁয়ে ডাস্টবিন/স্যানিটাইজার: ১৫ cm এর কম হলে সার্ভো ঢাকনা খোলে বা পাম্প ১ সেকেন্ড চলে।</span><span class="en">Touchless dustbin/sanitiser: under 15 cm a servo opens the lid or a pump runs for 1 second.</span></li>
+    <li><span class="bn">রোবট কার — দেয়ালে ধাক্কা খাওয়ার আগে ঘুরে যায় (<a href="#p-robot-car" data-section="p-robot-car">রোবট কার</a>)।</span><span class="en">Robot car — turns before hitting a wall (<a href="#p-robot-car" data-section="p-robot-car">robot car</a>).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">HC-SR04 এখনো শেখার জন্য সেরা, কিন্তু নতুন প্রজেক্টে প্রায়ই ৩.৩V বোর্ড (ESP32) থাকে, আর ট্যাংক বা ঘরের জন্য আরও টেকসই সেন্সর পাওয়া যায়। নিচের টেবিলে পুরোনোর জায়গায় নতুন কী নেবেন।</span><span class="en">The HC-SR04 is still the best for learning, but new projects often use 3.3V boards (ESP32), and tougher sensors now exist for tanks and rooms. The table shows what to pick instead of the old one.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>HC-SR04</td><td>HC-SR04P / RCWL-1601</td><td><span class="bn">৩.৩V থেকে ৫V দুটোতেই চলে — ESP32-এর পিনে সরাসরি ECHO দেওয়া যায়, লেভেল শিফটার লাগে না</span><span class="en">Runs on 3.3V to 5V — ECHO can go straight to an ESP32 pin, no level shifter</span></td><td>120–200</td><td><span class="bn">ESP32/ESP8266 বা ৩.৩V বোর্ডে</span><span class="en">With ESP32/ESP8266 or any 3.3V board</span></td></tr>
+    <tr><td>JSN-SR04T</td><td><span class="bn">UART আউটপুট ওয়াটারপ্রুফ সেন্সর (AJ-SR04M / A02YYUW ধরনের)</span><span class="en">Waterproof sensor with UART output (AJ-SR04M / A02YYUW class)</span></td><td><span class="bn">সেন্সর নিজেই দূরত্ব হিসাব করে সংখ্যা পাঠায় — কোড সহজ, লম্বা তারে নির্ভরযোগ্য। অন্ধ এলাকা এখনো ~২০–২৫ cm</span><span class="en">The sensor works out the distance and sends a number — simpler code, more reliable on long wires. Blind zone is still ~20–25 cm</span></td><td>700–2000</td><td><span class="bn">ছাদের ট্যাংক, ড্রেন বা কুয়ার লেভেল</span><span class="en">Roof tank, drain or well level</span></td></tr>
+    <tr><td>VL53L0X</td><td>VL53L1X</td><td><span class="bn">~১২০ cm থেকে ~৪ m পর্যন্ত, একই I²C ঠিকানা (0x29), মাপার জোন ছোট করা যায়</span><span class="en">From ~120 cm up to ~4 m, same I²C address (0x29), the measuring zone can be narrowed</span></td><td>600–1200</td><td><span class="bn">রোবট, গেট বা ছোট ঘরে নির্ভুল দূরত্ব</span><span class="en">Precise distance for robots, gates or small rooms</span></td></tr>
+    <tr><td><span class="bn">আল্ট্রাসনিক (লম্বা দূরত্ব)</span><span class="en">Ultrasonic (long range)</span></td><td><span class="bn">ছোট LiDAR (TF-Luna ~৮ m, TFmini-S ~১২ m ধরনের)</span><span class="en">Small LiDAR (TF-Luna ~8 m, TFmini-S ~12 m class)</span></td><td><span class="bn">আলোর পালস দিয়ে মাপে — সরু বিম, দ্রুত রিডিং, UART বা I²C</span><span class="en">Measures with light pulses — narrow beam, fast readings, UART or I²C</span></td><td>2500–5000</td><td><span class="bn">ড্রোন, বড় রোবট, পার্কিং লট</span><span class="en">Drones, bigger robots, parking bays</span></td></tr>
+    <tr><td><span class="bn">PIR (নড়াচড়া)</span><span class="en">PIR (motion)</span></td><td><span class="bn">২৪GHz mmWave প্রেজেন্স রাডার (HLK-LD2410 ধরনের)</span><span class="en">24GHz mmWave presence radar (HLK-LD2410 class)</span></td><td><span class="bn">মানুষ চুপচাপ বসে থাকলেও টের পায়; পাতলা প্লাস্টিকের ঢাকনার ভেতর দিয়েও কাজ করে</span><span class="en">Senses a person even when sitting still; works through a thin plastic cover</span></td><td>350–800</td><td><span class="bn">পড়ার ঘর/বাথরুমের অটো লাইট-ফ্যান — নির্ভুল দূরত্ব মাপার জন্য নয়</span><span class="en">Auto light/fan for study rooms or bathrooms — not for exact distance</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনার আগে জেনে নিন</span><span class="en">Know before you buy</span></b>
+    <ul>
+      <li><span class="bn">পুরোনো HC-SR04 ৩.৩V-তে চলে না, আর এর ৫V ECHO সরাসরি ESP32-এ দিলে পিন নষ্ট হতে পারে — "P" সংস্করণ বা ১k/২k ভোল্টেজ ডিভাইডার নিন।</span><span class="en">The old HC-SR04 does not run on 3.3V, and its 5V ECHO can damage an ESP32 pin — get the "P" version or use a 1k/2k voltage divider.</span></li>
+      <li><span class="bn">ট্যাংকের সেন্সর কেনার সময় দেখুন আউটপুট কোন ধরনের (পালস, UART বা সুইচ) — একই চেহারার বোর্ডে মোড বদলাতে প্যাডে রেজিস্টর লাগাতে হয়।</span><span class="en">When buying a tank sensor check the output type (pulse, UART or switch) — look-alike boards change mode with a resistor on a pad.</span></li>
+      <li><span class="bn">mmWave রাডার পাখা, পর্দা বা দেয়ালের ওপারের নড়াচড়াও ধরতে পারে — অ্যাপ/সিরিয়ালে সংবেদনশীলতা আর দূরত্বের গেট কমিয়ে দিন।</span><span class="en">mmWave radar can also catch fans, curtains or movement behind a wall — reduce the sensitivity and distance gates in the app/serial tool.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">সবসময় ০ বা "no echo"</span><span class="en">Always 0 or "no echo"</span></td><td><span class="bn">TRIG/ECHO উল্টো, VCC ৩.৩V এ</span><span class="en">TRIG/ECHO swapped, VCC on 3.3V</span></td><td><span class="bn">পিন মিলিয়ে নিন; HC-SR04 কে ৫V দিন</span><span class="en">Check pins; give HC-SR04 5V</span></td></tr>
+    <tr><td><span class="bn">মাঝে মাঝে আজব বড় সংখ্যা</span><span class="en">Random huge numbers</span></td><td><span class="bn">নরম কাপড়/কোণাকুণি জিনিস শব্দ শুষে বা অন্যদিকে পাঠায়</span><span class="en">Soft cloth/angled objects absorb or deflect sound</span></td><td><span class="bn">৫টা মাপের মাঝেরটা (মিডিয়ান) নিন</span><span class="en">Take the median of 5 readings</span></td></tr>
+    <tr><td><span class="bn">ট্যাংকে কিছুদিন পর ভুল</span><span class="en">Wrong after some days in a tank</span></td><td><span class="bn">আর্দ্রতায় HC-SR04 নষ্ট, সেন্সরে পানির ফোঁটা</span><span class="en">Humidity killed the HC-SR04, droplets on the sensor</span></td><td><span class="bn">JSN-SR04T ব্যবহার করুন</span><span class="en">Use the JSN-SR04T</span></td></tr>
+    <tr><td><span class="bn">E18-D80NK আউটপুট সবসময় একই</span><span class="en">E18-D80NK output never changes</span></td><td><span class="bn">NPN আউটপুটে পুল-আপ নেই</span><span class="en">No pull-up on the NPN output</span></td><td><span class="bn">১০k পুল-আপ বা <code>INPUT_PULLUP</code></span><span class="en">10k pull-up or <code>INPUT_PULLUP</code></span></td></tr>
+  </table></div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">শব্দের গতি তাপমাত্রার সাথে বদলায় (২০°C এ ৩৪৩ m/s, ৩৫°C এ ~৩৫২ m/s)। বাংলাদেশের গরম ছাদের ট্যাংকে ~২–৩% ভুল হতে পারে — নিখুঁত চাইলে একটা তাপমাত্রা সেন্সর দিয়ে গতি ঠিক করে নিন।</span>
+    <span class="en">The speed of sound changes with temperature (343 m/s at 20°C, ~352 m/s at 35°C). On a hot Bangladeshi rooftop tank that's a ~2–3% error — for precision, correct it with a temperature sensor.</span>
+  </div>
+</section>
+
+<!-- ================= m-sound ================= -->
+<section class="page" id="m-sound">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🎤 <span class="bn">সাউন্ড মডিউল: শব্দ চেনা ও ভয়েস রেকর্ড (ISD1820)</span><span class="en">Sound modules: sound detect &amp; voice record (ISD1820)</span></h2>
+    <p class="lead"><span class="bn">"সাউন্ড মডিউল" বললে বাজারে তিন রকম জিনিস বোঝায় — শব্দ শুনে সিগন্যাল দেয়, কথা রেকর্ড করে আবার বাজায়, আর MP3 গান বাজায়। এখানে প্রথম দুটো; নতুন রেকর্ড করলে পুরনোটা নিজে নিজে মুছে যায় — সেটা ISD1820।</span><span class="en">"Sound module" means three different things in the market — ones that hear sound and give a signal, ones that record your voice and play it back, and MP3 players. Here are the first two; the one that erases the old message automatically when you record a new one is the ISD1820.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৮০–২৫০</span><span class="en">approx ৳80–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">কোনটা কী?</span><span class="en">Which is which?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">কান না মুখ?</span><span class="en">Ear or mouth?</span></th><th>~৳</th></tr>
+    <tr><td><span class="bn">KY-038 / LM393 সাউন্ড সেন্সর</span><span class="en">KY-038 / LM393 sound sensor</span></td><td><span class="bn">শব্দ জোরে হলে DO পিন বদলায় (তালি, দরজায় টোকা)</span><span class="en">DO pin changes when sound is loud (clap, knock)</span></td><td><span class="bn">👂 কান</span><span class="en">👂 Ear</span></td><td>80–150</td></tr>
+    <tr><td><span class="bn">ISD1820 ভয়েস রেকর্ডার</span><span class="en">ISD1820 voice recorder</span></td><td><span class="bn">~১০ সেকেন্ড কথা রেকর্ড করে, বোতামে বাজায়; নতুন রেকর্ডে পুরনোটা মুছে যায়</span><span class="en">Records ~10 s of voice, plays on a button; a new recording erases the old one</span></td><td><span class="bn">👂 + 👄 কান ও মুখ</span><span class="en">👂 + 👄 Ear and mouth</span></td><td>150–250</td></tr>
+    <tr><td><span class="bn">MP3 মডিউল (DFPlayer)</span><span class="en">MP3 module (DFPlayer)</span></td><td><span class="bn">মেমরি কার্ড থেকে গান/ঘোষণা — দেখুন <a href="#m-audio" data-section="m-audio">অডিও ও MP3</a></span><span class="en">Songs/announcements from a memory card — see <a href="#m-audio" data-section="m-audio">audio &amp; MP3</a></span></td><td><span class="bn">👄 মুখ</span><span class="en">👄 Mouth</span></td><td>150–300</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং</span><span class="en">Wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Left: sound sensor module to Arduino. Right: ISD1820 with speaker and a PIR module on the PLAYE pin">
+      <!-- sound sensor -->
+      <rect x="20" y="40" width="130" height="80" rx="6" fill="#15803d"/>
+      <circle cx="55" cy="80" r="22" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+      <rect x="95" y="60" width="22" height="22" fill="#1d4ed8"/><circle cx="106" cy="71" r="5" fill="#f8fafc"/>
+      <rect x="180" y="40" width="110" height="110" rx="8" fill="#0e7490"/>
+      <g fill="none" stroke-width="3">
+        <path d="M150 55 H180" stroke="#dc2626"/><path d="M150 85 H180" stroke="#111827"/><path d="M150 115 H180" stroke="#16a34a"/>
+      </g>
+      <!-- ISD1820 -->
+      <rect x="370" y="40" width="140" height="100" rx="6" fill="#b91c1c"/>
+      <circle cx="400" cy="70" r="12" fill="#94a3b8"/>
+      <rect x="430" y="100" width="18" height="18" fill="#f8fafc"/><rect x="460" y="100" width="18" height="18" fill="#f8fafc"/>
+      <path d="M510 80 H560" stroke="#334155" stroke-width="3"/>
+      <path d="M560 65 h14 l18 -16 v62 l-18 -16 h-14 z" fill="#1f2937"/>
+      <rect x="370" y="180" width="90" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <path d="M415 180 V140" stroke="#16a34a" stroke-width="3"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="160" y="50">+5V</text><text x="160" y="80">GND</text><text x="160" y="110">DO</text>
+        <text x="235" y="100" fill="#fff" text-anchor="middle">Arduino D2</text>
+        <text x="85" y="140" text-anchor="middle">pot = threshold</text>
+        <text x="440" y="34" text-anchor="middle">ISD1820 (3–5V)</text>
+        <text x="400" y="100" text-anchor="middle" fill="#fff">mic</text>
+        <text x="439" y="134" text-anchor="middle" fill="#fff" font-size="10">REC</text><text x="469" y="134" text-anchor="middle" fill="#fff" font-size="10">PLAY</text>
+        <text x="588" y="135" text-anchor="middle">8Ω speaker</text>
+        <text x="415" y="207" text-anchor="middle">PIR OUT</text>
+        <text x="425" y="165">→ P-E</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে: সাউন্ড সেন্সরের DO আরডুইনোর D2 তে; নীল পট ঘুরিয়ে কত জোরে শব্দে ট্রিগার হবে ঠিক করুন। ডানে: ISD1820-এ ৮Ω স্পিকার; PIR-এর আউটপুট P-E পিনে দিলে কেউ এলেই রেকর্ড করা কথা বাজবে।</span><span class="en">Left: the sound sensor's DO to Arduino D2; turn the blue pot to set how loud a sound triggers it. Right: an 8Ω speaker on the ISD1820; feed a PIR output to P-E and the recorded message plays when someone arrives.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>👂 <span class="bn">সাউন্ড সেন্সর</span><span class="en">Sound sensor</span></h4>
+      <ol class="steps">
+        <li><span class="bn">৫V আর GND দিন। চুপচাপ ঘরে পট ঘোরান যতক্ষণ না DO LED ঠিক নিভে যায়।</span><span class="en">Give 5V and GND. In a quiet room turn the pot until the DO LED just goes out.</span></li>
+        <li><span class="bn">তালি দিন — LED মিটমিট করবে। বোর্ড ভেদে DO তখন LOW বা HIGH হয়, মাল্টিমিটারে দেখে নিন।</span><span class="en">Clap — the LED blinks. Depending on the board DO goes LOW or HIGH; check with a multimeter.</span></li>
+        <li><span class="bn">AO পিন শব্দের আসল ওঠানামা দেয় — <code>analogRead</code> দিয়ে "শব্দ মিটার" বানানো যায়।</span><span class="en">AO gives the raw sound wave — make a "sound meter" with <code>analogRead</code>.</span></li>
+      </ol></div>
+    <div class="card"><h4>👄 <span class="bn">ISD1820 রেকর্ডার</span><span class="en">ISD1820 recorder</span></h4>
+      <ol class="steps">
+        <li><span class="bn">REC বোতাম চেপে ধরে মাইকে কথা বলুন (LED জ্বলে থাকবে), ছেড়ে দিন। সর্বোচ্চ ~১০ সেকেন্ড।</span><span class="en">Hold REC and speak into the mic (LED stays on), then release. Up to ~10 seconds.</span></li>
+        <li><span class="bn">PLAYE একবার চাপলে পুরো বার্তা বাজে; PLAYL চেপে ধরে রাখলে যতক্ষণ ধরবেন ততক্ষণ বাজে।</span><span class="en">One press of PLAYE plays the whole message; PLAYL plays only while held.</span></li>
+        <li><span class="bn">আবার REC করলে আগের বার্তা নিজে নিজেই মুছে নতুনটা বসে — আলাদা "ডিলিট" নেই। পাওয়ার গেলেও বার্তা থেকে যায়।</span><span class="en">Recording again automatically erases the old message — there's no separate "delete". The message survives power-off.</span></li>
+        <li><span class="bn">লুপ জাম্পার লাগালে বারবার বাজতে থাকে (দোকানের ঘোষণা)।</span><span class="en">Fit the loop jumper and it repeats forever (shop announcement).</span></li>
+      </ol></div>
+  </div>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">তালি-সুইচ: একবার তালি → বাতি জ্বলে, আবার তালি → নেভে। আরডুইনোতে প্রতিবার ট্রিগারে অবস্থা উল্টে দিন, আর ৩০০ ms নতুন শব্দ উপেক্ষা করুন (প্রতিধ্বনি যেন দুইবার না গোনে)। আরডুইনো ছাড়া: DO → CD4013 ফ্লিপ-ফ্লপ বা <a href="#p-led-chaser" data-section="p-led-chaser">CD4017</a> → <a href="#m-relay" data-section="m-relay">রিলে মডিউল</a>।</span><span class="en">Clap switch: one clap → light on, clap again → off. On Arduino, flip the state on each trigger and ignore new sounds for 300 ms (so the echo doesn't count twice). Without Arduino: DO → CD4013 flip-flop or <a href="#p-led-chaser" data-section="p-led-chaser">CD4017</a> → <a href="#m-relay" data-section="m-relay">relay module</a>.</span></li>
+    <li><span class="bn">"আসসালামু আলাইকুম, স্বাগতম" — দোকানে PIR + ISD1820।</span><span class="en">"Assalamu alaikum, welcome" — PIR + ISD1820 at a shop door.</span></li>
+    <li><span class="bn">কলিং বেলে নিজের গলার বার্তা; কথা বলা জন্মদিনের বাক্স; ওষুধের সময় মনে করানো (টাইমার দিয়ে P-E)।</span><span class="en">A doorbell with your own voice; a talking birthday box; a medicine reminder (a timer pulses P-E).</span></li>
+    <li><span class="bn">বাচ্চা কাঁদলে/জোরে শব্দ হলে LED/বাজার — শিশুর ঘরের মনিটর।</span><span class="en">LED/buzzer when the baby cries or a loud noise happens — a nursery monitor.</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">KY-038 শুধু "জোরে শব্দ হয়েছে কি না" বোঝে আর ISD1820 মাত্র ~১০ সেকেন্ড রাখে। এখন সস্তায় ডিজিটাল মাইক, কথা বুঝতে পারা অফলাইন মডিউল আর মেমরি কার্ডওয়ালা ভয়েস প্লেয়ার পাওয়া যায়।</span><span class="en">The KY-038 only knows "was it loud?" and the ISD1820 holds just ~10 seconds. Now digital mics, offline modules that understand words and memory-card voice players are cheap.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>KY-038 / LM393</td><td><span class="bn">INMP441 I²S MEMS মাইক + ESP32</span><span class="en">INMP441 I²S MEMS mic + ESP32</span></td><td><span class="bn">ডিজিটাল সিগন্যাল — নয়েজ কম, আসল শব্দের মাত্রা (dB ধরনের) মাপা বা রেকর্ড করা যায়</span><span class="en">Digital signal — low noise, can measure real sound level (dB-style) or record</span></td><td>300–550</td><td><span class="bn">শব্দ মিটার, ইন্টারকম, ভয়েস প্রজেক্ট</span><span class="en">Sound meter, intercom, voice projects</span></td></tr>
+    <tr><td><span class="bn">সাধারণ মাইক মডিউল (AO)</span><span class="en">Plain mic module (AO)</span></td><td><span class="bn">MAX9814 অটো-গেইন মাইক</span><span class="en">MAX9814 auto-gain mic</span></td><td><span class="bn">আস্তে কথা বাড়ায়, জোরে শব্দ চাপে — আরডুইনোর analogRead-এ পরিষ্কার সিগন্যাল</span><span class="en">Boosts quiet speech and tames loud sound — clean signal for Arduino analogRead</span></td><td>350–600</td><td><span class="bn">তালি/কান্না শনাক্ত আরও নির্ভরযোগ্য করতে</span><span class="en">More reliable clap/cry detection</span></td></tr>
+    <tr><td><span class="bn">তালি-সুইচ</span><span class="en">Clap switch</span></td><td><span class="bn">অফলাইন ভয়েস কমান্ড মডিউল (DFRobot DF2301Q / Ai-Thinker VC-02 ধরনের)</span><span class="en">Offline voice-command module (DFRobot DF2301Q / Ai-Thinker VC-02 class)</span></td><td><span class="bn">ইন্টারনেট ছাড়াই "লাইট জ্বালাও" ধরনের নির্দিষ্ট কমান্ড চেনে, UART/পিনে আউটপুট দেয়</span><span class="en">Recognises fixed commands like "light on" without internet; outputs on UART/pins</span></td><td>800–2500</td><td><span class="bn">বয়স্ক বা শারীরিক সমস্যা আছে এমন কারো জন্য হাত ছাড়া সুইচ</span><span class="en">Hands-free switch for elderly or less mobile people</span></td></tr>
+    <tr><td><span class="bn">আরডুইনো + সাউন্ড সেন্সর</span><span class="en">Arduino + sound sensor</span></td><td><span class="bn">ESP32-S3 + ওয়েক-ওয়ার্ড (ESP-SR)</span><span class="en">ESP32-S3 + wake word (ESP-SR)</span></td><td><span class="bn">নিজের বোর্ডেই "জাগানোর শব্দ" ও কয়েকটা কমান্ড চেনে; Wi-Fi-তে অন্য ডিভাইস চালায়</span><span class="en">Recognises a wake word and a few commands on the board itself; controls other devices over Wi-Fi</span></td><td>900–1800</td><td><span class="bn">প্রোগ্রামিং জানলে নিজের "স্মার্ট স্পিকার"</span><span class="en">Your own "smart speaker" if you can program</span></td></tr>
+    <tr><td>ISD1820</td><td><span class="bn">SD কার্ড/ফ্ল্যাশ ভয়েস প্লেব্যাক মডিউল (DY-SV5W ধরনের)</span><span class="en">SD card/flash voice playback module (DY-SV5W class)</span></td><td><span class="bn">মিনিটের পর মিনিট MP3 ঘোষণা, অনেকগুলো ট্র্যাক, বোতাম বা UART দিয়ে বাছাই, বিল্ট-ইন অ্যাম্প</span><span class="en">Many minutes of MP3 announcements, lots of tracks, chosen by buttons or UART, built-in amp</span></td><td>400–900</td><td><span class="bn">দোকানের ঘোষণা, কথা বলা ডোরবেল, ওষুধের রিমাইন্ডার</span><span class="en">Shop announcements, talking doorbell, medicine reminder</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনার আগে জেনে নিন</span><span class="en">Know before you buy</span></b>
+    <ul>
+      <li><span class="bn">INMP441 ও অন্যান্য I²S মাইক শুধু ৩.৩V ও I²S-ওয়ালা বোর্ডে (ESP32) চলে — সাধারণ Arduino Uno-তে নয়।</span><span class="en">INMP441 and other I²S mics only work on 3.3V boards with I²S (ESP32) — not on a plain Arduino Uno.</span></li>
+      <li><span class="bn">অফলাইন ভয়েস মডিউল সাধারণত কারখানা থেকে ইংরেজি বা চাইনিজ কমান্ড নিয়ে আসে; বাংলা নিজের মতো শেখানো যায় কি না কেনার আগে বিক্রেতাকে জিজ্ঞেস করুন।</span><span class="en">Offline voice modules usually ship with English or Chinese commands; ask the seller before buying whether you can teach your own (e.g. Bangla) words.</span></li>
+      <li><span class="bn">ভয়েস প্লেয়ারে ফাইলের নাম বোর্ডের নিয়মে দিন (যেমন 00001.mp3) — না হলে ভুল ট্র্যাক বাজে।</span><span class="en">Name files the way the board expects (e.g. 00001.mp3) — otherwise the wrong track plays.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">সেন্সর সবসময় ট্রিগার</span><span class="en">Sensor always triggered</span></td><td><span class="bn">পট বেশি সংবেদনশীল, ফ্যানের শব্দ</span><span class="en">Pot too sensitive, fan noise</span></td><td><span class="bn">পট উল্টো দিকে ঘোরান; ফ্যান থেকে দূরে</span><span class="en">Turn the pot back; keep away from fans</span></td></tr>
+    <tr><td><span class="bn">তালিতে কাজ করে না, শুধু মাইকে ফুঁ দিলে</span><span class="en">Ignores claps, only reacts to blowing</span></td><td><span class="bn">এই সস্তা মডিউল কম সংবেদনশীল</span><span class="en">These cheap modules are not very sensitive</span></td><td><span class="bn">পট ঠিক কিনারায় সেট; কাছে তালি; বা AO দিয়ে নিজের থ্রেশহোল্ড</span><span class="en">Set the pot right at the edge; clap closer; or use AO with your own threshold</span></td></tr>
+    <tr><td><span class="bn">ISD1820 খুব আস্তে/খসখসে</span><span class="en">ISD1820 very quiet/hissy</span></td><td><span class="bn">দুর্বল ব্যাটারি, ভুল স্পিকার, দূর থেকে রেকর্ড</span><span class="en">Weak battery, wrong speaker, recorded from far</span></td><td><span class="bn">ভালো ৫V; ৮Ω স্পিকার; মাইক থেকে ১০–২০ cm দূরে কথা বলুন</span><span class="en">Good 5V; 8Ω speaker; speak 10–20 cm from the mic</span></td></tr>
+    <tr><td><span class="bn">বার্তা শেষ না হতেই কেটে যায়</span><span class="en">Message cut short</span></td><td><span class="bn">PLAYL চাপা (ধরে রাখতে হয়) বা ১০ সেকেন্ড পেরিয়েছে</span><span class="en">Used PLAYL (must hold) or went past 10 s</span></td><td><span class="bn">PLAYE ব্যবহার করুন; বার্তা ছোট করুন</span><span class="en">Use PLAYE; keep the message short</span></td></tr>
+  </table></div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">ISD1820-এর পাশের ছোট রেজিস্টর (ROSC, সাধারণত ১০০k) বড় করলে রেকর্ডের সময় বাড়ে (~২০ সেকেন্ড পর্যন্ত) কিন্তু আওয়াজের মান কমে। লম্বা বা একাধিক বার্তা লাগলে MP3 মডিউল ভালো।</span>
+    <span class="en">Raising the ISD1820's small timing resistor (ROSC, usually 100k) gives longer recordings (up to ~20 s) but lower sound quality. For long or multiple messages an MP3 module is better.</span>
+  </div>
+</section>
+
+<!-- ================= m-touch ================= -->
+<section class="page" id="m-touch">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>👆 <span class="bn">টাচ সেন্সর সুইচ (TTP223 ও গ্লাস টাচ সুইচ)</span><span class="en">Touch sensor switch (TTP223 &amp; glass touch switches)</span></h2>
+    <p class="lead"><span class="bn">৳৪০ এর ছোট্ট বোর্ড — আঙুল ছোঁয়ালেই আউটপুট বদলায়, এমনকি পাতলা প্লাস্টিক বা কাচের ওপার থেকেও। দুই ট্রানজিস্টরের নিজে বানানো ভার্সন দেখুন <a href="#p-touch" data-section="p-touch">টাচ সুইচ প্রজেক্টে</a>।</span><span class="en">A ৳40 board — touch it and the output changes, even through thin plastic or glass. For the two-transistor DIY version see the <a href="#p-touch" data-section="p-touch">touch switch project</a>.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৩০–২৫০০</span><span class="en">approx ৳30–2500</span></span>
+      <span class="tag kids"><span class="bn">মডিউল: বয়স ১০+</span><span class="en">Module: age 10+</span></span>
+      <span class="tag mains"><span class="bn">দেয়ালের সুইচ: ২২০V</span><span class="en">Wall switch: 220V</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">বোর্ডের গোল তামার প্যাড একটা ছোট্ট <a href="#c-capacitor" data-section="c-capacitor">ক্যাপাসিটরের</a> এক পাত। আঙুল কাছে এলে আপনার শরীর আরেকটা "পাত" হয়ে ক্যাপাসিট্যান্স একটু বাড়ায়। TTP223 চিপ এই সামান্য পরিবর্তন ধরে OUT পিন বদলায়। কোনো কারেন্ট আপনার শরীর দিয়ে যায় না — তাই কাচের ওপার থেকেও কাজ করে।</span><span class="en">The round copper pad is one plate of a tiny <a href="#c-capacitor" data-section="c-capacitor">capacitor</a>. When your finger comes near, your body acts as another "plate" and raises the capacitance a little. The TTP223 chip notices this tiny change and switches OUT. No current flows through your body — that's why it works through glass.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন ও জাম্পার</span><span class="en">Specs &amp; jumpers</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th>TTP223</th></tr>
+    <tr><td><span class="bn">সাপ্লাই</span><span class="en">Supply</span></td><td>2.0–5.5V, ~<span class="bn">কয়েক µA–mA</span><span class="en">a few µA–mA</span></td></tr>
+    <tr><td><span class="bn">পিন</span><span class="en">Pins</span></td><td>VCC · GND · I/O (OUT)</td></tr>
+    <tr><td><span class="bn">জাম্পার A</span><span class="en">Jumper A</span></td><td><span class="bn">খোলা = ছুঁলে HIGH (ডিফল্ট) · সোল্ডারে জোড়া = ছুঁলে LOW</span><span class="en">Open = HIGH when touched (default) · Soldered = LOW when touched</span></td></tr>
+    <tr><td><span class="bn">জাম্পার B</span><span class="en">Jumper B</span></td><td><span class="bn">খোলা = মোমেন্টারি (ছোঁয়া পর্যন্ত) · জোড়া = টগল (একবার ছুঁলে চালু, আবার ছুঁলে বন্ধ)</span><span class="en">Open = momentary (while touched) · Soldered = toggle (touch on, touch again off)</span></td></tr>
+    <tr><td><span class="bn">আউটপুট শক্তি</span><span class="en">Output drive</span></td><td><span class="bn">LED (৩৩০Ω সহ) বা রিলে মডিউলের IN — সরাসরি রিলে কয়েল নয়</span><span class="en">An LED (with 330Ω) or a relay module's IN — not a bare relay coil</span></td></tr>
+    <tr><td>~৳</td><td><span class="bn">৩০–৬০ (৪-কী ও ৮-কী প্যাডও আছে)</span><span class="en">30–60 (4-key and 8-key pads exist too)</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: TTP223 → LED আর রিলে মডিউল</span><span class="en">Wiring: TTP223 → LED and relay module</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 620 230" role="img" aria-label="TTP223 touch module powered from 5V, output driving an LED through 330 ohm and a relay module input">
+      <line x1="30" y1="30" x2="600" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <line x1="30" y1="205" x2="600" y2="205" stroke="#111827" stroke-width="3"/>
+      <rect x="60" y="80" width="120" height="90" rx="6" fill="#dc2626"/>
+      <circle cx="105" cy="125" r="28" fill="#b45309" stroke="#fde68a" stroke-width="3"/>
+      <rect x="148" y="95" width="14" height="10" fill="#fde68a"/><rect x="148" y="140" width="14" height="10" fill="#fde68a"/>
+      <g fill="none" stroke-width="3">
+        <path d="M180 95 H200 V30" stroke="#dc2626"/>
+        <path d="M180 155 H215 V205" stroke="#111827"/>
+        <path d="M180 125 H300" stroke="#16a34a"/>
+        <path d="M300 125 V145 M300 175 V185" stroke="#334155"/>
+        <path d="M300 125 H440" stroke="#16a34a"/>
+      </g>
+      <rect x="291" y="145" width="18" height="30" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <polygon points="288,185 312,185 300,199" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="287" y1="201" x2="313" y2="201" stroke="#334155" stroke-width="3"/>
+      <rect x="440" y="90" width="130" height="80" rx="6" fill="#1d4ed8"/>
+      <path d="M470 90 V30 M480 170 V205" stroke-width="3" fill="none" stroke="#334155"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="560" y="24">+5V</text><text x="560" y="222">GND</text>
+        <text x="120" y="70" text-anchor="middle">TTP223</text>
+        <text x="105" y="190" text-anchor="middle">touch pad</text>
+        <text x="138" y="104" fill="#fff">A</text><text x="138" y="149" fill="#fff">B</text>
+        <text x="235" y="118">OUT</text>
+        <text x="318" y="165">330Ω</text><text x="318" y="198">LED</text>
+        <text x="505" y="128" fill="#fff" text-anchor="middle">Relay module</text>
+        <text x="505" y="146" fill="#fff" text-anchor="middle" font-size="11">IN · VCC · GND</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">VCC ৫V, GND, আর OUT থেকে ৩৩০Ω দিয়ে LED। একই OUT রিলে মডিউলের IN-এ দিলে ঘরের বাতি চালানো যায়। টগল চাইলে B প্যাড সোল্ডারে জুড়ুন; রিলে মডিউল যদি LOW-এ চালু হয়, A-ও জুড়ুন।</span><span class="en">VCC 5V, GND, and an LED from OUT through 330Ω. Feed the same OUT to a relay module's IN to switch a room light. For toggle, solder pad B; if the relay module turns on with LOW, solder A too.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">শুধু LED দিয়ে শুরু করুন: ছুঁলে জ্বলে, ছাড়লে নেভে (ডিফল্ট মোমেন্টারি)।</span><span class="en">Start with just the LED: touch = on, release = off (default momentary).</span></li>
+    <li><span class="bn">পাওয়ার দেওয়ার মুহূর্তে প্যাড ছোঁবেন না — চালু হওয়ার সময় চিপ "খালি অবস্থা" মেপে নেয় (~০.৫ সেকেন্ড)।</span><span class="en">Don't touch the pad at power-on — the chip measures the "empty" state at start-up (~0.5 s).</span></li>
+    <li><span class="bn">B জুড়ে টগল বানান, তারপর রিলে মডিউল যোগ করুন।</span><span class="en">Solder B for toggle, then add the relay module.</span></li>
+    <li><span class="bn">বক্সের ভেতরে প্যাড ২–৩ mm প্লাস্টিক/কাচের সাথে লাগিয়ে দিন — বাইরে থেকে ছুঁলেই কাজ করবে, ভেতরে পানি/ধুলা যাবে না।</span><span class="en">Stick the pad behind 2–3 mm of plastic/glass inside the box — it works from outside and keeps water/dust out.</span></li>
+  </ol>
+
+  <h3>🏠 <span class="bn">রেডিমেড ২২০V গ্লাস টাচ সুইচ</span><span class="en">Ready-made 220V glass touch wall switches</span></h3>
+  <div class="box danger"><b>⚠️ <span class="bn">দেয়ালের সুইচ = ২২০V</span><span class="en">Wall switch = 220V</span></b>
+    <span class="bn">মেইন MCB বন্ধ করে, টেস্টারে মৃত নিশ্চিত হয়ে তবেই খুলুন। বাচ্চারা একা নয় — ইলেকট্রিশিয়ান বা বড়দের সাথে।</span>
+    <span class="en">Switch off the main MCB and confirm dead with a tester before opening. Kids never alone — with an electrician or adult.</span>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">নিউট্রাল লাগে (বেশিরভাগ)</span><span class="en">Needs neutral (most)</span></h4>
+      <p><span class="bn">টার্মিনাল: L, N, L1 (L2, L3…)। ভেতরের সার্কিট N থেকে পাওয়ার নেয় — যেকোনো লোডে নিখুঁত। পুরনো বোর্ডে প্রায়ই নিউট্রাল তার আসে না, তখন টেনে আনতে হয়।</span><span class="en">Terminals: L, N, L1 (L2, L3…). The electronics take power from N — works with any load. Old boards often have no neutral at the switch, so one must be pulled.</span></p></div>
+    <div class="card"><h4><span class="bn">সিঙ্গেল-লাইভ (নিউট্রাল ছাড়া)</span><span class="en">Single-live (no neutral)</span></h4>
+      <p><span class="bn">বাতির ভেতর দিয়ে সামান্য কারেন্ট নিয়ে চলে। ছোট LED বাতি বন্ধ অবস্থায় মৃদু জ্বলে বা মিটমিট করে। সমাধান: ন্যূনতম লোড (প্রায়ই ৩–৫W) মানা, বা বাতির সাথে প্যারালালে কোম্পানির "বাইপাস/কম্পেনসেটর"।</span><span class="en">They borrow a tiny current through the lamp. Small LED lamps glow faintly or flicker when "off". Fix: respect the minimum load (often 3–5W), or fit the maker's "bypass/compensator" across the lamp.</span></p></div>
+  </div>
+  <p><span class="bn">দাম আনুমানিক ৳৮০০–২৫০০ (১–৩ গ্যাং)। ফ্যান রেগুলেটরসহ আর Wi-Fi ভার্সনও আছে — দেখুন <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi সুইচ</a>।</span><span class="en">Price approx ৳800–2500 (1–3 gang). Versions with a fan regulator and with Wi-Fi exist — see <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi switch</a>.</span></p>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">এক বাটনের TTP223 থেকে এখন অনেক বাটনের টাচ প্যাড, মডিউল ছাড়াই ESP32-এর টাচ পিন আর Wi-Fi গ্লাস সুইচ পর্যন্ত বিকল্প আছে।</span><span class="en">Beyond the one-button TTP223 you can now get multi-key touch pads, ESP32 touch pins that need no module, and Wi-Fi glass switches.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">TTP223 (১ বাটন)</span><span class="en">TTP223 (1 key)</span></td><td><span class="bn">TTP224 (৪ বাটন) / TTP229 (১৬ বাটন)</span><span class="en">TTP224 (4 keys) / TTP229 (16 keys)</span></td><td><span class="bn">একটা বোর্ডে অনেক বাটন; TTP229 দুই তারে সব বাটন পাঠায়</span><span class="en">Many keys on one board; TTP229 sends all keys over two wires</span></td><td>80–250</td><td><span class="bn">কোড লক, ক্যালকুলেটর, মাল্টি-সুইচ প্যানেল</span><span class="en">Code lock, calculator, multi-switch panel</span></td></tr>
+    <tr><td><span class="bn">অনেক TTP223 একসাথে</span><span class="en">Many TTP223s together</span></td><td><span class="bn">MPR121 (১২ চ্যানেল I²C)</span><span class="en">MPR121 (12-channel I²C)</span></td><td><span class="bn">১২টা প্যাড/ফল/তার — সংবেদনশীলতা কোডে বদলানো যায়</span><span class="en">12 pads/fruits/wires — sensitivity set in code</span></td><td>350–600</td><td><span class="bn">কলার পিয়ানো, ইন্টারঅ্যাকটিভ পোস্টার</span><span class="en">Banana piano, interactive poster</span></td></tr>
+    <tr><td><span class="bn">টাচ মডিউল + মাইক্রোকন্ট্রোলার</span><span class="en">Touch module + microcontroller</span></td><td><span class="bn">ESP32-এর বিল্ট-ইন টাচ পিন</span><span class="en">ESP32 built-in touch pins</span></td><td><span class="bn">আলাদা মডিউল লাগে না — শুধু একটা তার বা তামার পাত; touchRead() দিয়ে পড়া যায়</span><span class="en">No module needed — just a wire or copper pad; read with touchRead()</span></td><td><span class="bn">০ (বোর্ডে আছে)</span><span class="en">0 (on the board)</span></td><td><span class="bn">ESP32 প্রজেক্টে খরচ ও তার কমাতে</span><span class="en">To save parts and wiring in ESP32 projects</span></td></tr>
+    <tr><td><span class="bn">সাধারণ গ্লাস টাচ সুইচ</span><span class="en">Plain glass touch switch</span></td><td><span class="bn">Wi-Fi গ্লাস টাচ সুইচ (Tuya / Sonoff TX ধরনের)</span><span class="en">Wi-Fi glass touch switch (Tuya / Sonoff TX class)</span></td><td><span class="bn">হাতে, অ্যাপে, টাইমারে ও ভয়েস অ্যাসিস্ট্যান্ট দিয়ে চালানো যায়</span><span class="en">Works by touch, app, timer and voice assistant</span></td><td>1500–4500</td><td><span class="bn">বোর্ডে নিউট্রাল তার থাকলে — নতুন বাড়ি বা রিওয়্যারিং</span><span class="en">When a neutral wire is at the switch — new homes or rewiring</span></td></tr>
+    <tr><td><span class="bn">টাচ সুইচ</span><span class="en">Touch switch</span></td><td><span class="bn">APDS-9960 জেসচার / IR প্রক্সিমিটি সেন্সর</span><span class="en">APDS-9960 gesture / IR proximity sensor</span></td><td><span class="bn">না ছুঁয়েই হাত নাড়িয়ে (বাঁ-ডান-ওপর-নিচ) কমান্ড</span><span class="en">Commands by waving a hand (left-right-up-down) without touching</span></td><td>300–600</td><td><span class="bn">রান্নাঘর, বাথরুম, হাসপাতাল — যেখানে ভেজা/নোংরা হাত</span><span class="en">Kitchens, bathrooms, clinics — wet or dirty hands</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনার আগে জেনে নিন</span><span class="en">Know before you buy</span></b>
+    <ul>
+      <li><span class="bn">"নো-নিউট্রাল" Wi-Fi সুইচ বাতির ভেতর দিয়ে সামান্য কারেন্ট টানে, তাই ছোট LED বাল্ব নেভানো অবস্থায় মিটমিট করে — বাতির সাথে প্যারালালে কোম্পানির বাইপাস ক্যাপাসিটর লাগান, বা নিউট্রাল-টাইপ নিন।</span><span class="en">"No-neutral" Wi-Fi switches draw a little current through the lamp, so small LED bulbs flicker when off — fit the maker's bypass capacitor across the lamp, or choose a neutral type.</span></li>
+      <li><span class="bn">২২০V গ্লাস সুইচ লাগানো বড়দের/ইলেকট্রিশিয়ানের কাজ — আগে MCB বন্ধ করে টেস্টার দিয়ে নিশ্চিত হোন। শিশুরা শুধু ৫V মডিউল নিয়ে খেলবে।</span><span class="en">Fitting a 220V glass switch is a job for adults/electricians — switch off the MCB and confirm with a tester first. Kids play only with the 5V modules.</span></li>
+      <li><span class="bn">ESP32 টাচ পিনে লম্বা তার দিলে নিজে থেকে ট্রিগার হতে পারে — কোডে কয়েকটা রিডিংয়ের গড় নিন ও থ্রেশহোল্ড ঠিক করুন।</span><span class="en">Long wires on ESP32 touch pins can trigger by themselves — average several readings in code and tune the threshold.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">নিজে নিজে চালু-বন্ধ</span><span class="en">Switches by itself</span></td><td><span class="bn">লম্বা তার প্যাডে, পাশে ২২০V তার, অস্থির সাপ্লাই</span><span class="en">Long wire to the pad, 220V wires nearby, noisy supply</span></td><td><span class="bn">প্যাড কাছে রাখুন; VCC-GND এ ১০০nF; ভালো অ্যাডাপ্টার</span><span class="en">Keep the pad close; 100nF across VCC-GND; better adapter</span></td></tr>
+    <tr><td><span class="bn">ছুঁলেও কাজ করে না</span><span class="en">No response to touch</span></td><td><span class="bn">চালুর সময় ছোঁয়া ছিল, কাভার বেশি মোটা, প্যাডের নিচে ধাতু</span><span class="en">Touched at power-on, cover too thick, metal behind the pad</span></td><td><span class="bn">পাওয়ার রিসেট; ৩ mm এর কম কাভার; ধাতু সরান</span><span class="en">Power-cycle; cover under 3 mm; remove metal</span></td></tr>
+    <tr><td><span class="bn">রিলে উল্টো কাজ করে</span><span class="en">Relay works backwards</span></td><td><span class="bn">রিলে মডিউল LOW-এ চালু</span><span class="en">Relay module is active-LOW</span></td><td><span class="bn">A জাম্পার জুড়ুন</span><span class="en">Solder jumper A</span></td></tr>
+    <tr><td><span class="bn">গ্লাস সুইচে বাতি মৃদু জ্বলে থাকে</span><span class="en">Glass switch: lamp glows when off</span></td><td><span class="bn">সিঙ্গেল-লাইভ মডেল + ছোট LED লোড</span><span class="en">Single-live model + small LED load</span></td><td><span class="bn">বাইপাস ক্যাপাসিটর, বা নিউট্রালওয়ালা মডেল</span><span class="en">Bypass capacitor, or a neutral-type model</span></td></tr>
+  </table></div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">ভেজা হাত বা প্যাডে পানির ফোঁটা ভুল ট্রিগার করে — বাথরুম/রান্নাঘরে টাচ সুইচ এমন জায়গায় বসান যেখানে পানি ছিটে না।</span>
+    <span class="en">Wet hands or water drops on the pad cause false triggers — in bathrooms/kitchens mount touch switches where water won't splash.</span>
+  </div>
+</section>
+
+<!-- ================= m-wifi-switch ================= -->
+<section class="page" id="m-wifi-switch">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>📶 <span class="bn">Wi-Fi সুইচিং মডিউল (স্মার্ট সুইচ)</span><span class="en">Wi-Fi switching modules (smart switches)</span></h2>
+    <p class="lead"><span class="bn">মোবাইল থেকে বাতি, ফ্যান, পাম্প চালু-বন্ধ — ঘরে থাকুন বা অফিসে। রেডিমেড স্মার্ট মডিউল কিনুন, অথবা ESP8266/ESP32 দিয়ে নিজে বানান।</span><span class="en">Switch lights, fans or a pump from your phone — at home or at the office. Buy a ready-made smart module, or build one with an ESP8266/ESP32.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳২৫০–১৫০০</span><span class="en">approx ৳250–1500</span></span>
+      <span class="tag mains">⚠ 220V <span class="bn">— বড়দের/ইলেকট্রিশিয়ান</span><span class="en">— adults/electrician</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">স্মার্ট সুইচ সরাসরি ২২০V-এ বসে</span><span class="en">Smart switches sit directly on 220V</span></b>
+    <ul>
+      <li><span class="bn">MCB বন্ধ করে, টেস্টারে মৃত নিশ্চিত হয়ে তার লাগান। খোলা বোর্ডে পাওয়ার দিয়ে কখনো সেটআপ করবেন না।</span><span class="en">Switch off the MCB and confirm dead before wiring. Never power an open board to set it up.</span></li>
+      <li><span class="bn">নিজে বানানো ESP + রিলে বোর্ড অবশ্যই বন্ধ প্লাস্টিক বক্সে, ২২০V অংশ আলাদা।</span><span class="en">A DIY ESP + relay board must go in a closed plastic box, with the 220V side kept apart.</span></li>
+      <li><span class="bn">বাচ্চারা শুধু ৫V-এ LED/ছোট রিলে দিয়ে শিখবে।</span><span class="en">Kids learn only at 5V with an LED/small relay.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">ভেতরে একটা ছোট Wi-Fi চিপ (ESP8266/ESP32 বা সমতুল্য), ছোট ২২০V→৩.৩V পাওয়ার সাপ্লাই আর একটা <a href="#c-relay" data-section="c-relay">রিলে</a>। চিপ আপনার রাউটারে যুক্ত থাকে; অ্যাপে বোতাম চাপলে ক্লাউড/রাউটার হয়ে বার্তা আসে, চিপ রিলে চালু করে। এটা আসলে <a href="#m-relay" data-section="m-relay">রিলে মডিউল</a> — শুধু তারের বদলে Wi-Fi দিয়ে আদেশ পায়।</span><span class="en">Inside: a small Wi-Fi chip (ESP8266/ESP32 or similar), a tiny 220V→3.3V supply and a <a href="#c-relay" data-section="c-relay">relay</a>. The chip stays connected to your router; when you tap the app, a message arrives via the cloud/router and the chip turns the relay on. It's really a <a href="#m-relay" data-section="m-relay">relay module</a> that takes orders over Wi-Fi instead of a wire.</span></p>
+
+  <h3>📋 <span class="bn">ধরন ও তুলনা</span><span class="en">Types compared</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">কন্ট্রোল</span><span class="en">Control</span></th><th><span class="bn">লোড</span><span class="en">Load</span></th><th><span class="bn">কার জন্য</span><span class="en">For whom</span></th><th>~৳</th></tr>
+    <tr><td><span class="bn">ESP-01S রিলে মডিউল</span><span class="en">ESP-01S relay module</span></td><td><span class="bn">নিজে প্রোগ্রাম (GPIO0 → রিলে), ৫V সাপ্লাই</span><span class="en">Program it yourself (GPIO0 → relay), 5V supply</span></td><td><span class="bn">রিলের লেবেল (১০A)</span><span class="en">relay label (10A)</span></td><td><span class="bn">শেখার জন্য</span><span class="en">Learners</span></td><td>250–400</td></tr>
+    <tr><td><span class="bn">ESP8266/ESP32 + রিলে মডিউল</span><span class="en">ESP8266/ESP32 + relay module</span></td><td><span class="bn">Arduino IDE, ESPHome, Tasmota</span><span class="en">Arduino IDE, ESPHome, Tasmota</span></td><td><span class="bn">১–৮ চ্যানেল</span><span class="en">1–8 channels</span></td><td><span class="bn">অনেক বাতি/সেন্সর একসাথে</span><span class="en">Many lights/sensors together</span></td><td>500–1200</td></tr>
+    <tr><td><span class="bn">ইনলাইন স্মার্ট মডিউল (Sonoff Basic-ধরন)</span><span class="en">Inline smart module (Sonoff Basic-type)</span></td><td><span class="bn">eWeLink / Tuya / Smart Life অ্যাপ</span><span class="en">eWeLink / Tuya / Smart Life app</span></td><td><span class="bn">১০A রেজিস্টিভ (~২২০০W)</span><span class="en">10A resistive (~2200W)</span></td><td><span class="bn">সবচেয়ে সহজ, প্রোগ্রাম লাগে না</span><span class="en">Easiest, no programming</span></td><td>600–1200</td></tr>
+    <tr><td><span class="bn">মিনি স্মার্ট সুইচ (S1/S2 সহ)</span><span class="en">Mini smart switch (with S1/S2)</span></td><td><span class="bn">অ্যাপ + পুরনো দেয়ালের সুইচ দুটোই কাজ করে</span><span class="en">App + your old wall switch both work</span></td><td><span class="bn">সাধারণত ১০A (লেবেল দেখুন)</span><span class="en">usually 10A (check label)</span></td><td><span class="bn">সুইচবোর্ডের পেছনে লুকিয়ে রাখা</span><span class="en">Hidden behind the switchboard</span></td><td>700–1500</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: ইনলাইন স্মার্ট মডিউল</span><span class="en">Wiring: inline smart module</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Inline smart switch: L and N in from MCB, L out and N out to the lamp, S1 and S2 to an existing wall switch">
+      <rect x="230" y="60" width="180" height="110" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+      <path d="M300 105 q20 -18 40 0 M308 115 q12 -10 24 0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <circle cx="320" cy="124" r="4" fill="#1d4ed8"/>
+      <g fill="none" stroke-width="3">
+        <path d="M40 85 H230" stroke="#dc2626"/>
+        <path d="M40 145 H230" stroke="#111827"/>
+        <path d="M410 85 H540 V110" stroke="#dc2626"/>
+        <path d="M410 145 H500 V200 H540 V158" stroke="#111827"/>
+        <path d="M290 170 V205 M350 170 V205" stroke="#334155"/>
+      </g>
+      <circle cx="540" cy="134" r="24" fill="#fde047" stroke="#334155" stroke-width="3"/>
+      <path d="M523 117 L557 151 M557 117 L523 151" stroke="#334155" stroke-width="2"/>
+      <rect x="270" y="205" width="100" height="26" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="40" y="78" fill="#dc2626">L in (from MCB)</text><text x="40" y="138">N in</text>
+        <text x="320" y="82" text-anchor="middle" font-weight="700">SMART MODULE</text>
+        <text x="320" y="160" text-anchor="middle" font-size="11">2.4 GHz Wi-Fi</text>
+        <text x="420" y="78" fill="#dc2626">L out</text><text x="420" y="138">N out</text>
+        <text x="575" y="138">LAMP</text>
+        <text x="296" y="196" font-size="11">S1</text><text x="355" y="196" font-size="11">S2</text>
+        <text x="320" y="223" text-anchor="middle" font-size="11">old wall switch</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ইনপুট দিকে L আর N (MCB থেকে), আউটপুট দিকে L আর N বাতিতে। মিনি মডিউলে S1/S2 তে পুরনো দেয়ালের সুইচ লাগালে হাতের সুইচও কাজ করে। কোন পাশে কী — মডিউলের গায়ে লেখা দেখে মিলিয়ে নিন।</span><span class="en">L and N in (from the MCB) on the input side, L and N out to the lamp. On mini modules, wiring the old wall switch to S1/S2 keeps the hand switch working. Check which side is which on the module's label.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটআপ ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">মোবাইলে অ্যাপ (eWeLink বা Tuya/Smart Life — বক্সে যেটা লেখা) নামিয়ে অ্যাকাউন্ট খুলুন।</span><span class="en">Install the app (eWeLink or Tuya/Smart Life — whichever the box says) and make an account.</span></li>
+    <li><span class="bn">মোবাইল <b>২.৪ GHz</b> Wi-Fi তে রাখুন — এই মডিউল ৫ GHz চেনে না। ডুয়াল-ব্যান্ড রাউটারে আলাদা ২.৪ GHz নাম দিলে সহজ।</span><span class="en">Keep the phone on <b>2.4 GHz</b> Wi-Fi — these modules can't see 5 GHz. Giving the 2.4 GHz band its own name on a dual-band router helps.</span></li>
+    <li><span class="bn">মডিউলের বোতাম ~৫ সেকেন্ড চেপে ধরুন, LED দ্রুত মিটমিট = পেয়ারিং মোড। অ্যাপে "Add device" দিয়ে Wi-Fi পাসওয়ার্ড দিন।</span><span class="en">Hold the module's button ~5 s; fast blinking LED = pairing mode. Tap "Add device" in the app and enter the Wi-Fi password.</span></li>
+    <li><span class="bn">নাম দিন ("বারান্দার বাতি"), তারপর টাইমার/শিডিউল সেট করুন — যেমন সন্ধ্যা ৬টায় চালু, রাত ১১টায় বন্ধ।</span><span class="en">Name it ("Veranda light"), then set timers/schedules — e.g. on at 6 pm, off at 11 pm.</span></li>
+  </ol>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">অফিস থেকে বাসার বারান্দার বাতি/গেট লাইট — বাসা খালি মনে হবে না।</span><span class="en">Veranda/gate light from the office — the house doesn't look empty.</span></li>
+    <li><span class="bn">গিজার শিডিউল — সকালে ২০ মিনিট আগে চালু, বিদ্যুৎ বিল কম।</span><span class="en">Geyser schedule — on 20 minutes before morning, lower bill.</span></li>
+    <li><span class="bn">পানির পাম্প: স্মার্ট মডিউল সরাসরি নয়, <b>কন্টাক্টরের কয়েল</b> চালাবে (দেখুন <a href="#ha-tank-latch" data-section="ha-tank-latch">ট্যাংক অটো-স্টপ</a>)।</span><span class="en">Water pump: the smart module drives a <b>contactor coil</b>, not the pump itself (see <a href="#ha-tank-latch" data-section="ha-tank-latch">tank auto-stop</a>).</span></li>
+    <li><span class="bn">ESP32 দিয়ে নিজের ড্যাশবোর্ড: তাপমাত্রা, ট্যাংক লেভেল আর ৪টা রিলে এক পাতায়।</span><span class="en">Your own ESP32 dashboard: temperature, tank level and 4 relays on one page.</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">পুরোনো ESP8266 সুইচ এখনো চলে, কিন্তু ২০২৫–২৬-এ নতুন চিপ, Matter স্ট্যান্ডার্ড আর ইন্টারনেট ছাড়া "লোকাল" কন্ট্রোল এগিয়ে গেছে। লোডশেডিং বা ইন্টারনেট বন্ধ থাকলেও সুইচ যেন কাজ করে — সেটাই এখন সবচেয়ে বড় আপগ্রেড।</span><span class="en">Old ESP8266 switches still work, but by 2025–26 newer chips, the Matter standard and "local" control without internet have moved ahead. The biggest upgrade is a switch that keeps working during load-shedding or internet outages.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>ESP8266 / ESP-01S</td><td><span class="bn">ESP32-C3 / ESP32-C6 মডিউল</span><span class="en">ESP32-C3 / ESP32-C6 modules</span></td><td><span class="bn">বেশি মেমরি, ব্লুটুথ LE সেটআপ; C6-এ Wi-Fi 6 আর Zigbee/Thread রেডিও</span><span class="en">More memory, Bluetooth LE setup; C6 adds Wi-Fi 6 and a Zigbee/Thread radio</span></td><td>400–900</td><td><span class="bn">নিজে প্রোগ্রাম করা নতুন প্রজেক্ট (ESPHome/Arduino)</span><span class="en">New self-programmed projects (ESPHome/Arduino)</span></td></tr>
+    <tr><td><span class="bn">শুধু কোম্পানির অ্যাপ</span><span class="en">Brand-app only</span></td><td><span class="bn">Matter-over-Wi-Fi সুইচ</span><span class="en">Matter-over-Wi-Fi switch</span></td><td><span class="bn">Google Home, Apple Home, Alexa ও Home Assistant — সবাই চালাতে পারে; ঘরের নেটওয়ার্কেই লোকাল কন্ট্রোল</span><span class="en">Works with Google Home, Apple Home, Alexa and Home Assistant; local control on the home network</span></td><td>1200–2500</td><td><span class="bn">এক কোম্পানির অ্যাপে আটকে থাকতে না চাইলে</span><span class="en">When you don't want to be locked to one brand's app</span></td></tr>
+    <tr><td><span class="bn">অনেক Wi-Fi সুইচ</span><span class="en">Many Wi-Fi switches</span></td><td><span class="bn">Zigbee 3.0 সুইচ + হাব</span><span class="en">Zigbee 3.0 switches + hub</span></td><td><span class="bn">রাউটারে ভিড় কমে, ব্যাটারি সেন্সর বছর চলে, ডিভাইস নিজেরাই মেশ বানায়</span><span class="en">Less crowding on the router, battery sensors last a year, devices form their own mesh</span></td><td><span class="bn">হাব ২০০০–৪০০০, সুইচ ১০০০+</span><span class="en">Hub 2000–4000, switch 1000+</span></td><td><span class="bn">পুরো বাড়িতে ১৫–২০টার বেশি ডিভাইস</span><span class="en">More than 15–20 devices across the house</span></td></tr>
+    <tr><td><span class="bn">ক্লাউড-নির্ভর সুইচ</span><span class="en">Cloud-dependent switch</span></td><td><span class="bn">ESPHome / Tasmota + Home Assistant (লোকাল)</span><span class="en">ESPHome / Tasmota + Home Assistant (local)</span></td><td><span class="bn">ইন্টারনেট না থাকলেও রাউটার চালু থাকলে অ্যাপ/অটোমেশন চলে; কোনো সার্ভারে তথ্য যায় না</span><span class="en">App/automations keep working without internet as long as the router is on; no data goes to outside servers</span></td><td><span class="bn">মিনি PC/রাসবেরি পাই ৪০০০+</span><span class="en">Mini PC/Raspberry Pi 4000+</span></td><td><span class="bn">অভিজ্ঞ ব্যবহারকারী, অনেক ডিভাইস</span><span class="en">Experienced users, many devices</span></td></tr>
+    <tr><td><span class="bn">সুইচ ছাড়া স্মার্ট মডিউল</span><span class="en">Smart module without a wall switch</span></td><td><span class="bn">S1/S2 ইনপুটওয়ালা মিনি মডিউল</span><span class="en">Mini module with S1/S2 input</span></td><td><span class="bn">Wi-Fi না থাকলেও দেয়ালের পুরোনো সুইচ দিয়ে বাতি চলে</span><span class="en">The old wall switch still works the light even with no Wi-Fi</span></td><td>800–1800</td><td><span class="bn">পরিবারের সবার জন্য — বিশেষ করে বয়স্করা যারা অ্যাপ চালান না</span><span class="en">For the whole family — especially elders who don't use apps</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনার আগে জেনে নিন</span><span class="en">Know before you buy</span></b>
+    <ul>
+      <li><span class="bn">নতুন অনেক Tuya ডিভাইসে আর ESP চিপ থাকে না (Beken বা অন্য চিপ) — সেগুলোতে সরাসরি Tasmota চলে না; OpenBeken-এর মতো আলাদা ফার্মওয়্যার ও ফ্ল্যাশ করার অভিজ্ঞতা লাগে। লোকাল কন্ট্রোল চাইলে কেনার আগে চিপ দেখে নিন, বা শুরু থেকেই Matter/ESPHome-রেডি ডিভাইস নিন।</span><span class="en">Many newer Tuya devices no longer use ESP chips (Beken or others) — Tasmota won't run on them directly; they need different firmware such as OpenBeken and flashing experience. If you want local control, check the chip before buying, or pick a Matter/ESPHome-ready device from the start.</span></li>
+      <li><span class="bn">Matter ডিভাইস সাধারণত ২.৪ GHz-এ চলে আর প্রথম সেটআপে ফোনের ব্লুটুথ ও QR কোড লাগে — কোডটা ছবি তুলে রাখুন, বোর্ডের পেছনে ঢাকা পড়ে যায়।</span><span class="en">Matter devices usually run on 2.4 GHz and need the phone's Bluetooth and a QR code for first setup — photograph the code, it ends up hidden behind the switchboard.</span></li>
+      <li><span class="bn">যেকোনো স্মার্ট মডিউল লাগানো ২২০V কাজ: MCB বন্ধ, টেস্টারে নিশ্চিত, বন্ধ বাক্স — আর শিশুরা একা নয়।</span><span class="en">Fitting any smart module is 220V work: MCB off, confirm with a tester, closed box — and never kids alone.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">পেয়ারিং হয় না</span><span class="en">Won't pair</span></td><td><span class="bn">ফোন ৫ GHz এ, পাসওয়ার্ড ভুল, পেয়ারিং মোড নয়</span><span class="en">Phone on 5 GHz, wrong password, not in pairing mode</span></td><td><span class="bn">২.৪ GHz; আবার ৫ সেকেন্ড চাপুন; রাউটারের কাছে নিয়ে চেষ্টা</span><span class="en">2.4 GHz; hold 5 s again; try near the router</span></td></tr>
+    <tr><td><span class="bn">মাঝে মাঝে "অফলাইন"</span><span class="en">Goes "offline" now and then</span></td><td><span class="bn">দুর্বল সিগন্যাল, ধাতব বক্স, রাউটার রিস্টার্ট</span><span class="en">Weak signal, metal box, router restarts</span></td><td><span class="bn">প্লাস্টিক বক্স; রিপিটার; রাউটারে স্থির IP</span><span class="en">Plastic box; repeater; fixed IP on the router</span></td></tr>
+    <tr><td><span class="bn">কয়েক মাসে রিলে আটকে যায়</span><span class="en">Relay welds stuck after months</span></td><td><span class="bn">মোটর/পাম্প/বড় LED ড্রাইভারের স্টার্টিং কারেন্ট</span><span class="en">Inrush of motors/pumps/big LED drivers</span></td><td><span class="bn">রেটিং অর্ধেক ধরে চলুন; মোটরে কন্টাক্টর</span><span class="en">Use half the rating; contactor for motors</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট গেলে আগের অবস্থায় ফেরে না</span><span class="en">Wrong state after a power cut</span></td><td><span class="bn">"Power-on state" সেটিং</span><span class="en">"Power-on state" setting</span></td><td><span class="bn">অ্যাপে On / Off / Last state বেছে নিন (পাম্পে সবসময় Off)</span><span class="en">Choose On / Off / Last state in the app (always Off for pumps)</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ইন্টারনেট না থাকলেও চালাতে চাইলে ESP-ভিত্তিক মডিউলে Tasmota বা ESPHome বসিয়ে Home Assistant দিয়ে লোকাল কন্ট্রোল করা যায় (অভিজ্ঞদের জন্য)।</span><span class="en">For control without internet, ESP-based modules can run Tasmota or ESPHome with Home Assistant locally (for experienced users).</span></li>
+      <li><span class="bn">নিরাপত্তা: রাউটারে শক্ত পাসওয়ার্ড, স্মার্ট ডিভাইসগুলো আলাদা "গেস্ট" Wi-Fi তে, অ্যাপে দুই-ধাপের লগইন।</span><span class="en">Security: a strong router password, smart devices on a separate "guest" Wi-Fi, two-step login in the app.</span></li>
+    </ul>
+  </div>
+</section>

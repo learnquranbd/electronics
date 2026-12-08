@@ -1,0 +1,381 @@
+
+<!-- 47 · Ready-made modules (d): Peltier module kit, 12V DC power supply -->
+
+<!-- ================= m-peltier ================= -->
+<section class="page" id="m-peltier">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🧊 <span class="bn">পেল্টিয়ার মডিউল কিট (ঠান্ডা/গরম)</span><span class="en">Peltier module kit (cool/heat)</span></h2>
+    <p class="lead"><span class="bn">একটা পাতলা চারকোনা টালি — কারেন্ট দিলে এক পাশ ঠান্ডা, অন্য পাশ গরম। কোনো গ্যাস নেই, কম্প্রেসর নেই, শব্দ নেই। মিনি কুলার, ড্রিংক কুলার, ইনকিউবেটর — কিন্তু গরম পাশটা ঠিকমতো ঠান্ডা না রাখলে কয়েক সেকেন্ডেই পুড়ে যায়।</span><span class="en">A thin square tile — apply current and one side gets cold, the other hot. No gas, no compressor, no noise. Mini coolers, drink coolers, incubators — but if the hot side is not cooled properly it burns out in seconds.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০০–৪০০০ (কিট + সাপ্লাই)</span><span class="en">approx ৳1500–4000 (kit + supply)</span></span>
+      <span class="tag kids"><span class="bn">বড়দের সাথে ১২+</span><span class="en">12+ with an adult</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn">পেল্টিয়ার মডিউল (TEC = থার্মোইলেকট্রিক কুলার) দুইটা সিরামিক প্লেটের মাঝে শত শত ছোট্ট সেমিকন্ডাক্টর টুকরা। DC কারেন্ট গেলে এগুলো তাপকে এক প্লেট থেকে তুলে অন্য প্লেটে ফেলে — একটা "তাপের পাম্প"। সবচেয়ে প্রচলিত মডেল <b>TEC1-12706</b>: নামের মানে ১২৭ জোড়া টুকরা, প্রায় ৬A।</span><span class="en">A Peltier module (TEC = thermoelectric cooler) is hundreds of tiny semiconductor blocks between two ceramic plates. When DC current flows they lift heat from one plate and dump it on the other — a "heat pump". The most common model is <b>TEC1-12706</b>: 127 couples, about 6A.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">TEC1-12706</span><span class="en">TEC1-12706</span></th><th><span class="bn">মান (আনুমানিক)</span><span class="en">Value (approx)</span></th></tr>
+    <tr><td><span class="bn">কাজের ভোল্টেজ</span><span class="en">Working voltage</span></td><td><span class="bn">১২V (সর্বোচ্চ ~১৫.৪V)</span><span class="en">12V (max ~15.4V)</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট</span><span class="en">Current</span></td><td><span class="bn">১২V এ ~৪–৫.৫A, সর্বোচ্চ ~৬.৪A</span><span class="en">~4–5.5A at 12V, max ~6.4A</span></td></tr>
+    <tr><td><span class="bn">বিদ্যুৎ খরচ</span><span class="en">Electrical power</span></td><td><span class="bn">~৫০–৬৫W</span><span class="en">~50–65W</span></td></tr>
+    <tr><td><span class="bn">সর্বোচ্চ তাপমাত্রার পার্থক্য (ΔT)</span><span class="en">Max temperature difference (ΔT)</span></td><td><span class="bn">~৬০–৬৮°C — শুধু নিখুঁত হিটসিংক আর শূন্য লোডে</span><span class="en">~60–68°C — only with perfect heatsinking and zero load</span></td></tr>
+    <tr><td><span class="bn">সাইজ</span><span class="en">Size</span></td><td>40 × 40 × 3.8 mm</td></tr>
+    <tr><td><span class="bn">তার</span><span class="en">Wires</span></td><td><span class="bn">লাল = +, কালো = −</span><span class="en">red = +, black = −</span></td></tr>
+  </table></div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে — "তাপের লিফট"</span><span class="en">How it works — a "heat lift"</span></h3>
+  <p><span class="bn">ভাবুন একটা লিফট নিচতলা (ঠান্ডা পাশ) থেকে তাপ তুলে ছাদে (গরম পাশ) ফেলছে। লিফট চালাতে নিজেও বিদ্যুৎ খায়, আর সেই বিদ্যুৎও শেষে তাপ হয়ে ছাদে জমে। তাই <b>গরম পাশে জমা তাপ = তুলে আনা তাপ + পুরো বিদ্যুৎ খরচ</b> ≈ ৬০–৯০W। এই তাপ ছাদ থেকে সরাতে না পারলে ছাদ গরম হতে হতে নিচতলাও গরম হয়ে যায় — আর মডিউল পুড়ে যায়।</span><span class="en">Picture a lift carrying heat from the ground floor (cold side) up to the roof (hot side). The lift itself uses electricity, and that electricity also ends up as heat on the roof. So <b>heat on the hot side = heat lifted + all the electrical power</b> ≈ 60–90W. If the roof can't get rid of it, the roof heats up, the ground floor heats up too — and the module burns.</span></p>
+  <div class="grid2">
+    <div class="card"><h4>🔁 <span class="bn">পোলারিটি উল্টালে</span><span class="en">Reverse the polarity</span></h4>
+      <p><span class="bn">লাল-কালো অদলবদল করলে ঠান্ডা আর গরম পাশও অদলবদল হয়। একই মডিউল তাই কুলার বা হিটার দুটোই হতে পারে।</span><span class="en">Swap red and black and the cold and hot sides swap too. The same module can be a cooler or a heater.</span></p></div>
+    <div class="card"><h4>🏷️ <span class="bn">কোন পাশ গরম?</span><span class="en">Which side is hot?</span></h4>
+      <p><span class="bn">প্রায়ই লেখা-ছাপা পাশটা গরম পাশ, কিন্তু সব কোম্পানির এক নয়। নিশ্চিত হতে একটা ৯V ব্যাটারি ১–২ সেকেন্ড লাগিয়ে আঙুলে অনুভব করুন — কম ভোল্টেজে অল্প সময় নিরাপদ।</span><span class="en">Often the printed side is the hot side, but not every maker agrees. To be sure, touch a 9V battery for 1–2 seconds and feel with your fingers — low voltage for a moment is safe.</span></p></div>
+  </div>
+
+  <div class="box warn"><b>🌡️ <span class="bn">বাস্তব প্রত্যাশা</span><span class="en">Realistic expectations</span></b>
+    <p><span class="bn">পেল্টিয়ার এসি বা ফ্রিজের বিকল্প নয়। দক্ষতা (COP) মাত্র ~০.৩–০.৬ — মানে ৬০W বিদ্যুৎ খরচ করে ২০–৩০W তাপ সরায়। ভালো ইনসুলেটেড ছোট বাক্সে (ফোম কুলার বক্স) একটা মডিউল ঘরের তাপমাত্রার চেয়ে প্রায় ১০–১৫°C ঠান্ডা রাখতে পারে। ঘর ঠান্ডা করা, বরফ বানানো — আশা করবেন না।</span><span class="en">A Peltier is not a replacement for an AC or fridge. Efficiency (COP) is only ~0.3–0.6 — it spends 60W of electricity to move 20–30W of heat. In a small, well-insulated box (foam cooler box) one module can keep things about 10–15°C below room temperature. Don't expect it to cool a room or make ice.</span></p>
+  </div>
+
+  <h3>🧰 <span class="bn">কিটে কী থাকে ও কী কিনবেন</span><span class="en">What's in the kit &amp; what to buy</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td>TEC1-12706</td><td><span class="bn">তাপের পাম্প</span><span class="en">The heat pump</span></td><td>1</td><td>250–400</td></tr>
+    <tr><td><span class="bn">রেডিমেড কুলার কিট</span><span class="en">Ready-made cooler kit</span></td><td><span class="bn">ঠান্ডা পাশে ছোট হিটসিংক+ফ্যান, গরম পাশে বড় হিটসিংক+ফ্যান (বা ওয়াটার ব্লক), স্ক্রু</span><span class="en">Small heatsink+fan for the cold side, big heatsink+fan (or water block) for the hot side, screws</span></td><td>1</td><td>1200–2500</td></tr>
+    <tr><td><span class="bn">১২V SMPS</span><span class="en">12V SMPS</span></td><td><span class="bn">প্রতিটা মডিউলে ১২V ১০A — ছোট অ্যাডাপ্টার নয়</span><span class="en">12V 10A per module — not a small adapter</span></td><td>1</td><td>700–1200</td></tr>
+    <tr><td><span class="bn">থার্মাল পেস্ট</span><span class="en">Thermal paste</span></td><td><span class="bn">টালি আর হিটসিংকের ফাঁকের বাতাস সরায়</span><span class="en">Removes air gaps between tile and heatsinks</span></td><td>1</td><td>50–150</td></tr>
+    <tr><td><span class="bn">W1209 থার্মোস্ট্যাট</span><span class="en">W1209 thermostat</span></td><td><span class="bn">সেট তাপমাত্রায় চালু-বন্ধ</span><span class="en">Switches on/off at a set temperature</span></td><td>1</td><td>150–300</td></tr>
+    <tr><td><span class="bn">ফোম কুলার বক্স / ইনসুলেশন</span><span class="en">Foam cooler box / insulation</span></td><td><span class="bn">ঠান্ডা ধরে রাখে</span><span class="en">Keeps the cold in</span></td><td>1</td><td>150–400</td></tr>
+  </table></div>
+
+  <h3>🥪 <span class="bn">স্যান্ডউইচ জোড়া লাগানো</span><span class="en">Assembling the sandwich</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 300" role="img" aria-label="Peltier sandwich: cold fan and cold heatsink on top, thermal paste, TEC module with foam spacer, thermal paste, big hot heatsink and fan below, screws through">
+      <!-- cold fan + heatsink -->
+      <rect x="250" y="18" width="140" height="22" rx="4" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>
+      <g stroke="#94a3b8" stroke-width="5"><line x1="255" y1="48" x2="255" y2="82"/><line x1="280" y1="48" x2="280" y2="82"/><line x1="305" y1="48" x2="305" y2="82"/><line x1="330" y1="48" x2="330" y2="82"/><line x1="355" y1="48" x2="355" y2="82"/><line x1="380" y1="48" x2="380" y2="82"/></g>
+      <rect x="235" y="82" width="170" height="14" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+      <!-- paste, TEC, foam -->
+      <rect x="285" y="96" width="70" height="4" fill="#64748b"/>
+      <rect x="160" y="96" width="125" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="355" y="96" width="125" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="285" y="100" width="70" height="22" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="285" y="122" width="70" height="4" fill="#64748b"/>
+      <!-- hot heatsink + fan -->
+      <rect x="150" y="126" width="340" height="18" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+      <g stroke="#94a3b8" stroke-width="6"><line x1="165" y1="144" x2="165" y2="205"/><line x1="200" y1="144" x2="200" y2="205"/><line x1="235" y1="144" x2="235" y2="205"/><line x1="270" y1="144" x2="270" y2="205"/><line x1="305" y1="144" x2="305" y2="205"/><line x1="340" y1="144" x2="340" y2="205"/><line x1="375" y1="144" x2="375" y2="205"/><line x1="410" y1="144" x2="410" y2="205"/><line x1="445" y1="144" x2="445" y2="205"/><line x1="475" y1="144" x2="475" y2="205"/></g>
+      <rect x="225" y="212" width="190" height="26" rx="4" fill="#fecaca" stroke="#334155" stroke-width="2"/>
+      <!-- screws -->
+      <g stroke="#1f2937" stroke-width="3" stroke-dasharray="4 3"><line x1="245" y1="76" x2="245" y2="140"/><line x1="395" y1="76" x2="395" y2="140"/></g>
+      <!-- wires -->
+      <path d="M285 108 H130" stroke="#dc2626" stroke-width="2.5"/><path d="M285 116 H130" stroke="#111827" stroke-width="2.5"/>
+      <!-- heat arrows -->
+      <path d="M645 210 V60" stroke="#2563eb" stroke-width="3"/><polygon points="637,64 653,64 645,48" fill="#2563eb"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="400" y="34">cold fan</text>
+        <text x="415" y="72">cold heatsink (in box)</text>
+        <text x="490" y="116">foam spacer</text>
+        <text x="300" y="115" font-size="11" font-weight="700">TEC</text>
+        <text x="20" y="104" fill="#dc2626">red +</text><text x="20" y="124">black −</text>
+        <text x="20" y="180">thermal paste</text><text x="20" y="196">both faces</text>
+        <text x="500" y="160">big hot heatsink</text>
+        <text x="425" y="230">hot fan (always on)</text>
+        <text x="640" y="255" fill="#2563eb" font-size="12" text-anchor="end">heat pumped: cold → hot</text>
+        <text x="200" y="270" font-size="12">screws: tighten evenly, a little at a time, corner to corner</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">উপর থেকে: ঠান্ডা ফ্যান → ঠান্ডা হিটসিংক → পেস্ট → TEC → পেস্ট → বড় গরম হিটসিংক → ফ্যান। TEC-এর চারপাশে ফোম, যাতে দুই হিটসিংক একে অপরকে না ছোঁয় বা বাতাসে তাপ ফেরত না যায়। স্ক্রু সমানভাবে টাইট করুন — একদিকে বেশি চাপ দিলে সিরামিক ফেটে যায়।</span><span class="en">Top to bottom: cold fan → cold heatsink → paste → TEC → paste → big hot heatsink → fan. Foam around the TEC so the two heatsinks never touch and heat doesn't leak back. Tighten the screws evenly — uneven pressure cracks the ceramic.</span></div>
+  </div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: ১২V SMPS → W1209 → TEC</span><span class="en">Wiring: 12V SMPS → W1209 → TEC</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 270" role="img" aria-label="12V SMPS feeds a W1209 thermostat; the W1209 relay switches the TEC; hot and cold fans run directly from 12V">
+      <rect x="20" y="70" width="130" height="100" rx="8" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <line x1="170" y1="50" x2="640" y2="50" stroke="#dc2626" stroke-width="3"/>
+      <line x1="170" y1="230" x2="640" y2="230" stroke="#111827" stroke-width="3"/>
+      <g fill="none" stroke-width="3">
+        <path d="M150 90 H170 V50" stroke="#dc2626"/><path d="M150 150 H170 V230" stroke="#111827"/>
+        <path d="M255 50 V95 M335 50 V95" stroke="#dc2626"/>
+        <path d="M255 165 V230" stroke="#111827"/>
+        <path d="M335 165 V195 H470 V150" stroke="#dc2626"/>
+        <path d="M510 150 V230" stroke="#111827"/>
+        <path d="M585 50 V122 M585 158 V230 M630 50 V122 M630 158 V230" stroke="#334155"/>
+      </g>
+      <rect x="230" y="95" width="130" height="70" rx="6" fill="#15803d"/>
+      <rect x="440" y="100" width="100" height="50" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <path d="M360 120 L440 104" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="585" cy="140" r="18" fill="#fecaca" stroke="#334155" stroke-width="2"/>
+      <circle cx="630" cy="140" r="18" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="85" y="110" font-weight="700">SMPS</text><text x="85" y="128">12V 10A</text><text x="85" y="190">220V in</text>
+        <text x="300" y="134" fill="#fff" font-weight="700">W1209</text>
+        <text x="255" y="112" fill="#fff" font-size="10">+12</text><text x="335" y="112" fill="#fff" font-size="10">K0</text>
+        <text x="255" y="158" fill="#fff" font-size="10">GND</text><text x="335" y="158" fill="#fff" font-size="10">K1</text>
+        <text x="490" y="130" font-weight="700">TEC</text>
+        <text x="400" y="96" font-size="11">NTC probe</text>
+        <text x="470" y="215" font-size="11" fill="#dc2626">red</text><text x="525" y="215" font-size="11">black</text>
+        <text x="585" y="144" font-size="10">HOT</text><text x="630" y="144" font-size="10">COLD</text><text x="607" y="252">fans</text>
+        <text x="200" y="42" fill="#dc2626">+12V</text><text x="200" y="250">GND</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">W1209 কুলিং মোডে (C): বাক্সের ভেতর গরম হলে রিলে (K0–K1) TEC চালু করে। দুইটা ফ্যান সরাসরি ১২V এ — গরম পাশের ফ্যান কখনো বন্ধ হবে না। NTC প্রোব ঠান্ডা পাশে/বাক্সের ভেতরে।</span><span class="en">W1209 in cooling mode (C): when the box gets warm the relay (K0–K1) turns the TEC on. Both fans run straight from 12V — the hot-side fan must never stop. The NTC probe goes on the cold side / inside the box.</span></div>
+  </div>
+  <p><span class="bn">W1209 সেটিং-এর বিস্তারিত: <a href="#m-thermostat" data-section="m-thermostat">থার্মোস্ট্যাট মডিউল</a>। হিস্টেরেসিস অন্তত ২°C রাখুন — বারবার চালু-বন্ধে TEC-এর ভেতরে তাপের চাপ (থার্মাল সাইক্লিং) পড়ে, আয়ু কমে। W1209-এর রিলের কারেন্ট রেটিং দেখুন; ৫–৬A এর কাছাকাছি হলে একটা ১২V ৩০A অটোমোটিভ রিলে বা MOSFET দিয়ে TEC চালান।</span><span class="en">W1209 setup details: <a href="#m-thermostat" data-section="m-thermostat">Thermostat modules</a>. Keep hysteresis at least 2°C — constant on/off thermal cycling stresses the TEC and shortens its life. Check the W1209 relay's current rating; if it is close to 5–6A, drive the TEC through a 12V 30A automotive relay or a MOSFET.</span></p>
+
+  <div class="box danger"><b>💧 <span class="bn">ঘাম জমা (কনডেনসেশন) — শর্ট সার্কিটের ঝুঁকি</span><span class="en">Condensation — short-circuit risk</span></b>
+    <p><span class="bn">বাংলাদেশের আর্দ্র বাতাসে শিশিরাঙ্ক (ডিউ পয়েন্ট) প্রায় ২৪–২৬°C। ঠান্ডা পাশ এর নিচে গেলেই গায়ে পানি জমে টপ টপ পড়ে। ঠান্ডা অংশ ফোম/টেপ দিয়ে ঢাকুন, পানি পড়ার পথে কোনো সার্কিট বোর্ড বা SMPS রাখবেন না, SMPS-এর ২২০V টার্মিনাল ঢাকনা দিয়ে বন্ধ রাখুন।</span><span class="en">In Bangladesh's humid air the dew point is around 24–26°C. As soon as the cold side goes below that, water forms and drips. Cover cold parts with foam/tape, keep circuit boards and the SMPS out of the drip path, and keep the SMPS's 220V terminals covered.</span></p>
+  </div>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">পেল্টিয়ার কিট নিজে বদলায়নি, কিন্তু নিয়ন্ত্রণ আর ঠান্ডা রাখার উপায় অনেক ভালো হয়েছে — আর কোন কাজে পেল্টিয়ার নয়, কম্প্রেসর ভালো, সেটাও জানা দরকার।</span><span class="en">The Peltier tile itself hasn't changed, but control and cooling methods have improved a lot — and it helps to know when a compressor beats a Peltier.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th><span class="bn">~৳</span><span class="en">~৳</span></th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">অন-অফ কন্ট্রোল (W1209 রিলে খট-খট)</span><span class="en">On-off control (W1209 relay clicking)</span></td><td><span class="bn">নিয়ন্ত্রিত ভোল্টেজ — CC/CV বাক মডিউল বা ফিল্টার করা PWM</span><span class="en">Regulated voltage — CC/CV buck module or filtered PWM</span></td><td><span class="bn">তাপমাত্রা স্থির থাকে; বারবার গরম-ঠান্ডা (থার্মাল সাইক্লিং) কম হয়, তাই TEC বেশি দিন টেকে; কম কারেন্টে দক্ষতাও বেশি</span><span class="en">Steady temperature; less hot-cold cycling (thermal cycling), so the TEC lasts longer; also more efficient at lower current</span></td><td><span class="bn">১৫০–৬০০</span><span class="en">150–600</span></td><td><span class="bn">কুলার ঘণ্টার পর ঘণ্টা চলে</span><span class="en">The cooler runs for hours</span></td></tr>
+    <tr><td><span class="bn">সাধারণ অ্যালুমিনিয়াম হিটসিংক + ফ্যান</span><span class="en">Plain aluminium heatsink + fan</span></td><td><span class="bn">হিট-পাইপ টাওয়ার কুলার (কম্পিউটারের CPU কুলার) বা ওয়াটার ব্লক + রেডিয়েটর</span><span class="en">Heat-pipe tower cooler (PC CPU cooler) or water block + radiator</span></td><td><span class="bn">গরম দিক অনেক বেশি ঠান্ডা থাকে — গরম দিক যত ঠান্ডা, ঠান্ডা দিক তত ঠান্ডা</span><span class="en">Keeps the hot side much cooler — the cooler the hot side, the colder the cold side</span></td><td><span class="bn">১০০০–৩৫০০</span><span class="en">1000–3500</span></td><td><span class="bn">ঠান্ডা দিক যথেষ্ট ঠান্ডা হচ্ছে না</span><span class="en">The cold side is not getting cold enough</span></td></tr>
+    <tr><td><span class="bn">W1209 (NTC সেন্সর)</span><span class="en">W1209 (NTC sensor)</span></td><td><span class="bn">DS18B20 প্রোব + ESP32 (PID কন্ট্রোল)</span><span class="en">DS18B20 probe + ESP32 (PID control)</span></td><td><span class="bn">±০.৫°C নির্ভুলতা, ফোনে গ্রাফ, Wi-Fi সতর্কবার্তা, ধীরে ধীরে পাওয়ার কমানো-বাড়ানো</span><span class="en">±0.5°C accuracy, graphs on your phone, Wi-Fi alerts, smooth power control</span></td><td><span class="bn">৬০০–১২০০</span><span class="en">600–1200</span></td><td><span class="bn">ইনকিউবেটর, দই/ফার্মেন্টেশন বক্স — যেখানে তাপমাত্রা ঠিক রাখা জরুরি</span><span class="en">Incubators, yoghurt/fermentation boxes — where exact temperature matters</span></td></tr>
+    <tr><td><span class="bn">TEC1-12706 (~৬A)</span><span class="en">TEC1-12706 (~6A)</span></td><td><span class="bn">বেশি কারেন্টের TEC (১০–১৫A ক্লাস)</span><span class="en">Higher-current TEC (10–15A class)</span></td><td><span class="bn">বেশি তাপ সরায় — কিন্তু গরম দিকে অনেক বেশি তাপও তৈরি করে</span><span class="en">Pumps more heat — but also dumps far more heat on the hot side</span></td><td><span class="bn">৪০০–৯০০</span><span class="en">400–900</span></td><td><span class="bn">শুধু হিটসিংক আর সাপ্লাই (১৫–২০A) দুটোই বড় করার পরে — নাহলে ফল উল্টো, আরও গরম</span><span class="en">Only after upgrading both heatsink and supply (15–20A) — otherwise it gets warmer, not colder</span></td></tr>
+    <tr><td><span class="bn">পেল্টিয়ার মিনি-ফ্রিজ</span><span class="en">Peltier mini-fridge</span></td><td><span class="bn">১২V DC কম্প্রেসর ফ্রিজ (গাড়ি/সোলার ফ্রিজ)</span><span class="en">12V DC compressor fridge (car/solar fridge)</span></td><td><span class="bn">একই ঠান্ডার জন্য কয়েক গুণ কম বিদ্যুৎ, ০°C-এর নিচেও যায়, সোলার-ব্যাটারিতে চলে</span><span class="en">Several times less power for the same cooling, goes below 0°C, runs on solar/battery</span></td><td><span class="bn">তৈরি ফ্রিজ ২০,০০০+ (আনুমানিক)</span><span class="en">ready-made fridge 20,000+ (approx)</span></td><td><span class="bn">সত্যিকারের ফ্রিজ বা মাছ/খাবার রাখা — পেল্টিয়ার শুধু ছোট কুলার আর শেখার জন্য</span><span class="en">A real fridge or storing fish/food — keep Peltiers for small coolers and learning</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">মনে রাখুন</span><span class="en">Remember</span></b>
+    <ul>
+      <li><span class="bn">পেল্টিয়ারের দক্ষতা কম — যত ওয়াট বিদ্যুৎ খায়, সাধারণত তার অর্ধেকের কম তাপ সরায়। তাই সোলার/ব্যাটারিতে বড় কুলার বানাবেন না।</span><span class="en">Peltiers are inefficient — they usually move less than half as much heat as the watts they consume. Avoid big Peltier coolers on solar/battery.</span></li>
+      <li><span class="bn">হিটসিংক ছাড়া কয়েক সেকেন্ডও TEC চালাবেন না — মুহূর্তেই পুড়ে যায়।</span><span class="en">Never run a TEC without a heatsink, not even for a few seconds — it burns out almost instantly.</span></li>
+      <li><span class="bn">PWM দিলে ফ্রিকোয়েন্সি বেশি (কয়েক kHz+) আর আউটপুটে কয়েল/ক্যাপাসিটর ফিল্টার রাখুন — ধীর অন-অফ ঝাঁকুনি TEC-এর ক্ষতি করে।</span><span class="en">If you use PWM, keep the frequency high (a few kHz+) and add an inductor/capacitor filter — slow on-off pulsing harms the TEC.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">ভালো না নষ্ট — কীভাবে চেক করবেন</span><span class="en">Good or bad — how to test</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>রেজিস্ট্যান্স:</b> মাল্টিমিটার ২০০Ω রেঞ্জে লাল-কালো তারে ~১.৫–২.৫Ω হওয়া উচিত। রিডিং একটু নড়াচড়া করে — হাতের গরমে নিজেই ভোল্টেজ বানায়, এটা স্বাভাবিক। OL (খোলা) = ভেতরে জোড়া ছিঁড়ে গেছে, নষ্ট।</span><span class="en"><b>Resistance:</b> on the 200Ω range, red to black should read ~1.5–2.5Ω. The reading drifts a little — the warmth of your hand makes it generate a voltage, which is normal. OL (open) = an internal joint has broken, dead.</span></li>
+    <li><span class="bn"><b>জেনারেটর টেস্ট:</b> মিটার mV DC তে রাখুন। এক পাশ হাতে চেপে ধরুন, অন্য পাশ বরফে ঠেকান — কয়েক দশ থেকে কয়েকশো mV দেখাবে। কিছুই না দেখালে নষ্ট।</span><span class="en"><b>Generator test:</b> set the meter to mV DC. Press one side with your palm and touch the other to ice — it shows tens to hundreds of mV. Nothing = dead.</span></li>
+    <li><span class="bn"><b>পাওয়ার টেস্ট:</b> ১২V শুধু হিটসিংকে বসানো অবস্থায়। হিটসিংক ছাড়া ১২V দিলে ২–৩ সেকেন্ডেই ভেতরের সোল্ডার গলে যেতে পারে। ক্ল্যাম্প মিটারে বা সাপ্লাইয়ের মিটারে ~৪–৫.৫A দেখা উচিত।</span><span class="en"><b>Power test:</b> 12V only when mounted on a heatsink. 12V without a heatsink can melt the internal solder in 2–3 seconds. Expect ~4–5.5A on a clamp meter or the supply's meter.</span></li>
+  </ol>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">খুব একটা ঠান্ডা হয় না</span><span class="en">Barely cools</span></td><td><span class="bn">গরম পাশের হিটসিংক ছোট, ফ্যান দুর্বল, পেস্ট নেই, বাক্সে ইনসুলেশন নেই</span><span class="en">Hot heatsink too small, weak fan, no paste, uninsulated box</span></td><td><span class="bn">বড় হিটসিংক/ওয়াটার ব্লক, পাতলা সমান পেস্ট, ফোম বক্স</span><span class="en">Bigger heatsink/water block, thin even paste, foam box</span></td></tr>
+    <tr><td><span class="bn">দুই পাশই গরম</span><span class="en">Both sides get hot</span></td><td><span class="bn">গরম পাশের তাপ সরছে না, বা ফোম ছাড়া দুই হিটসিংক ছুঁয়ে আছে</span><span class="en">Hot side heat not removed, or heatsinks touching without foam</span></td><td><span class="bn">সাথে সাথে বন্ধ করুন; হিটসিংক/ফ্যান ঠিক করুন</span><span class="en">Switch off at once; fix heatsink/fan</span></td></tr>
+    <tr><td><span class="bn">SMPS বন্ধ হয়ে যায় / LED মিটমিট</span><span class="en">SMPS cuts out / LED blinks</span></td><td><span class="bn">সাপ্লাই ছোট (৫A বা অ্যাডাপ্টার)</span><span class="en">Supply too small (5A or an adapter)</span></td><td><span class="bn">প্রতি মডিউলে ১২V ১০A</span><span class="en">12V 10A per module</span></td></tr>
+    <tr><td><span class="bn">ঠান্ডা পাশে পানি পড়ে</span><span class="en">Water drips from cold side</span></td><td><span class="bn">কনডেনসেশন</span><span class="en">Condensation</span></td><td><span class="bn">ইনসুলেশন, ড্রিপ ট্রে, সার্কিট উঁচুতে</span><span class="en">Insulation, drip tray, electronics up high</span></td></tr>
+    <tr><td><span class="bn">কিছুদিন পর হঠাৎ কাজ বন্ধ</span><span class="en">Suddenly dead after a while</span></td><td><span class="bn">অসমান স্ক্রু চাপে সিরামিক ফাটা, বা অতিরিক্ত গরমে জোড়া খোলা</span><span class="en">Ceramic cracked by uneven screws, or joints opened by overheating</span></td><td><span class="bn">রেজিস্ট্যান্স মাপুন; নতুন TEC (৳২৫০–৪০০)</span><span class="en">Measure resistance; new TEC (৳250–400)</span></td></tr>
+  </table></div>
+
+  <h3>🏠 <span class="bn">কোথায় ব্যবহার হয়</span><span class="en">Where it's used</span></h3>
+  <ul class="check">
+    <li><span class="bn">গাড়ির ১২V ড্রিংক কুলার, মিনি কুলার বক্স, পানির ডিসপেন্সারের ঠান্ডা অংশ।</span><span class="en">12V car drink coolers, mini cooler boxes, the cold section of water dispensers.</span></li>
+    <li><span class="bn">ইনকিউবেটর/অ্যাকুয়ারিয়াম — পোলারিটি বদলে ঠান্ডা বা গরম দুটোই।</span><span class="en">Incubators/aquariums — cool or heat by flipping polarity.</span></li>
+    <li><span class="bn">ক্যামেরা সেন্সর, লেজার ডায়োড ঠান্ডা রাখা; মোবাইল কুলিং ফ্যান ক্লিপ।</span><span class="en">Cooling camera sensors, laser diodes; clip-on phone cooling fans.</span></li>
+  </ul>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">১২V এর বদলে ৮–১০V এ চালালে কারেন্ট আর গরম কমে, কিন্তু দক্ষতা বাড়ে — অনেক সময় ঠান্ডাও প্রায় একই থাকে। একটা বাক কনভার্টার দিয়ে পরীক্ষা করে দেখুন।</span><span class="en">Running at 8–10V instead of 12V cuts current and heat but raises efficiency — often it cools almost as well. Try it with a buck converter.</span></li>
+      <li><span class="bn">দুইটা মডিউল একটার উপর আরেকটা বসালে বেশি ঠান্ডা হয় না, যদি না নিচেরটা অনেক বড় হয় — সাধারণত পাশাপাশি দুইটা বসানোই ভালো।</span><span class="en">Stacking two modules doesn't help unless the lower one is much bigger — usually two side by side is better.</span></li>
+      <li><span class="bn">ঠান্ডা বন্ধ করার সময় আগে TEC বন্ধ, তারপর ১–২ মিনিট পর ফ্যান।</span><span class="en">When shutting down, switch the TEC off first, the fans 1–2 minutes later.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">পেল্টিয়ার উল্টোভাবেও কাজ করে (সিবেক ইফেক্ট)! একটা মডিউলের এক পাশে গরম হাত, অন্য পাশে বরফের টুকরা রাখো, তারে মাল্টিমিটার (mV) লাগাও — তাপের পার্থক্য থেকেই বিদ্যুৎ তৈরি হচ্ছে। মহাকাশযানও এই নীতিতে তাপ থেকে বিদ্যুৎ বানায়।</span><span class="en">A Peltier works backwards too (the Seebeck effect)! Put a warm hand on one side and an ice cube on the other, connect a multimeter (mV) — electricity from a temperature difference. Some spacecraft make power from heat on this very principle.</span></p>
+  </div>
+</section>
+
+<!-- ================= m-12v-supply ================= -->
+<section class="page" id="m-12v-supply">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔌 <span class="bn">১২V DC পাওয়ার সাপ্লাই — কোনটা কিনবেন, কীভাবে লাগাবেন</span><span class="en">12V DC power supply — which to buy, how to wire</span></h2>
+    <p class="lead"><span class="bn">LED প্লেট, LED স্ট্রিপ, CCTV, রাউটার, ১২V পাম্প, পেল্টিয়ার — সবারই ১২V DC লাগে। ভুল সাপ্লাই বা চিকন তার মানে কম আলো, গরম তার, বারবার নষ্ট। এখানে শিখবেন কোন ধরনের সাপ্লাই, কত অ্যাম্প, কীভাবে নিরাপদে তার লাগাবেন।</span><span class="en">LED plates, LED strips, CCTV, routers, 12V pumps, Peltiers — all need 12V DC. The wrong supply or thin wire means dim light, hot wires and repeated failures. Learn which type of supply, how many amps, and how to wire it safely.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৩০০–২৫০০</span><span class="en">approx ৳300–2500</span></span>
+      <span class="tag mains">⚠ 220V <span class="bn">ইনপুট — বড়দের/ইলেকট্রিশিয়ান</span><span class="en">input — adult/electrician</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ইনপুট পাশে ২২০V</span><span class="en">220V on the input side</span></b>
+    <ul>
+      <li><span class="bn">তার লাগানোর আগে MCB বন্ধ, প্লাগ খোলা। খোলা টার্মিনালের SMPS-এ ঢাকনা (টার্মিনাল কভার) লাগান।</span><span class="en">MCB off and plug out before wiring. Fit the terminal cover on open-terminal SMPS units.</span></li>
+      <li><span class="bn">ধাতব বডির SMPS-এর ⏚ টার্মিনালে অবশ্যই আর্থ দিন। আর্থ না থাকলে বডিতে হালকা শক (ঝিনঝিন) লাগতে পারে।</span><span class="en">Always connect earth to the ⏚ terminal of a metal-case SMPS. Without earth the case can give a tingling shock.</span></li>
+      <li><span class="bn">বাতাস চলাচলের জায়গা রাখুন, কাপড়/কাঠের বাক্সে বন্ধ করবেন না, পানি থেকে দূরে।</span><span class="en">Leave room for air, don't shut it in cloth/wood boxes, keep away from water.</span></li>
+      <li><span class="bn">শিশুরা শুধু ১২V আউটপুট পাশ নিয়ে কাজ করবে — ২২০V পাশে বড়দের ছাড়া হাত নয়।</span><span class="en">Kids work only on the 12V output side — no hands on the 220V side without an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>📋 <span class="bn">কোন ধরনের সাপ্লাই — তুলনা</span><span class="en">Which type of supply — comparison</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">ভালো কাজে</span><span class="en">Best for</span></th><th><span class="bn">সাবধান</span><span class="en">Watch out</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">ওয়াল অ্যাডাপ্টার ১২V</span><span class="en">12V wall adapter</span></td><td>1–2A</td><td><span class="bn">রাউটার, CCTV ক্যামেরা, ছোট LED</span><span class="en">Router, CCTV camera, small LEDs</span></td><td><span class="bn">সস্তাগুলো লেবেলের চেয়ে কম দেয়</span><span class="en">Cheap ones deliver less than the label</span></td><td>250–500</td></tr>
+    <tr><td><span class="bn">ধাতব SMPS (S-60/120/240/360-12)</span><span class="en">Metal-case SMPS (S-60/120/240/360-12)</span></td><td>5A / 10A / 20A / 30A</td><td><span class="bn">অনেক LED প্লেট/স্ট্রিপ, পেল্টিয়ার, ১২V পাম্প</span><span class="en">Many LED plates/strips, Peltier, 12V pump</span></td><td><span class="bn">খোলা ২২০V টার্মিনাল, আর্থ লাগবে</span><span class="en">Open 220V terminals, needs earth</span></td><td>500–2500</td></tr>
+    <tr><td><span class="bn">LED ড্রাইভার — কনস্ট্যান্ট ভোল্টেজ (CV) ১২V</span><span class="en">LED driver — constant voltage (CV) 12V</span></td><td>1–10A</td><td><span class="bn">১২V LED স্ট্রিপ/প্লেট (ভেতরে রেজিস্টর/ড্রাইভার আছে)</span><span class="en">12V LED strips/plates (with built-in resistors/driver)</span></td><td><span class="bn">"12V" লেখা আছে কিনা দেখুন</span><span class="en">Check it says "12V"</span></td><td>300–1500</td></tr>
+    <tr><td><span class="bn">LED ড্রাইভার — কনস্ট্যান্ট কারেন্ট (CC)</span><span class="en">LED driver — constant current (CC)</span></td><td><span class="bn">যেমন ৩০০mA, ২০–৩৬V</span><span class="en">e.g. 300mA, 20–36V</span></td><td><span class="bn">শুধু খালি COB/LED চিপ</span><span class="en">Bare COB/LED chips only</span></td><td><span class="bn">১২V যন্ত্রে কখনো নয়</span><span class="en">Never for 12V devices</span></td><td>150–600</td></tr>
+    <tr><td><span class="bn">ট্রান্সফরমার + ব্রিজ + ক্যাপাসিটর + 7812</span><span class="en">Transformer + bridge + capacitor + 7812</span></td><td><span class="bn">≤১A</span><span class="en">≤1A</span></td><td><span class="bn">অডিও, কম নয়েজ দরকার এমন সার্কিট</span><span class="en">Audio, low-noise circuits</span></td><td><span class="bn">ভারী, গরম, ১৪V+ ইনপুট লাগে</span><span class="en">Heavy, hot, needs 14V+ in</span></td><td>400–900</td></tr>
+    <tr><td><span class="bn">১২V ব্যাটারি + চার্জার / মিনি UPS</span><span class="en">12V battery + charger / mini UPS</span></td><td><span class="bn">ব্যাটারির Ah অনুযায়ী</span><span class="en">per battery Ah</span></td><td><span class="bn">লোডশেডিংয়ে রাউটার, CCTV, আলো</span><span class="en">Router, CCTV, lights during load-shedding</span></td><td><span class="bn">চার্জার ঠিক না হলে ব্যাটারি নষ্ট</span><span class="en">Wrong charger ruins batteries</span></td><td>1200–4000</td></tr>
+    <tr><td><span class="bn">DC-DC বাক (২৪V/৩৬V → ১২V)</span><span class="en">DC-DC buck (24V/36V → 12V)</span></td><td>2–20A</td><td><span class="bn">সোলার/২৪V ব্যাটারি সিস্টেম, গাড়ি-ট্রাক</span><span class="en">Solar/24V battery systems, trucks</span></td><td><span class="bn">ইনপুট রেঞ্জ মিলিয়ে কিনুন</span><span class="en">Match the input range</span></td><td>200–1500</td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ <span class="bn">CV আর CC গুলিয়ে ফেলবেন না</span><span class="en">Don't mix up CV and CC</span></b>
+    <p><span class="bn"><b>CV (কনস্ট্যান্ট ভোল্টেজ)</b> ভোল্টেজ ১২V ধরে রাখে, লোড নিজের দরকারমতো কারেন্ট নেয় — ১২V LED প্লেট/স্ট্রিপ, CCTV, রাউটারের জন্য। <b>CC (কনস্ট্যান্ট কারেন্ট)</b> কারেন্ট (যেমন ৩০০mA) ধরে রাখে আর ভোল্টেজ নিজে বদলায় — শুধু ড্রাইভার-ছাড়া খালি LED চিপের জন্য। CC ড্রাইভার ১২V প্লেটে দিলে ভোল্টেজ ৩০V+ উঠে প্লেট পুড়বে; আবার খালি LED চিপ সরাসরি ১২V SMPS-এ দিলে কারেন্ট সীমাহীন — চিপ পুড়বে। লেবেলে দেখুন: "12V DC" (CV) নাকি "300mA / 600mA" (CC)।</span><span class="en"><b>CV (constant voltage)</b> holds 12V and the load takes the current it needs — for 12V LED plates/strips, CCTV, routers. <b>CC (constant current)</b> holds a current (e.g. 300mA) and lets the voltage float — only for bare LED chips without their own driver. A CC driver on a 12V plate pushes 30V+ and burns it; a bare LED chip straight on a 12V SMPS has no current limit and burns too. Read the label: "12V DC" (CV) or "300mA / 600mA" (CC).</span></p>
+  </div>
+
+  <h3>🔌 <span class="bn">ধাতব SMPS-এর টার্মিনাল ও ওয়্যারিং</span><span class="en">Metal-case SMPS terminals &amp; wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 300" role="img" aria-label="Metal case 12V SMPS with terminals L, N, earth, minus V, minus V, plus V, plus V, V-ADJ pot and LED; 220V input from MCB on the left, LED plates fed in parallel on the right">
+      <rect x="180" y="40" width="330" height="150" rx="6" fill="#e5e7eb" stroke="#334155" stroke-width="3"/>
+      <g stroke="#cbd5e1" stroke-width="4"><line x1="200" y1="60" x2="200" y2="120"/><line x1="215" y1="60" x2="215" y2="120"/><line x1="230" y1="60" x2="230" y2="120"/><line x1="245" y1="60" x2="245" y2="120"/></g>
+      <rect x="195" y="150" width="270" height="34" fill="#1f2937"/>
+      <g fill="#94a3b8"><circle cx="212" cy="167" r="9"/><circle cx="245" cy="167" r="9"/><circle cx="278" cy="167" r="9"/><circle cx="335" cy="167" r="9"/><circle cx="368" cy="167" r="9"/><circle cx="401" cy="167" r="9"/><circle cx="434" cy="167" r="9"/></g>
+      <circle cx="488" cy="160" r="8" fill="#f59e0b" stroke="#334155" stroke-width="2"/><line x1="483" y1="160" x2="493" y2="160" stroke="#334155" stroke-width="2"/>
+      <circle cx="488" cy="125" r="5" fill="#22c55e"/>
+      <g fill="none" stroke-width="3">
+        <path d="M212 176 V230 H70" stroke="#dc2626"/>
+        <path d="M245 176 V250 H70" stroke="#111827"/>
+        <path d="M278 176 V270 H70" stroke="#16a34a"/>
+        <path d="M401 176 V230 H560 M560 230 V215 M560 230 V250" stroke="#dc2626"/>
+        <path d="M335 176 V270 H620 M620 270 V215 M620 270 V250" stroke="#111827"/>
+      </g>
+      <rect x="545" y="200" width="100" height="14" rx="3" fill="#fde047" stroke="#334155" stroke-width="1.5"/>
+      <rect x="545" y="250" width="100" height="14" rx="3" fill="#fde047" stroke="#334155" stroke-width="1.5"/>
+      <rect x="30" y="215" width="40" height="45" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="345" y="80" font-weight="700" font-size="15">S-120-12</text><text x="345" y="100">12V 10A 120W</text>
+        <text x="212" y="146" font-size="11">L</text><text x="245" y="146" font-size="11">N</text><text x="278" y="146" font-size="11">⏚</text>
+        <text x="335" y="146" font-size="11">−V</text><text x="368" y="146" font-size="11">−V</text><text x="401" y="146" font-size="11">+V</text><text x="434" y="146" font-size="11">+V</text>
+        <text x="488" y="112" font-size="11">LED</text><text x="488" y="185" font-size="11">V-ADJ</text>
+        <text x="50" y="242" font-size="11">MCB</text><text x="50" y="280" font-size="11">6A</text>
+        <text x="130" y="224" fill="#dc2626" font-size="11">L</text><text x="130" y="244" font-size="11">N</text><text x="130" y="264" fill="#16a34a" font-size="11">earth</text>
+        <text x="595" y="194" font-size="11">LED plate 1</text><text x="595" y="290" font-size="11">LED plate 2</text>
+        <text x="345" y="22" font-size="12" fill="#475569">220V input side  |  12V output side</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে ২২০V ইনপুট: L, N, ⏚ (আর্থ) — আগে একটা ছোট MCB/ফিউজ। ডানে ১২V আউটপুট: দুইটা −V আর দুইটা +V ভেতরে জোড়া, বেশি কারেন্টে দুইটাই ব্যবহার করুন। V-ADJ পট ঘুরিয়ে ~১০.৮–১৩.২V পর্যন্ত ঠিক করা যায়; সবুজ LED = আউটপুট আছে।</span><span class="en">Left, 220V input: L, N, ⏚ (earth) — with a small MCB/fuse before it. Right, 12V output: the two −V and two +V are joined inside; use both for high current. The V-ADJ pot trims about 10.8–13.2V; green LED = output present.</span></div>
+  </div>
+  <p><span class="bn">V-ADJ ঘোরানোর সময় প্লাস্টিকের ট্রিমার বা ইনসুলেটেড স্ক্রুড্রাইভার নিন, হাত ২২০V টার্মিনাল থেকে দূরে রাখুন। ±১০% এর বেশি বদলানো যায় না, আর বেশি বাড়ালে LED প্লেট গরম হয়।</span><span class="en">Turn V-ADJ with a plastic trimmer or insulated screwdriver and keep your hand away from the 220V terminals. It only moves about ±10%, and turning it up too high makes LED plates run hot.</span></p>
+
+  <h3>🧮 <span class="bn">কত অ্যাম্পিয়ারের সাপ্লাই লাগবে?</span><span class="en">How many amps do you need?</span></h3>
+  <ol class="steps">
+    <li><span class="bn">সব লোডের ওয়াট যোগ করুন। (LED প্লেট/স্ট্রিপের গায়ে লেখা; স্ট্রিপ হলে ওয়াট/মিটার × মিটার।)</span><span class="en">Add up the watts of every load. (Printed on LED plates/strips; for strips, watts/metre × metres.)</span></li>
+    <li><span class="bn">অ্যাম্প = ওয়াট ÷ ১২।</span><span class="en">Amps = watts ÷ 12.</span></li>
+    <li><span class="bn">২৫% বাড়তি রাখুন (×১.২৫) — SMPS ৮০% লোডে সবচেয়ে বেশি দিন টেকে।</span><span class="en">Add 25% headroom (×1.25) — an SMPS lasts longest at about 80% load.</span></li>
+  </ol>
+  <div class="box note"><b>📝 <span class="bn">উদাহরণ</span><span class="en">Example</span></b>
+    <p><span class="bn">৫টা ১২V ২০W LED প্লেট = ১০০W → ১০০ ÷ ১২ = ৮.৩A। ১২V ১০A (১২০W) সাপ্লাই ৮৩% লোডে চলবে — চলে, কিন্তু গরম ঘরে সারারাত চালালে ১২V ১৫A নেওয়া ভালো।</span><span class="en">Five 12V 20W LED plates = 100W → 100 ÷ 12 = 8.3A. A 12V 10A (120W) supply runs at 83% load — it works, but for all-night use in a hot room a 12V 15A is better.</span></p>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">লোড → অ্যাম্প → কোন সাপ্লাই, আর তারে কত ভোল্ট কমে</span><span class="en">Load → amps → which supply, and voltage drop in the wire</span></h4>
+    <div class="row">
+      <label><span class="bn">মোট লোড (W)</span><span class="en">Total load (W)</span><input id="m-12v-supply-w" type="number" value="100" step="1"></label>
+      <label><span class="bn">বাড়তি %</span><span class="en">Headroom %</span><input id="m-12v-supply-head" type="number" value="25" step="5"></label>
+      <label><span class="bn">তারের দৈর্ঘ্য (এক দিক, মিটার)</span><span class="en">Cable length (one way, m)</span><input id="m-12v-supply-len" type="number" value="5" step="0.5"></label>
+      <label><span class="bn">তার (mm²)</span><span class="en">Wire (mm²)</span>
+        <select id="m-12v-supply-mm"><option>0.5</option><option>0.75</option><option>1</option><option selected>1.5</option><option>2.5</option><option>4</option><option>6</option></select></label>
+      <button id="m-12v-supply-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="m-12v-supply-out"></div>
+  </div>
+
+  <h3>🧵 <span class="bn">তারের মাপ ও ভোল্টেজ ড্রপ</span><span class="en">Wire size &amp; voltage drop</span></h3>
+  <p><span class="bn">১২V এ ১V কমে যাওয়া মানে ৮% — LED প্লেট স্পষ্টভাবে কম জ্বলে, পাম্প দুর্বল হয়। ২২০V এ একই ১V কোনো ব্যাপার না। তাই কম ভোল্টেজে মোটা আর ছোট তার লাগে। লক্ষ্য: ড্রপ ০.৫V (৪%) এর নিচে।</span><span class="en">Losing 1V at 12V is 8% — LED plates get visibly dimmer, pumps get weak. At 220V the same 1V is nothing. That's why low voltage needs thick, short wire. Aim: drop under 0.5V (4%).</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">তার (তামা)</span><span class="en">Wire (copper)</span></th><th><span class="bn">নিরাপদ কারেন্ট (আনুমানিক)</span><span class="en">Safe current (approx)</span></th><th><span class="bn">৫ মিটার দূরে (১০ মি. লুপ) ড্রপ</span><span class="en">Drop at 5 m away (10 m loop)</span></th></tr>
+    <tr><td>0.5 mm²</td><td>3A</td><td><span class="bn">৩A এ ~১.০V</span><span class="en">~1.0V at 3A</span></td></tr>
+    <tr><td>0.75 mm²</td><td>5A</td><td><span class="bn">৫A এ ~১.১V</span><span class="en">~1.1V at 5A</span></td></tr>
+    <tr><td>1.0 mm²</td><td>8A</td><td><span class="bn">৫A এ ~০.৮৬V</span><span class="en">~0.86V at 5A</span></td></tr>
+    <tr><td>1.5 mm²</td><td>10–13A</td><td><span class="bn">৮A এ ~০.৯২V</span><span class="en">~0.92V at 8A</span></td></tr>
+    <tr><td>2.5 mm²</td><td>16–20A</td><td><span class="bn">৮A এ ~০.৫৫V</span><span class="en">~0.55V at 8A</span></td></tr>
+    <tr><td>4.0 mm²</td><td>25A</td><td><span class="bn">১৫A এ ~০.৬৫V</span><span class="en">~0.65V at 15A</span></td></tr>
+  </table></div>
+  <p><span class="bn">হিসাব: ড্রপ = কারেন্ট × ০.০১৭২ × (২ × দৈর্ঘ্য) ÷ mm²। ২ গুণ কারণ কারেন্ট + তারে যায়, − তারে ফেরে।</span><span class="en">Formula: drop = current × 0.0172 × (2 × length) ÷ mm². Twice the length because current goes out on + and returns on −.</span></p>
+
+  <h3>💡 <span class="bn">LED প্লেট/স্ট্রিপে তার দেওয়ার নিয়ম</span><span class="en">How to feed LED plates/strips</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 245" role="img" aria-label="Daisy chain feed with falling voltage at each plate versus parallel star feed with equal voltage">
+      <g font-size="13" fill="#0f172a"><text x="20" y="30" font-weight="700">Daisy chain (bad for long runs)</text><text x="20" y="128" font-weight="700">Parallel / star feed (good)</text></g>
+      <rect x="20" y="50" width="70" height="40" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <path d="M90 70 H600" stroke="#dc2626" stroke-width="3"/>
+      <g fill="#fde047" stroke="#334155" stroke-width="1.5"><rect x="160" y="62" width="70" height="16" rx="3"/><rect x="300" y="62" width="70" height="16" rx="3"/><rect x="440" y="62" width="70" height="16" rx="3"/><rect x="560" y="62" width="70" height="16" rx="3" fill="#fef9c3"/></g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="55" y="75">12.0V</text><text x="195" y="100">11.7V</text><text x="335" y="100">11.4V</text><text x="475" y="100">11.1V</text><text x="595" y="100" fill="#dc2626">10.8V dim</text></g>
+      <rect x="20" y="160" width="70" height="40" rx="5" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <rect x="120" y="142" width="40" height="76" rx="3" fill="#1f2937"/>
+      <g fill="none" stroke="#dc2626" stroke-width="3"><path d="M90 180 H120 M160 150 H250 M160 170 H340 M160 190 H430 M160 210 H520"/></g>
+      <g fill="#fde047" stroke="#334155" stroke-width="1.5"><rect x="250" y="142" width="70" height="16" rx="3"/><rect x="340" y="162" width="70" height="16" rx="3"/><rect x="430" y="182" width="70" height="16" rx="3"/><rect x="520" y="202" width="70" height="16" rx="3"/></g>
+      <g font-size="12" fill="#0f172a"><text x="38" y="185">12.0V</text><text x="116" y="236" font-size="10">terminal</text><text x="325" y="155">11.8V</text><text x="415" y="175">11.8V</text><text x="505" y="195">11.8V</text><text x="595" y="215">11.8V</text></g>
+    </svg>
+    <div class="caption"><span class="bn">উপরে: একটার পর একটা জোড়া (ডেইজি চেইন) — শেষের প্লেট কম ভোল্ট পায়, কম জ্বলে, প্রথম জোড়ার তার সবচেয়ে বেশি গরম। নিচে: একটা টার্মিনাল ব্লক থেকে প্রতিটাকে আলাদা তার — সবাই প্রায় সমান ভোল্ট। (শুধু + তার দেখানো; − তারও একইভাবে।) ৫ মিটার LED স্ট্রিপ হলে দুই মাথা থেকেই পাওয়ার দিন।</span><span class="en">Top: one after another (daisy chain) — the last plate gets less voltage and is dimmer, and the first link's wire runs hottest. Bottom: separate wires from one terminal block to each — all get nearly the same voltage. (Only the + wire is shown; − is the same.) For a 5 m LED strip, feed power at both ends.</span></div>
+  </div>
+
+  <h3>🏠 <span class="bn">কোন কাজে কত বড় সাপ্লাই</span><span class="en">Which size for which job</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লোড</span><span class="en">Load</span></th><th><span class="bn">সাধারণ খরচ</span><span class="en">Typical draw</span></th><th><span class="bn">সাপ্লাই</span><span class="en">Supply</span></th></tr>
+    <tr><td><span class="bn">ওয়াইফাই রাউটার / ONU</span><span class="en">Wi-Fi router / ONU</span></td><td>0.5–1A</td><td><span class="bn">১২V ১–২A অ্যাডাপ্টার বা মিনি UPS (<a href="#h-mini-ups" data-section="h-mini-ups">দেখুন</a>)</span><span class="en">12V 1–2A adapter or mini UPS (<a href="#h-mini-ups" data-section="h-mini-ups">see</a>)</span></td></tr>
+    <tr><td><span class="bn">৪টা CCTV ক্যামেরা (IR রাতে)</span><span class="en">4 CCTV cameras (IR at night)</span></td><td><span class="bn">প্রতিটা ০.৩–০.৫A</span><span class="en">0.3–0.5A each</span></td><td><span class="bn">১২V ৫A বক্স সাপ্লাই</span><span class="en">12V 5A box supply</span></td></tr>
+    <tr><td><span class="bn">৫টা ২০W LED প্লেট</span><span class="en">Five 20W LED plates</span></td><td>8.3A</td><td><span class="bn">১২V ১০–১৫A SMPS</span><span class="en">12V 10–15A SMPS</span></td></tr>
+    <tr><td><span class="bn">১২V DC পানির পাম্প (ছোট)</span><span class="en">Small 12V DC water pump</span></td><td><span class="bn">৩–৫A, চালুর মুহূর্তে বেশি</span><span class="en">3–5A, more at start</span></td><td><span class="bn">১২V ১০A SMPS</span><span class="en">12V 10A SMPS</span></td></tr>
+    <tr><td><span class="bn">পেল্টিয়ার TEC1-12706 + ফ্যান</span><span class="en">Peltier TEC1-12706 + fans</span></td><td>5–6A</td><td><span class="bn">১২V ১০A SMPS (<a href="#m-peltier" data-section="m-peltier">দেখুন</a>)</span><span class="en">12V 10A SMPS (<a href="#m-peltier" data-section="m-peltier">see</a>)</span></td></tr>
+  </table></div>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">১২V সাপ্লাইয়েও নতুন অপশন এসেছে: পাতলা ব্র্যান্ডেড SMPS, বৃষ্টি-রোধী ড্রাইভার, আর USB-C চার্জার থেকে ১২V নেওয়া।</span><span class="en">There are new options for 12V too: slim branded SMPS units, rain-proof drivers, and taking 12V from a USB-C charger.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th><span class="bn">~৳</span><span class="en">~৳</span></th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">সাধারণ ছিদ্রওয়ালা ধাতব SMPS</span><span class="en">Generic perforated metal SMPS</span></td><td><span class="bn">পাতলা ব্র্যান্ডেড SMPS (Mean Well LRS ধরনের)</span><span class="en">Slim branded SMPS (Mean Well LRS class)</span></td><td><span class="bn">লেবেলের পুরো কারেন্ট সত্যিই দেয়, শর্ট/ওভারলোড/ওভার-ভোল্টেজ প্রোটেকশন, কম রিপল; ছোট-মাঝারি ওয়াটে ফ্যান লাগে না</span><span class="en">Really delivers its rated current, short/overload/over-voltage protection, low ripple; no fan at small-to-medium wattage</span></td><td><span class="bn">১২০০–৪০০০</span><span class="en">1200–4000</span></td><td><span class="bn">২৪ ঘণ্টা চলা লোড — CCTV, রাউটার, জরুরি LED</span><span class="en">24-hour loads — CCTV, router, essential LEDs</span></td></tr>
+    <tr><td><span class="bn">খোলা SMPS বাইরে/ছাদে</span><span class="en">Open SMPS used outdoors/on the roof</span></td><td><span class="bn">IP67 ওয়াটারপ্রুফ LED ড্রাইভার (রেজিন-ভরা অ্যালুমিনিয়াম বডি)</span><span class="en">IP67 waterproof LED driver (resin-potted aluminium body)</span></td><td><span class="bn">বৃষ্টি, ধুলা, পোকা ঢোকে না; ফ্যান নেই</span><span class="en">Rain, dust and insects stay out; no fan</span></td><td><span class="bn">৮০০–৩০০০</span><span class="en">800–3000</span></td><td><span class="bn">সাইনবোর্ড, বাইরের LED, ছাদের লাইট</span><span class="en">Signboards, outdoor LEDs, roof lights</span></td></tr>
+    <tr><td><span class="bn">ব্যারেল-জ্যাক ১২V অ্যাডাপ্টার</span><span class="en">Barrel-jack 12V adapter</span></td><td><span class="bn">USB-C PD চার্জার (৬৫–১০০W) + PD ট্রিগার বোর্ড/কেবল</span><span class="en">USB-C PD charger (65–100W) + PD trigger board/cable</span></td><td><span class="bn">এক চার্জারে ল্যাপটপ, ফোন আর ১২V গ্যাজেট। কিন্তু PD-তে ১২V ঐচ্ছিক — অনেক চার্জার শুধু ৫/৯/১৫/২০V দেয়; PPS চার্জার ১২V দিতে পারে, নাহলে ১৫V নিয়ে বাক মডিউলে নামান</span><span class="en">One charger for laptop, phone and 12V gadgets. But 12V is optional in PD — many chargers only give 5/9/15/20V; PPS chargers can do 12V, otherwise take 15V and step down with a buck module</span></td><td><span class="bn">ট্রিগার ১৫০–৪০০</span><span class="en">trigger 150–400</span></td><td><span class="bn">বহনযোগ্য কাজ — LED স্ট্রিপ, ছোট ফ্যান, USB-C সোল্ডারিং আয়রন</span><span class="en">Portable use — LED strips, small fans, USB-C soldering irons</span></td></tr>
+    <tr><td><span class="bn">পুরোনো ভারী ট্রান্সফর্মার অ্যাডাপ্টার</span><span class="en">Old heavy transformer adapter</span></td><td><span class="bn">GaN সুইচিং অ্যাডাপ্টার/চার্জার</span><span class="en">GaN switching adapter/charger</span></td><td><span class="bn">অনেক ছোট-হালকা, কম গরম, বেশি দক্ষ; লোড না থাকলে প্রায় বিদ্যুৎ খরচ নেই</span><span class="en">Much smaller and lighter, runs cooler, more efficient; almost no power drawn with no load</span></td><td><span class="bn">১৫০০–৫০০০</span><span class="en">1500–5000</span></td><td><span class="bn">ভ্রমণ, ডেস্কে একটায় অনেক ডিভাইস</span><span class="en">Travel, many devices from one desk charger</span></td></tr>
+    <tr><td><span class="bn">রাউটারের সাধারণ অ্যাডাপ্টার</span><span class="en">Router's plain adapter</span></td><td><span class="bn">মিনি DC UPS (১২V/৯V/৫V আউটপুট, ভেতরে 18650)</span><span class="en">Mini DC UPS (12V/9V/5V outputs, 18650 inside)</span></td><td><span class="bn">লোডশেডিং-এ রাউটার/ONU বন্ধ হয় না — বিস্তারিত: <a href="#h-mini-ups" data-section="h-mini-ups">মিনি UPS</a></span><span class="en">Router/ONU keeps running during load-shedding — details: <a href="#h-mini-ups" data-section="h-mini-ups">mini UPS</a></span></td><td><span class="bn">১৫০০–৩৫০০</span><span class="en">1500–3500</span></td><td><span class="bn">বাসায় ইন্টারনেট সারাক্ষণ চালু রাখতে চান</span><span class="en">You want home internet up all the time</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনা ও লাগানোর টিপস</span><span class="en">Buying &amp; fitting tips</span></b>
+    <ul>
+      <li><span class="bn">নকল "Mean Well" লেবেল বাজারে আছে — পরিচিত ডিলার থেকে কিনুন, ওজন আর সিরিয়াল/লেবেলের মান দেখুন।</span><span class="en">Fake "Mean Well" labels exist — buy from a known dealer and check the weight and the serial/label quality.</span></li>
+      <li><span class="bn">PD ট্রিগার সেট করার পর লোড লাগানোর আগে মাল্টিমিটারে আউটপুট মেপে নিন — চার্জার ১২V না দিলে ট্রিগার ৫V বা অন্য ভোল্টেজে চলে যেতে পারে।</span><span class="en">After setting a PD trigger, measure the output with a multimeter before connecting the load — if the charger lacks 12V the trigger may fall back to 5V or another voltage.</span></li>
+      <li><span class="bn">IP67 ড্রাইভার হলেও ২২০V জোড়া বাইরে খোলা রাখবেন না — ওয়াটারপ্রুফ জাংশন বক্স ব্যবহার করুন। ২২০V অংশ বড়দের/ইলেকট্রিশিয়ানের কাজ।</span><span class="en">Even with an IP67 driver, don't leave the 220V joint exposed outdoors — use a waterproof junction box. The 220V side is a job for an adult/electrician.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">দ্রুত চেক</span><span class="en">Quick checks</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">কী করবেন</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">LED নেভা, আউটপুট শূন্য</span><span class="en">LED off, zero output</span></td><td><span class="bn">ইনপুটে ২২০V নেই, ভেতরের ফিউজ কাটা</span><span class="en">No 220V input, internal fuse blown</span></td><td><span class="bn">L-N এ ভোল্টেজ মাপুন; ফিউজ কাটা হলে মেরামত — <a href="#f-smps" data-section="f-smps">SMPS ঠিক করা</a></span><span class="en">Measure L-N; if the fuse is blown, repair — <a href="#f-smps" data-section="f-smps">SMPS repair</a></span></td></tr>
+    <tr><td><span class="bn">LED মিটমিট, "টিক টিক" শব্দ</span><span class="en">LED blinks, "tick tick" sound</span></td><td><span class="bn">ওভারলোড বা আউটপুটে শর্ট — সাপ্লাই নিজেকে বাঁচাচ্ছে (হিকআপ মোড)</span><span class="en">Overload or output short — the supply is protecting itself (hiccup mode)</span></td><td><span class="bn">লোড খুলে দেখুন; খালি অবস্থায় ঠিক হলে লোড/তারে শর্ট বা লোড বেশি</span><span class="en">Disconnect the load; if fine without it, the load/wiring is shorted or too big</span></td></tr>
+    <tr><td><span class="bn">লোড দিলে ভোল্টেজ নেমে যায়</span><span class="en">Voltage sags under load</span></td><td><span class="bn">সাপ্লাই ছোট, তার চিকন, বা ভেতরের ক্যাপাসিটর শুকিয়ে গেছে</span><span class="en">Supply too small, thin wire, or dried-out internal capacitors</span></td><td><span class="bn">সাপ্লাইয়ের টার্মিনালে আর লোডে দুই জায়গায় মাপুন — পার্থক্য = তারের ড্রপ</span><span class="en">Measure at the supply terminals and at the load — the difference is wire drop</span></td></tr>
+    <tr><td><span class="bn">শিস/গুনগুন শব্দ</span><span class="en">Whine/hum</span></td><td><span class="bn">হালকা শব্দ কম লোডে স্বাভাবিক; জোরে হলে ক্যাপাসিটর দুর্বল</span><span class="en">A faint sound at light load is normal; loud means weak capacitors</span></td><td><span class="bn">গরম আর ভোল্টেজ দেখুন; দরকারে বদলান</span><span class="en">Check heat and voltage; replace if needed</span></td></tr>
+    <tr><td><span class="bn">ধাতব বডিতে ঝিনঝিন</span><span class="en">Tingle on the metal case</span></td><td><span class="bn">আর্থ নেই — ভেতরের Y-ক্যাপাসিটর দিয়ে লিকেজ</span><span class="en">No earth — leakage through internal Y-capacitors</span></td><td><span class="bn">⏚ টার্মিনালে আর্থ দিন</span><span class="en">Connect earth to the ⏚ terminal</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">"১২V ১০A" লেখা সস্তা SMPS অনেক সময় ৬–৭A এর বেশি টানা দিতে পারে না। ভারী লোডে আধা ঘণ্টা চালিয়ে গরম আর ভোল্টেজ দেখে নিন, বা নামি কোম্পানিরটা নিন।</span><span class="en">Cheap SMPS labelled "12V 10A" often can't deliver more than 6–7A continuously. Run it under real load for half an hour and check heat and voltage, or buy a known brand.</span></li>
+      <li><span class="bn">আউটপুট পাশে প্রতিটা লাইনে ছোট ব্লেড ফিউজ (যেমন ৩A, ৫A) দিন — একটা প্লেট শর্ট হলে বাকিগুলো জ্বলবে।</span><span class="en">Put a small blade fuse (e.g. 3A, 5A) on each output branch — if one plate shorts, the rest keep working.</span></li>
+      <li><span class="bn">লাল = +, কালো = − রঙ মেনে চলুন, আর প্রথমবার চালুর আগে মাল্টিমিটারে পোলারিটি দেখে নিন।</span><span class="en">Stick to red = +, black = −, and check polarity with a multimeter before the first switch-on.</span></li>
+    </ul>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#e-power" data-section="e-power">পাওয়ার সাপ্লাই ও অ্যাডাপ্টার</a> · <a href="#c-rectifier" data-section="c-rectifier">রেক্টিফায়ার</a> · <a href="#c-regulator" data-section="c-regulator">ভোল্টেজ রেগুলেটর</a> · <a href="#m-dcdc" data-section="m-dcdc">বাক/বুস্ট</a></span><span class="en">See also: <a href="#e-power" data-section="e-power">Power supply &amp; adapters</a> · <a href="#c-rectifier" data-section="c-rectifier">Rectifier</a> · <a href="#c-regulator" data-section="c-regulator">Voltage regulator</a> · <a href="#m-dcdc" data-section="m-dcdc">Buck/boost</a></span></p>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var sizes = [1, 2, 3, 5, 10, 15, 20, 30];
+    function calc() {
+      var w = parseFloat($('m-12v-supply-w').value), head = parseFloat($('m-12v-supply-head').value);
+      var len = parseFloat($('m-12v-supply-len').value), mm = parseFloat($('m-12v-supply-mm').value);
+      var out = $('m-12v-supply-out');
+      if (!(w > 0 && head >= 0 && len >= 0 && mm > 0)) { out.textContent = 'সঠিক সংখ্যা দিন / Enter valid numbers'; return; }
+      var amps = w / 12, need = amps * (1 + head / 100), pick = null;
+      for (var i = 0; i < sizes.length; i++) { if (sizes[i] >= need) { pick = sizes[i]; break; } }
+      var drop = amps * 0.0172 * 2 * len / mm, pct = drop / 12 * 100;
+      var html = '⚡ I = ' + amps.toFixed(2) + ' A · ' + (head > 0 ? 'with ' + head + '% headroom: ' + need.toFixed(2) + ' A' : '');
+      html += pick ? '<br>✅ 12V ' + pick + 'A (' + pick * 12 + ' W) ' + (pick <= 3 ? 'adapter / অ্যাডাপ্টার' : 'SMPS') : '<br>⚠️ > 30A: ' + 'split into two supplies / দুইটা সাপ্লাইয়ে ভাগ করুন';
+      html += '<br>🧵 ' + mm + ' mm², ' + len + ' m: drop ≈ ' + drop.toFixed(2) + ' V (' + pct.toFixed(1) + '%) ' +
+        (pct <= 4 ? '<span style="color:#16a34a">OK</span>' : '<span style="color:#dc2626">too much — thicker/shorter wire / মোটা বা ছোট তার</span>');
+      out.innerHTML = html;
+    }
+    $('m-12v-supply-go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+</section>

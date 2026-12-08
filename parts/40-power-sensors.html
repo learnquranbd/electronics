@@ -1,0 +1,1577 @@
+<!-- ===================== BATTERY ===================== -->
+<section class="page" id="c-battery">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>🔋 <span class="bn">ব্যাটারি ও সেল</span><span class="en">Batteries &amp; cells</span></h2>
+    <p class="lead"><span class="bn">ব্যাটারি হলো "বিদ্যুতের পানির ট্যাংক" — রাসায়নিক শক্তি জমিয়ে রাখে, দরকারমতো DC বিদ্যুৎ দেয়।</span><span class="en">A battery is an "electricity water tank" — it stores chemical energy and gives out DC electricity when needed.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag kids"><span class="bn">কিডস-বান্ধব</span><span class="en">Kid-friendly</span></span>
+    </div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 360 200" role="img" aria-label="Common batteries: AA, 9V, coin cell, 18650">
+        <!-- AA -->
+        <rect x="20" y="40" width="44" height="120" rx="6" fill="#1d4ed8"/>
+        <rect x="20" y="130" width="44" height="30" rx="4" fill="#94a3b8"/>
+        <rect x="34" y="30" width="16" height="10" rx="2" fill="#94a3b8"/>
+        <text x="42" y="90" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">AA</text>
+        <text x="42" y="108" text-anchor="middle" fill="#fff" font-size="12">1.5V</text>
+        <text x="42" y="182" text-anchor="middle" fill="#0f172a" font-size="13">AA / AAA</text>
+        <!-- 9V -->
+        <rect x="90" y="60" width="60" height="100" rx="6" fill="#111827"/>
+        <circle cx="106" cy="52" r="7" fill="#94a3b8"/>
+        <rect x="128" y="45" width="14" height="14" fill="#94a3b8"/>
+        <text x="120" y="115" text-anchor="middle" fill="#fde047" font-size="18" font-weight="700">9V</text>
+        <text x="120" y="182" text-anchor="middle" fill="#0f172a" font-size="13">9V PP3</text>
+        <!-- coin -->
+        <circle cx="200" cy="110" r="28" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+        <text x="200" y="106" text-anchor="middle" fill="#0f172a" font-size="11">CR2032</text>
+        <text x="200" y="122" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">3V</text>
+        <text x="200" y="182" text-anchor="middle" fill="#0f172a" font-size="13">Coin cell</text>
+        <!-- 18650 -->
+        <rect x="262" y="30" width="56" height="130" rx="8" fill="#16a34a"/>
+        <rect x="280" y="22" width="20" height="9" rx="2" fill="#94a3b8"/>
+        <text x="290" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">18650</text>
+        <text x="290" y="106" text-anchor="middle" fill="#fff" font-size="12">3.7V</text>
+        <text x="290" y="182" text-anchor="middle" fill="#0f172a" font-size="13">Li-ion</text>
+      </svg>
+      <div class="caption"><span class="bn">সাধারণ কিছু ব্যাটারি ও তাদের ভোল্টেজ।</span><span class="en">Common batteries and their voltages.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Schematic symbols: cell and battery">
+        <!-- cell -->
+        <line x1="20" y1="60" x2="70" y2="60" stroke="#334155" stroke-width="3"/>
+        <line x1="70" y1="35" x2="70" y2="85" stroke="#dc2626" stroke-width="4"/>
+        <line x1="84" y1="48" x2="84" y2="72" stroke="#111827" stroke-width="6"/>
+        <line x1="84" y1="60" x2="130" y2="60" stroke="#334155" stroke-width="3"/>
+        <text x="62" y="30" fill="#dc2626" font-size="16" font-weight="700">+</text>
+        <text x="90" y="40" fill="#111827" font-size="16" font-weight="700">−</text>
+        <text x="75" y="110" text-anchor="middle" fill="#0f172a" font-size="14">Cell (1)</text>
+        <!-- battery -->
+        <line x1="160" y1="60" x2="185" y2="60" stroke="#334155" stroke-width="3"/>
+        <line x1="185" y1="35" x2="185" y2="85" stroke="#dc2626" stroke-width="4"/>
+        <line x1="197" y1="48" x2="197" y2="72" stroke="#111827" stroke-width="6"/>
+        <line x1="215" y1="35" x2="215" y2="85" stroke="#dc2626" stroke-width="4"/>
+        <line x1="227" y1="48" x2="227" y2="72" stroke="#111827" stroke-width="6"/>
+        <line x1="227" y1="60" x2="275" y2="60" stroke="#334155" stroke-width="3"/>
+        <text x="215" y="110" text-anchor="middle" fill="#0f172a" font-size="14">Battery (2+ cells)</text>
+        <text x="150" y="160" text-anchor="middle" fill="#334155" font-size="13">Long line = + , short thick line = −</text>
+      </svg>
+      <div class="caption"><span class="bn">চিহ্ন: লম্বা দাগ = পজিটিভ (+), ছোট মোটা দাগ = নেগেটিভ (−)।</span><span class="en">Symbol: long line = positive (+), short thick line = negative (−).</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn"><b>সেল</b> হলো একটি একক রাসায়নিক ঘর যা বিদ্যুৎ দেয় (যেমন AA সেল = 1.5V)। কয়েকটি সেল একসাথে জুড়লে তাকে বলে <b>ব্যাটারি</b> (যেমন 9V ব্যাটারির ভিতরে ছয়টি ছোট 1.5V সেল সিরিজে থাকে)। আমরা প্রতিদিন দুটোকেই "ব্যাটারি" বলি।</span><span class="en">A <b>cell</b> is a single chemical unit that makes electricity (e.g. an AA cell = 1.5V). Several cells joined together make a <b>battery</b> (a 9V battery has six small 1.5V cells in series inside). In daily life we call both "battery".</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে?</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ভিতরে দুটি ভিন্ন পদার্থ (ইলেকট্রোড) আর মাঝে একটি রাসায়নিক (ইলেকট্রোলাইট) থাকে। রাসায়নিক বিক্রিয়ায় নেগেটিভ প্রান্তে ইলেকট্রন জমে, পজিটিভ প্রান্তে ঘাটতি হয়। বাইরে তার দিয়ে দুই প্রান্ত জুড়ে দিলেই ইলেকট্রন বয়ে যায় — এটাই কারেন্ট। বিক্রিয়ার "মাল" ফুরিয়ে গেলে ব্যাটারি "ডাউন" হয়।</span><span class="en">Inside are two different materials (electrodes) with a chemical (electrolyte) between them. The chemical reaction piles electrons at the negative end and leaves a shortage at the positive end. Connect the two ends with a wire and electrons flow — that is current. When the reaction "fuel" is used up, the battery is "dead".</span></p>
+  <div class="box note"><b>🚰 <span class="bn">পানির উপমা</span><span class="en">Water analogy</span></b>
+    <span class="bn">ভোল্টেজ (V) = ট্যাংক কত উঁচুতে (চাপ)। ক্যাপাসিটি (mAh/Ah) = ট্যাংকে কত পানি আছে। উঁচু ট্যাংক জোরে পানি ঠেলে; বড় ট্যাংক বেশিক্ষণ চলে।</span><span class="en">Voltage (V) = how high the tank is (pressure). Capacity (mAh/Ah) = how much water is in the tank. A higher tank pushes harder; a bigger tank lasts longer.</span>
+  </div>
+
+  <h3>🎯 <span class="bn">সার্কিটে এর কাজ</span><span class="en">Purpose in a circuit</span></h3>
+  <ul class="check">
+    <li><span class="bn">সার্কিটকে DC শক্তি দেওয়া — মেইন লাইন ছাড়াই, বহনযোগ্য।</span><span class="en">Supplies DC power — portable, no mains needed.</span></li>
+    <li><span class="bn">ব্যাকআপ: বিদ্যুৎ চলে গেলে IPS/UPS ব্যাটারি থেকে চালায়; মাদারবোর্ডের CR2032 ঘড়ি চালু রাখে।</span><span class="en">Backup: IPS/UPS runs from battery during load-shedding; the CR2032 on a motherboard keeps the clock running.</span></li>
+    <li><span class="bn">বাচ্চাদের প্রজেক্টে নিরাপদ শক্তির উৎস (৩–৯V)।</span><span class="en">Safe power source (3–9V) for kids' projects.</span></li>
+  </ul>
+
+  <h3>🏠 <span class="bn">কোথায় ব্যবহার হয়</span><span class="en">Where it's used</span></h3>
+  <p><span class="bn">রিমোট, ঘড়ি, খেলনা, টর্চ, মোবাইল, পাওয়ার ব্যাংক, ল্যাপটপ, IPS, মোটরসাইকেল/গাড়ি, সোলার সিস্টেম, ইজিবাইক।</span><span class="en">Remotes, clocks, toys, torches, phones, power banks, laptops, IPS, motorbikes/cars, solar systems, e-rickshaws.</span></p>
+
+  <h3>📏 <span class="bn">মান ও প্রকারভেদ</span><span class="en">Values &amp; types</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">ভোল্টেজ</span><span class="en">Voltage</span></th><th><span class="bn">পূর্ণ / খালি</span><span class="en">Full / empty</span></th><th><span class="bn">রিচার্জ?</span><span class="en">Rechargeable?</span></th><th><span class="bn">ব্যবহার</span><span class="en">Use</span></th></tr>
+    <tr><td>AA / AAA (Alkaline)</td><td>1.5V</td><td>~1.6V / ~1.1V</td><td><span class="bn">না</span><span class="en">No</span></td><td><span class="bn">রিমোট, ঘড়ি, খেলনা</span><span class="en">Remote, clock, toys</span></td></tr>
+    <tr><td>AA NiMH</td><td>1.2V</td><td>~1.4V / ~1.0V</td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">ক্যামেরা, খেলনা</span><span class="en">Camera, toys</span></td></tr>
+    <tr><td>9V (PP3)</td><td>9V</td><td>~9.5V / ~7V</td><td><span class="bn">সাধারণত না</span><span class="en">Usually no</span></td><td><span class="bn">মাল্টিমিটার, স্মোক অ্যালার্ম, প্রজেক্ট</span><span class="en">Multimeter, smoke alarm, projects</span></td></tr>
+    <tr><td>CR2032 (Lithium coin)</td><td>3V</td><td>~3.2V / ~2.5V</td><td><span class="bn">না</span><span class="en">No</span></td><td><span class="bn">ঘড়ি, গাড়ির চাবি, মাদারবোর্ড</span><span class="en">Watch, car key, motherboard</span></td></tr>
+    <tr><td>18650 Li-ion</td><td>3.7V</td><td>4.2V / ~3.0V</td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">টর্চ, পাওয়ার ব্যাংক, ল্যাপটপ প্যাক</span><span class="en">Torch, power bank, laptop pack</span></td></tr>
+    <tr><td>Li-Po (mobile)</td><td>3.7V / 3.85V</td><td>4.2–4.4V / ~3.3V</td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">মোবাইল, ড্রোন</span><span class="en">Phone, drone</span></td></tr>
+    <tr><td>Lead-acid (IPS/car)</td><td>12V (6 × 2V)</td><td>~12.7V / ~11.8V (rest)</td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">IPS, গাড়ি, সোলার</span><span class="en">IPS, car, solar</span></td></tr>
+  </table></div>
+
+  <h4>⏱️ <span class="bn">mAh / Ah মানে কী? কতক্ষণ চলবে?</span><span class="en">What is mAh / Ah? How long will it run?</span></h4>
+  <p><span class="bn"><b>mAh</b> (মিলি-অ্যাম্পিয়ার-আওয়ার) মানে ব্যাটারি কত কারেন্ট কতক্ষণ দিতে পারে। 2000mAh মানে মোটামুটি 200mA করে 10 ঘণ্টা, বা 2000mA করে 1 ঘণ্টা।</span><span class="en"><b>mAh</b> (milliamp-hour) tells how much current a battery can give for how long. 2000mAh ≈ 200mA for 10 hours, or 2000mA for 1 hour.</span></p>
+  <p><span class="bn">সহজ সূত্র: <b>সময় (ঘণ্টা) ≈ ক্যাপাসিটি (mAh) ÷ লোড কারেন্ট (mA) × 0.7</b> (০.৭ = বাস্তব ক্ষতি ও পুরো খালি না করার জন্য)। IPS-এর জন্য: <b>সময় ≈ (V × Ah × 0.7) ÷ লোড ওয়াট</b>।</span><span class="en">Easy formula: <b>Time (h) ≈ Capacity (mAh) ÷ Load (mA) × 0.7</b> (0.7 = real losses and not draining fully). For IPS: <b>Time ≈ (V × Ah × 0.7) ÷ load watts</b>.</span></p>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">ব্যাকআপ টাইম ক্যালকুলেটর</span><span class="en">Backup time calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">ব্যাটারি ভোল্টেজ (V)</span><span class="en">Battery voltage (V)</span><input id="c-battery-v" type="number" value="12" step="0.1"></label>
+      <label><span class="bn">ক্যাপাসিটি (Ah)</span><span class="en">Capacity (Ah)</span><input id="c-battery-ah" type="number" value="100" step="0.1"></label>
+      <label><span class="bn">লোড (ওয়াট)</span><span class="en">Load (watts)</span><input id="c-battery-w" type="number" value="150"></label>
+      <button id="c-battery-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="c-battery-out"></div>
+  </div>
+  <p><span class="bn">উদাহরণ: 12V 100Ah IPS ব্যাটারি, ৩টি ফ্যান (৩ × 60W) + ৪টি LED বাল্ব (৪ × 12W) ≈ 228W → (12 × 100 × 0.7) ÷ 228 ≈ <b>3.7 ঘণ্টা</b>।</span><span class="en">Example: 12V 100Ah IPS battery, 3 fans (3 × 60W) + 4 LED bulbs (4 × 12W) ≈ 228W → (12 × 100 × 0.7) ÷ 228 ≈ <b>3.7 hours</b>.</span></p>
+
+  <h4>🔗 <span class="bn">সিরিজ ও প্যারালাল প্যাক</span><span class="en">Series &amp; parallel packs</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 520 170" role="img" aria-label="Series adds voltage, parallel adds capacity">
+      <!-- series -->
+      <text x="120" y="22" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">SERIES: 1.5V + 1.5V = 3V</text>
+      <rect x="40" y="50" width="70" height="34" rx="5" fill="#1d4ed8"/><rect x="110" y="60" width="6" height="14" fill="#94a3b8"/>
+      <rect x="130" y="50" width="70" height="34" rx="5" fill="#1d4ed8"/><rect x="200" y="60" width="6" height="14" fill="#94a3b8"/>
+      <text x="75" y="72" text-anchor="middle" fill="#fff" font-size="13">1.5V</text><text x="165" y="72" text-anchor="middle" fill="#fff" font-size="13">1.5V</text>
+      <line x1="116" y1="67" x2="130" y2="67" stroke="#334155" stroke-width="3"/>
+      <text x="120" y="120" text-anchor="middle" fill="#334155" font-size="13">+ to − : voltage adds</text>
+      <text x="120" y="140" text-anchor="middle" fill="#334155" font-size="13">mAh stays same</text>
+      <!-- parallel -->
+      <text x="390" y="22" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">PARALLEL: 3.7V, 2× mAh</text>
+      <rect x="320" y="40" width="110" height="30" rx="5" fill="#16a34a"/><text x="375" y="60" text-anchor="middle" fill="#fff" font-size="13">3.7V 2500mAh</text>
+      <rect x="320" y="85" width="110" height="30" rx="5" fill="#16a34a"/><text x="375" y="105" text-anchor="middle" fill="#fff" font-size="13">3.7V 2500mAh</text>
+      <line x1="430" y1="55" x2="460" y2="55" stroke="#dc2626" stroke-width="3"/><line x1="430" y1="100" x2="460" y2="100" stroke="#dc2626" stroke-width="3"/><line x1="460" y1="55" x2="460" y2="100" stroke="#dc2626" stroke-width="3"/>
+      <line x1="320" y1="55" x2="300" y2="55" stroke="#111827" stroke-width="3"/><line x1="320" y1="100" x2="300" y2="100" stroke="#111827" stroke-width="3"/><line x1="300" y1="55" x2="300" y2="100" stroke="#111827" stroke-width="3"/>
+      <text x="390" y="140" text-anchor="middle" fill="#334155" font-size="13">+ to +, − to − : 5000mAh</text>
+    </svg>
+    <div class="caption"><span class="bn">সিরিজে ভোল্টেজ যোগ হয়; প্যারালালে ক্যাপাসিটি (সময়) যোগ হয়।</span><span class="en">Series adds voltage; parallel adds capacity (run time).</span></div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">সাবধান</span><span class="en">Careful</span></b>
+    <span class="bn">প্যাকে সবসময় একই ধরন, একই ব্র্যান্ড, একই বয়সের, একই চার্জ লেভেলের সেল ব্যবহার করুন। নতুন-পুরানো মিশালে দুর্বল সেল গরম হয়ে নষ্ট বা লিক হয়।</span><span class="en">In a pack always use the same type, brand, age and charge level. Mixing new and old makes the weak cell overheat, die or leak.</span>
+  </div>
+
+  <h4>🔥 <span class="bn">লিথিয়াম-আয়ন নিরাপত্তা</span><span class="en">Li-ion safety</span></h4>
+  <div class="box danger"><b>🚫 <span class="bn">লিথিয়াম ব্যাটারি আগুন ধরাতে পারে!</span><span class="en">Lithium batteries can catch fire!</span></b>
+    <ul>
+      <li><span class="bn">ফোলা (swollen) ব্যাটারি সাথে সাথে ব্যবহার বন্ধ করুন — চার্জ দেবেন না, চাপ দেবেন না।</span><span class="en">Stop using a swollen battery immediately — do not charge or press it.</span></li>
+      <li><span class="bn">কখনো ফুটো করবেন না, কাটবেন না, আগুনে ফেলবেন না, সরাসরি সোল্ডার করবেন না।</span><span class="en">Never puncture, cut, burn, or solder directly onto a cell.</span></li>
+      <li><span class="bn">+ আর − সরাসরি শর্ট করবেন না — কয়েক সেকেন্ডে তার লাল হয়ে যায়।</span><span class="en">Never short + and − — a wire can glow red in seconds.</span></li>
+      <li><span class="bn">চার্জ করতে TP4056 মডিউল (প্রোটেকশনসহ ভার্সন) বা আসল চার্জার; একাধিক সেলের প্যাকে <b>BMS</b> বোর্ড বাধ্যতামূলক।</span><span class="en">Charge with a TP4056 module (the version with protection) or a proper charger; multi-cell packs MUST have a <b>BMS</b> board.</span></li>
+      <li><span class="bn">৩.০V-এর নিচে নামালে সেল ক্ষতিগ্রস্ত হয়; ৪.২V-এর বেশি চার্জ বিপজ্জনক।</span><span class="en">Going below 3.0V damages the cell; charging above 4.2V is dangerous.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">ভালো না নষ্ট — কীভাবে চেক করবেন</span><span class="en">How to test / find faults</span></h3>
+  <ol class="steps">
+    <li><span class="bn">মাল্টিমিটার <b>DCV 20V</b> রেঞ্জে নিন। লাল প্রোব + এ, কালো প্রোব − এ লাগান।</span><span class="en">Set multimeter to <b>DCV 20V</b>. Red probe on +, black on −.</span></li>
+    <li><span class="bn">"খালি অবস্থায়" (unloaded) ভোল্টেজ দেখুন। টেবিলের "পূর্ণ/খালি" মানের সাথে মিলান।</span><span class="en">Read the unloaded voltage. Compare with the "full/empty" column above.</span></li>
+    <li><span class="bn"><b>লোড টেস্ট:</b> যন্ত্র চালু রেখে (বা একটি ছোট বাল্ব/রেজিস্টর জুড়ে) আবার মাপুন। ভালো ব্যাটারির ভোল্টেজ সামান্য কমে; দুর্বল ব্যাটারি হঠাৎ অনেক নেমে যায়।</span><span class="en"><b>Load test:</b> measure again while the device runs (or with a small bulb/resistor across it). A good battery drops slightly; a weak one drops a lot.</span></li>
+    <li><span class="bn">টার্মিনালে সাদা/সবুজ গুঁড়া (লিক/জং) থাকলে ভিনেগার বা লেবুর রস দিয়ে তুলায় মুছুন (অ্যালকালাইন লিক), শুকিয়ে নিন।</span><span class="en">White/green powder (leak/corrosion) on contacts: clean with vinegar or lemon juice on cotton (alkaline leak), then dry.</span></li>
+  </ol>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">করণীয়</span><span class="en">Action</span></th></tr>
+    <tr><td><span class="bn">মিটারে ঠিক দেখায়, কিন্তু যন্ত্র চলে না</span><span class="en">Meter shows OK but device won't run</span></td><td><span class="bn">ভিতরের রেজিস্ট্যান্স বেশি (পুরানো)</span><span class="en">High internal resistance (old)</span></td><td><span class="bn">লোড টেস্ট করুন, বদলান</span><span class="en">Load test, replace</span></td></tr>
+    <tr><td><span class="bn">IPS ব্যাকআপ কম</span><span class="en">IPS backup short</span></td><td><span class="bn">পানি কম, সালফেশন, বয়স ৩–৫ বছর+</span><span class="en">Low water, sulphation, age 3–5 yrs+</span></td><td><span class="bn"><a href="#f-ips" data-section="f-ips">IPS পেজ</a> দেখুন</span><span class="en">See <a href="#f-ips" data-section="f-ips">IPS page</a></span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি ফুলে গেছে / গরম</span><span class="en">Swollen / hot</span></td><td><span class="bn">ওভারচার্জ, ক্ষতিগ্রস্ত সেল</span><span class="en">Overcharge, damaged cell</span></td><td><span class="bn">সাথে সাথে খুলে নিরাপদ জায়গায় রাখুন</span><span class="en">Remove at once, keep in a safe place</span></td></tr>
+    <tr><td>18650 → 0V</td><td><span class="bn">প্রোটেকশন কেটে দিয়েছে / ডিপ ডিসচার্জ</span><span class="en">Protection tripped / deep discharge</span></td><td><span class="bn">চার্জারে লাগান; ২.৫V-এর নিচে থাকলে বাদ দিন</span><span class="en">Put on charger; discard if it stays below 2.5V</span></td></tr>
+  </table></div>
+
+  <div class="box tip"><b>♻️ <span class="bn">ফেলে দেওয়ার নিয়ম</span><span class="en">Disposal</span></b>
+    <span class="bn">ব্যাটারি সাধারণ ময়লার সাথে আগুনে বা পানিতে ফেলবেন না। আলাদা প্যাকেটে জমিয়ে রিসাইক্লিং দোকান বা ব্যাটারি দোকানে দিন (লেড-অ্যাসিড ব্যাটারি দোকানে এক্সচেঞ্জ-এ দাম পাওয়া যায়)। লিথিয়াম সেলের টার্মিনালে টেপ লাগিয়ে রাখুন।</span><span class="en">Don't throw batteries in fire, water or general rubbish. Collect separately and give to a recycler/battery shop (lead-acid batteries get exchange value at shops). Tape the terminals of lithium cells.</span>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">রিমোট বা ঘড়ি অনেক দিন না চালালে ব্যাটারি খুলে রাখুন — লিক করে বোর্ড নষ্ট করে।</span><span class="en">Remove batteries from devices not used for a long time — leaks ruin the board.</span></li>
+      <li><span class="bn">বাজারে নকল 18650 ("9800mAh" লেখা) অনেক — আসল 18650 সর্বোচ্চ ~৩৫০০mAh হয়।</span><span class="en">Many fake 18650s claim "9800mAh" — real 18650s max out around ~3500mAh.</span></li>
+      <li><span class="bn">লিথিয়াম ব্যাটারি দীর্ঘদিন রাখতে ৪০–৬০% চার্জে ঠান্ডা জায়গায় রাখুন।</span><span class="en">Store lithium batteries at 40–60% charge in a cool place.</span></li>
+      <li><span class="bn">লেড-অ্যাসিড ব্যাটারি পুরো খালি করে ফেলে রাখলে দ্রুত নষ্ট হয় — ব্যবহারের পর যত দ্রুত সম্ভব চার্জ দিন।</span><span class="en">Leaving a lead-acid battery flat kills it fast — recharge as soon as possible.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: লেবু-ব্যাটারি!</span><span class="en">Kids corner: Lemon battery!</span></b>
+    <span class="bn">একটি লেবুতে একটি গ্যালভানাইজড পেরেক (দস্তা) আর একটি তামার তার/পয়সা গেঁথে দিন। মাল্টিমিটারে ~০.৯V দেখাবে! ৩–৪টা লেবু সিরিজে জুড়লে একটি লাল LED মৃদু জ্বলতে পারে। (লেবু পরে খাবেন না!)</span><span class="en">Push a galvanised nail (zinc) and a copper wire/coin into a lemon. A multimeter shows ~0.9V! Join 3–4 lemons in series and a red LED may glow dimly. (Don't eat the lemon afterwards!)</span>
+  </div>
+
+  <script>
+  (function () {
+    var go = document.getElementById('c-battery-go');
+    function calc() {
+      var v = parseFloat(document.getElementById('c-battery-v').value);
+      var ah = parseFloat(document.getElementById('c-battery-ah').value);
+      var w = parseFloat(document.getElementById('c-battery-w').value);
+      var out = document.getElementById('c-battery-out');
+      if (!(v > 0 && ah > 0 && w > 0)) { out.textContent = '⚠️ সঠিক সংখ্যা দিন · Enter valid numbers'; return; }
+      var h = v * ah * 0.7 / w;
+      var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+      out.innerHTML = '⏱️ ≈ ' + h.toFixed(1) + ' h (' + hh + ' ঘণ্টা ' + mm + ' মিনিট · ' + hh + ' h ' + mm + ' min) — ' +
+        '<span style="font-weight:400">' + (w / v).toFixed(1) + ' A</span>';
+    }
+    go.addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== MOTOR ===================== -->
+<section class="page" id="c-motor">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>🌀 <span class="bn">মোটর (DC, ফ্যান, সার্ভো)</span><span class="en">Motors (DC, fan, servo)</span></h2>
+    <p class="lead"><span class="bn">মোটর বিদ্যুৎকে ঘূর্ণন (চলন) শক্তিতে বদলায় — ফ্যান, পাম্প, খেলনা গাড়ি, ব্লেন্ডার সবার ভিতরেই মোটর।</span><span class="en">A motor turns electricity into spinning motion — fans, pumps, toy cars and blenders all have one inside.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag lvl2"><span class="bn">ফ্যান মোটর: মাঝারি</span><span class="en">Fan motor: intermediate</span></span>
+    </div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 210" role="img" aria-label="Inside a DC motor: magnets, coil, commutator, brushes">
+        <circle cx="160" cy="95" r="80" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+        <path d="M95 50 A80 80 0 0 0 95 140 L115 130 A58 58 0 0 1 115 60 Z" fill="#dc2626"/>
+        <path d="M225 50 A80 80 0 0 1 225 140 L205 130 A58 58 0 0 0 205 60 Z" fill="#1d4ed8"/>
+        <text x="100" y="100" fill="#fff" font-size="16" font-weight="700">N</text>
+        <text x="210" y="100" fill="#fff" font-size="16" font-weight="700">S</text>
+        <rect x="135" y="55" width="50" height="80" rx="8" fill="#b45309"/>
+        <line x1="140" y1="65" x2="180" y2="65" stroke="#fde047" stroke-width="2"/><line x1="140" y1="80" x2="180" y2="80" stroke="#fde047" stroke-width="2"/><line x1="140" y1="95" x2="180" y2="95" stroke="#fde047" stroke-width="2"/><line x1="140" y1="110" x2="180" y2="110" stroke="#fde047" stroke-width="2"/><line x1="140" y1="125" x2="180" y2="125" stroke="#fde047" stroke-width="2"/>
+        <circle cx="160" cy="95" r="6" fill="#334155"/>
+        <rect x="150" y="178" width="20" height="14" fill="#b45309"/>
+        <rect x="128" y="182" width="16" height="10" fill="#111827"/><rect x="176" y="182" width="16" height="10" fill="#111827"/>
+        <text x="40" y="200" fill="#0f172a" font-size="12">Magnet</text>
+        <text x="150" y="48" fill="#0f172a" font-size="12">Coil</text>
+        <text x="200" y="205" fill="#0f172a" font-size="12">Brushes</text>
+      </svg>
+      <div class="caption"><span class="bn">DC মোটরের ভিতর: দুই পাশে চুম্বক, মাঝে তামার কয়েল, নিচে কমিউটেটর ও ব্রাশ।</span><span class="en">Inside a DC motor: magnets on the sides, copper coil in the middle, commutator and brushes below.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 210" role="img" aria-label="Motor symbol and polarity reversal">
+        <line x1="30" y1="60" x2="120" y2="60" stroke="#dc2626" stroke-width="3"/>
+        <line x1="200" y1="60" x2="290" y2="60" stroke="#111827" stroke-width="3"/>
+        <circle cx="160" cy="60" r="38" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <text x="160" y="68" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="700">M</text>
+        <text x="40" y="50" fill="#dc2626" font-size="15">+</text><text x="275" y="50" fill="#111827" font-size="15">−</text>
+        <path d="M140 115 A26 26 0 1 1 180 115" fill="none" stroke="#16a34a" stroke-width="3"/><polygon points="180,115 172,104 188,106" fill="#16a34a"/>
+        <text x="160" y="150" text-anchor="middle" fill="#334155" font-size="13">+/− swap = direction swap</text>
+        <text x="160" y="180" text-anchor="middle" fill="#334155" font-size="13">more volts = more speed (DC)</text>
+      </svg>
+      <div class="caption"><span class="bn">মোটরের চিহ্ন। DC মোটরের তার উল্টালে ঘোরার দিক উল্টে যায়।</span><span class="en">Motor symbol. Swap the DC motor wires and it spins the other way.</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn">মোটর এমন একটি যন্ত্র যেখানে বিদ্যুৎ + চুম্বক মিলে ধাক্কা (বল) তৈরি করে, আর সেই ধাক্কায় শ্যাফট ঘোরে। ঘরে দুই ধরনের মোটর বেশি দেখবেন: ছোট <b>DC মোটর</b> (ব্যাটারিতে চলে) আর <b>AC ইন্ডাকশন মোটর</b> (ফ্যান, পাম্প — ২২০V-এ চলে)।</span><span class="en">A motor uses electricity + magnets to make a push (force) that turns a shaft. At home you'll mostly see small <b>DC motors</b> (battery powered) and <b>AC induction motors</b> (fans, pumps — run on 220V).</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে?</span><span class="en">How it works</span></h3>
+  <h4><span class="bn">DC মোটর</span><span class="en">DC motor</span></h4>
+  <p><span class="bn">কয়েলে কারেন্ট গেলে কয়েল নিজেই একটা চুম্বক হয়ে যায়। পাশের স্থায়ী চুম্বক তাকে ঠেলে/টানে, তাই কয়েল ঘোরে। অর্ধেক ঘোরার পর <b>কমিউটেটর</b> আর <b>কার্বন ব্রাশ</b> কারেন্টের দিক উল্টে দেয় — তাই কয়েল থামে না, ঘুরতেই থাকে। ভোল্টেজ বাড়ালে গতি বাড়ে; + আর − উল্টালে উল্টো দিকে ঘোরে।</span><span class="en">Current in the coil turns it into a magnet. The fixed magnets push/pull it, so it turns. After half a turn the <b>commutator</b> and <b>carbon brushes</b> reverse the current — so it keeps turning. More voltage = more speed; swap + and − to reverse.</span></p>
+  <h4><span class="bn">সিলিং ফ্যান (একফেজ ইন্ডাকশন মোটর)</span><span class="en">Ceiling fan (single-phase induction motor)</span></h4>
+  <p><span class="bn">ফ্যানে দুটি ওয়াইন্ডিং থাকে: <b>রানিং (মেইন)</b> আর <b>স্টার্টিং (অক্সিলিয়ারি)</b>। স্টার্টিং ওয়াইন্ডিংয়ের সাথে একটি <b>ক্যাপাসিটর</b> থাকে যা কারেন্টকে একটু "আগে-পরে" (ফেজ শিফট) করে দেয় — এতে একটি ঘূর্ণায়মান চুম্বক ক্ষেত্র তৈরি হয় আর রোটর ঘুরতে শুরু করে। ক্যাপাসিটর দুর্বল হলে ফ্যান ধীরে ঘোরে বা হাত দিয়ে ঘুরিয়ে দিলে চলে।</span><span class="en">A fan has two windings: <b>running (main)</b> and <b>starting (auxiliary)</b>. A <b>capacitor</b> in series with the starting winding shifts the current timing (phase shift) — this creates a rotating magnetic field that starts the rotor. A weak capacitor = slow fan, or it only starts when pushed by hand.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 460 190" role="img" aria-label="Ceiling fan wiring: main winding, starting winding with capacitor">
+      <line x1="30" y1="40" x2="420" y2="40" stroke="#dc2626" stroke-width="3"/>
+      <line x1="30" y1="160" x2="420" y2="160" stroke="#111827" stroke-width="3"/>
+      <text x="20" y="35" fill="#dc2626" font-size="13">L (220V)</text>
+      <text x="20" y="180" fill="#111827" font-size="13">N</text>
+      <!-- main winding -->
+      <line x1="140" y1="40" x2="140" y2="70" stroke="#334155" stroke-width="3"/>
+      <path d="M140 70 q12 6 0 12 q12 6 0 12 q12 6 0 12 q12 6 0 12 q12 6 0 12" fill="none" stroke="#b45309" stroke-width="4"/>
+      <line x1="140" y1="130" x2="140" y2="160" stroke="#334155" stroke-width="3"/>
+      <text x="155" y="105" fill="#0f172a" font-size="13">Running</text>
+      <!-- start winding + cap -->
+      <line x1="300" y1="40" x2="300" y2="55" stroke="#334155" stroke-width="3"/>
+      <line x1="285" y1="55" x2="315" y2="55" stroke="#334155" stroke-width="3"/>
+      <line x1="285" y1="65" x2="315" y2="65" stroke="#334155" stroke-width="3"/>
+      <line x1="300" y1="65" x2="300" y2="80" stroke="#334155" stroke-width="3"/>
+      <text x="322" y="66" fill="#0f172a" font-size="13">C 2.5µF 440V</text>
+      <path d="M300 80 q12 6 0 12 q12 6 0 12 q12 6 0 12 q12 6 0 12" fill="none" stroke="#b45309" stroke-width="4"/>
+      <line x1="300" y1="128" x2="300" y2="160" stroke="#334155" stroke-width="3"/>
+      <text x="315" y="115" fill="#0f172a" font-size="13">Starting</text>
+    </svg>
+    <div class="caption"><span class="bn">ফ্যানের সরল সংযোগ: স্টার্টিং ওয়াইন্ডিংয়ের সাথে সিরিজে ক্যাপাসিটর। (রেগুলেটর L লাইনে থাকে, এখানে দেখানো হয়নি।)</span><span class="en">Simplified fan wiring: capacitor in series with the starting winding. (Regulator sits in the L line, not shown.)</span></div>
+  </div>
+  <h4><span class="bn">অন্যান্য মোটর</span><span class="en">Other motors</span></h4>
+  <div class="grid2">
+    <div class="card"><h4>⚙️ <span class="bn">গিয়ার মোটর (BO মোটর)</span><span class="en">Gear motor (BO motor)</span></h4><p><span class="bn">DC মোটরের সাথে গিয়ারবক্স — গতি কম কিন্তু শক্তি (টর্ক) বেশি। রোবট গাড়ির চাকায় ব্যবহার হয় (৩–১২V)।</span><span class="en">DC motor + gearbox — slower but stronger (more torque). Used for robot car wheels (3–12V).</span></p></div>
+    <div class="card"><h4>🎯 <span class="bn">সার্ভো মোটর (SG90)</span><span class="en">Servo motor (SG90)</span></h4><p><span class="bn">নির্দিষ্ট কোণে (০°–১৮০°) ঘুরে থেমে থাকে। ৩টি তার: বাদামি = GND, লাল = 5V, কমলা = সিগনাল (PWM পালস)। পালসের দৈর্ঘ্য (~১–২ms, প্রতি ২০ms-এ) দিয়ে কোণ ঠিক হয়।</span><span class="en">Turns to an exact angle (0°–180°) and holds. 3 wires: brown = GND, red = 5V, orange = signal (PWM pulse). Pulse width (~1–2ms every 20ms) sets the angle.</span></p></div>
+    <div class="card"><h4>🪜 <span class="bn">স্টেপার মোটর</span><span class="en">Stepper motor</span></h4><p><span class="bn">ছোট ছোট ধাপে (যেমন ১.৮° প্রতি ধাপে) ঘোরে — 3D প্রিন্টার, CNC, প্রিন্টারে। চালাতে ড্রাইভার লাগে (ULN2003, A4988)।</span><span class="en">Moves in small steps (e.g. 1.8° per step) — 3D printers, CNC, printers. Needs a driver (ULN2003, A4988).</span></p></div>
+    <div class="card"><h4>📳 <span class="bn">ভাইব্রেশন মোটর</span><span class="en">Vibration motor</span></h4><p><span class="bn">শ্যাফটে একপাশে ভারী ওজন — ঘুরলে কাঁপে। মোবাইলের ভাইব্রেশন এটাই (~৩V)।</span><span class="en">Off-centre weight on the shaft — it shakes when spinning. This is your phone's vibrate (~3V).</span></p></div>
+  </div>
+
+  <h3>🎯 <span class="bn">সার্কিটে এর কাজ</span><span class="en">Purpose in a circuit</span></h3>
+  <p><span class="bn">মোটর হলো <b>আউটপুট / অ্যাকচুয়েটর</b> — সার্কিটের "হাত-পা"। সেন্সর বা সুইচ সিদ্ধান্ত নেয়, মোটর কাজ করে (ঘোরায়, টানে, পাম্প করে)। মোটর বেশি কারেন্ট টানে, তাই সরাসরি আরডুইনো পিন বা ছোট ট্রানজিস্টর দিয়ে নয় — <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>, <a href="#c-relay" data-section="c-relay">রিলে</a> বা মোটর ড্রাইভার (L298N) দিয়ে চালাতে হয়।</span><span class="en">A motor is an <b>output / actuator</b> — the circuit's "arms and legs". Sensors/switches decide, the motor acts (spins, pulls, pumps). Motors draw high current, so drive them through a <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>, <a href="#c-relay" data-section="c-relay">relay</a> or motor driver (L298N), never straight from an Arduino pin.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 420 150" role="img" aria-label="DC motor with flyback diode and 100nF noise capacitor">
+      <line x1="40" y1="30" x2="380" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <line x1="40" y1="120" x2="380" y2="120" stroke="#111827" stroke-width="3"/>
+      <text x="10" y="35" fill="#dc2626" font-size="13">+V</text><text x="10" y="125" fill="#111827" font-size="13">GND</text>
+      <line x1="120" y1="30" x2="120" y2="45" stroke="#334155" stroke-width="3"/>
+      <circle cx="120" cy="75" r="28" fill="#fff" stroke="#334155" stroke-width="3"/><text x="120" y="82" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">M</text>
+      <line x1="120" y1="103" x2="120" y2="120" stroke="#334155" stroke-width="3"/>
+      <!-- diode (cathode to +) -->
+      <line x1="230" y1="30" x2="230" y2="60" stroke="#334155" stroke-width="3"/>
+      <polygon points="218,90 242,90 230,66" fill="#334155"/>
+      <line x1="218" y1="64" x2="242" y2="64" stroke="#334155" stroke-width="3"/>
+      <line x1="230" y1="90" x2="230" y2="120" stroke="#334155" stroke-width="3"/>
+      <text x="248" y="82" fill="#0f172a" font-size="12">1N4007</text>
+      <!-- capacitor -->
+      <line x1="330" y1="30" x2="330" y2="68" stroke="#334155" stroke-width="3"/>
+      <line x1="315" y1="68" x2="345" y2="68" stroke="#334155" stroke-width="3"/>
+      <line x1="315" y1="78" x2="345" y2="78" stroke="#334155" stroke-width="3"/>
+      <line x1="330" y1="78" x2="330" y2="120" stroke="#334155" stroke-width="3"/>
+      <text x="350" y="78" fill="#0f172a" font-size="12">100nF</text>
+    </svg>
+    <div class="caption"><span class="bn">DC মোটরের পাশে ডায়োড (উল্টো করে) আর ১০০nF সিরামিক ক্যাপাসিটর — স্পাইক ও নয়েজ কমায়।</span><span class="en">A reverse diode and a 100nF ceramic capacitor across a DC motor kill voltage spikes and electrical noise.</span></div>
+  </div>
+
+  <h3>🏠 <span class="bn">কোথায় ব্যবহার হয়</span><span class="en">Where it's used</span></h3>
+  <p><span class="bn">সিলিং/টেবিল/এগজস্ট ফ্যান, পানির পাম্প, ওয়াশিং মেশিন, ব্লেন্ডার, হেয়ার ড্রায়ার, খেলনা, ড্রোন, ইজিবাইক (BLDC হাব মোটর), কম্পিউটার কুলিং ফ্যান, CD/DVD ট্রে।</span><span class="en">Ceiling/table/exhaust fans, water pumps, washing machines, blenders, hair dryers, toys, drones, e-rickshaws (BLDC hub motor), PC cooling fans, CD/DVD trays.</span></p>
+
+  <h3>🩺 <span class="bn">ভালো না নষ্ট — কীভাবে চেক করবেন</span><span class="en">How to test / find faults</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পরীক্ষা</span><span class="en">Test</span></th><th><span class="bn">কীভাবে</span><span class="en">How</span></th><th><span class="bn">ভালো হলে</span><span class="en">Good</span></th><th><span class="bn">নষ্ট হলে</span><span class="en">Bad</span></th></tr>
+    <tr><td><span class="bn">স্পিন টেস্ট (DC)</span><span class="en">Spin test (DC)</span></td><td><span class="bn">রেটেড ব্যাটারি সরাসরি লাগান</span><span class="en">Connect a battery of the rated voltage</span></td><td><span class="bn">মসৃণভাবে ঘোরে</span><span class="en">Spins smoothly</span></td><td><span class="bn">ঘোরে না / ঝাঁকি দেয় / স্পার্ক বেশি</span><span class="en">No spin / jerky / heavy sparking</span></td></tr>
+    <tr><td><span class="bn">ওয়াইন্ডিং রেজিস্ট্যান্স (DC খেলনা মোটর)</span><span class="en">Winding resistance (toy DC motor)</span></td><td><span class="bn">Ω 200 রেঞ্জ, দুই টার্মিনালে; শ্যাফট আস্তে ঘুরিয়ে দেখুন</span><span class="en">Ω 200 range across terminals; turn shaft slowly</span></td><td><span class="bn">কয়েক Ω থেকে কয়েক দশ Ω, প্রায় স্থির</span><span class="en">A few Ω to tens of Ω, fairly steady</span></td><td><span class="bn">OL (ওপেন) বা ০Ω (শর্ট), কোনো অবস্থানে OL</span><span class="en">OL (open) or 0Ω (short); OL at some position</span></td></tr>
+    <tr><td><span class="bn">সিলিং ফ্যান ওয়াইন্ডিং</span><span class="en">Ceiling fan windings</span></td><td><span class="bn">বিদ্যুৎ বন্ধ, তার খুলে ৩ প্রান্তে Ω মাপুন</span><span class="en">Power OFF, wires disconnected, measure Ω between the 3 leads</span></td><td><span class="bn">সাধারণত দশ থেকে কয়েকশ Ω; দুই ওয়াইন্ডিংয়ের যোগফল = তৃতীয় মাপ</span><span class="en">Usually tens to a few hundred Ω; the two windings add up to the third reading</span></td><td><span class="bn">OL = পুড়ে কেটে গেছে; বডির সাথে কন্টিনিউটি = লিকেজ</span><span class="en">OL = burnt open; continuity to body = leakage</span></td></tr>
+    <tr><td><span class="bn">বিয়ারিং / শব্দ</span><span class="en">Bearing / noise</span></td><td><span class="bn">বিদ্যুৎ বন্ধ রেখে হাতে ঘোরান, উপর-নিচ নাড়ান</span><span class="en">Power off, spin by hand, rock up-down</span></td><td><span class="bn">নিঃশব্দে অনেকক্ষণ ঘোরে</span><span class="en">Spins freely and quietly</span></td><td><span class="bn">কটকট শব্দ, আটকে যায়, ঢিলা</span><span class="en">Grinding, sticking, wobble</span></td></tr>
+    <tr><td><span class="bn">ব্রাশ (মিক্সার, ড্রিল)</span><span class="en">Brushes (mixer, drill)</span></td><td><span class="bn">ব্রাশ খুলে দৈর্ঘ্য দেখুন</span><span class="en">Remove and check length</span></td><td><span class="bn">৬mm-এর বেশি, মসৃণ</span><span class="en">More than ~6mm, smooth</span></td><td><span class="bn">ক্ষয়ে ছোট, ভাঙা → স্পার্ক ও বন্ধ হয়ে যায়</span><span class="en">Worn short/broken → sparks and stops</span></td></tr>
+  </table></div>
+  <div class="box danger"><b>⚡ <span class="bn">২২০V মোটর</span><span class="en">220V motors</span></b>
+    <span class="bn">ফ্যান/পাম্প মোটর পরীক্ষার আগে সবসময় মেইন সুইচ বন্ধ করে তার খুলে নিন, আর ফ্যান ক্যাপাসিটরের দুই পা একটি রেজিস্টর/স্ক্রুড্রাইভার দিয়ে ডিসচার্জ করুন। ছোটরা একা এটা করবে না।</span><span class="en">Before testing a fan/pump motor, switch off the mains, disconnect the wires and discharge the fan capacitor across its two legs. Kids must not do this alone.</span>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ফ্যান ধীরে ঘুরলে ৮০% ক্ষেত্রে সমস্যা ক্যাপাসিটরে — একই µF ও ৪৪০V AC রেটিং-এর নতুন ক্যাপাসিটর দিন। বিস্তারিত: <a href="#f-fan" data-section="f-fan">ফ্যান মেরামত</a>।</span><span class="en">A slow fan is ~80% of the time a capacitor problem — replace with the same µF, 440V AC rating. More: <a href="#f-fan" data-section="f-fan">Fan repair</a>.</span></li>
+      <li><span class="bn">মোটর চালু হওয়ার মুহূর্তে (স্টার্ট) কারেন্ট চলার সময়ের ৩–৭ গুণ হয় — পাওয়ার সাপ্লাই/ফিউজ সেভাবে বাছুন।</span><span class="en">Starting current is 3–7× the running current — size the supply/fuse for it.</span></li>
+      <li><span class="bn">মোটর গরম হয়ে পোড়া গন্ধ = ওভারলোড, বিয়ারিং জ্যাম বা কম ভোল্টেজ। দ্রুত বন্ধ করুন।</span><span class="en">Hot motor with burning smell = overload, jammed bearing or low voltage. Switch off quickly.</span></li>
+      <li><span class="bn">আরডুইনো দিয়ে মোটর চালাতে মোটরের আলাদা পাওয়ার দিন, শুধু GND দুটো এক করুন।</span><span class="en">When an Arduino controls a motor, give the motor its own supply and join only the GNDs.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">পুরানো খেলনা গাড়ি থেকে মোটর খুলে একটি ১.৫V AA সেল লাগাও — ঘুরছে? এবার তার দুটো উল্টে দাও — উল্টো দিকে ঘুরছে! মজার ব্যাপার: মোটরের শ্যাফট হাত দিয়ে জোরে ঘোরালে এটা ছোট <b>জেনারেটর</b> হয়ে যায় — LED-এ লাগিয়ে দেখো একটু জ্বলে কি না।</span><span class="en">Take the motor out of an old toy car and connect a 1.5V AA cell — spinning? Now swap the wires — it spins the other way! Fun fact: spin the shaft fast by hand and the motor becomes a small <b>generator</b> — try it on an LED and see if it flickers.</span>
+  </div>
+</section>
+
+<!-- ===================== BUZZER & SPEAKER ===================== -->
+<section class="page" id="c-buzzer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>🔊 <span class="bn">বাজার ও স্পিকার</span><span class="en">Buzzer &amp; speaker</span></h2>
+    <p class="lead"><span class="bn">বিদ্যুৎকে শব্দে বদলানোর যন্ত্র — অ্যালার্ম, কলিং বেল, রেডিও, মোবাইল সবখানে।</span><span class="en">Parts that turn electricity into sound — in alarms, doorbells, radios and phones.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag kids"><span class="bn">কিডস-বান্ধব</span><span class="en">Kid-friendly</span></span>
+    </div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 340 200" role="img" aria-label="Active buzzer, passive buzzer and piezo disc">
+        <circle cx="70" cy="85" r="45" fill="#111827"/><circle cx="70" cy="85" r="6" fill="#475569"/>
+        <text x="70" y="55" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">+</text>
+        <line x1="58" y1="130" x2="58" y2="170" stroke="#94a3b8" stroke-width="3"/><line x1="82" y1="130" x2="82" y2="160" stroke="#94a3b8" stroke-width="3"/>
+        <text x="70" y="192" text-anchor="middle" fill="#0f172a" font-size="12">Active (sticker)</text>
+        <circle cx="175" cy="85" r="45" fill="#111827"/><circle cx="175" cy="85" r="6" fill="#475569"/>
+        <rect x="140" y="110" width="70" height="14" fill="#15803d"/>
+        <line x1="163" y1="130" x2="163" y2="170" stroke="#94a3b8" stroke-width="3"/><line x1="187" y1="130" x2="187" y2="170" stroke="#94a3b8" stroke-width="3"/>
+        <text x="175" y="192" text-anchor="middle" fill="#0f172a" font-size="12">Passive (PCB)</text>
+        <circle cx="285" cy="85" r="45" fill="#b45309"/><circle cx="285" cy="85" r="30" fill="#e2e8f0"/>
+        <line x1="270" y1="85" x2="250" y2="150" stroke="#dc2626" stroke-width="2"/><line x1="300" y1="85" x2="320" y2="150" stroke="#111827" stroke-width="2"/>
+        <text x="285" y="192" text-anchor="middle" fill="#0f172a" font-size="12">Piezo disc</text>
+      </svg>
+      <div class="caption"><span class="bn">অ্যাকটিভ বাজার (উপরে স্টিকার, এক পা লম্বা), প্যাসিভ বাজার (নিচে সবুজ PCB দেখা যায়), পিয়েজো ডিস্ক।</span><span class="en">Active buzzer (sticker on top, one longer leg), passive buzzer (green PCB visible underneath), piezo disc.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 340 200" role="img" aria-label="Speaker cross-section: magnet, voice coil, cone">
+        <polygon points="120,40 250,10 250,190 120,160" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+        <rect x="60" y="70" width="60" height="60" fill="#475569"/>
+        <rect x="112" y="80" width="18" height="40" fill="#b45309"/>
+        <text x="90" y="60" text-anchor="middle" fill="#0f172a" font-size="12">Magnet</text>
+        <text x="122" y="145" fill="#0f172a" font-size="12">Coil</text>
+        <text x="200" y="105" fill="#0f172a" font-size="12">Cone</text>
+        <path d="M270 70 q15 30 0 60" fill="none" stroke="#7c3aed" stroke-width="3"/><path d="M290 55 q22 45 0 90" fill="none" stroke="#7c3aed" stroke-width="3"/>
+        <text x="300" y="185" fill="#0f172a" font-size="12">Sound</text>
+      </svg>
+      <div class="caption"><span class="bn">স্পিকারের ভিতর: চুম্বক, ভয়েস কয়েল, কোন (কাগজের পর্দা)।</span><span class="en">Inside a speaker: magnet, voice coil and paper cone.</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">যন্ত্র</span><span class="en">Part</span></th><th><span class="bn">কী করে</span><span class="en">What it does</span></th><th><span class="bn">কীভাবে চালাবেন</span><span class="en">How to drive</span></th></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার</span><span class="en">Active buzzer</span></td><td><span class="bn">ভিতরে নিজস্ব অসিলেটর — শুধু DC দিলেই "বিপ" শব্দ</span><span class="en">Has its own oscillator — just apply DC and it beeps</span></td><td><span class="bn">৩–১২V DC (লেবেল দেখুন), + লম্বা পা</span><span class="en">3–12V DC (see label), + is the long leg</span></td></tr>
+    <tr><td><span class="bn">প্যাসিভ বাজার</span><span class="en">Passive buzzer</span></td><td><span class="bn">অসিলেটর নেই — সিগনাল (ফ্রিকোয়েন্সি) দিলে সুর বাজে</span><span class="en">No oscillator — needs a signal (frequency) to play tones</span></td><td><span class="bn">আরডুইনো <code>tone()</code>, 555</span><span class="en">Arduino <code>tone()</code>, 555</span></td></tr>
+    <tr><td><span class="bn">পিয়েজো ডিস্ক</span><span class="en">Piezo disc</span></td><td><span class="bn">ক্রিস্টাল বাঁকে → শব্দ; উল্টোভাবে চাপ দিলে ভোল্টেজ দেয় (নক সেন্সর)</span><span class="en">Crystal bends → sound; press it and it makes voltage (knock sensor)</span></td><td><span class="bn">AC/পালস সিগনাল</span><span class="en">AC/pulse signal</span></td></tr>
+    <tr><td><span class="bn">স্পিকার</span><span class="en">Speaker</span></td><td><span class="bn">গান, কথা — সব ধরনের শব্দ</span><span class="en">Music, voice — any sound</span></td><td><span class="bn">অ্যামপ্লিফায়ার (PAM8403, LM386) দিয়ে</span><span class="en">Through an amplifier (PAM8403, LM386)</span></td></tr>
+    <tr><td><span class="bn">মাইক্রোফোন</span><span class="en">Microphone</span></td><td><span class="bn">উল্টো কাজ: শব্দ → ছোট বিদ্যুৎ সিগনাল</span><span class="en">The reverse: sound → tiny electrical signal</span></td><td><span class="bn">ইলেকট্রেট মাইকে ২–১০kΩ পুল-আপ + অ্যাম্প</span><span class="en">Electret mic needs 2–10kΩ pull-up + amp</span></td></tr>
+  </table></div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে?</span><span class="en">How it works</span></h3>
+  <p><span class="bn"><b>শব্দ মানে বাতাসের কাঁপুনি।</b> স্পিকারে কয়েলে কারেন্ট গেলে কয়েল চুম্বক হয়ে পাশের স্থায়ী চুম্বককে ঠেলে/টানে, কয়েলের সাথে লাগানো কোন সামনে-পিছনে নড়ে বাতাস কাঁপায়। সেকেন্ডে যত বার নড়ে (ফ্রিকোয়েন্সি, Hz), সুর তত চিকন। পিয়েজো বাজারে একটা বিশেষ ক্রিস্টাল ভোল্টেজ পেলে সামান্য বেঁকে যায় — খুব দ্রুত বাঁকলে "বিইইপ" শব্দ হয়।</span><span class="en"><b>Sound is air shaking.</b> In a speaker, current makes the coil a magnet that pushes/pulls against the fixed magnet; the cone attached to the coil moves back and forth and shakes the air. The more times per second (frequency, Hz), the higher the pitch. In a piezo buzzer a special crystal bends slightly when given voltage — bending very fast makes a "beeeep".</span></p>
+
+  <h3>🎯 <span class="bn">সার্কিটে এর কাজ</span><span class="en">Purpose in a circuit</span></h3>
+  <p><span class="bn">শব্দের মাধ্যমে সতর্কতা বা তথ্য জানানো: "পানি ভরে গেছে", "দরজা খোলা", "ব্যাটারি কম", "বোতাম চাপা হয়েছে"। অ্যাকটিভ বাজার কম কারেন্ট (~২০–৩০mA) নেয়, তাই অনেক সময় সরাসরি ট্রানজিস্টর দিয়ে চালানো যায়।</span><span class="en">Gives warnings or information by sound: "tank full", "door open", "battery low", "button pressed". An active buzzer draws little current (~20–30mA), so a small transistor can drive it easily.</span></p>
+
+  <h3>🏠 <span class="bn">কোথায় ব্যবহার হয়</span><span class="en">Where it's used</span></h3>
+  <p><span class="bn">IPS-এর বিপ, মাইক্রোওয়েভ, ওয়াশিং মেশিন, গাড়ির রিভার্স হর্ন, স্মোক অ্যালার্ম, কলিং বেল, খেলনা, মিউজিক কার্ড, মোবাইল/টিভি স্পিকার।</span><span class="en">IPS beeps, microwave, washing machine, car reverse horn, smoke alarm, doorbell, toys, musical cards, phone/TV speakers.</span></p>
+
+  <h3>📏 <span class="bn">মান ও প্রকারভেদ</span><span class="en">Values &amp; types</span></h3>
+  <ul class="check">
+    <li><span class="bn">স্পিকার ইম্পিড্যান্স: সাধারণত ৪Ω, ৮Ω (সবচেয়ে কমন), ১৬Ω, ৩২Ω (হেডফোন)। ওয়াট রেটিং: ০.৫W, ১W, ৩W, ১০W…</span><span class="en">Speaker impedance: usually 4Ω, 8Ω (most common), 16Ω, 32Ω (headphones). Power rating: 0.5W, 1W, 3W, 10W…</span></li>
+    <li><span class="bn">বাজার: ৩V, ৫V, ১২V; সাইজ ১২mm বেশি প্রচলিত। মানুষের কান সবচেয়ে ভালো শোনে ২–৪kHz — তাই বেশিরভাগ বাজার ওই সুরে বাজে।</span><span class="en">Buzzers: 3V, 5V, 12V; 12mm size is common. Human ears hear 2–4kHz best — that's why most buzzers beep there.</span></li>
+  </ul>
+
+  <h3>🩺 <span class="bn">ভালো না নষ্ট — কীভাবে চেক করবেন</span><span class="en">How to test / find faults</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>অ্যাকটিভ বাজার:</b> ৫V (বা ৩–৪টা AA সেল) দিন, + লম্বা পায়ে। একটানা বিপ = ভালো। চুপ = উল্টো পোলারিটি বা নষ্ট।</span><span class="en"><b>Active buzzer:</b> apply 5V (or 3–4 AA cells), + on the long leg. Continuous beep = good. Silent = reversed or dead.</span></li>
+    <li><span class="bn"><b>প্যাসিভ বাজার:</b> একটা ১.৫V সেলে তার ছোঁয়ালে শুধু "টিক টিক" শব্দ হয় — এটা স্বাভাবিক। মিটারে সাধারণত ~১৬Ω (ম্যাগনেটিক টাইপ)।</span><span class="en"><b>Passive buzzer:</b> touching a 1.5V cell gives only a "tick" — that's normal. Meter shows ~16Ω (magnetic type).</span></li>
+    <li><span class="bn"><b>স্পিকার:</b> মাল্টিমিটার Ω 200 রেঞ্জে মাপুন: ৮Ω স্পিকার সাধারণত ৬–৭Ω দেখায় (DC রেজিস্ট্যান্স একটু কম হয়)। OL = কয়েল কাটা।</span><span class="en"><b>Speaker:</b> meter on Ω 200: an 8Ω speaker usually reads 6–7Ω (DC resistance is a bit lower). OL = coil open.</span></li>
+    <li><span class="bn"><b>ক্র্যাকল টেস্ট:</b> ১.৫V AA সেলের দুই প্রান্তে স্পিকারের তার দ্রুত ছুঁয়ে ছুঁয়ে দিন — "কড়কড়" শব্দ = ভালো। (একটানা লাগিয়ে রাখবেন না।)</span><span class="en"><b>Crackle test:</b> briefly tap a 1.5V AA cell across the speaker wires — a "crackle" = good. (Don't hold it there.)</span></li>
+    <li><span class="bn">শব্দ ভাঙা/ফাটা ফাটা = কোন ছেঁড়া বা কয়েল ঘষা খাচ্ছে; শব্দ খুব কম = অ্যাম্প বা তারে সমস্যা।</span><span class="en">Distorted/buzzy sound = torn cone or rubbing coil; very low sound = amp or wiring issue.</span></li>
+  </ol>
+
+  <h3>🕵️ <span class="bn">অ্যাকটিভ না প্যাসিভ — চোখে দেখে চেনার উপায়</span><span class="en">Active or passive — how to tell by looking</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 560 230" role="img" aria-label="Active vs passive buzzer: side view, bottom view and 5V test result">
+      <text x="140" y="18" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">ACTIVE</text>
+      <text x="420" y="18" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">PASSIVE</text>
+      <line x1="280" y1="8" x2="280" y2="222" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="110" y="38" text-anchor="middle" fill="#334155" font-size="11">sticker</text>
+      <rect x="70" y="48" width="80" height="62" rx="4" fill="#111827"/>
+      <rect x="70" y="43" width="80" height="6" fill="#f8fafc" stroke="#334155"/>
+      <line x1="95" y1="110" x2="95" y2="160" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="125" y1="110" x2="125" y2="148" stroke="#94a3b8" stroke-width="3"/>
+      <text x="95" y="176" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="700">+</text>
+      <text x="64" y="84" text-anchor="end" fill="#0f172a" font-size="12">~9.5mm</text>
+      <circle cx="215" cy="80" r="36" fill="#111827"/><circle cx="215" cy="80" r="26" fill="#1f2937"/>
+      <text x="215" y="84" text-anchor="middle" fill="#e2e8f0" font-size="11">sealed</text>
+      <text x="215" y="132" text-anchor="middle" fill="#334155" font-size="11">bottom view</text>
+      <text x="140" y="198" text-anchor="middle" fill="#16a34a" font-size="13" font-weight="700">5V → steady BEEP</text>
+      <text x="140" y="218" text-anchor="middle" fill="#0f172a" font-size="12">meter Ω: high / jumps</text>
+      <rect x="350" y="60" width="80" height="50" rx="4" fill="#111827"/>
+      <line x1="375" y1="110" x2="375" y2="160" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="405" y1="110" x2="405" y2="160" stroke="#94a3b8" stroke-width="3"/>
+      <text x="344" y="90" text-anchor="end" fill="#0f172a" font-size="12">~8mm</text>
+      <circle cx="495" cy="80" r="36" fill="#15803d"/><circle cx="495" cy="80" r="9" fill="#111827"/>
+      <text x="495" y="62" text-anchor="middle" fill="#fff" font-size="11">PCB</text>
+      <text x="495" y="132" text-anchor="middle" fill="#334155" font-size="11">bottom view</text>
+      <text x="420" y="198" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">5V → only a click</text>
+      <text x="420" y="218" text-anchor="middle" fill="#0f172a" font-size="12">meter Ω: ~16 (magnetic)</text>
+    </svg>
+    <div class="caption"><span class="bn">অ্যাকটিভ বাজার একটু উঁচু, নিচটা কালো ইপক্সিতে সিল করা, উপরে সাদা স্টিকার। প্যাসিভ বাজার একটু খাটো, নিচে সবুজ PCB আর মাঝখানে কয়েল দেখা যায়। নিশ্চিত হতে রেটেড ভোল্টেজ (সাধারণত ৫V) এক মুহূর্ত দিয়ে দেখুন।</span><span class="en">An active buzzer is a little taller, its bottom sealed with black epoxy and a white sticker on top. A passive buzzer is shorter, with a green PCB and the coil visible underneath. To be sure, apply its rated voltage (usually 5V) for a moment.</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">চেক</span><span class="en">Check</span></th><th><span class="bn">অ্যাকটিভ</span><span class="en">Active</span></th><th><span class="bn">প্যাসিভ</span><span class="en">Passive</span></th></tr>
+    <tr><td><span class="bn">উপরে স্টিকার</span><span class="en">Sticker on top</span></td><td><span class="bn">প্রায়ই থাকে ("REMOVE SEAL AFTER WASHING")</span><span class="en">Usually ("REMOVE SEAL AFTER WASHING")</span></td><td><span class="bn">সাধারণত থাকে না</span><span class="en">Usually none</span></td></tr>
+    <tr><td><span class="bn">নিচের দিক</span><span class="en">Bottom side</span></td><td><span class="bn">কালো, সিল করা</span><span class="en">Black, sealed</span></td><td><span class="bn">সবুজ PCB খোলা দেখা যায়</span><span class="en">Open, green PCB visible</span></td></tr>
+    <tr><td><span class="bn">রেটেড DC দিলে</span><span class="en">Rated DC applied</span></td><td><span class="bn">একটানা "বিইইপ" (একটাই সুর)</span><span class="en">Steady "beeep" (one fixed pitch)</span></td><td><span class="bn">শুধু "টিক" — তারপর চুপ</span><span class="en">Just a "tick" — then silent</span></td></tr>
+    <tr><td><span class="bn">সুর বদলানো যায়?</span><span class="en">Can change pitch?</span></td><td><span class="bn">না (চালু/বন্ধ করে প্যাটার্ন বানানো যায়)</span><span class="en">No (you can only switch it on/off in patterns)</span></td><td><span class="bn">হ্যাঁ — যেকোনো সুর, গান</span><span class="en">Yes — any note, any tune</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></td><td>৳১৫–৩০</td><td>৳১৫–৩০</td></tr>
+  </table></div>
+
+  <h3>🧲 <span class="bn">পিয়েজো বনাম ম্যাগনেটিক বাজার</span><span class="en">Piezo vs magnetic buzzer</span></h3>
+  <p><span class="bn">"অ্যাকটিভ/প্যাসিভ" বলে ভিতরে অসিলেটর আছে কি না। আর "পিয়েজো/ম্যাগনেটিক" বলে শব্দটা কে বানাচ্ছে — ক্রিস্টাল না কয়েল। দুইটা আলাদা প্রশ্ন, তাই চার রকম বাজারই বাজারে পাওয়া যায়।</span><span class="en">"Active/passive" tells you whether there is an oscillator inside. "Piezo/magnetic" tells you what makes the sound — a crystal or a coil. They are two separate questions, so all four combinations are sold.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th><span class="bn">পিয়েজো</span><span class="en">Piezo</span></th><th><span class="bn">ম্যাগনেটিক (ইলেকট্রোম্যাগনেটিক)</span><span class="en">Magnetic (electromagnetic)</span></th></tr>
+    <tr><td><span class="bn">ভিতরে</span><span class="en">Inside</span></td><td><span class="bn">সিরামিক ক্রিস্টাল চাকতি</span><span class="en">Ceramic crystal disc</span></td><td><span class="bn">কয়েল + পাতলা লোহার পাত + চুম্বক</span><span class="en">Coil + thin iron plate + magnet</span></td></tr>
+    <tr><td><span class="bn">মিটারে Ω</span><span class="en">Meter Ω</span></td><td><span class="bn">OL (প্রায় খোলা — এটা ক্যাপাসিটরের মতো)</span><span class="en">OL (almost open — it acts like a capacitor)</span></td><td><span class="bn">~১৬–৪২Ω (কয়েল)</span><span class="en">~16–42Ω (the coil)</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট</span><span class="en">Current</span></td><td><span class="bn">খুব কম, কয়েক mA</span><span class="en">Very low, a few mA</span></td><td><span class="bn">৩০–১০০mA</span><span class="en">30–100mA</span></td></tr>
+    <tr><td><span class="bn">ভোল্টেজ</span><span class="en">Voltage</span></td><td><span class="bn">চওড়া রেঞ্জ (৩–২৪V), বেশি ভোল্টে জোরে</span><span class="en">Wide range (3–24V), louder at higher voltage</span></td><td><span class="bn">নির্দিষ্ট (১.৫, ৩, ৫ বা ১২V)</span><span class="en">Fixed (1.5, 3, 5 or 12V)</span></td></tr>
+    <tr><td><span class="bn">আরডুইনো পিন থেকে</span><span class="en">From an Arduino pin</span></td><td><span class="bn">সরাসরি চলে</span><span class="en">Works directly</span></td><td><span class="bn">ট্রানজিস্টর + ফ্লাইব্যাক ডায়োড লাগবে</span><span class="en">Needs a transistor + flyback diode</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ম্যাগনেটিক বাজার চালানো: ট্রানজিস্টর + ডায়োড</span><span class="en">Driving a magnetic buzzer: transistor + diode</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 440 260" role="img" aria-label="Arduino pin drives a buzzer through a 1k resistor and BC547 transistor with a 1N4148 flyback diode">
+      <line x1="250" y1="30" x2="360" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <text x="236" y="35" text-anchor="end" fill="#dc2626" font-size="14" font-weight="700">+5V</text>
+      <line x1="280" y1="30" x2="280" y2="55" stroke="#334155" stroke-width="3"/>
+      <rect x="260" y="55" width="40" height="40" rx="6" fill="#111827"/>
+      <text x="280" y="80" text-anchor="middle" fill="#fff" font-size="12">BZ</text>
+      <line x1="280" y1="95" x2="280" y2="140" stroke="#334155" stroke-width="3"/>
+      <line x1="350" y1="30" x2="350" y2="62" stroke="#334155" stroke-width="3"/>
+      <line x1="340" y1="62" x2="360" y2="62" stroke="#111827" stroke-width="3"/>
+      <polygon points="340,86 360,86 350,63" fill="#111827"/>
+      <line x1="350" y1="86" x2="350" y2="118" stroke="#334155" stroke-width="3"/>
+      <line x1="350" y1="118" x2="280" y2="118" stroke="#334155" stroke-width="3"/>
+      <circle cx="280" cy="118" r="4" fill="#334155"/><circle cx="350" cy="30" r="4" fill="#334155"/><circle cx="280" cy="30" r="4" fill="#334155"/>
+      <text x="368" y="80" fill="#0f172a" font-size="12">1N4148</text>
+      <circle cx="272" cy="162" r="24" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="262" y1="146" x2="262" y2="178" stroke="#111827" stroke-width="3"/>
+      <line x1="262" y1="154" x2="280" y2="140" stroke="#111827" stroke-width="3"/>
+      <line x1="262" y1="170" x2="280" y2="184" stroke="#111827" stroke-width="3"/>
+      <polygon points="281,185 270,184 276,176" fill="#111827"/>
+      <text x="302" y="166" fill="#0f172a" font-size="12">BC547</text>
+      <line x1="280" y1="184" x2="280" y2="226" stroke="#334155" stroke-width="3"/>
+      <line x1="264" y1="226" x2="296" y2="226" stroke="#111827" stroke-width="3"/><line x1="270" y1="233" x2="290" y2="233" stroke="#111827" stroke-width="3"/><line x1="276" y1="240" x2="284" y2="240" stroke="#111827" stroke-width="3"/>
+      <text x="304" y="238" fill="#111827" font-size="12">GND</text>
+      <line x1="262" y1="162" x2="200" y2="162" stroke="#334155" stroke-width="3"/>
+      <rect x="150" y="154" width="50" height="16" rx="3" fill="#e7d3a8" stroke="#334155"/>
+      <text x="175" y="146" text-anchor="middle" fill="#0f172a" font-size="12">1kΩ</text>
+      <line x1="150" y1="162" x2="100" y2="162" stroke="#334155" stroke-width="3"/>
+      <rect x="20" y="142" width="80" height="40" rx="6" fill="#0e7490"/>
+      <text x="60" y="167" text-anchor="middle" fill="#fff" font-size="13">Pin D8</text>
+    </svg>
+    <div class="caption"><span class="bn">পিন HIGH → ১kΩ দিয়ে বেসে ~৪mA → BC547 চালু → বাজার বাজে। ডায়োডের দাগওয়ালা দিক (ক্যাথোড) +৫V-এর দিকে। কয়েল বন্ধ হওয়ার সময় যে উল্টো ভোল্টেজ লাফ দেয়, ডায়োড সেটা খেয়ে ফেলে — না হলে ট্রানজিস্টর মরে। আরডুইনোর GND আর এই GND এক হতে হবে।</span><span class="en">Pin HIGH → ~4mA into the base through 1kΩ → BC547 turns on → buzzer sounds. The diode's striped end (cathode) faces +5V. When the coil switches off it kicks back a reverse voltage spike; the diode soaks it up — without it the transistor dies. The Arduino GND and this GND must be joined.</span></div>
+  </div>
+  <p><span class="bn">BC547 সর্বোচ্চ ১০০mA সামলায় — ছোট বাজারের জন্য যথেষ্ট। ১২V বড় বাজার/সাইরেন হলে <a href="#c-transistor" data-section="c-transistor">BD139 বা TIP122</a> নিন, ডায়োড 1N4007। পিয়েজো বাজারে ডায়োড লাগে না, তবে ট্রানজিস্টর দিয়ে চালালে বাজারের দুই পায়ে একটা ১kΩ রেজিস্টর প্যারালালে দিলে শব্দ পরিষ্কার হয়।</span><span class="en">A BC547 handles up to 100mA — enough for small buzzers. For a big 12V buzzer/siren use a <a href="#c-transistor" data-section="c-transistor">BD139 or TIP122</a> and a 1N4007 diode. A piezo buzzer needs no diode, but when driven by a transistor a 1kΩ resistor across its legs gives a cleaner sound.</span></p>
+
+  <h3>🎵 <span class="bn">প্যাসিভ বাজারে গান: <code>tone()</code></span><span class="en">Playing a tune on a passive buzzer: <code>tone()</code></span></h3>
+  <p><span class="bn"><code>tone(pin, ফ্রিকোয়েন্সি, সময়)</code> পিনটাকে সেকেন্ডে অত বার অন-অফ করে — বাজার সেই সুরে বাজে। <code>noTone(pin)</code> থামায়। নোটের মান: C=262, D=294, E=330, F=349, G=392, A=440 Hz। নিচের কোডটা "Twinkle Twinkle Little Star"-এর প্রথম লাইন বাজায়।</span><span class="en"><code>tone(pin, frequency, duration)</code> switches the pin on/off that many times a second — the buzzer sings at that pitch. <code>noTone(pin)</code> stops it. Note values: C=262, D=294, E=330, F=349, G=392, A=440 Hz. The code below plays the first line of "Twinkle Twinkle Little Star".</span></p>
+<pre class="code"><code><span class="c">// Passive buzzer: + leg to pin 8, other leg to GND</span>
+<span class="k">int</span> notes[] = {<span class="n">262</span>,<span class="n">262</span>,<span class="n">392</span>,<span class="n">392</span>,<span class="n">440</span>,<span class="n">440</span>,<span class="n">392</span>, <span class="n">349</span>,<span class="n">349</span>,<span class="n">330</span>,<span class="n">330</span>,<span class="n">294</span>,<span class="n">294</span>,<span class="n">262</span>};
+<span class="k">int</span> beats[] = {<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">2</span>, <span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">2</span>};
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">14</span>; i++) {
+    <span class="k">int</span> ms = beats[i] * <span class="n">400</span>;       <span class="c">// 1 beat = 400 ms</span>
+    <span class="f">tone</span>(<span class="n">8</span>, notes[i], ms - <span class="n">50</span>);     <span class="c">// small gap between notes</span>
+    <span class="f">delay</span>(ms);
+  }
+  <span class="f">noTone</span>(<span class="n">8</span>);
+}
+<span class="k">void</span> <span class="f">loop</span>() { }                  <span class="c">// play once; press RESET to replay</span></code></pre>
+  <div class="box note"><b>ℹ️ <span class="bn">জেনে রাখুন</span><span class="en">Good to know</span></b>
+    <span class="bn">Uno-তে <code>tone()</code> চলার সময় পিন ৩ আর ১১-এর PWM (<code>analogWrite</code>) কাজ করে না — একই টাইমার ব্যবহার করে। একসাথে একটাই পিনে tone চলে। ম্যাগনেটিক প্যাসিভ বাজার (~১৬Ω) হলে উপরের ট্রানজিস্টর সার্কিট দিয়ে চালান।</span><span class="en">On an Uno, while <code>tone()</code> runs, PWM (<code>analogWrite</code>) on pins 3 and 11 stops working — they share a timer. Only one pin can play a tone at a time. For a magnetic passive buzzer (~16Ω) use the transistor circuit above.</span>
+  </div>
+
+  <h3>🔈 <span class="bn">স্পিকার: ইম্পিড্যান্স, ওয়াট আর পিন থেকে কেন নয়</span><span class="en">Speakers: impedance, watts and why not from a pin</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>ইম্পিড্যান্স (Ω):</b> স্পিকার অ্যাম্পের কাছে কতটা "বাধা"। অ্যাম্পের গায়ে লেখা সর্বনিম্ন Ω-এর চেয়ে কম Ω স্পিকার দিলে অ্যাম্প বেশি কারেন্ট টেনে গরম হয়/পুড়ে। বেশি Ω দিলে নিরাপদ, শুধু শব্দ একটু কম।</span><span class="en"><b>Impedance (Ω):</b> how much the speaker "resists" the amp. A speaker with lower Ω than the amp's minimum makes the amp overheat/burn. Higher Ω is safe, just a little quieter.</span></li>
+    <li><span class="bn"><b>ওয়াট (W):</b> স্পিকার কতটা শক্তি সহ্য করতে পারে — জোর কতটা হবে তা নয়। স্পিকারের W অ্যাম্পের W-এর সমান বা বেশি রাখুন।</span><span class="en"><b>Watts (W):</b> how much power the speaker can survive — not how loud it is. Keep the speaker's W equal to or above the amp's W.</span></li>
+    <li><span class="bn"><b>পিন থেকে সরাসরি কেন নয়:</b> I = V ÷ R = ৫V ÷ ৮Ω ≈ <b>৬২৫mA</b> — পিনের সীমা ২০mA (সর্বোচ্চ ৪০mA)! ২৭০Ω সিরিজে দিলে ≈ ১৮mA — নিরাপদ, কিন্তু আস্তে। জোরে চাইলে PAM8403 (৫V-এ ৩W পর্যন্ত, ~৳৬০–১০০) বা LM386 মডিউল (~৳৮০–১২০) ব্যবহার করুন।</span><span class="en"><b>Why not straight from a pin:</b> I = V ÷ R = 5V ÷ 8Ω ≈ <b>625mA</b> — the pin limit is 20mA (40mA max)! With 270Ω in series it's ≈ 18mA — safe but quiet. For loud sound use a PAM8403 (up to 3W at 5V, ~৳60–100) or LM386 module (~৳80–120).</span></li>
+  </ul>
+  <div class="box warn"><b>⚠️ <span class="bn">PAM8403-এর ফাঁদ</span><span class="en">PAM8403 trap</span></b>
+    <span class="bn">PAM8403-এর আউটপুট "ব্রিজ" (BTL) — স্পিকারের − তার কখনো GND-তে লাগাবেন না, আর দুই চ্যানেলের − একসাথে জুড়বেন না। শুধু L+/L− বা R+/R− সরাসরি স্পিকারে।</span><span class="en">The PAM8403 output is "bridged" (BTL) — never connect the speaker's − wire to GND, and never join the − of both channels. Wire L+/L− or R+/R− straight to the speaker only.</span>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">পিন থেকে স্পিকার/বাজার — কত কারেন্ট?</span><span class="en">Speaker/buzzer on a pin — how much current?</span></h4>
+    <div class="row">
+      <label><span class="bn">পিন ভোল্টেজ (V)</span><span class="en">Pin voltage (V)</span> <input id="c-buzzer-v" type="number" value="5" min="0" step="any"></label>
+      <label><span class="bn">সিরিজ রেজিস্টর (Ω)</span><span class="en">Series resistor (Ω)</span> <input id="c-buzzer-r" type="number" value="270" min="0" step="any"></label>
+      <label><span class="bn">স্পিকার/কয়েল (Ω)</span><span class="en">Speaker/coil (Ω)</span> <input id="c-buzzer-s" type="number" value="8" min="0" step="any"></label>
+    </div>
+    <div class="result" id="c-buzzer-out"></div>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">প্যাসিভ বাজারে HIGH দিলাম, শব্দ নেই!</span><span class="en">Passive buzzer on HIGH — no sound!</span></h4>
+      <p><span class="bn">ঠিকই আছে। শব্দ মানে কাঁপুনি — একটানা ৫V দিলে পাত একবার সরে থেমে যায় ("টিক")। অন-অফ ঢেউ চাই, তাই <code>tone()</code>। ম্যাগনেটিক টাইপে একটানা HIGH রাখলে কয়েল অযথা গরমও হয়।</span><span class="en">That's normal. Sound is vibration — steady 5V moves the plate once and stops ("tick"). It needs an on-off wave, hence <code>tone()</code>. On a magnetic type, a steady HIGH also heats the coil for nothing.</span></p></div>
+    <div class="card"><h4><span class="bn">অ্যাকটিভ বাজারে <code>tone()</code> দিলে?</span><span class="en"><code>tone()</code> on an active buzzer?</span></h4>
+      <p><span class="bn">নিজের সুর আর তোমার সুর মিশে কর্কশ "ঘড়ঘড়" শব্দ হয়। অ্যাকটিভ বাজার শুধু <code>digitalWrite</code> দিয়ে চালু/বন্ধ করো — বিপ-বিপ প্যাটার্ন বানাও <code>delay()</code> দিয়ে।</span><span class="en">Its own pitch mixes with yours into a harsh "grrr". Drive an active buzzer only with <code>digitalWrite</code> on/off — make beep-beep patterns with <code>delay()</code>.</span></p></div>
+    <div class="card"><h4><span class="bn">বেশি ওয়াট মানে বেশি জোরে?</span><span class="en">More watts = louder?</span></h4>
+      <p><span class="bn">না। ১০W স্পিকার ০.৫W অ্যাম্পে ০.৫W-এর মতোই বাজবে। জোর নির্ভর করে অ্যাম্প কত W দিচ্ছে আর স্পিকারের "সেনসিটিভিটি" (dB) কত তার উপর। ওয়াট শুধু বলে কত পর্যন্ত সহ্য করবে।</span><span class="en">No. A 10W speaker on a 0.5W amp plays like 0.5W. Loudness depends on how many watts the amp gives and the speaker's "sensitivity" (dB). Watts only says how much it can take.</span></p></div>
+    <div class="card"><h4><span class="bn">পিয়েজো ডিস্ক এত আস্তে কেন?</span><span class="en">Why is a bare piezo disc so quiet?</span></h4>
+      <p><span class="bn">বাজারের প্লাস্টিক খোলসটা আসলে একটা ছোট "ঢোল" — ভিতরের বাতাস রেজোন্যান্সে শব্দ কয়েক গুণ বাড়ায়। খালি ডিস্ক একটা প্লাস্টিক কাপে বা কার্ডবোর্ডে আঠা দিয়ে লাগাও — জোর বাড়বে।</span><span class="en">The buzzer's plastic case is really a tiny "drum" — the air inside resonates and multiplies the sound. Glue a bare disc to a plastic cup or cardboard — it gets louder.</span></p></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">অ্যাকটিভ না প্যাসিভ বুঝতে না পারলে: ৫V দিন — একটানা বাজলে অ্যাকটিভ, শুধু টিক = প্যাসিভ।</span><span class="en">Can't tell active from passive? Give 5V — steady beep = active, just a click = passive.</span></li>
+      <li><span class="bn">আরডুইনো পিনে স্পিকার সরাসরি লাগাবেন না — অন্তত ১০০Ω সিরিজ রেজিস্টর বা ট্রানজিস্টর দিন।</span><span class="en">Don't connect a speaker straight to an Arduino pin — add at least 100Ω in series or use a transistor.</span></li>
+      <li><span class="bn">স্পিকারের পাশে চুম্বক থাকে — মোবাইলের কম্পাস, ক্রেডিট কার্ড, পুরানো CRT টিভি থেকে দূরে রাখুন। ভিতরে লোহার গুঁড়া ঢুকলে শব্দ খারাপ হয়।</span><span class="en">Speakers have magnets — keep away from compasses, cards, old CRT TVs. Iron dust inside ruins the sound.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: কাপ-স্পিকার</span><span class="en">Kids corner: Cup speaker</span></b>
+    <span class="bn">মোবাইলে গান চালিয়ে বাজারের পাশে একটা কাগজের কাপ ধরো বা ছোট স্পিকার কাপের নিচে রাখো — শব্দ জোরে হয়! কারণ কাপটা বেশি বাতাস কাঁপাচ্ছে। আর একটা পিয়েজো ডিস্কে আঙুল দিয়ে টোকা দিয়ে মাল্টিমিটারে দেখো — ভোল্টেজ লাফিয়ে উঠছে!</span><span class="en">Play music and place a small speaker under a paper cup — louder! The cup shakes more air. And tap a piezo disc with your finger while it's on a multimeter — the voltage jumps!</span>
+  </div>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('c-buzzer-' + id); }
+    function calc() {
+      var v = +$('v').value, r = +$('r').value, s = +$('s').value, out = $('out');
+      if (!(v > 0 && r >= 0 && s >= 0 && r + s > 0)) { out.textContent = '—'; return; }
+      var i = v / (r + s) * 1000, p = (i / 1000) * (i / 1000) * s * 1000, msg;
+      if (i <= 20) msg = '✅ <span class="bn">নিরাপদ (≤২০mA)</span><span class="en">Safe (≤20mA)</span>';
+      else if (i <= 40) msg = '⚠️ <span class="bn">ঝুঁকি — সীমার কাছে, রেজিস্টর বাড়ান</span><span class="en">Risky — near the limit, use a bigger resistor</span>';
+      else msg = '🔥 <span class="bn">পিন পুড়বে — ট্রানজিস্টর বা অ্যাম্প দিন</span><span class="en">Pin will burn — use a transistor or amp</span>';
+      out.innerHTML = 'I ≈ ' + i.toFixed(1) + ' mA &nbsp;·&nbsp; P<sub>spk</sub> ≈ ' + p.toFixed(1) + ' mW &nbsp; ' + msg;
+    }
+    ['v', 'r', 's'].forEach(function (id) { $(id).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== SENSOR MODULES ===================== -->
+<section class="page" id="c-sensors">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>📡 <span class="bn">সেন্সর মডিউল</span><span class="en">Sensor modules</span></h2>
+    <p class="lead"><span class="bn">সেন্সর হলো সার্কিটের "চোখ-কান-নাক" — আলো, তাপ, পানি, নড়াচড়া, গ্যাস টের পেয়ে সিগনাল দেয়।</span><span class="en">Sensors are a circuit's "eyes, ears and nose" — they feel light, heat, water, movement or gas and give a signal.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag lvl2"><span class="bn">আরডুইনো প্রজেক্টের জন্য</span><span class="en">For Arduino projects</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 560 200" role="img" aria-label="Typical sensor module with VCC, GND, DO, AO pins, onboard LEDs and preset">
+      <rect x="140" y="30" width="280" height="120" rx="10" fill="#1d4ed8"/>
+      <circle cx="180" cy="70" r="20" fill="#111827"/><circle cx="180" cy="70" r="9" fill="#475569"/>
+      <text x="180" y="110" text-anchor="middle" fill="#fff" font-size="12">Sensor</text>
+      <rect x="240" y="55" width="40" height="40" fill="#e2e8f0"/><circle cx="260" cy="75" r="8" fill="#1e3a8a"/>
+      <text x="260" y="112" text-anchor="middle" fill="#fff" font-size="12">Preset</text>
+      <rect x="300" y="60" width="34" height="34" fill="#111827"/><text x="317" y="112" text-anchor="middle" fill="#fff" font-size="11">LM393</text>
+      <circle cx="360" cy="60" r="6" fill="#ef4444"/><text x="372" y="64" fill="#fff" font-size="11">PWR</text>
+      <circle cx="360" cy="90" r="6" fill="#22c55e"/><text x="372" y="94" fill="#fff" font-size="11">DO</text>
+      <g fill="#fbbf24"><rect x="430" y="45" width="30" height="8"/><rect x="430" y="70" width="30" height="8"/><rect x="430" y="95" width="30" height="8"/><rect x="430" y="120" width="30" height="8"/></g>
+      <text x="470" y="53" fill="#dc2626" font-size="13" font-weight="700">VCC</text>
+      <text x="470" y="78" fill="#111827" font-size="13" font-weight="700">GND</text>
+      <text x="470" y="103" fill="#16a34a" font-size="13" font-weight="700">DO</text>
+      <text x="470" y="128" fill="#7c3aed" font-size="13" font-weight="700">AO</text>
+      <text x="280" y="180" text-anchor="middle" fill="#334155" font-size="13">DO = digital (0/1), AO = analog (0–5V), preset sets the trigger level</text>
+    </svg>
+    <div class="caption"><span class="bn">বেশিরভাগ সস্তা সেন্সর মডিউল এরকম: VCC, GND, DO (ডিজিটাল), AO (অ্যানালগ) পিন, পাওয়ার LED, সিগনাল LED আর সেনসিটিভিটি ঠিক করার প্রিসেট।</span><span class="en">Most cheap sensor modules look like this: VCC, GND, DO (digital), AO (analog) pins, a power LED, a signal LED and a sensitivity preset.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn">সেন্সর মডিউল হলো একটি ছোট বোর্ড, যেখানে আসল সেন্সরের সাথে প্রয়োজনীয় রেজিস্টর, কম্পারেটর (LM393) ও LED আগে থেকেই বসানো। শুধু ৩টা-৪টা তার লাগালেই আরডুইনো বা ট্রানজিস্টর সার্কিটে কাজ শুরু।</span><span class="en">A sensor module is a small board where the real sensor comes ready with resistors, a comparator (LM393) and LEDs. Connect 3–4 wires and it works with an Arduino or a transistor circuit.</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে?</span><span class="en">How it works</span></h3>
+  <div class="flow">
+    <div class="node in"><span class="bn">অনুভব</span><span class="en">Sense</span><small>light / heat / water</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">বিদ্যুৎ সিগনালে বদল</span><span class="en">Convert to signal</span><small>R / V change</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">তুলনা (প্রিসেট)</span><span class="en">Compare (preset)</span><small>LM393</small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">আউটপুট</span><span class="en">Output</span><small>DO 0/1, AO 0–5V</small></div>
+  </div>
+  <p><span class="bn"><b>ডিজিটাল (DO)</b> মানে শুধু হ্যাঁ/না — ০V বা ৫V (যেমন "পানি আছে / নেই")। <b>অ্যানালগ (AO)</b> মানে কতটুকু — ০ থেকে ৫V-এর মধ্যে যেকোনো মান (যেমন "মাটি কতটা ভেজা")। আরডুইনো <code>analogRead()</code> দিয়ে AO কে ০–১০২৩ সংখ্যায় পড়ে।</span><span class="en"><b>Digital (DO)</b> is yes/no only — 0V or 5V ("water / no water"). <b>Analog (AO)</b> is how much — any value from 0 to 5V ("how wet is the soil"). Arduino reads AO as 0–1023 with <code>analogRead()</code>.</span></p>
+  <div class="box note"><b>ℹ️ <span class="bn">গুরুত্বপূর্ণ: অ্যাকটিভ-LOW</span><span class="en">Important: active-LOW</span></b>
+    <span class="bn">অনেক মডিউলের DO "উল্টো" কাজ করে — কিছু টের পেলে DO = <b>০ (LOW)</b> হয় (যেমন IR, রেইন, ফ্লেম মডিউল)। কোড লেখার আগে মিটার বা সিগনাল LED দিয়ে দেখে নিন।</span><span class="en">Many modules work "upside down" — when they detect something DO goes <b>0 (LOW)</b> (e.g. IR, rain, flame modules). Check with a meter or the signal LED before writing code.</span>
+  </div>
+
+  <h3>📏 <span class="bn">জনপ্রিয় সেন্সর — এক নজরে</span><span class="en">Popular sensors — at a glance</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সেন্সর</span><span class="en">Sensor</span></th><th><span class="bn">কী টের পায়</span><span class="en">Senses</span></th><th><span class="bn">আউটপুট</span><span class="en">Output</span></th><th><span class="bn">ভোল্টেজ</span><span class="en">Voltage</span></th><th><span class="bn">ব্যবহার</span><span class="en">Typical use</span></th><th><span class="bn">কীভাবে টেস্ট</span><span class="en">How to test</span></th></tr>
+    <tr><td><span class="bn">IR অবস্ট্যাকল</span><span class="en">IR obstacle</span></td><td><span class="bn">সামনে বস্তু (২–৩০cm)</span><span class="en">Object ahead (2–30cm)</span></td><td>DO (LOW = <span class="bn">বস্তু</span><span class="en">object</span>)</td><td>3.3–5V</td><td><span class="bn">রোবট, অটো স্যানিটাইজার, গণনা</span><span class="en">Robots, auto sanitiser, counters</span></td><td><span class="bn">মোবাইল ক্যামেরায় IR LED বেগুনি দেখা যায়; হাত আনলে সবুজ LED জ্বলে</span><span class="en">Phone camera shows the IR LED purple; hand near → green LED on</span></td></tr>
+    <tr><td><span class="bn">PIR মোশন (HC-SR501)</span><span class="en">PIR motion (HC-SR501)</span></td><td><span class="bn">মানুষ/প্রাণীর নড়াচড়া (তাপ)</span><span class="en">Human/animal movement (body heat)</span></td><td>DO (HIGH ~3.3V)</td><td>5–12V</td><td><span class="bn">অটো লাইট, চোর অ্যালার্ম</span><span class="en">Auto light, intruder alarm</span></td><td><span class="bn">চালুর পর ৩০–৬০ সেকেন্ড অপেক্ষা; হাত নাড়ালে OUT-এ ~৩.৩V</span><span class="en">Wait 30–60s after power-up; wave hand → ~3.3V on OUT</span></td></tr>
+    <tr><td><span class="bn">আল্ট্রাসনিক HC-SR04</span><span class="en">Ultrasonic HC-SR04</span></td><td><span class="bn">দূরত্ব (২–৪০০cm)</span><span class="en">Distance (2–400cm)</span></td><td>Trig/Echo <span class="bn">পালস</span><span class="en">pulses</span></td><td>5V</td><td><span class="bn">পানির ট্যাংক লেভেল, পার্কিং সেন্সর</span><span class="en">Tank level, parking sensor</span></td><td><span class="bn">আরডুইনো কোডে দূরত্ব প্রিন্ট; কানের কাছে হালকা টিকটিক শোনা যায়</span><span class="en">Print distance in Arduino; faint ticking near the ear</span></td></tr>
+    <tr><td><span class="bn">মাটির আর্দ্রতা</span><span class="en">Soil moisture</span></td><td><span class="bn">মাটি কতটা ভেজা</span><span class="en">How wet the soil is</span></td><td>AO + DO</td><td>3.3–5V</td><td><span class="bn">অটো গাছে পানি</span><span class="en">Auto plant watering</span></td><td><span class="bn">শুকনো বনাম পানির গ্লাসে AO ভোল্টেজ বদলায়</span><span class="en">AO voltage changes between dry air and a glass of water</span></td></tr>
+    <tr><td><span class="bn">রেইন সেন্সর</span><span class="en">Rain sensor</span></td><td><span class="bn">বোর্ডে পানির ফোঁটা</span><span class="en">Water drops on the plate</span></td><td>AO + DO (LOW = <span class="bn">ভেজা</span><span class="en">wet</span>)</td><td>3.3–5V</td><td><span class="bn">বৃষ্টি অ্যালার্ম, ছাদের কাপড়</span><span class="en">Rain alarm, roof clothes alert</span></td><td><span class="bn">ভেজা আঙুল ছোঁয়ালে সবুজ LED জ্বলে</span><span class="en">Touch with a wet finger → green LED</span></td></tr>
+    <tr><td>DHT11 / DHT22</td><td><span class="bn">তাপমাত্রা + আর্দ্রতা</span><span class="en">Temperature + humidity</span></td><td><span class="bn">ডিজিটাল ডেটা (১ তার)</span><span class="en">Digital data (1-wire)</span></td><td>3.3–5V</td><td><span class="bn">রুম মনিটর, ইনকিউবেটর</span><span class="en">Room monitor, incubator</span></td><td><span class="bn">মিটারে দেখা যায় না — লাইব্রেরি দিয়ে আরডুইনোতে পড়ুন; DHT22 বেশি নির্ভুল</span><span class="en">Not readable by meter — read via library on Arduino; DHT22 is more accurate</span></td></tr>
+    <tr><td>LM35</td><td><span class="bn">তাপমাত্রা</span><span class="en">Temperature</span></td><td><span class="bn">অ্যানালগ: ১০mV/°C</span><span class="en">Analog: 10mV/°C</span></td><td>4–20V</td><td><span class="bn">গরম হলে ফ্যান, থার্মোমিটার</span><span class="en">Fan when hot, thermometer</span></td><td><span class="bn">মাঝের পায়ে মিটার: ৩০°C ঘরে ≈ ০.৩০V; আঙুলে ধরলে বাড়ে</span><span class="en">Meter on middle pin: 30°C room ≈ 0.30V; rises when held</span></td></tr>
+    <tr><td><span class="bn">সাউন্ড সেন্সর</span><span class="en">Sound sensor</span></td><td><span class="bn">জোরে শব্দ / তালি</span><span class="en">Loud sound / clap</span></td><td>DO + AO</td><td>3.3–5V</td><td><span class="bn">তালি-সুইচ</span><span class="en">Clap switch</span></td><td><span class="bn">প্রিসেট ঘুরিয়ে এমন জায়গায় রাখুন যেন তালিতে LED জ্বলে</span><span class="en">Tune the preset until a clap flashes the LED</span></td></tr>
+    <tr><td><span class="bn">ফ্লেম সেন্সর</span><span class="en">Flame sensor</span></td><td><span class="bn">আগুনের IR আলো</span><span class="en">IR light from flame</span></td><td>DO (LOW = <span class="bn">আগুন</span><span class="en">fire</span>) + AO</td><td>3.3–5V</td><td><span class="bn">ফায়ার অ্যালার্ম রোবট</span><span class="en">Fire alarm robot</span></td><td><span class="bn">৫০cm দূরে লাইটার/মোমবাতি (বড়দের সাথে)</span><span class="en">Lighter/candle at 50cm (with an adult)</span></td></tr>
+    <tr><td>MQ-2 <span class="bn">গ্যাস</span><span class="en">gas</span></td><td><span class="bn">LPG, ধোঁয়া, মিথেন</span><span class="en">LPG, smoke, methane</span></td><td>AO + DO</td><td><span class="bn">৫V (হিটার ~১৫০mA)</span><span class="en">5V (heater ~150mA)</span></td><td><span class="bn">রান্নাঘরে গ্যাস লিক অ্যালার্ম</span><span class="en">Kitchen gas leak alarm</span></td><td><span class="bn">গরম হতে ১–২ মিনিট (নতুন হলে ২৪ ঘণ্টা বার্ন-ইন); গ্যাস লাইটার (আগুন ছাড়া) চাপলে AO বাড়ে</span><span class="en">Warms up 1–2 min (24h burn-in when new); unlit lighter gas raises AO</span></td></tr>
+    <tr><td><span class="bn">রিড সুইচ</span><span class="en">Reed switch</span></td><td><span class="bn">চুম্বক কাছে আছে কি না</span><span class="en">Magnet nearby</span></td><td><span class="bn">সুইচ (খোলা/বন্ধ)</span><span class="en">Switch (open/closed)</span></td><td><span class="bn">যেকোনো ছোট DC</span><span class="en">Any low DC</span></td><td><span class="bn">দরজা অ্যালার্ম</span><span class="en">Door alarm</span></td><td><span class="bn">কন্টিনিউটি মোডে: চুম্বক আনলে বিপ</span><span class="en">Continuity mode: beep when magnet near</span></td></tr>
+    <tr><td><span class="bn">ফ্লোট সুইচ</span><span class="en">Float switch</span></td><td><span class="bn">পানির লেভেল (ভাসমান বল)</span><span class="en">Water level (floating ball)</span></td><td><span class="bn">সুইচ</span><span class="en">Switch</span></td><td><span class="bn">লো-ভোল্ট বা ২২০V টাইপ</span><span class="en">Low-volt or 220V types</span></td><td><span class="bn">ট্যাংক অটো পাম্প</span><span class="en">Tank auto pump</span></td><td><span class="bn">কন্টিনিউটি মোডে বল উঠানামা করিয়ে দেখুন</span><span class="en">Continuity mode; move the float up and down</span></td></tr>
+  </table></div>
+
+  <h3>🎯 <span class="bn">সার্কিটে এর কাজ</span><span class="en">Purpose in a circuit</span></h3>
+  <p><span class="bn">সেন্সর হলো <b>ইনপুট</b> — "যদি অন্ধকার হয়…", "যদি পানি ভরে যায়…"। এর পরের সিদ্ধান্ত নেয় ট্রানজিস্টর/আরডুইনো, আর কাজ করে রিলে/মোটর/বাজার। দেখুন: <a href="#k-logic" data-section="k-logic">"যদি-তাহলে" ভাবনা</a>।</span><span class="en">A sensor is the <b>input</b> — "if it gets dark…", "if the tank is full…". A transistor/Arduino makes the decision, and a relay/motor/buzzer acts. See: <a href="#k-logic" data-section="k-logic">"If-then" thinking</a>.</span></p>
+
+  <h3>🩺 <span class="bn">ভালো না নষ্ট — কীভাবে চেক করবেন</span><span class="en">How to test / find faults</span></h3>
+  <ol class="steps">
+    <li><span class="bn">VCC-GND ঠিকমতো দিন (৫V)। লাল <b>PWR LED</b> জ্বলছে? না জ্বললে: তার উল্টো, পাওয়ার নেই, বা মডিউল পুড়ে গেছে (VCC-GND উল্টো দিলে প্রায়ই পুড়ে যায়)।</span><span class="en">Give VCC-GND correctly (5V). Is the red <b>PWR LED</b> on? If not: reversed wires, no power, or a dead module (reversing VCC-GND often kills it).</span></li>
+    <li><span class="bn">সেন্সরকে "ট্রিগার" করুন (হাত, পানি, আলো) — সিগনাল LED জ্বলে-নেভে? না হলে প্রিসেট আস্তে আস্তে ঘুরিয়ে দেখুন।</span><span class="en">Trigger the sensor (hand, water, light) — does the signal LED toggle? If not, slowly turn the preset.</span></li>
+    <li><span class="bn">মাল্টিমিটার DCV-তে: কালো প্রোব GND, লাল প্রোব DO পিনে। ট্রিগার করলে ০V ↔ ~৫V বদলাবে। AO পিনে ধীরে ধীরে বদলাবে।</span><span class="en">Meter on DCV: black on GND, red on DO. Triggering flips it 0V ↔ ~5V. On AO it changes gradually.</span></li>
+    <li><span class="bn">IR LED কাজ করছে কি না: মোবাইলের ক্যামেরা (বিশেষত সেলফি ক্যামেরা) দিয়ে তাকান — জ্বললে বেগুনি আলো দেখা যাবে।</span><span class="en">Is the IR LED working? Look through a phone camera (selfie camera works best) — it shows a purple glow.</span></li>
+    <li><span class="bn">মাটি/রেইন সেন্সরের প্লেটে কালো দাগ/ক্ষয় = জং ধরেছে, বদলাতে হবে।</span><span class="en">Black marks/erosion on soil/rain plates = corroded, replace.</span></li>
+  </ol>
+
+  <h3>🧭 <span class="bn">কী টের পেতে চান? — সেন্সর বাছাই</span><span class="en">What do you want to detect? — pick a sensor</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">টের পেতে চাই</span><span class="en">I want to detect</span></th><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">আউটপুট</span><span class="en">Output</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th><th><span class="bn">বিস্তারিত</span><span class="en">More</span></th></tr>
+    <tr><td><span class="bn">আলো / অন্ধকার</span><span class="en">Light / dark</span></td><td><span class="bn">LDR মডিউল (LM393)</span><span class="en">LDR module (LM393)</span></td><td>DO + AO</td><td>60–100</td><td><a href="#c-ldr" data-section="c-ldr">LDR</a></td></tr>
+    <tr><td><span class="bn">সঠিক আলো (লাক্স)</span><span class="en">Exact light (lux)</span></td><td>BH1750</td><td>I2C</td><td>200–300</td><td><a href="#c-ldr" data-section="c-ldr">LDR</a></td></tr>
+    <tr><td><span class="bn">তাপ / তাপমাত্রা</span><span class="en">Heat / temperature</span></td><td><span class="bn">NTC মডিউল, LM35, DS18B20</span><span class="en">NTC module, LM35, DS18B20</span></td><td><span class="bn">AO / ১-তার ডিজিটাল</span><span class="en">AO / 1-wire digital</span></td><td>60–250</td><td><a href="#c-thermistor" data-section="c-thermistor"><span class="bn">থার্মিস্টর</span><span class="en">Thermistor</span></a></td></tr>
+    <tr><td><span class="bn">মানুষের নড়াচড়া</span><span class="en">Human movement</span></td><td>PIR HC-SR501</td><td>DO (HIGH 3.3V)</td><td>150–220</td><td><a href="#ha-motion-light" data-section="ha-motion-light"><span class="bn">মোশন লাইট</span><span class="en">Motion light</span></a></td></tr>
+    <tr><td><span class="bn">দূরত্ব / সামনে বাধা</span><span class="en">Distance / obstacle</span></td><td><span class="bn">HC-SR04, IR অবস্ট্যাকল</span><span class="en">HC-SR04, IR obstacle</span></td><td><span class="bn">পালস / DO</span><span class="en">Pulse / DO</span></td><td>60–180</td><td><a href="#m-distance" data-section="m-distance"><span class="bn">দূরত্ব মডিউল</span><span class="en">Distance modules</span></a></td></tr>
+    <tr><td><span class="bn">ট্যাংকের পানির লেভেল</span><span class="en">Tank water level</span></td><td><span class="bn">ফ্লোট সুইচ / প্রোব তার / ওয়াটার লেভেল বোর্ড</span><span class="en">Float switch / probe wires / water-level board</span></td><td><span class="bn">সুইচ / AO</span><span class="en">Switch / AO</span></td><td>50–300</td><td><a href="#k-water-level" data-section="k-water-level"><span class="bn">পানির লেভেল</span><span class="en">Water level</span></a></td></tr>
+    <tr><td><span class="bn">গ্যাস / ধোঁয়া</span><span class="en">Gas / smoke</span></td><td>MQ-2 (LPG, <span class="bn">ধোঁয়া</span><span class="en">smoke</span>)</td><td>AO + DO</td><td>180–250</td><td><a href="#ha-gas-alarm" data-section="ha-gas-alarm"><span class="bn">গ্যাস অ্যালার্ম</span><span class="en">Gas alarm</span></a></td></tr>
+    <tr><td><span class="bn">শব্দ / তালি</span><span class="en">Sound / clap</span></td><td><span class="bn">মাইক মডিউল (KY-038)</span><span class="en">Mic module (KY-038)</span></td><td>DO + AO</td><td>80–150</td><td><a href="#m-sound" data-section="m-sound"><span class="bn">সাউন্ড মডিউল</span><span class="en">Sound modules</span></a></td></tr>
+    <tr><td><span class="bn">ছোঁয়া</span><span class="en">Touch</span></td><td><span class="bn">TTP223 টাচ</span><span class="en">TTP223 touch</span></td><td><span class="bn">DO (ছুঁলে HIGH)</span><span class="en">DO (HIGH on touch)</span></td><td>30–60</td><td><a href="#m-touch" data-section="m-touch"><span class="bn">টাচ মডিউল</span><span class="en">Touch modules</span></a></td></tr>
+    <tr><td><span class="bn">মাটির আর্দ্রতা</span><span class="en">Soil moisture</span></td><td><span class="bn">রেজিস্টিভ (FC-28) / ক্যাপাসিটিভ v1.2</span><span class="en">Resistive (FC-28) / capacitive v1.2</span></td><td><span class="bn">AO + DO / শুধু AO</span><span class="en">AO + DO / AO only</span></td><td>80–300</td><td><span class="bn">উপরের টেবিল</span><span class="en">Table above</span></td></tr>
+  </table></div>
+  <p><span class="bn">আউটপুট তিন রকম: <b>DO</b> (হ্যাঁ/না), <b>AO</b> (কতটুকু, ০–৫V), আর <b>I2C/১-তার</b> — এখানে সেন্সর নিজেই মেপে সংখ্যা পাঠায় (যেমন "২৮.৫°C"), শুধু ২টা তার (SDA, SCL) লাগে, তবে লাইব্রেরি লাগে। Uno-তে SDA = A4, SCL = A5।</span><span class="en">Outputs come in three kinds: <b>DO</b> (yes/no), <b>AO</b> (how much, 0–5V), and <b>I2C/1-wire</b> — the sensor measures by itself and sends a number (e.g. "28.5°C") over just 2 wires (SDA, SCL), but needs a library. On an Uno, SDA = A4, SCL = A5.</span></p>
+
+  <h3>📈 <span class="bn">AO থেকে DO কীভাবে হয়</span><span class="en">How AO becomes DO</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 560 260" role="img" aria-label="Analog output rises and falls; digital output switches when analog crosses the preset level">
+      <line x1="60" y1="110" x2="520" y2="110" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="60" y1="20" x2="60" y2="110" stroke="#94a3b8" stroke-width="2"/>
+      <text x="30" y="70" text-anchor="middle" fill="#7c3aed" font-size="15" font-weight="700">AO</text>
+      <line x1="60" y1="65" x2="520" y2="65" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="72" y="58" fill="#b45309" font-size="12">preset level</text>
+      <polyline points="60,100 140,100 200,40 290,30 360,40 420,100 520,100" fill="none" stroke="#7c3aed" stroke-width="3"/>
+      <line x1="175" y1="65" x2="175" y2="160" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="385" y1="65" x2="385" y2="160" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="175" cy="65" r="5" fill="#dc2626"/><circle cx="385" cy="65" r="5" fill="#dc2626"/>
+      <line x1="60" y1="230" x2="520" y2="230" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="60" y1="145" x2="60" y2="230" stroke="#94a3b8" stroke-width="2"/>
+      <text x="30" y="195" text-anchor="middle" fill="#16a34a" font-size="15" font-weight="700">DO</text>
+      <polyline points="60,220 175,220 175,160 385,160 385,220 520,220" fill="none" stroke="#16a34a" stroke-width="3"/>
+      <text x="530" y="165" fill="#0f172a" font-size="12">1</text>
+      <text x="530" y="225" fill="#0f172a" font-size="12">0</text>
+      <text x="280" y="152" text-anchor="middle" fill="#0f172a" font-size="12">above level → DO changes</text>
+      <text x="290" y="252" text-anchor="middle" fill="#334155" font-size="12">time →</text>
+    </svg>
+    <div class="caption"><span class="bn">উপরে AO ধীরে ধীরে ওঠে-নামে (যেমন আলো বাড়ছে-কমছে)। যতক্ষণ AO প্রিসেটের দাগের উপরে, ততক্ষণ DO বদলে থাকে। অ্যাকটিভ-LOW মডিউলে নিচের গ্রাফটা উল্টো (১ আর ০ অদলবদল)।</span><span class="en">Top: AO rises and falls smoothly (e.g. light getting brighter, then dimmer). While AO is above the preset line, DO stays switched. On active-LOW modules the bottom graph is upside down (1 and 0 swap).</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">LM393 বোর্ড — একবারে বুঝে নিন</span><span class="en">The LM393 board — understand it once</span></h3>
+  <p><span class="bn">LDR, সাউন্ড, রেইন, ফ্লেম, মাটি, গ্যাস — সব নীল বোর্ডের ভিতরের সার্কিট প্রায় একই। শুধু "সেন্সর" অংশটা বদলায়। LM393 হলো <b>কম্পারেটর</b> — দুটো ভোল্টেজ তুলনা করে: সেন্সরের ভোল্টেজ (+) আর প্রিসেটের ভোল্টেজ (−)। + বড় হলে আউটপুট HIGH, ছোট হলে LOW। প্রিসেট ঘোরালে শুধু "দাগটা" সরে।</span><span class="en">LDR, sound, rain, flame, soil, gas — the blue boards all have nearly the same circuit inside. Only the "sensor" part changes. The LM393 is a <b>comparator</b> — it compares two voltages: the sensor's voltage (+) and the preset's voltage (−). If + is bigger the output is HIGH, if smaller it's LOW. Turning the preset only moves the "line".</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 560 260" role="img" aria-label="LM393 comparator: sensor divider to plus input, preset to minus input, open-collector output with 10k pull-up to DO">
+      <line x1="60" y1="25" x2="520" y2="25" stroke="#dc2626" stroke-width="3"/>
+      <text x="60" y="17" fill="#dc2626" font-size="13" font-weight="700">VCC</text>
+      <line x1="60" y1="235" x2="520" y2="235" stroke="#111827" stroke-width="3"/>
+      <text x="60" y="253" fill="#111827" font-size="13" font-weight="700">GND</text>
+      <line x1="120" y1="25" x2="120" y2="45" stroke="#334155" stroke-width="3"/>
+      <rect x="108" y="45" width="24" height="50" rx="3" fill="#e2e8f0" stroke="#334155"/>
+      <text x="100" y="75" text-anchor="end" fill="#0f172a" font-size="12">sensor</text>
+      <line x1="120" y1="95" x2="120" y2="165" stroke="#334155" stroke-width="3"/>
+      <rect x="108" y="165" width="24" height="50" rx="3" fill="#e7d3a8" stroke="#334155"/>
+      <text x="100" y="195" text-anchor="end" fill="#0f172a" font-size="12">10k</text>
+      <line x1="120" y1="215" x2="120" y2="235" stroke="#334155" stroke-width="3"/>
+      <circle cx="120" cy="110" r="4" fill="#334155"/>
+      <path d="M120 110 H232 a8 8 0 0 1 16 0 H300" fill="none" stroke="#334155" stroke-width="3"/>
+      <line x1="240" y1="25" x2="240" y2="130" stroke="#334155" stroke-width="3"/>
+      <rect x="228" y="130" width="24" height="60" rx="3" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="2"/>
+      <line x1="240" y1="190" x2="240" y2="235" stroke="#334155" stroke-width="3"/>
+      <polygon points="253,150 265,144 265,156" fill="#1d4ed8"/>
+      <line x1="265" y1="150" x2="300" y2="150" stroke="#334155" stroke-width="3"/>
+      <text x="222" y="165" text-anchor="end" fill="#1d4ed8" font-size="12">preset</text>
+      <polygon points="300,90 300,170 380,130" fill="#1f2937"/>
+      <text x="310" y="115" fill="#fff" font-size="15" font-weight="700">+</text>
+      <text x="310" y="157" fill="#fff" font-size="15" font-weight="700">−</text>
+      <text x="340" y="192" text-anchor="middle" fill="#0f172a" font-size="12">LM393</text>
+      <line x1="380" y1="130" x2="490" y2="130" stroke="#334155" stroke-width="3"/>
+      <circle cx="440" cy="130" r="4" fill="#334155"/>
+      <line x1="440" y1="25" x2="440" y2="55" stroke="#334155" stroke-width="3"/>
+      <rect x="428" y="55" width="24" height="45" rx="3" fill="#e7d3a8" stroke="#334155"/>
+      <text x="460" y="82" fill="#0f172a" font-size="12">10k pull-up</text>
+      <line x1="440" y1="100" x2="440" y2="130" stroke="#334155" stroke-width="3"/>
+      <circle cx="500" cy="130" r="9" fill="#fbbf24" stroke="#334155" stroke-width="2"/>
+      <text x="500" y="158" text-anchor="middle" fill="#16a34a" font-size="14" font-weight="700">DO</text>
+      <text x="160" y="104" fill="#7c3aed" font-size="12">AO</text>
+    </svg>
+    <div class="caption"><span class="bn">সেন্সর + ১০k একটা <a href="#b-divider" data-section="b-divider">ভোল্টেজ ডিভাইডার</a> — মাঝের বিন্দুই AO পিন। প্রিসেটও একটা ডিভাইডার — এটাই "দাগ"। LM393-এর আউটপুট শুধু GND-তে টানতে পারে (ওপেন-কালেক্টর), তাই ১০k পুল-আপ দিয়ে HIGH বানানো হয়। বোর্ডের DO LED সাধারণত আউটপুট LOW হলে জ্বলে।</span><span class="en">Sensor + 10k form a <a href="#b-divider" data-section="b-divider">voltage divider</a> — the middle point is the AO pin. The preset is another divider — that's the "line". The LM393 output can only pull down to GND (open-collector), so a 10k pull-up makes the HIGH. The board's DO LED usually lights when the output is LOW.</span></div>
+  </div>
+  <ol class="steps">
+    <li><span class="bn"><b>প্রিসেট সেট করার নিয়ম:</b> যে অবস্থায় "টের পাওয়া" চান (যেমন পছন্দের অন্ধকার), সেন্সরকে সেখানে রাখুন।</span><span class="en"><b>Setting the preset:</b> put the sensor in the condition you want to detect (e.g. the darkness you like).</span></li>
+    <li><span class="bn">ছোট স্ক্রু-ড্রাইভারে প্রিসেট আস্তে ঘোরান, ঠিক যেখানে DO LED জ্বলে/নেভে সেখানে থামুন।</span><span class="en">Turn the preset slowly with a small screwdriver; stop exactly where the DO LED changes.</span></li>
+    <li><span class="bn">এবার উল্টো অবস্থায় নিয়ে দেখুন LED ঠিকমতো উল্টে যায় কি না। ঘড়ির কাঁটার দিকে বা উল্টো — কোন দিকে সেনসিটিভিটি বাড়ে, বোর্ডভেদে ভিন্ন।</span><span class="en">Now test the opposite condition and check the LED flips back. Which direction (clockwise or not) raises sensitivity differs between boards.</span></li>
+  </ol>
+
+  <h3>🔌 <span class="bn">৩-পিন আর ৪-পিন মডিউলের তার</span><span class="en">Wiring 3-pin and 4-pin modules</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 230" role="img" aria-label="Wiring a 3-pin module to 5V, GND, D2 and a 4-pin module to 5V, GND, D3, A0">
+      <text x="145" y="22" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">3-pin (IR, PIR, touch)</text>
+      <text x="455" y="22" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">4-pin (LDR, sound, soil, gas)</text>
+      <line x1="300" y1="10" x2="300" y2="220" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+      <rect x="20" y="45" width="80" height="130" rx="8" fill="#0e7490"/>
+      <text x="60" y="198" text-anchor="middle" fill="#0f172a" font-size="12">Arduino</text>
+      <text x="94" y="75" text-anchor="end" fill="#fff" font-size="12">5V</text>
+      <text x="94" y="115" text-anchor="end" fill="#fff" font-size="12">GND</text>
+      <text x="94" y="155" text-anchor="end" fill="#fff" font-size="12">D2</text>
+      <rect x="190" y="45" width="85" height="130" rx="8" fill="#1d4ed8"/>
+      <text x="232" y="198" text-anchor="middle" fill="#0f172a" font-size="12">Module</text>
+      <text x="198" y="75" fill="#fff" font-size="12">VCC</text>
+      <text x="198" y="115" fill="#fff" font-size="12">GND</text>
+      <text x="198" y="155" fill="#fff" font-size="12">OUT</text>
+      <line x1="100" y1="71" x2="190" y2="71" stroke="#dc2626" stroke-width="3"/>
+      <line x1="100" y1="111" x2="190" y2="111" stroke="#111827" stroke-width="3"/>
+      <line x1="100" y1="151" x2="190" y2="151" stroke="#16a34a" stroke-width="3"/>
+      <rect x="320" y="40" width="80" height="160" rx="8" fill="#0e7490"/>
+      <text x="360" y="218" text-anchor="middle" fill="#0f172a" font-size="12">Arduino</text>
+      <text x="394" y="66" text-anchor="end" fill="#fff" font-size="12">5V</text>
+      <text x="394" y="104" text-anchor="end" fill="#fff" font-size="12">GND</text>
+      <text x="394" y="142" text-anchor="end" fill="#fff" font-size="12">D3</text>
+      <text x="394" y="180" text-anchor="end" fill="#fff" font-size="12">A0</text>
+      <rect x="495" y="40" width="85" height="160" rx="8" fill="#1d4ed8"/>
+      <text x="537" y="218" text-anchor="middle" fill="#0f172a" font-size="12">Module</text>
+      <text x="503" y="66" fill="#fff" font-size="12">VCC</text>
+      <text x="503" y="104" fill="#fff" font-size="12">GND</text>
+      <text x="503" y="142" fill="#fff" font-size="12">DO</text>
+      <text x="503" y="180" fill="#fff" font-size="12">AO</text>
+      <line x1="400" y1="62" x2="495" y2="62" stroke="#dc2626" stroke-width="3"/>
+      <line x1="400" y1="100" x2="495" y2="100" stroke="#111827" stroke-width="3"/>
+      <line x1="400" y1="138" x2="495" y2="138" stroke="#16a34a" stroke-width="3"/>
+      <line x1="400" y1="176" x2="495" y2="176" stroke="#7c3aed" stroke-width="3"/>
+    </svg>
+    <div class="caption"><span class="bn">লাল = VCC, কালো = GND, সবুজ = ডিজিটাল সিগনাল (যেকোনো D পিন), বেগুনি = অ্যানালগ (শুধু A পিন)। পিনের ক্রম মডিউলভেদে আলাদা (HC-SR501-এ VCC-OUT-GND) — সবসময় বোর্ডের লেখা পড়ে তারপর লাগান। শুধু DO লাগবে? AO খালি রাখলেই চলে।</span><span class="en">Red = VCC, black = GND, green = digital signal (any D pin), purple = analog (A pins only). Pin order differs between modules (HC-SR501 is VCC-OUT-GND) — always read the board's printed labels first. Only need DO? Just leave AO unconnected.</span></div>
+  </div>
+<pre class="code"><code><span class="c">// 4-pin module: DO on D3, AO on A0</span>
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="n">3</span>, INPUT);
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> d = <span class="f">digitalRead</span>(<span class="n">3</span>);    <span class="c">// 0 or 1 (many boards: 0 = detected)</span>
+  <span class="k">int</span> a = <span class="f">analogRead</span>(A0);    <span class="c">// 0 ... 1023</span>
+  Serial.<span class="f">print</span>("DO="); Serial.<span class="f">print</span>(d);
+  Serial.<span class="f">print</span>("  AO="); Serial.<span class="f">println</span>(a);
+  <span class="f">delay</span>(<span class="n">300</span>);
+}</code></pre>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn"><code>analogRead</code> সংখ্যা → ভোল্টেজ</span><span class="en"><code>analogRead</code> number → voltage</span></h4>
+    <div class="row">
+      <label><span class="bn">বোর্ড</span><span class="en">Board</span>
+        <select id="c-sensors-board"><option value="uno">Uno/Nano (5V, 0–1023)</option><option value="esp32">ESP32 (3.3V, 0–4095)</option><option value="esp8266">NodeMCU ESP8266 (3.3V, 0–1023)</option></select></label>
+      <label><span class="bn">পড়া সংখ্যা</span><span class="en">Reading</span> <input id="c-sensors-adc" type="number" value="512" min="0" step="1"></label>
+    </div>
+    <div class="result" id="c-sensors-out"></div>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">প্রিসেট ঘোরালাম, AO বদলাল না!</span><span class="en">I turned the preset — AO didn't change!</span></h4>
+      <p><span class="bn">ঠিকই আছে। প্রিসেট শুধু DO-এর "দাগ" সরায়। AO হলো সেন্সরের কাঁচা ভোল্টেজ — প্রিসেটের সাথে এর সম্পর্ক নেই। আরডুইনোতে AO পড়লে "দাগ" কোডেই ঠিক করুন।</span><span class="en">That's normal. The preset only moves the DO "line". AO is the sensor's raw voltage — it has nothing to do with the preset. When reading AO on an Arduino, set your "line" in code.</span></p></div>
+    <div class="card"><h4><span class="bn">AO = ৫১২ মানে ৫০% ভেজা?</span><span class="en">AO = 512 means 50% wet?</span></h4>
+      <p><span class="bn">না, এটা কোনো একক নয়। শুকনো মাটিতে একবার, পানিতে একবার মান লিখে রাখুন (যেমন ৮৫০ আর ৪০০), তারপর <code>map()</code> দিয়ে ০–১০০% বানান। এটাকেই বলে ক্যালিব্রেশন।</span><span class="en">No, it has no unit. Note the value once in dry soil and once in water (e.g. 850 and 400), then use <code>map()</code> to make 0–100%. That's called calibration.</span></p></div>
+    <div class="card"><h4><span class="bn">দাগের কাছে DO কাঁপে (জ্বলে-নেভে)</span><span class="en">DO flickers near the line</span></h4>
+      <p><span class="bn">মান যখন ঠিক দাগের কাছে, সামান্য নয়েজেই DO অন-অফ করে — রিলে "কটকট" করে। কোডে দুইটা দাগ নিন (যেমন ৩০০-এর নিচে অন, ৪০০-এর উপরে অফ) — একে হিস্টেরেসিস বলে। অথবা কয়েকটা রিডিং-এর গড় নিন।</span><span class="en">When the value sits right at the line, tiny noise flips DO on and off — the relay chatters. Use two lines in code (e.g. on below 300, off above 400) — that's called hysteresis. Or average several readings.</span></p></div>
+    <div class="card"><h4><span class="bn">৩.৩V না ৫V — কোনটা দেব?</span><span class="en">3.3V or 5V — which one?</span></h4>
+      <p><span class="bn">"৩.৩–৫V" লেখা মডিউলকে বোর্ডের লজিক ভোল্টেজেই চালান: ESP32-তে ৩.৩V, তাহলে আউটপুটও ৩.৩V — নিরাপদ। ব্যতিক্রম: HC-SR04 আর MQ গ্যাস সেন্সরের ৫V লাগেই — তখন আউটপুটে ডিভাইডার দিন।</span><span class="en">Run a "3.3–5V" module at your board's logic voltage: 3.3V on an ESP32, so the output is 3.3V too — safe. Exceptions: HC-SR04 and MQ gas sensors must have 5V — then put a divider on the output.</span></p></div>
+    <div class="card"><h4><span class="bn">সেন্সর বনাম সেন্সর মডিউল</span><span class="en">Sensor vs sensor module</span></h4>
+      <p><span class="bn">খালি LDR বা থার্মিস্টর শুধু রেজিস্ট্যান্স বদলায় — নিজে ভোল্টেজ দেয় না, তোমাকে ডিভাইডার বানাতে হবে। মডিউলে ডিভাইডার, LM393, LED সব রেডি — তাই ৳৩০-এর বেশি দাম।</span><span class="en">A bare LDR or thermistor only changes resistance — it gives no voltage by itself; you must build a divider. A module has the divider, LM393 and LEDs ready — that's why it costs ৳30 more.</span></p></div>
+    <div class="card"><h4><span class="bn">PIR অনেকক্ষণ HIGH থাকে কেন?</span><span class="en">Why does a PIR stay HIGH so long?</span></h4>
+      <p><span class="bn">PIR-এ LM393 নেই — দুইটা প্রিসেট আছে: <b>Sx</b> (দূরত্ব/সেনসিটিভিটি) আর <b>Tx</b> (কত সময় HIGH থাকবে, ~৩ সেকেন্ড থেকে কয়েক মিনিট)। Tx পুরো উল্টো দিকে ঘোরালে সময় সবচেয়ে কম। জাম্পার H = নড়াচড়া চললে সময় বাড়তে থাকে।</span><span class="en">A PIR has no LM393 — it has two presets: <b>Sx</b> (range/sensitivity) and <b>Tx</b> (how long it stays HIGH, ~3s to a few minutes). Turn Tx fully anticlockwise for the shortest time. Jumper H = keeps extending while movement continues.</span></p></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">মাটির সেন্সর সবসময় চালু রাখলে কয়েক সপ্তাহে ক্ষয়ে যায় — আরডুইনো পিন দিয়ে VCC দিন আর শুধু মাপার সময় চালু করুন। অথবা "ক্যাপাসিটিভ" সয়েল সেন্সর কিনুন (জং ধরে না)।</span><span class="en">A soil probe powered all the time corrodes in weeks — power it from an Arduino pin only when reading. Or buy a "capacitive" soil sensor (no corrosion).</span></li>
+      <li><span class="bn">PIR সেন্সর রোদ, এসির বাতাস, গরম বাতাসেও ভুল ট্রিগার করে — ঘরের ভেতরে, দেয়ালের দিকে মুখ করে বসান।</span><span class="en">PIRs false-trigger from sunlight, AC airflow and hot air — mount indoors, facing a wall.</span></li>
+      <li><span class="bn">IR অবস্ট্যাকল সেন্সর রোদে ভালো কাজ করে না, আর কালো বস্তু কম দেখে।</span><span class="en">IR obstacle sensors struggle in sunlight and barely see black objects.</span></li>
+      <li><span class="bn">৩.৩V বোর্ডে (ESP32) ৫V সেন্সরের আউটপুট সরাসরি দেবেন না — ভোল্টেজ ডিভাইডার (১০k + ২০k) দিন।</span><span class="en">Don't feed a 5V sensor output straight into a 3.3V board (ESP32) — use a divider (10k + 20k).</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: অদৃশ্য আলো দেখো!</span><span class="en">Kids corner: See invisible light!</span></b>
+    <span class="bn">টিভির রিমোটের সামনের LED চোখে কিছুই দেখা যায় না। কিন্তু মোবাইলের ক্যামেরা চালু করে রিমোটের বোতাম চাপো — স্ক্রিনে LED ঝিকমিক করবে! এটাই ইনফ্রারেড (IR) আলো।</span><span class="en">You can't see the LED at the front of a TV remote. Open your phone camera and press a remote button — the LED blinks on screen! That's infrared (IR) light.</span>
+  </div>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('c-sensors-' + id); }
+    var B = { uno: [5, 1023], esp32: [3.3, 4095], esp8266: [3.3, 1023] };
+    function calc() {
+      var b = B[$('board').value], n = +$('adc').value, out = $('out');
+      if (!(n >= 0) || n > b[1]) { out.innerHTML = '<span class="bn">০ থেকে ' + b[1] + '-এর মধ্যে লিখুন</span><span class="en">Enter 0 to ' + b[1] + '</span>'; return; }
+      var v = n / b[1] * b[0], pct = n / b[1] * 100;
+      out.innerHTML = '⚡ ≈ ' + v.toFixed(2) + ' V &nbsp;·&nbsp; ' + pct.toFixed(0) + '% <span class="bn">রেঞ্জের</span><span class="en">of range</span>' +
+        ($('board').value === 'esp32' ? ' &nbsp;<small><span class="bn">(ESP32-এর ADC দুই প্রান্তে কম নির্ভুল)</span><span class="en">(ESP32 ADC is less accurate near the ends)</span></small>' : '');
+    }
+    $('board').addEventListener('change', calc);
+    $('adc').addEventListener('input', calc);
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== ARDUINO ===================== -->
+<section class="page" id="c-arduino">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>🤖 <span class="bn">আরডুইনো (মাইক্রোকন্ট্রোলার)</span><span class="en">Arduino (microcontroller)</span></h2>
+    <p class="lead"><span class="bn">আরডুইনো হলো একটা ছোট্ট "মস্তিষ্ক" — তুমি কোড লিখে বলে দাও কী করবে, আর সে সেন্সর পড়ে, সিদ্ধান্ত নেয়, LED/মোটর চালায়।</span><span class="en">An Arduino is a tiny "brain" — you write code to tell it what to do, and it reads sensors, decides, and drives LEDs/motors.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag kids"><span class="bn">১০+ বছর</span><span class="en">Age 10+</span></span>
+      <span class="tag cost">~৳৬০০–১২০০ <span class="bn">(আনুমানিক)</span><span class="en">(approx)</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 330" role="img" aria-label="Arduino Uno board with pin groups labelled">
+      <rect x="60" y="40" width="480" height="250" rx="14" fill="#0e7490"/>
+      <!-- USB & jack -->
+      <rect x="30" y="70" width="70" height="55" rx="4" fill="#94a3b8"/><text x="65" y="102" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">USB</text>
+      <rect x="30" y="200" width="70" height="50" rx="6" fill="#111827"/><text x="65" y="230" text-anchor="middle" fill="#fff" font-size="11">DC 7–12V</text>
+      <!-- MCU -->
+      <rect x="250" y="150" width="200" height="50" rx="4" fill="#1f2937"/><text x="350" y="180" text-anchor="middle" fill="#e2e8f0" font-size="13">ATmega328P</text>
+      <!-- reset -->
+      <rect x="120" y="60" width="26" height="26" rx="3" fill="#e2e8f0"/><circle cx="133" cy="73" r="8" fill="#dc2626"/><text x="133" y="105" text-anchor="middle" fill="#fff" font-size="11">RESET</text>
+      <!-- LED 13 -->
+      <rect x="185" y="80" width="12" height="8" fill="#fde047"/><text x="191" y="104" text-anchor="middle" fill="#fff" font-size="11">L (13)</text>
+      <!-- digital header -->
+      <rect x="200" y="46" width="320" height="18" fill="#111827"/>
+      <g fill="#94a3b8"><rect x="206" y="50" width="10" height="10"/><rect x="226" y="50" width="10" height="10"/><rect x="246" y="50" width="10" height="10"/><rect x="266" y="50" width="10" height="10"/><rect x="286" y="50" width="10" height="10"/><rect x="306" y="50" width="10" height="10"/><rect x="326" y="50" width="10" height="10"/><rect x="346" y="50" width="10" height="10"/><rect x="376" y="50" width="10" height="10"/><rect x="396" y="50" width="10" height="10"/><rect x="416" y="50" width="10" height="10"/><rect x="436" y="50" width="10" height="10"/><rect x="456" y="50" width="10" height="10"/><rect x="476" y="50" width="10" height="10"/><rect x="496" y="50" width="10" height="10"/></g>
+      <text x="360" y="30" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">DIGITAL 0–13 (~ = PWM: 3,5,6,9,10,11)</text>
+      <text x="230" y="80" fill="#fff" font-size="11">GND 13 12 ~11 ~10 ~9 8 | 7 ~6 ~5 4 ~3 2 1 0</text>
+      <!-- power header -->
+      <rect x="150" y="266" width="160" height="18" fill="#111827"/>
+      <g fill="#94a3b8"><rect x="156" y="270" width="10" height="10"/><rect x="176" y="270" width="10" height="10"/><rect x="196" y="270" width="10" height="10"/><rect x="216" y="270" width="10" height="10"/><rect x="236" y="270" width="10" height="10"/><rect x="256" y="270" width="10" height="10"/><rect x="276" y="270" width="10" height="10"/></g>
+      <text x="160" y="258" fill="#fff" font-size="11">RST 3.3V 5V GND GND VIN</text>
+      <text x="230" y="312" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="700">POWER</text>
+      <!-- analog header -->
+      <rect x="350" y="266" width="130" height="18" fill="#111827"/>
+      <g fill="#94a3b8"><rect x="356" y="270" width="10" height="10"/><rect x="376" y="270" width="10" height="10"/><rect x="396" y="270" width="10" height="10"/><rect x="416" y="270" width="10" height="10"/><rect x="436" y="270" width="10" height="10"/><rect x="456" y="270" width="10" height="10"/></g>
+      <text x="355" y="258" fill="#fff" font-size="11">A0 A1 A2 A3 A4 A5</text>
+      <text x="415" y="312" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">ANALOG IN</text>
+    </svg>
+    <div class="caption"><span class="bn">আরডুইনো Uno: উপরে ডিজিটাল পিন (০–১৩), নিচে বামে পাওয়ার পিন (3.3V, 5V, GND, VIN), নিচে ডানে অ্যানালগ ইনপুট (A0–A5)।</span><span class="en">Arduino Uno: digital pins (0–13) on top, power pins (3.3V, 5V, GND, VIN) bottom-left, analog inputs (A0–A5) bottom-right.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn"><b>মাইক্রোকন্ট্রোলার</b> হলো একটা চিপের মধ্যে ছোট্ট কম্পিউটার — প্রসেসর, মেমোরি আর ইনপুট/আউটপুট পিন সব একসাথে। ওয়াশিং মেশিন, মাইক্রোওয়েভ, রিমোট, IPS সবকিছুর ভিতরেই এমন চিপ আছে। <b>আরডুইনো Uno</b> হলো শেখার জন্য বানানো একটা বোর্ড, যেখানে ATmega328P চিপ, USB, ভোল্টেজ রেগুলেটর সব রেডি — কম্পিউটারে USB লাগিয়ে কোড পাঠালেই চলে।</span><span class="en">A <b>microcontroller</b> is a tiny computer on one chip — processor, memory and input/output pins together. Washing machines, microwaves, remotes and IPS units all have one inside. <b>Arduino Uno</b> is a learning board with an ATmega328P chip, USB and a voltage regulator ready to go — plug USB into a computer, upload code, done.</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে?</span><span class="en">How it works</span></h3>
+  <div class="flow">
+    <div class="node in"><span class="bn">ইনপুট</span><span class="en">Input</span><small>button, LDR, sensor</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">তোমার কোড</span><span class="en">Your code</span><small>if … else …</small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">আউটপুট</span><span class="en">Output</span><small>LED, buzzer, relay</small></div>
+  </div>
+  <p><span class="bn">কোডে দুইটা অংশ থাকে: <code>setup()</code> — চালুর সময় একবার চলে (পিন ঠিক করা); <code>loop()</code> — বারবার, সেকেন্ডে হাজারবার চলতেই থাকে (পড়ো → ভাবো → করো)।</span><span class="en">Code has two parts: <code>setup()</code> — runs once at power-on (set up pins); <code>loop()</code> — runs again and again, thousands of times a second (read → think → act).</span></p>
+
+  <h4>🧰 <span class="bn">Arduino IDE ইনস্টল ও প্রথম আপলোড</span><span class="en">Install Arduino IDE &amp; first upload</span></h4>
+  <ol class="steps">
+    <li><span class="bn"><code>arduino.cc/en/software</code> থেকে Arduino IDE (২.x) ডাউনলোড করে ইনস্টল করুন (Windows/Linux/Mac)।</span><span class="en">Download Arduino IDE (2.x) from <code>arduino.cc/en/software</code> and install (Windows/Linux/Mac).</span></li>
+    <li><span class="bn">USB ক্যাবল দিয়ে Uno লাগান। সস্তা ক্লোন বোর্ড (CH340 চিপ) হলে CH340 ড্রাইভার লাগতে পারে।</span><span class="en">Plug in the Uno with a USB cable. Cheap clone boards (CH340 chip) may need the CH340 driver.</span></li>
+    <li><span class="bn"><b>Tools → Board → Arduino Uno</b> আর <b>Tools → Port → COMx</b> (Linux-এ /dev/ttyUSB0 বা /dev/ttyACM0) বাছুন।</span><span class="en">Pick <b>Tools → Board → Arduino Uno</b> and <b>Tools → Port → COMx</b> (/dev/ttyUSB0 or /dev/ttyACM0 on Linux).</span></li>
+    <li><span class="bn">নিচের Blink কোড পেস্ট করে <b>→ (Upload)</b> বোতাম চাপুন। "Done uploading" দেখালে বোর্ডের L LED জ্বলবে-নিভবে। 🎉</span><span class="en">Paste the Blink code below and press <b>→ (Upload)</b>. When it says "Done uploading", the board's L LED blinks. 🎉</span></li>
+  </ol>
+
+  <h4>💡 <span class="bn">প্রথম প্রোগ্রাম: Blink</span><span class="en">First program: Blink</span></h4>
+<pre class="code"><code><span class="c">// LED on pin 13 blinks every second</span>
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="n">13</span>, OUTPUT);      <span class="c">// pin 13 = output</span>
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(<span class="n">13</span>, HIGH);   <span class="c">// LED ON  (5V)</span>
+  <span class="f">delay</span>(<span class="n">1000</span>);              <span class="c">// wait 1000 ms = 1 s</span>
+  <span class="f">digitalWrite</span>(<span class="n">13</span>, LOW);    <span class="c">// LED OFF (0V)</span>
+  <span class="f">delay</span>(<span class="n">1000</span>);
+}</code></pre>
+  <p><span class="bn">চ্যালেঞ্জ: <code>1000</code> বদলে <code>200</code> দাও — LED দ্রুত জ্বলবে-নিভবে!</span><span class="en">Challenge: change <code>1000</code> to <code>200</code> — the LED blinks faster!</span></p>
+
+  <h4>📖 <span class="bn">মূল কমান্ড</span><span class="en">Key commands</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কমান্ড</span><span class="en">Command</span></th><th><span class="bn">কী করে</span><span class="en">What it does</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+    <tr><td><code>pinMode(pin, mode)</code></td><td><span class="bn">পিন ইনপুট না আউটপুট ঠিক করে</span><span class="en">Sets a pin as input or output</span></td><td><code>pinMode(2, INPUT_PULLUP);</code></td></tr>
+    <tr><td><code>digitalWrite(pin, HIGH/LOW)</code></td><td><span class="bn">পিনে ৫V বা ০V দেয়</span><span class="en">Puts 5V or 0V on a pin</span></td><td><code>digitalWrite(8, HIGH);</code></td></tr>
+    <tr><td><code>digitalRead(pin)</code></td><td><span class="bn">পিনে ৫V (HIGH) না ০V (LOW) পড়ে</span><span class="en">Reads HIGH (5V) or LOW (0V)</span></td><td><code>int b = digitalRead(2);</code></td></tr>
+    <tr><td><code>analogRead(A0)</code></td><td><span class="bn">০–৫V কে ০–১০২৩ সংখ্যায় পড়ে</span><span class="en">Reads 0–5V as 0–1023</span></td><td><code>int light = analogRead(A0);</code></td></tr>
+    <tr><td><code>analogWrite(pin, 0–255)</code></td><td><span class="bn">PWM — LED-এর উজ্জ্বলতা/মোটরের গতি (শুধু ~ পিনে)</span><span class="en">PWM — LED brightness/motor speed (~ pins only)</span></td><td><code>analogWrite(9, 128);</code></td></tr>
+    <tr><td><code>if (…) { } else { }</code></td><td><span class="bn">শর্ত — "যদি এটা হয়, তাহলে…"</span><span class="en">Condition — "if this, then…"</span></td><td><code>if (light &lt; 300) {…}</code></td></tr>
+    <tr><td><code>Serial.println(x)</code></td><td><span class="bn">কম্পিউটারের Serial Monitor-এ মান দেখায় (ডিবাগের সেরা বন্ধু)</span><span class="en">Shows values on the PC's Serial Monitor (best debug friend)</span></td><td><code>Serial.begin(9600);</code></td></tr>
+  </table></div>
+
+  <h4>🌙 <span class="bn">উদাহরণ: অন্ধকার হলে LED জ্বলবে (if/else)</span><span class="en">Example: LED on when dark (if/else)</span></h4>
+<pre class="code"><code><span class="c">// LDR + 10k divider on A0, LED (+220Ω) on pin 8</span>
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="n">8</span>, OUTPUT);
+  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> light = <span class="f">analogRead</span>(A0);   <span class="c">// 0 = dark ... 1023 = bright</span>
+  Serial.<span class="f">println</span>(light);          <span class="c">// watch the number, pick your limit</span>
+  <span class="k">if</span> (light &lt; <span class="n">300</span>) {
+    <span class="f">digitalWrite</span>(<span class="n">8</span>, HIGH);       <span class="c">// dark -> LED ON</span>
+  } <span class="k">else</span> {
+    <span class="f">digitalWrite</span>(<span class="n">8</span>, LOW);        <span class="c">// bright -> LED OFF</span>
+  }
+  <span class="f">delay</span>(<span class="n">200</span>);
+}</code></pre>
+  <p><span class="bn">আরও প্রজেক্ট: <a href="#k-arduino-if" data-section="k-arduino-if">আরডুইনো if/else প্রজেক্ট</a>।</span><span class="en">More projects: <a href="#k-arduino-if" data-section="k-arduino-if">Arduino if/else projects</a>.</span></p>
+
+  <h3>🎯 <span class="bn">সার্কিটে এর কাজ</span><span class="en">Purpose in a circuit</span></h3>
+  <p><span class="bn">আগে যে কাজ করতে অনেক ট্রানজিস্টর, IC আর তার লাগত (টাইমার, কাউন্টার, শর্ত), এখন সেটা কয়েক লাইনের কোডে হয়। সিদ্ধান্ত বদলাতে শুধু কোড বদলাও — সোল্ডারিং বদলাতে হয় না।</span><span class="en">Jobs that once needed many transistors, ICs and wires (timers, counters, conditions) now take a few lines of code. To change the behaviour, change the code — not the soldering.</span></p>
+
+  <h3>📏 <span class="bn">পাওয়ার ও কারেন্টের সীমা</span><span class="en">Power &amp; current limits</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">মন্তব্য</span><span class="en">Note</span></th></tr>
+    <tr><td><span class="bn">প্রতি পিন কারেন্ট</span><span class="en">Current per pin</span></td><td><span class="bn">~২০mA (নিরাপদ), ৪০mA সর্বোচ্চ</span><span class="en">~20mA safe, 40mA absolute max</span></td><td><span class="bn">একটা LED + ২২০Ω ঠিক আছে</span><span class="en">One LED + 220Ω is fine</span></td></tr>
+    <tr><td><span class="bn">সব পিন মিলিয়ে</span><span class="en">All pins total</span></td><td><span class="bn">~২০০mA</span><span class="en">~200mA</span></td><td><span class="bn">অনেক LED হলে ট্রানজিস্টর দিন</span><span class="en">Many LEDs → use transistors</span></td></tr>
+    <tr><td><span class="bn">USB পাওয়ার</span><span class="en">USB power</span></td><td>5V, ~500mA</td><td><span class="bn">শেখার জন্য যথেষ্ট</span><span class="en">Enough for learning</span></td></tr>
+    <tr><td><span class="bn">DC জ্যাক / VIN</span><span class="en">DC jack / VIN</span></td><td>7–12V</td><td><span class="bn">৯V অ্যাডাপ্টার ভালো; ১২V-এর বেশি দিলে রেগুলেটর গরম হয়</span><span class="en">9V adapter is ideal; above 12V the regulator overheats</span></td></tr>
+    <tr><td><span class="bn">5V পিনে বাইরে থেকে</span><span class="en">External into 5V pin</span></td><td><span class="bn">ঠিক ৫V (রেগুলেটেড)</span><span class="en">Exactly 5V (regulated)</span></td><td><span class="bn">৫V-এর বেশি দিলে চিপ পুড়বে</span><span class="en">More than 5V kills the chip</span></td></tr>
+  </table></div>
+  <div class="box danger"><b>🚫 <span class="bn">কখনো সরাসরি নয়!</span><span class="en">Never directly!</span></b>
+    <span class="bn">মোটর, রিলের কয়েল, পাম্প, স্পিকার বা লম্বা LED স্ট্রিপ সরাসরি আরডুইনো পিনে লাগাবেন না — পিন (বা পুরো চিপ) পুড়ে যাবে। মাঝখানে <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর</a>/<a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>/রিলে মডিউল/মোটর ড্রাইভার দিন। আর ২২০V কখনোই আরডুইনোর বোর্ডে সরাসরি আনবেন না — শুধু রিলে মডিউলের মাধ্যমে, বড়দের তত্ত্বাবধানে।</span><span class="en">Never connect a motor, relay coil, pump, speaker or long LED strip straight to an Arduino pin — the pin (or whole chip) will die. Put a <a href="#c-transistor" data-section="c-transistor">transistor</a>/<a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>/relay module/motor driver in between. And never bring 220V onto the Arduino board — only through a relay module, with adult supervision.</span>
+  </div>
+
+  <h3>🏠 <span class="bn">কোথায় ব্যবহার হয়</span><span class="en">Where it's used</span></h3>
+  <p><span class="bn">স্কুল সায়েন্স ফেয়ার, অটো পানির পাম্প, স্মার্ট বাতি, রোবট গাড়ি, আবহাওয়া স্টেশন, ডিজিটাল থার্মোমিটার, ইনকিউবেটর কন্ট্রোলার।</span><span class="en">School science fairs, auto water pump, smart lights, robot cars, weather stations, digital thermometers, incubator controllers.</span></p>
+  <div class="grid3">
+    <div class="card"><h4>Arduino Nano</h4><p><span class="bn">Uno-র মতোই, কিন্তু ছোট — ব্রেডবোর্ডে বসে যায়।</span><span class="en">Same as Uno but tiny — fits a breadboard.</span></p></div>
+    <div class="card"><h4>ESP8266 (NodeMCU)</h4><p><span class="bn">WiFi আছে! মোবাইল থেকে বাতি নিয়ন্ত্রণ। ৩.৩V লজিক।</span><span class="en">Has WiFi! Control lights from a phone. 3.3V logic.</span></p></div>
+    <div class="card"><h4>ESP32</h4><p><span class="bn">WiFi + ব্লুটুথ, অনেক শক্তিশালী — IoT প্রজেক্টের জন্য সেরা। ৩.৩V লজিক।</span><span class="en">WiFi + Bluetooth, much more powerful — best for IoT. 3.3V logic.</span></p></div>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">Port দেখা যায় না</span><span class="en">No port shows up</span></td><td><span class="bn">চার্জ-অনলি USB ক্যাবল, ড্রাইভার নেই</span><span class="en">Charge-only USB cable, missing driver</span></td><td><span class="bn">ডেটা ক্যাবল দিন, CH340 ড্রাইভার ইনস্টল করুন</span><span class="en">Use a data cable, install CH340 driver</span></td></tr>
+    <tr><td><span class="bn">আপলোডে "not in sync" এরর</span><span class="en">Upload error "not in sync"</span></td><td><span class="bn">ভুল বোর্ড/পোর্ট, পিন ০-১-এ কিছু লাগানো</span><span class="en">Wrong board/port, something on pins 0-1</span></td><td><span class="bn">Board/Port ঠিক করুন; আপলোডের সময় ০,১ পিন খালি রাখুন</span><span class="en">Fix Board/Port; keep pins 0,1 free during upload</span></td></tr>
+    <tr><td><span class="bn">বোতাম এলোমেলো পড়ে</span><span class="en">Button reads randomly</span></td><td><span class="bn">"ফ্লোটিং" ইনপুট</span><span class="en">"Floating" input</span></td><td><code>INPUT_PULLUP</code> <span class="bn">ব্যবহার করুন, বোতাম পিন↔GND</span><span class="en">use it, button between pin and GND</span></td></tr>
+    <tr><td><span class="bn">রিলে/মোটর চালুতে বোর্ড রিসেট হয়</span><span class="en">Board resets when relay/motor turns on</span></td><td><span class="bn">পাওয়ার কম, ভোল্টেজ ড্রপ</span><span class="en">Weak supply, voltage dip</span></td><td><span class="bn">মোটরে আলাদা সাপ্লাই, GND এক করুন, ১০০০µF ক্যাপাসিটর</span><span class="en">Separate motor supply, common GND, add 1000µF cap</span></td></tr>
+    <tr><td><span class="bn">বোর্ড গরম, কিছুই চলে না</span><span class="en">Board hot, nothing works</span></td><td><span class="bn">5V-GND শর্ট</span><span class="en">5V-GND short</span></td><td><span class="bn">সাথে সাথে USB খুলুন, তার চেক করুন</span><span class="en">Unplug USB at once, check wiring</span></td></tr>
+  </table></div>
+
+  <h3>🦾 <span class="bn">কোন জিনিসে ড্রাইভার লাগবে?</span><span class="en">Which loads need a driver?</span></h3>
+  <p><span class="bn">নিয়ম সহজ: যা ২০mA-এর বেশি টানে, বা যার ভিতরে কয়েল (মোটর, রিলে, পাম্প) আছে, তা পিনে সরাসরি নয়। পিন শুধু "হুকুম" দেবে, কারেন্ট দেবে আলাদা সাপ্লাই।</span><span class="en">Simple rule: anything drawing more than 20mA, or with a coil inside (motor, relay, pump), does not go straight on a pin. The pin only gives the "order"; a separate supply gives the current.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লোড</span><span class="en">Load</span></th><th><span class="bn">আনুমানিক কারেন্ট</span><span class="en">Typical current</span></th><th><span class="bn">পিনে সরাসরি?</span><span class="en">Direct on pin?</span></th><th><span class="bn">কী দিয়ে চালাবেন</span><span class="en">Drive it with</span></th></tr>
+    <tr><td><span class="bn">LED + ২২০Ω</span><span class="en">LED + 220Ω</span></td><td>~13mA</td><td>✅</td><td><span class="bn">সরাসরি</span><span class="en">Direct</span></td></tr>
+    <tr><td><span class="bn">রিলে মডিউল (বোর্ডে ট্রানজিস্টর আছে)</span><span class="en">Relay module (transistor on board)</span></td><td><span class="bn">IN পিনে ~২–৫mA</span><span class="en">~2–5mA on IN</span></td><td>✅</td><td><span class="bn">সরাসরি; মডিউলের VCC ৫V সাপ্লাই থেকে</span><span class="en">Direct; module VCC from the 5V supply</span></td></tr>
+    <tr><td><span class="bn">সার্ভো SG90</span><span class="en">Servo SG90</span></td><td><span class="bn">১০০–৭০০mA (পাওয়ার তারে)</span><span class="en">100–700mA (power wire)</span></td><td><span class="bn">শুধু সিগনাল তার</span><span class="en">Signal wire only</span></td><td><span class="bn">লাল তার আলাদা ৫V, GND এক</span><span class="en">Red wire to a separate 5V, common GND</span></td></tr>
+    <tr><td><span class="bn">খালি ৫V রিলে কয়েল</span><span class="en">Bare 5V relay coil</span></td><td>70–90mA</td><td>❌</td><td>BC547/2N2222 + 1N4007</td></tr>
+    <tr><td><span class="bn">ছোট খেলনা মোটর</span><span class="en">Small toy motor</span></td><td><span class="bn">১০০mA–১A+</span><span class="en">100mA–1A+</span></td><td>❌</td><td><span class="bn">L9110S / L298N, বা MOSFET + ডায়োড</span><span class="en">L9110S / L298N, or MOSFET + diode</span></td></tr>
+    <tr><td><span class="bn">১২V LED স্ট্রিপ / পাম্প</span><span class="en">12V LED strip / pump</span></td><td>0.5–2A</td><td>❌</td><td><span class="bn">লজিক-লেভেল MOSFET (IRLZ44N)</span><span class="en">Logic-level MOSFET (IRLZ44N)</span></td></tr>
+    <tr><td><span class="bn">স্পিকার ৮Ω</span><span class="en">8Ω speaker</span></td><td><span class="bn">সরাসরি দিলে ৬০০mA+</span><span class="en">600mA+ if direct</span></td><td>❌</td><td><span class="bn">PAM8403 অ্যাম্প (দেখুন <a href="#c-buzzer" data-section="c-buzzer">বাজার ও স্পিকার</a>)</span><span class="en">PAM8403 amp (see <a href="#c-buzzer" data-section="c-buzzer">Buzzer &amp; speaker</a>)</span></td></tr>
+  </table></div>
+  <div class="figure">
+    <svg viewBox="0 0 470 270" role="img" aria-label="Arduino pin D9 drives a 12V motor through a 220 ohm gate resistor and IRLZ44N MOSFET with 10k pull-down and flyback diode">
+      <line x1="300" y1="30" x2="420" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <text x="290" y="35" text-anchor="end" fill="#dc2626" font-size="14" font-weight="700">+12V</text>
+      <line x1="330" y1="30" x2="330" y2="53" stroke="#334155" stroke-width="3"/>
+      <circle cx="330" cy="75" r="22" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+      <text x="330" y="80" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">M</text>
+      <line x1="330" y1="97" x2="330" y2="142" stroke="#334155" stroke-width="3"/>
+      <line x1="400" y1="30" x2="400" y2="60" stroke="#334155" stroke-width="3"/>
+      <line x1="390" y1="60" x2="410" y2="60" stroke="#111827" stroke-width="3"/>
+      <polygon points="390,84 410,84 400,61" fill="#111827"/>
+      <line x1="400" y1="84" x2="400" y2="115" stroke="#334155" stroke-width="3"/>
+      <line x1="400" y1="115" x2="330" y2="115" stroke="#334155" stroke-width="3"/>
+      <circle cx="330" cy="30" r="4" fill="#334155"/><circle cx="400" cy="30" r="4" fill="#334155"/><circle cx="330" cy="115" r="4" fill="#334155"/>
+      <text x="416" y="78" fill="#0f172a" font-size="12">1N5819</text>
+      <line x1="300" y1="140" x2="300" y2="180" stroke="#111827" stroke-width="3"/>
+      <line x1="310" y1="135" x2="310" y2="185" stroke="#111827" stroke-width="3"/>
+      <line x1="330" y1="142" x2="310" y2="142" stroke="#334155" stroke-width="3"/>
+      <line x1="322" y1="160" x2="330" y2="160" stroke="#334155" stroke-width="3"/>
+      <polygon points="311,160 323,154 323,166" fill="#111827"/>
+      <line x1="310" y1="178" x2="330" y2="178" stroke="#334155" stroke-width="3"/>
+      <line x1="330" y1="160" x2="330" y2="240" stroke="#334155" stroke-width="3"/>
+      <text x="345" y="165" fill="#0f172a" font-size="12">IRLZ44N</text>
+      <line x1="300" y1="160" x2="250" y2="160" stroke="#334155" stroke-width="3"/>
+      <rect x="200" y="152" width="50" height="16" rx="3" fill="#e7d3a8" stroke="#334155"/>
+      <text x="225" y="144" text-anchor="middle" fill="#0f172a" font-size="12">220Ω</text>
+      <line x1="200" y1="160" x2="100" y2="160" stroke="#334155" stroke-width="3"/>
+      <circle cx="160" cy="160" r="4" fill="#334155"/>
+      <line x1="160" y1="160" x2="160" y2="180" stroke="#334155" stroke-width="3"/>
+      <rect x="152" y="180" width="16" height="40" rx="3" fill="#e7d3a8" stroke="#334155"/>
+      <text x="146" y="205" text-anchor="end" fill="#0f172a" font-size="12">10kΩ</text>
+      <line x1="160" y1="220" x2="160" y2="240" stroke="#334155" stroke-width="3"/>
+      <rect x="20" y="130" width="80" height="50" rx="6" fill="#0e7490"/>
+      <text x="60" y="152" text-anchor="middle" fill="#fff" font-size="13">Pin D9</text>
+      <text x="60" y="171" text-anchor="middle" fill="#fff" font-size="11">GND ↓</text>
+      <line x1="60" y1="180" x2="60" y2="240" stroke="#111827" stroke-width="3"/>
+      <line x1="60" y1="240" x2="330" y2="240" stroke="#111827" stroke-width="3"/>
+      <text x="200" y="260" text-anchor="middle" fill="#111827" font-size="13">common GND (Arduino + 12V supply)</text>
+    </svg>
+    <div class="caption"><span class="bn">লো-সাইড MOSFET সুইচ: পিন HIGH → গেটে ৫V → MOSFET চালু → মোটর ঘোরে। ১০kΩ গেটকে বন্ধ রাখে যখন আরডুইনো রিসেট হচ্ছে। ডায়োড মোটরের উল্টো স্পাইক খায়। <code>analogWrite(9, …)</code> দিলে গতিও কমানো-বাড়ানো যায়। ESP32-এর মতো ৩.৩V বোর্ডে AO3400 বা ট্রানজিস্টর স্টেজ ভালো।</span><span class="en">Low-side MOSFET switch: pin HIGH → 5V on the gate → MOSFET on → motor spins. The 10kΩ keeps the gate off while the Arduino resets. The diode soaks the motor's reverse spike. With <code>analogWrite(9, …)</code> you can also control speed. On 3.3V boards like the ESP32, an AO3400 or a transistor stage works better.</span></div>
+  </div>
+
+  <h3>🔋 <span class="bn">কোন উৎস থেকে পাওয়ার দেবেন?</span><span class="en">Which power source to use?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">উৎস</span><span class="en">Source</span></th><th><span class="bn">কোথায় লাগাবেন</span><span class="en">Connect to</span></th><th><span class="bn">ভালো দিক</span><span class="en">Good</span></th><th><span class="bn">সাবধানতা</span><span class="en">Watch out</span></th></tr>
+    <tr><td><span class="bn">কম্পিউটারের USB</span><span class="en">Computer USB</span></td><td>USB</td><td><span class="bn">কোড আপলোড + পাওয়ার একসাথে</span><span class="en">Upload + power together</span></td><td><span class="bn">~৫০০mA সীমা; Uno-তে রিসেটেবল ফিউজ আছে</span><span class="en">~500mA limit; Uno has a resettable fuse</span></td></tr>
+    <tr><td><span class="bn">মোবাইল চার্জার ৫V ১–২A</span><span class="en">Phone charger 5V 1–2A</span></td><td>USB</td><td><span class="bn">সস্তা, সবার ঘরে আছে</span><span class="en">Cheap, in every home</span></td><td><span class="bn">নামহীন সস্তা চার্জারে নয়েজ বেশি — সেন্সরের মান লাফায়</span><span class="en">No-name chargers are noisy — sensor readings jump</span></td></tr>
+    <tr><td><span class="bn">পাওয়ার ব্যাংক</span><span class="en">Power bank</span></td><td>USB</td><td><span class="bn">বহনযোগ্য, অনেক ঘণ্টা চলে</span><span class="en">Portable, runs for many hours</span></td><td><span class="bn">কম কারেন্টে অনেক পাওয়ার ব্যাংক ৩০ সেকেন্ডে নিজে বন্ধ হয়ে যায়</span><span class="en">Many power banks switch off by themselves after ~30s at low current</span></td></tr>
+    <tr><td><span class="bn">৯V ব্যাটারি (PP3)</span><span class="en">9V battery (PP3)</span></td><td><span class="bn">DC জ্যাক / VIN</span><span class="en">DC jack / VIN</span></td><td><span class="bn">ছোট ডেমোর জন্য সহজ</span><span class="en">Easy for a short demo</span></td><td><span class="bn">ক্ষমতা কম — কয়েক ঘণ্টায় শেষ; মোটর চালাতে পারে না</span><span class="en">Small capacity — dead in hours; can't run motors</span></td></tr>
+    <tr><td><span class="bn">২×১৮৬৫০ (৭.৪V)</span><span class="en">2×18650 (7.4V)</span></td><td><span class="bn">DC জ্যাক / VIN</span><span class="en">DC jack / VIN</span></td><td><span class="bn">রোবট গাড়ির জন্য সেরা, রিচার্জেবল</span><span class="en">Best for robot cars, rechargeable</span></td><td><span class="bn">BMS/প্রোটেকশন বোর্ড দিন; চার্জ পুরো শেষ করবেন না</span><span class="en">Use a BMS/protection board; don't drain fully</span></td></tr>
+    <tr><td><span class="bn">১২V সিস্টেম + বাক কনভার্টার</span><span class="en">12V system + buck converter</span></td><td><span class="bn">বাক ৫.০V-এ সেট করে 5V পিনে</span><span class="en">Buck set to 5.0V → 5V pin</span></td><td><span class="bn">কম গরম, বেশি কারেন্ট</span><span class="en">Little heat, more current</span></td><td><span class="bn">বোর্ডে লাগানোর আগে মিটারে ৫.০V মেপে নিন!</span><span class="en">Measure 5.0V with a meter before connecting!</span></td></tr>
+  </table></div>
+
+  <h3>⚖️ <span class="bn">কোন বোর্ড কিনবেন? Uno, Nano, ESP8266, ESP32</span><span class="en">Which board to buy? Uno, Nano, ESP8266, ESP32</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th>Uno R3</th><th>Nano</th><th>ESP8266 (NodeMCU)</th><th>ESP32 DevKit</th></tr>
+    <tr><td><span class="bn">চিপ / গতি</span><span class="en">Chip / speed</span></td><td>ATmega328P, 16MHz</td><td>ATmega328P, 16MHz</td><td>80/160MHz</td><td><span class="bn">২ কোর, ২৪০MHz</span><span class="en">2 cores, 240MHz</span></td></tr>
+    <tr><td><span class="bn">মেমোরি (ফ্ল্যাশ / RAM)</span><span class="en">Memory (flash / RAM)</span></td><td>32KB / 2KB</td><td>32KB / 2KB</td><td>4MB / ~80KB</td><td>4MB / 520KB</td></tr>
+    <tr><td><span class="bn">লজিক ভোল্টেজ</span><span class="en">Logic voltage</span></td><td>5V</td><td>5V</td><td>3.3V</td><td>3.3V</td></tr>
+    <tr><td><span class="bn">অ্যানালগ ইনপুট</span><span class="en">Analog inputs</span></td><td><span class="bn">৬টি (১০-বিট, ০–১০২৩)</span><span class="en">6 (10-bit, 0–1023)</span></td><td><span class="bn">৮টি (A6, A7 শুধু অ্যানালগ)</span><span class="en">8 (A6, A7 analog-only)</span></td><td><span class="bn">মাত্র ১টি (A0)</span><span class="en">Only 1 (A0)</span></td><td><span class="bn">অনেক (১২-বিট, ০–৪০৯৫)</span><span class="en">Many (12-bit, 0–4095)</span></td></tr>
+    <tr><td>WiFi / Bluetooth</td><td>❌</td><td>❌</td><td><span class="bn">WiFi আছে</span><span class="en">WiFi</span></td><td>WiFi + BT</td></tr>
+    <tr><td><span class="bn">সবচেয়ে ভালো কিসে</span><span class="en">Best for</span></td><td><span class="bn">শুরু করা, শিল্ড, স্কুল প্রজেক্ট</span><span class="en">Starting out, shields, school projects</span></td><td><span class="bn">ব্রেডবোর্ড, ছোট বাক্সে স্থায়ী প্রজেক্ট</span><span class="en">Breadboard, small boxed projects</span></td><td><span class="bn">সস্তা WiFi সুইচ</span><span class="en">Cheap WiFi switch</span></td><td><span class="bn">IoT, মোবাইল অ্যাপ কন্ট্রোল, বড় প্রজেক্ট</span><span class="en">IoT, phone-app control, big projects</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম (ক্লোন)</span><span class="en">Approx price (clone)</span></td><td>৳৭০০–১০০০</td><td>৳৪৫০–৬৫০</td><td>৳৪০০–৫৫০</td><td>৳৬৫০–৯০০</td></tr>
+  </table></div>
+  <p><span class="bn">প্রথম বোর্ড হিসেবে Uno ভালো (৫V, ভুল সহ্য করে, সব টিউটোরিয়াল এতেই)। WiFi দরকার হলে সরাসরি ESP32 — দামের পার্থক্য সামান্য। ESP বোর্ডে Arduino IDE-তে "Boards Manager" থেকে esp32/esp8266 প্যাকেজ যোগ করতে হয়। এগুলোর পিন কম কারেন্ট দেয় (ESP8266 ~১২mA)।</span><span class="en">The Uno is a good first board (5V, forgiving, every tutorial uses it). If you need WiFi, go straight to the ESP32 — the price difference is small. For ESP boards add the esp32/esp8266 package from "Boards Manager" in the Arduino IDE. Their pins give less current (ESP8266 ~12mA).</span></p>
+
+  <h3>🪜 <span class="bn">প্রথম স্কেচের সিঁড়ি</span><span class="en">First sketches ladder</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>Blink</b> (উপরে) — আউটপুট শেখা।</span><span class="en"><b>Blink</b> (above) — learn output.</span></li>
+    <li><span class="bn"><b>বোতাম → LED</b> — ইনপুট শেখা, <code>INPUT_PULLUP</code>।</span><span class="en"><b>Button → LED</b> — learn input, <code>INPUT_PULLUP</code>.</span></li>
+    <li><span class="bn"><b>পট → <code>analogRead</code> → PWM → Serial</b> — অ্যানালগ পড়া, উজ্জ্বলতা বদলানো, মান দেখা।</span><span class="en"><b>Pot → <code>analogRead</code> → PWM → Serial</b> — read analog, change brightness, see values.</span></li>
+    <li><span class="bn"><b><code>millis()</code> দিয়ে Blink</b> — একসাথে দুই কাজ, কোনো <code>delay()</code> ছাড়া।</span><span class="en"><b>Blink with <code>millis()</code></b> — two jobs at once, no <code>delay()</code>.</span></li>
+  </ol>
+<pre class="code"><code><span class="c">// STEP 2 - Button: pin 2 to GND. LED (+220Ω) on pin 8</span>
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="n">2</span>, INPUT_PULLUP);   <span class="c">// built-in pull-up to 5V</span>
+  <span class="f">pinMode</span>(<span class="n">8</span>, OUTPUT);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (<span class="f">digitalRead</span>(<span class="n">2</span>) == LOW) {   <span class="c">// pressed = LOW (pulled to GND)</span>
+    <span class="f">digitalWrite</span>(<span class="n">8</span>, HIGH);
+  } <span class="k">else</span> {
+    <span class="f">digitalWrite</span>(<span class="n">8</span>, LOW);
+  }
+}</code></pre>
+<pre class="code"><code><span class="c">// STEP 3 - Pot: middle leg to A0, ends to 5V and GND. LED (+220Ω) on ~9</span>
+<span class="k">void</span> <span class="f">setup</span>() { Serial.<span class="f">begin</span>(<span class="n">9600</span>); }
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> pot = <span class="f">analogRead</span>(A0);                <span class="c">// 0 ... 1023</span>
+  <span class="k">int</span> level = <span class="f">map</span>(pot, <span class="n">0</span>, <span class="n">1023</span>, <span class="n">0</span>, <span class="n">255</span>);   <span class="c">// squeeze to 0 ... 255</span>
+  <span class="f">analogWrite</span>(<span class="n">9</span>, level);                   <span class="c">// PWM brightness</span>
+  Serial.<span class="f">println</span>(level);                     <span class="c">// Tools -&gt; Serial Monitor</span>
+  <span class="f">delay</span>(<span class="n">50</span>);
+}</code></pre>
+<pre class="code"><code><span class="c">// STEP 4 - Blink without delay: LED 13 blinks AND the button answers instantly</span>
+<span class="k">unsigned long</span> last = <span class="n">0</span>;
+<span class="k">bool</span> ledOn = <span class="k">false</span>;
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(<span class="n">13</span>, OUTPUT);
+  <span class="f">pinMode</span>(<span class="n">8</span>, OUTPUT);
+  <span class="f">pinMode</span>(<span class="n">2</span>, INPUT_PULLUP);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (<span class="f">millis</span>() - last &gt;= <span class="n">500</span>) {          <span class="c">// 500 ms passed?</span>
+    last = <span class="f">millis</span>();
+    ledOn = !ledOn;
+    <span class="f">digitalWrite</span>(<span class="n">13</span>, ledOn);
+  }
+  <span class="f">digitalWrite</span>(<span class="n">8</span>, <span class="f">digitalRead</span>(<span class="n">2</span>) == LOW);  <span class="c">// never blocked</span>
+}</code></pre>
+
+  <h3>🧯 <span class="bn">আরও কমন এরর</span><span class="en">More common errors</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">এরর / লক্ষণ</span><span class="en">Error / symptom</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><code>'digitalwrite' was not declared in this scope</code></td><td><span class="bn">বানান/বড়-ছোট হাতের অক্ষর ভুল, বা লাইব্রেরি নেই</span><span class="en">Spelling/capital letters wrong, or library missing</span></td><td><span class="bn"><code>digitalWrite</code> — W বড় হাতের; লাইব্রেরি হলে <code>#include</code> ও ইনস্টল</span><span class="en"><code>digitalWrite</code> — capital W; for a library, <code>#include</code> and install it</span></td></tr>
+    <tr><td><code>expected ';' before …</code></td><td><span class="bn">আগের লাইনে সেমিকোলন নেই</span><span class="en">Missing semicolon on the line before</span></td><td><span class="bn">লাল দাগের <b>আগের</b> লাইনের শেষে <code>;</code> দিন</span><span class="en">Add <code>;</code> at the end of the line <b>before</b> the red mark</span></td></tr>
+    <tr><td><code>can't open device "COM3"</code> / Port busy</td><td><span class="bn">অন্য প্রোগ্রাম পোর্ট ধরে রেখেছে</span><span class="en">Another program holds the port</span></td><td><span class="bn">অন্য Serial Monitor/IDE উইন্ডো বন্ধ করুন</span><span class="en">Close other Serial Monitor/IDE windows</span></td></tr>
+    <tr><td><code>Permission denied: /dev/ttyUSB0</code> (Linux)</td><td><span class="bn">ইউজারের পোর্ট ব্যবহারের অনুমতি নেই</span><span class="en">User may not use the port</span></td><td><code>sudo usermod -aG dialout $USER</code> <span class="bn">তারপর লগ-আউট/ইন</span><span class="en">then log out/in</span></td></tr>
+    <tr><td><span class="bn">Nano ক্লোনে আপলোড হয় না</span><span class="en">Nano clone won't upload</span></td><td><span class="bn">পুরানো বুটলোডার</span><span class="en">Old bootloader</span></td><td><b>Tools → Processor → ATmega328P (Old Bootloader)</b></td></tr>
+    <tr><td><span class="bn">ESP32: <code>Failed to connect … Wrong boot mode</code></span><span class="en">ESP32: <code>Failed to connect … Wrong boot mode</code></span></td><td><span class="bn">বোর্ড আপলোড মোডে ঢোকেনি</span><span class="en">Board didn't enter upload mode</span></td><td><span class="bn">"Connecting…" দেখালে BOOT বোতাম চেপে ধরুন</span><span class="en">Hold the BOOT button while "Connecting…" shows</span></td></tr>
+    <tr><td><span class="bn">Serial Monitor-এ আজব চিহ্ন</span><span class="en">Garbage in Serial Monitor</span></td><td><span class="bn">বড রেট মেলেনি</span><span class="en">Baud rate mismatch</span></td><td><span class="bn">মনিটরের বড রেট = <code>Serial.begin()</code>-এর সংখ্যা</span><span class="en">Monitor baud = the number in <code>Serial.begin()</code></span></td></tr>
+  </table></div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">পিন থেকে LED — কারেন্ট ঠিক আছে তো?</span><span class="en">LED on a pin — is the current OK?</span></h4>
+    <div class="row">
+      <label><span class="bn">বোর্ড লজিক</span><span class="en">Board logic</span>
+        <select id="c-arduino-v"><option value="5">5V (Uno/Nano)</option><option value="3.3">3.3V (ESP)</option></select></label>
+      <label><span class="bn">LED ভোল্টেজ Vf (V)</span><span class="en">LED Vf (V)</span> <input id="c-arduino-vf" type="number" value="2" min="0" step="any"></label>
+      <label><span class="bn">রেজিস্টর (Ω)</span><span class="en">Resistor (Ω)</span> <input id="c-arduino-r" type="number" value="220" min="1" step="any"></label>
+    </div>
+    <div class="result" id="c-arduino-out"></div>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">৫V লজিক বনাম ৩.৩V লজিক</span><span class="en">5V logic vs 3.3V logic</span></h4>
+      <p><span class="bn">Uno-র HIGH = ৫V, ESP32-এর HIGH = ৩.৩V। ESP-এর পিনে ৫V সিগনাল দিলে চিপ নষ্ট হতে পারে — ভোল্টেজ ডিভাইডার (১০k + ২০k) বা লেভেল শিফটার দিন। উল্টোটা (৩.৩V → Uno) সাধারণত HIGH হিসেবেই পড়ে।</span><span class="en">Uno HIGH = 5V, ESP32 HIGH = 3.3V. A 5V signal on an ESP pin can damage the chip — use a divider (10k + 20k) or a level shifter. The other way (3.3V → Uno) usually reads as HIGH.</span></p></div>
+    <div class="card"><h4><span class="bn">ডিজিটাল পিন বনাম অ্যানালগ পিন</span><span class="en">Digital pin vs analog pin</span></h4>
+      <p><span class="bn"><code>analogRead</code> শুধু A0–A5-এ। কিন্তু A0–A5 ডিজিটাল পিন হিসেবেও চলে (<code>digitalWrite(A0, HIGH)</code>)। আর <code>analogWrite</code> A পিনে নয় — শুধু ~ চিহ্নওয়ালা ডিজিটাল পিনে (৩, ৫, ৬, ৯, ১০, ১১)।</span><span class="en"><code>analogRead</code> works only on A0–A5. But A0–A5 also work as digital pins (<code>digitalWrite(A0, HIGH)</code>). And <code>analogWrite</code> is not for A pins — only the ~ digital pins (3, 5, 6, 9, 10, 11).</span></p></div>
+    <div class="card"><h4><span class="bn"><code>delay()</code> বনাম <code>millis()</code></span><span class="en"><code>delay()</code> vs <code>millis()</code></span></h4>
+      <p><span class="bn"><code>delay(1000)</code> = ১ সেকেন্ড চোখ বন্ধ করে ঘুম — বোতাম চাপলেও টের পায় না। <code>millis()</code> = ঘড়ির দিকে তাকানো — "৫০০ms কি পার হলো? না হলে অন্য কাজ করি।" একসাথে অনেক কাজ চাইলে <code>millis()</code>।</span><span class="en"><code>delay(1000)</code> = sleeping with eyes shut for 1s — it misses button presses. <code>millis()</code> = glancing at a clock — "has 500ms passed? If not, do other work." For many jobs at once, use <code>millis()</code>.</span></p></div>
+    <div class="card"><h4><span class="bn">PWM কি সত্যিকারের অ্যানালগ?</span><span class="en">Is PWM real analog?</span></h4>
+      <p><span class="bn">না। <code>analogWrite(9, 128)</code> পিনটাকে সেকেন্ডে ~৪৯০ বার ০V-৫V করে, অর্ধেক সময় অন। চোখ গড় দেখে, তাই LED আধা উজ্জ্বল লাগে। মিটার গড় ~২.৫V দেখায়, কিন্তু আসলে পিনে শুধু ০ আর ৫V।</span><span class="en">No. <code>analogWrite(9, 128)</code> flips the pin 0V-5V about 490 times a second, on half the time. Your eye averages it, so the LED looks half-bright. A meter shows ~2.5V average, but the pin only ever has 0 or 5V.</span></p></div>
+    <div class="card"><h4><span class="bn">VIN পিন বনাম 5V পিন</span><span class="en">VIN pin vs 5V pin</span></h4>
+      <p><span class="bn">VIN রেগুলেটরের <b>আগে</b> — এখানে ৭–১২V দিন। 5V পিন রেগুলেটরের <b>পরে</b> — এখানে শুধু ঠিক ৫V। ৯V ব্যাটারি ভুল করে 5V পিনে দিলে চিপ সাথে সাথে পুড়বে।</span><span class="en">VIN is <b>before</b> the regulator — give it 7–12V. The 5V pin is <b>after</b> the regulator — only exactly 5V there. A 9V battery on the 5V pin by mistake kills the chip instantly.</span></p></div>
+    <div class="card"><h4><span class="bn">আসল Uno বনাম ক্লোন</span><span class="en">Genuine Uno vs clone</span></h4>
+      <p><span class="bn">একই চিপ, একই কোড চলে। পার্থক্য সাধারণত USB চিপে: ক্লোনে CH340 (ড্রাইভার লাগতে পারে), আসলটায় 16U2। শেখার জন্য ক্লোনই যথেষ্ট — দাম অনেক কম।</span><span class="en">Same chip, same code runs. The difference is usually the USB chip: clones use CH340 (may need a driver), genuine uses a 16U2. A clone is fine for learning — much cheaper.</span></p></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn"><code>Serial.println()</code> দিয়ে সেন্সরের মান দেখে তারপর "লিমিট" (যেমন ৩০০) ঠিক করুন — অনুমানে নয়।</span><span class="en">Print sensor values with <code>Serial.println()</code>, then choose the limit (e.g. 300) — don't guess.</span></li>
+      <li><span class="bn">সব আলাদা পাওয়ার সাপ্লাইয়ের GND একসাথে জুড়ুন — না হলে সিগনাল কাজ করবে না।</span><span class="en">Join the GND of all separate supplies — otherwise signals won't work.</span></li>
+      <li><span class="bn"><code>delay()</code> চলাকালীন আরডুইনো আর কিছু করে না। বড় প্রজেক্টে <code>millis()</code> শিখুন।</span><span class="en">During <code>delay()</code> the Arduino does nothing else. For bigger projects learn <code>millis()</code>.</span></li>
+      <li><span class="bn">শুরুতে Tinkercad Circuits (ফ্রি, ব্রাউজারে) বা Wokwi-তে সিমুলেশন করে দেখুন — কিছুই পুড়বে না!</span><span class="en">Start by simulating in Tinkercad Circuits or Wokwi (free, in the browser) — nothing can burn!</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: ট্রাফিক লাইট</span><span class="en">Kids corner: Traffic light</span></b>
+    <span class="bn">তিনটি LED (লাল, হলুদ, সবুজ) পিন ১০, ১১, ১২-এ লাগাও (প্রতিটিতে ২২০Ω)। Blink কোডটা কপি করে এমনভাবে বদলাও যেন লাল ৫ সেকেন্ড, হলুদ ১ সেকেন্ড, সবুজ ৫ সেকেন্ড জ্বলে। তুমি এখন প্রোগ্রামার! 🚦</span><span class="en">Connect three LEDs (red, yellow, green) to pins 10, 11, 12 (220Ω each). Change the Blink code so red is on 5s, yellow 1s, green 5s. You're a programmer now! 🚦</span>
+  </div>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('c-arduino-' + id); }
+    function calc() {
+      var v = +$('v').value, vf = +$('vf').value, r = +$('r').value, out = $('out');
+      if (!(r > 0 && vf >= 0)) { out.textContent = '—'; return; }
+      if (vf >= v) { out.innerHTML = '💤 <span class="bn">LED জ্বলবে না — Vf পিন ভোল্টেজের চেয়ে বেশি</span><span class="en">LED won\'t light — Vf is above the pin voltage</span>'; return; }
+      var i = (v - vf) / r * 1000, best = Math.ceil((v - vf) / 0.015), msg;
+      if (i <= 20) msg = '✅ <span class="bn">ঠিক আছে</span><span class="en">OK</span>';
+      else if (i <= 40) msg = '⚠️ <span class="bn">বেশি — রেজিস্টর বাড়ান</span><span class="en">Too high — use a bigger resistor</span>';
+      else msg = '🔥 <span class="bn">পিন পুড়তে পারে!</span><span class="en">Pin may burn!</span>';
+      out.innerHTML = 'I ≈ ' + i.toFixed(1) + ' mA &nbsp; ' + msg +
+        ' &nbsp;·&nbsp; <span class="bn">~১৫mA-এর জন্য</span><span class="en">For ~15mA</span> ≈ ' + best + ' Ω';
+    }
+    ['v', 'vf', 'r'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="page" id="r-glossary">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেফারেন্স</span><span class="en">Reference</span></div>
+    <h2>📖 <span class="bn">শব্দকোষ (বাংলা-English)</span><span class="en">Glossary</span></h2>
+    <p class="lead"><span class="bn">ইলেকট্রনিক্সের দরকারি 69টি শব্দ — বাংলা নাম, ইংরেজি নাম আর সহজ অর্থ। উপরের বক্সে লিখে খুঁজুন।</span><span class="en">69 essential electronics words — Bangla name, English name and a simple meaning. Type in the box to filter.</span></p>
+    <div class="tags"><span class="tag lvl1"><span class="bn">সবার জন্য</span><span class="en">For everyone</span></span></div>
+  </div>
+
+  <div class="tool">
+    <h4>🔎 <span class="bn">শব্দ খুঁজুন</span><span class="en">Find a word</span></h4>
+    <div class="row"><label><span class="bn">বাংলা বা English লিখুন</span><span class="en">Type Bangla or English</span><input id="r-glossary-q" type="search" placeholder="e.g. ভোল্টেজ / earth"></label></div>
+    <div class="result" id="r-glossary-out" style="font-size:14px;font-weight:500"></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl" id="r-glossary-tbl">
+    <tr><th>বাংলা</th><th>English</th><th><span class="bn">সহজ অর্থ</span><span class="en">Simple meaning</span></th></tr>
+    <tr><td>ভোল্টেজ / বিভব পার্থক্য</td><td>Voltage (V)</td><td><span class="bn">বিদ্যুৎকে ঠেলে নেওয়ার চাপ; একক ভোল্ট।</span><span class="en">The electrical 'pressure' that pushes current; unit volt.</span></td></tr>
+    <tr><td>কারেন্ট / প্রবাহ</td><td>Current (I)</td><td><span class="bn">তারে প্রতি সেকেন্ডে কতটা বিদ্যুৎ বইছে; একক অ্যাম্পিয়ার।</span><span class="en">How much electricity flows per second; unit ampere.</span></td></tr>
+    <tr><td>রেজিস্ট্যান্স / রোধ</td><td>Resistance (R)</td><td><span class="bn">কারেন্টের পথে বাধা; একক ওহম (Ω)।</span><span class="en">Opposition to current; unit ohm (Ω).</span></td></tr>
+    <tr><td>ক্ষমতা</td><td>Power (P)</td><td><span class="bn">কত দ্রুত শক্তি খরচ হয়; P = V × I, একক ওয়াট।</span><span class="en">How fast energy is used; P = V × I, unit watt.</span></td></tr>
+    <tr><td>শক্তি / ইউনিট</td><td>Energy (kWh)</td><td><span class="bn">মোট খরচ হওয়া বিদ্যুৎ; ১ ইউনিট = ১ kWh (বিলে যা লেখা থাকে)।</span><span class="en">Total electricity used; 1 unit = 1 kWh (on your bill).</span></td></tr>
+    <tr><td>ওহমের সূত্র</td><td>Ohm's law</td><td><span class="bn">V = I × R — ভোল্টেজ, কারেন্ট, রোধের সম্পর্ক।</span><span class="en">V = I × R — links voltage, current and resistance.</span></td></tr>
+    <tr><td>সার্কিট / বর্তনী</td><td>Circuit</td><td><span class="bn">বিদ্যুৎ চলার সম্পূর্ণ বন্ধ পথ।</span><span class="en">A complete closed path for electricity.</span></td></tr>
+    <tr><td>শর্ট সার্কিট</td><td>Short circuit</td><td><span class="bn">লোড ছাড়া + আর − (বা ফেজ-নিউট্রাল) সরাসরি জুড়ে যাওয়া — বিশাল কারেন্ট, আগুনের ঝুঁকি।</span><span class="en">+ and − (or phase-neutral) joined with no load — huge current, fire risk.</span></td></tr>
+    <tr><td>ওপেন সার্কিট</td><td>Open circuit</td><td><span class="bn">পথ কোথাও কাটা — কারেন্ট চলে না।</span><span class="en">The path is broken somewhere — no current flows.</span></td></tr>
+    <tr><td>কন্টিনিউটি</td><td>Continuity</td><td><span class="bn">দুই বিন্দুর মধ্যে তার/পথ জোড়া আছে কি না (মিটারে বিপ)।</span><span class="en">Whether two points are connected (meter beeps).</span></td></tr>
+    <tr><td>পোলারিটি</td><td>Polarity</td><td><span class="bn">কোন দিক + আর কোন দিক −। LED, ডায়োড, ইলেকট্রোলাইটিক ক্যাপাসিটরে জরুরি।</span><span class="en">Which side is + and which is −. Critical for LEDs, diodes, electrolytic caps.</span></td></tr>
+    <tr><td>ফেজ / লাইভ</td><td>Phase / Live (L)</td><td><span class="bn">২২০V লাইনের "গরম" তার — টেস্টারে আলো জ্বলে। বিপজ্জনক।</span><span class="en">The 'hot' 220V wire — tester lights up. Dangerous.</span></td></tr>
+    <tr><td>নিউট্রাল</td><td>Neutral (N)</td><td><span class="bn">ফেজের ফেরত পথ, প্রায় ০V — কিন্তু তবুও সাবধান।</span><span class="en">Return path for phase, near 0V — still treat with care.</span></td></tr>
+    <tr><td>আর্থ / গ্রাউন্ড</td><td>Earth (E / PE)</td><td><span class="bn">মাটির সাথে যুক্ত নিরাপত্তা তার — লিকেজ কারেন্ট মাটিতে পাঠিয়ে শক থেকে বাঁচায়।</span><span class="en">Safety wire bonded to the ground — sends leakage to earth, prevents shocks.</span></td></tr>
+    <tr><td>GND (গ্রাউন্ড)</td><td>GND</td><td><span class="bn">DC সার্কিটের ০V রেফারেন্স (সাধারণত ব্যাটারির −)।</span><span class="en">The 0V reference of a DC circuit (usually battery −).</span></td></tr>
+    <tr><td>AC (পরিবর্তী প্রবাহ)</td><td>Alternating current</td><td><span class="bn">দিক বারবার বদলায়; বাংলাদেশে ২২০V, ৫০Hz।</span><span class="en">Changes direction repeatedly; 220V, 50Hz in Bangladesh.</span></td></tr>
+    <tr><td>DC (একমুখী প্রবাহ)</td><td>Direct current</td><td><span class="bn">এক দিকেই চলে — ব্যাটারি, অ্যাডাপ্টার।</span><span class="en">Flows one way only — batteries, adapters.</span></td></tr>
+    <tr><td>ফ্রিকোয়েন্সি</td><td>Frequency (Hz)</td><td><span class="bn">প্রতি সেকেন্ডে কতবার কাঁপে/দিক বদলায়।</span><span class="en">How many times per second it repeats.</span></td></tr>
+    <tr><td>লোড</td><td>Load</td><td><span class="bn">যে যন্ত্র বিদ্যুৎ খরচ করে কাজ করে — বাল্ব, ফ্যান, মোটর।</span><span class="en">The device that uses power — bulb, fan, motor.</span></td></tr>
+    <tr><td>সিরিজ</td><td>Series</td><td><span class="bn">একটার পর একটা এক লাইনে — কারেন্ট একই, ভোল্টেজ ভাগ হয়।</span><span class="en">One after another in one line — same current, voltage shared.</span></td></tr>
+    <tr><td>প্যারালাল / সমান্তরাল</td><td>Parallel</td><td><span class="bn">পাশাপাশি — ভোল্টেজ একই, কারেন্ট ভাগ হয়।</span><span class="en">Side by side — same voltage, current shared.</span></td></tr>
+    <tr><td>কন্ডাক্টর / পরিবাহী</td><td>Conductor</td><td><span class="bn">যা দিয়ে বিদ্যুৎ সহজে চলে — তামা, অ্যালুমিনিয়াম।</span><span class="en">Lets electricity flow easily — copper, aluminium.</span></td></tr>
+    <tr><td>ইনসুলেটর / অপরিবাহী</td><td>Insulator</td><td><span class="bn">যা দিয়ে বিদ্যুৎ চলে না — প্লাস্টিক, রাবার, কাঠ (শুকনো)।</span><span class="en">Blocks electricity — plastic, rubber, dry wood.</span></td></tr>
+    <tr><td>সেমিকন্ডাক্টর</td><td>Semiconductor</td><td><span class="bn">মাঝামাঝি পরিবাহী (সিলিকন) — ডায়োড, ট্রানজিস্টর, IC এ দিয়ে তৈরি।</span><span class="en">In-between material (silicon) — diodes, transistors, ICs.</span></td></tr>
+    <tr><td>রেজিস্টর</td><td>Resistor</td><td><span class="bn">কারেন্ট সীমিত করার উপাদান।</span><span class="en">Part that limits current.</span></td></tr>
+    <tr><td>ক্যাপাসিটর / ধারক</td><td>Capacitor</td><td><span class="bn">অল্প সময়ের জন্য চার্জ জমিয়ে রাখে; একক ফ্যারাড (µF)।</span><span class="en">Stores charge briefly; unit farad (µF).</span></td></tr>
+    <tr><td>ইন্ডাক্টর / কয়েল</td><td>Inductor</td><td><span class="bn">তারের প্যাঁচ — চুম্বক ক্ষেত্রে শক্তি জমায়, কারেন্টের হঠাৎ পরিবর্তন ঠেকায়।</span><span class="en">Coil of wire — stores energy in a magnetic field, resists sudden current change.</span></td></tr>
+    <tr><td>ডায়োড</td><td>Diode</td><td><span class="bn">কারেন্টকে এক দিকে যেতে দেয় (একমুখী গেট)।</span><span class="en">Lets current go one way only (one-way gate).</span></td></tr>
+    <tr><td>রেক্টিফায়ার</td><td>Rectifier</td><td><span class="bn">AC কে DC তে বদলায় (ডায়োড ব্রিজ)।</span><span class="en">Converts AC to DC (diode bridge).</span></td></tr>
+    <tr><td>ট্রানজিস্টর</td><td>Transistor</td><td><span class="bn">ছোট কারেন্ট দিয়ে বড় কারেন্ট নিয়ন্ত্রণ — ইলেকট্রনিক সুইচ/অ্যামপ্লিফায়ার।</span><span class="en">Small current controls a big one — electronic switch/amplifier.</span></td></tr>
+    <tr><td>IC (সমন্বিত বর্তনী)</td><td>Integrated circuit</td><td><span class="bn">একটা চিপে হাজার-লাখ ট্রানজিস্টর।</span><span class="en">Thousands–millions of transistors on one chip.</span></td></tr>
+    <tr><td>রিলে</td><td>Relay</td><td><span class="bn">বিদ্যুৎ-চালিত সুইচ — ছোট DC দিয়ে বড় AC লোড চালু/বন্ধ।</span><span class="en">Electrically operated switch — small DC switches a big AC load.</span></td></tr>
+    <tr><td>ট্রান্সফরমার</td><td>Transformer</td><td><span class="bn">AC ভোল্টেজ বাড়ায়/কমায় (যেমন ২২০V → ১২V)।</span><span class="en">Steps AC voltage up/down (e.g. 220V → 12V).</span></td></tr>
+    <tr><td>ফিউজ</td><td>Fuse</td><td><span class="bn">বেশি কারেন্টে নিজে গলে গিয়ে সার্কিট বাঁচায়।</span><span class="en">Melts on overcurrent to protect the circuit.</span></td></tr>
+    <tr><td>MCB</td><td>Miniature circuit breaker</td><td><span class="bn">স্বয়ংক্রিয় সুইচ — ওভারলোড/শর্টে ট্রিপ করে, আবার চালু করা যায়।</span><span class="en">Automatic switch — trips on overload/short, can be reset.</span></td></tr>
+    <tr><td>RCCB / ELCB</td><td>Residual current breaker</td><td><span class="bn">লিকেজ কারেন্ট (৩০mA) টের পেলে লাইন কেটে মানুষকে শক থেকে বাঁচায়।</span><span class="en">Cuts the supply on leakage (30mA) — protects people from shock.</span></td></tr>
+    <tr><td>সোল্ডারিং</td><td>Soldering</td><td><span class="bn">গরম তাতাল দিয়ে রাং গলিয়ে তার/পার্টস জোড়া।</span><span class="en">Joining wires/parts with molten solder using a hot iron.</span></td></tr>
+    <tr><td>রাং / সোল্ডার</td><td>Solder</td><td><span class="bn">টিন-লেডের নরম ধাতু তার, জোড়া দিতে লাগে।</span><span class="en">Soft tin-lead metal wire used for joints.</span></td></tr>
+    <tr><td>ফ্লাক্স</td><td>Flux</td><td><span class="bn">সোল্ডারিং-এ ময়লা/অক্সাইড সরায়, রাং সহজে লাগে।</span><span class="en">Cleans oxide so solder flows and sticks.</span></td></tr>
+    <tr><td>PCB</td><td>Printed circuit board</td><td><span class="bn">তামার রাস্তা আঁকা বোর্ড, যেখানে পার্টস বসানো হয়।</span><span class="en">Board with copper tracks where parts are mounted.</span></td></tr>
+    <tr><td>ড্রাই জয়েন্ট</td><td>Dry / cold joint</td><td><span class="bn">খারাপ সোল্ডার — ঘোলা, ফাটা; ঢিলা সংযোগ দেয়।</span><span class="en">Bad solder joint — dull/cracked; gives a loose connection.</span></td></tr>
+    <tr><td>মাল্টিমিটার</td><td>Multimeter</td><td><span class="bn">V, A, Ω, কন্টিনিউটি মাপার যন্ত্র।</span><span class="en">Meter for V, A, Ω and continuity.</span></td></tr>
+    <tr><td>প্রোব</td><td>Probe</td><td><span class="bn">মিটারের লাল/কালো মাপার কাঠি।</span><span class="en">The red/black test leads of a meter.</span></td></tr>
+    <tr><td>রেঞ্জ</td><td>Range</td><td><span class="bn">মিটারের মাপার সীমা (যেমন 20V, 200Ω)।</span><span class="en">Meter's measuring span (e.g. 20V, 200Ω).</span></td></tr>
+    <tr><td>OL</td><td>Over limit / open</td><td><span class="bn">মিটারে OL = মান রেঞ্জের বাইরে বা পথ খোলা।</span><span class="en">OL on a meter = beyond range or open path.</span></td></tr>
+    <tr><td>টলারেন্স</td><td>Tolerance</td><td><span class="bn">মানের সম্ভাব্য বিচ্যুতি (যেমন ±৫%)।</span><span class="en">Allowed error of a value (e.g. ±5%).</span></td></tr>
+    <tr><td>রেটিং</td><td>Rating</td><td><span class="bn">একটা পার্টস সর্বোচ্চ কত V/A/W সহ্য করতে পারে।</span><span class="en">Maximum V/A/W a part can safely handle.</span></td></tr>
+    <tr><td>ওভারলোড</td><td>Overload</td><td><span class="bn">রেটিং-এর চেয়ে বেশি কারেন্ট টানা — গরম হওয়া।</span><span class="en">Drawing more than rated current — overheating.</span></td></tr>
+    <tr><td>লিকেজ</td><td>Leakage</td><td><span class="bn">ভুল পথে (বডিতে/আর্থে) কারেন্ট বেরিয়ে যাওয়া।</span><span class="en">Current escaping the wrong way (to body/earth).</span></td></tr>
+    <tr><td>সেন্সর</td><td>Sensor</td><td><span class="bn">আলো, তাপ, পানি ইত্যাদি টের পেয়ে বিদ্যুৎ সিগনাল দেয়।</span><span class="en">Detects light, heat, water etc. and gives a signal.</span></td></tr>
+    <tr><td>অ্যাকচুয়েটর</td><td>Actuator</td><td><span class="bn">যে নড়াচড়া/কাজ করে — মোটর, রিলে, সোলেনয়েড।</span><span class="en">Thing that moves/acts — motor, relay, solenoid.</span></td></tr>
+    <tr><td>মাইক্রোকন্ট্রোলার</td><td>Microcontroller</td><td><span class="bn">চিপের ভিতরে ছোট কম্পিউটার (আরডুইনো)।</span><span class="en">A tiny computer on a chip (Arduino).</span></td></tr>
+    <tr><td>PWM</td><td>Pulse width modulation</td><td><span class="bn">দ্রুত চালু-বন্ধ করে গড় শক্তি কমানো/বাড়ানো — উজ্জ্বলতা/গতি নিয়ন্ত্রণ।</span><span class="en">Fast on-off switching to vary average power — dims/speeds.</span></td></tr>
+    <tr><td>ডিজিটাল</td><td>Digital</td><td><span class="bn">শুধু দুই অবস্থা: ০ বা ১ (LOW/HIGH)।</span><span class="en">Only two states: 0 or 1 (LOW/HIGH).</span></td></tr>
+    <tr><td>অ্যানালগ</td><td>Analog</td><td><span class="bn">যেকোনো মাঝামাঝি মান হতে পারে।</span><span class="en">Can be any in-between value.</span></td></tr>
+    <tr><td>পুল-আপ রেজিস্টর</td><td>Pull-up resistor</td><td><span class="bn">ইনপুটকে ডিফল্ট HIGH রাখে, যাতে এলোমেলো না পড়ে।</span><span class="en">Holds an input HIGH by default so it doesn't float.</span></td></tr>
+    <tr><td>রেগুলেটর</td><td>Voltage regulator</td><td><span class="bn">ইনপুট বদলালেও আউটপুট ভোল্টেজ স্থির রাখে (7805 = 5V)।</span><span class="en">Keeps output voltage steady (7805 = 5V).</span></td></tr>
+    <tr><td>অ্যাডাপ্টার / SMPS</td><td>Adapter / SMPS</td><td><span class="bn">২২০V AC থেকে ছোট DC বানানোর পাওয়ার সাপ্লাই।</span><span class="en">Power supply that makes low DC from 220V AC.</span></td></tr>
+    <tr><td>ইনভার্টার / IPS</td><td>Inverter / IPS</td><td><span class="bn">ব্যাটারির DC থেকে ২২০V AC বানায় — লোডশেডিং-এ বাতি-ফ্যান চালায়।</span><span class="en">Makes 220V AC from battery DC — runs lights/fans in outages.</span></td></tr>
+    <tr><td>হিটসিংক</td><td>Heatsink</td><td><span class="bn">অ্যালুমিনিয়ামের পাখনা — পার্টসের তাপ বাতাসে ছড়ায়।</span><span class="en">Aluminium fins that spread a part's heat into air.</span></td></tr>
+    <tr><td>ইলেকট্রোলাইট</td><td>Electrolyte</td><td><span class="bn">ব্যাটারি/ক্যাপাসিটরের ভিতরের রাসায়নিক।</span><span class="en">Chemical inside a battery/capacitor.</span></td></tr>
+    <tr><td>ক্যাপাসিটি (mAh/Ah)</td><td>Capacity</td><td><span class="bn">ব্যাটারি কতটা চার্জ ধরে রাখে।</span><span class="en">How much charge a battery holds.</span></td></tr>
+    <tr><td>ডিসচার্জ</td><td>Discharge</td><td><span class="bn">জমানো চার্জ খালি করা (ক্যাপাসিটর/ব্যাটারি)।</span><span class="en">Emptying stored charge (capacitor/battery).</span></td></tr>
+    <tr><td>ওয়াইন্ডিং</td><td>Winding</td><td><span class="bn">মোটর/ট্রান্সফরমারের প্যাঁচানো তামার তার।</span><span class="en">Coiled copper wire in a motor/transformer.</span></td></tr>
+    <tr><td>থার্মোস্ট্যাট</td><td>Thermostat</td><td><span class="bn">তাপমাত্রা নির্দিষ্ট মানে পৌঁছালে সুইচ বন্ধ করে (ইস্ত্রি, কেটলি)।</span><span class="en">Switches off at a set temperature (iron, kettle).</span></td></tr>
+    <tr><td>থার্মাল ফিউজ</td><td>Thermal fuse</td><td><span class="bn">অতিরিক্ত গরমে স্থায়ীভাবে কেটে যায় — আগুন ঠেকায়।</span><span class="en">Opens permanently on overheating — prevents fire.</span></td></tr>
+    <tr><td>স্ক্যাম্যাটিক</td><td>Schematic</td><td><span class="bn">চিহ্ন দিয়ে আঁকা সার্কিটের নকশা।</span><span class="en">A circuit drawing made with symbols.</span></td></tr>
+    <tr><td>ব্রেডবোর্ড</td><td>Breadboard</td><td><span class="bn">সোল্ডার ছাড়াই পার্টস গুঁজে সার্কিট বানানোর বোর্ড।</span><span class="en">Board for building circuits without soldering.</span></td></tr>
+    <tr><td>জাম্পার তার</td><td>Jumper wire</td><td><span class="bn">ব্রেডবোর্ডে সংযোগের ছোট তার।</span><span class="en">Short wire for breadboard connections.</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">দোকানে পার্টস কিনতে গেলে ইংরেজি নাম আর মান (যেমন "১০০০ মাইক্রোফ্যারাড ২৫ ভোল্ট ক্যাপাসিটর" = 1000µF 25V) বলুন — সবাই বোঝে। প্যাকেটে/বডিতে লেখা কোডের ছবি তুলে নিয়ে যাওয়া আরও সহজ।</span><span class="en">At the parts shop, say the English name and value (e.g. "1000µF 25V capacitor") — everyone understands. Even easier: take a photo of the code printed on the old part.</span>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">প্রতিদিন ৫টা নতুন শব্দ শেখো, তারপর <a href="#r-quiz" data-section="r-quiz">কুইজ</a> খেলে দেখো কতগুলো মনে আছে!</span><span class="en">Learn 5 new words every day, then play the <a href="#r-quiz" data-section="r-quiz">quiz</a> to see how many you remember!</span>
+  </div>
+
+  <script>
+  (function () {
+    var q = document.getElementById('r-glossary-q');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#r-glossary-tbl tr')).slice(1);
+    var out = document.getElementById('r-glossary-out');
+    function filter() {
+      var s = q.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var hit = !s || r.textContent.toLowerCase().indexOf(s) !== -1;
+        r.style.display = hit ? '' : 'none';
+        if (hit) n++;
+      });
+      out.textContent = n + ' / ' + rows.length + ' — শব্দ পাওয়া গেছে · terms shown';
+    }
+    q.addEventListener('input', filter);
+    filter();
+  })();
+  </script>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="page" id="r-quiz">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেফারেন্স</span><span class="en">Reference</span></div>
+    <h2>🏆 <span class="bn">কুইজ খেলি</span><span class="en">Quiz time</span></h2>
+    <p class="lead"><span class="bn">20টি প্রশ্ন — সহজ থেকে টেকনিশিয়ান লেভেল। একটা উত্তর বাছুন, সাথে সাথে ব্যাখ্যা দেখুন।</span><span class="en">20 questions — from easy to technician level. Pick an answer and see the explanation instantly.</span></p>
+    <div class="tags"><span class="tag kids"><span class="bn">কিডস-বান্ধব</span><span class="en">Kid-friendly</span></span><span class="tag lvl2"><span class="bn">টেকনিশিয়ান</span><span class="en">Technician</span></span></div>
+  </div>
+
+  <div class="tool" style="position:sticky;top:58px;z-index:5">
+    <div class="row" style="align-items:center">
+      <div class="result" id="r-quiz-score" style="margin:0;flex:1">0 / 20</div>
+      <button id="r-quiz-reset" class="btn ghost"><span class="bn">আবার শুরু</span><span class="en">Restart</span></button>
+    </div>
+  </div>
+
+  <div id="r-quiz-list">
+    <div class="quiz-q" data-correct="1">
+      <p><b>1.</b> <span class="bn">কোনটা বিদ্যুৎ সবচেয়ে ভালো পরিবহন করে?</span><span class="en">Which conducts electricity best?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">রাবার</span><span class="en">Rubber</span></button>
+        <button data-i="1"><span class="bn">তামা</span><span class="en">Copper</span></button>
+        <button data-i="2"><span class="bn">কাঠ</span><span class="en">Wood</span></button>
+        <button data-i="3"><span class="bn">প্লাস্টিক</span><span class="en">Plastic</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 তামা পরিবাহী — তাই তার তামার তৈরি; রাবার/প্লাস্টিক উপরের অপরিবাহী আবরণ।</span><span class="en">Copper is a conductor — that's why wires are copper; rubber/plastic is the insulating jacket.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>2.</b> <span class="bn">একটা AA সেলের ভোল্টেজ কত?</span><span class="en">What is the voltage of one AA cell?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">১.৫V</span><span class="en">1.5V</span></button>
+        <button data-i="1"><span class="bn">৯V</span><span class="en">9V</span></button>
+        <button data-i="2"><span class="bn">৩.৭V</span><span class="en">3.7V</span></button>
+        <button data-i="3"><span class="bn">১২V</span><span class="en">12V</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 সাধারণ অ্যালকালাইন AA/AAA সেল ১.৫V।</span><span class="en">A normal alkaline AA/AAA cell is 1.5V.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>3.</b> <span class="bn">LED-এর লম্বা পা কোনটা?</span><span class="en">The longer leg of an LED is…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">নেগেটিভ (ক্যাথোড)</span><span class="en">Negative (cathode)</span></button>
+        <button data-i="1"><span class="bn">পজিটিভ (অ্যানোড)</span><span class="en">Positive (anode)</span></button>
+        <button data-i="2"><span class="bn">আর্থ</span><span class="en">Earth</span></button>
+        <button data-i="3"><span class="bn">কোনো পার্থক্য নেই</span><span class="en">No difference</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 লম্বা পা = অ্যানোড (+)। ক্যাথোডের দিকে বডির কিনারা চ্যাপ্টা থাকে।</span><span class="en">Long leg = anode (+). The body has a flat edge on the cathode side.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>4.</b> <span class="bn">৯V ব্যাটারিতে লাল LED সরাসরি লাগালে কী হবে?</span><span class="en">What happens if a red LED is connected straight to a 9V battery?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">আরও উজ্জ্বল জ্বলবে</span><span class="en">It glows brighter</span></button>
+        <button data-i="1"><span class="bn">কিছুই হবে না</span><span class="en">Nothing</span></button>
+        <button data-i="2"><span class="bn">LED পুড়ে যাবে</span><span class="en">The LED burns out</span></button>
+        <button data-i="3"><span class="bn">ব্যাটারি চার্জ হবে</span><span class="en">The battery charges</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 রেজিস্টর ছাড়া কারেন্ট সীমাহীন — LED পুড়ে যায়। ৯V-এ ৪৭০Ω–১kΩ রেজিস্টর দিন।</span><span class="en">Without a resistor current is unlimited — the LED dies. Use 470Ω–1kΩ on 9V.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>5.</b> <span class="bn">বাংলাদেশে বাসার বিদ্যুৎ কত?</span><span class="en">Household mains in Bangladesh is…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">১১০V ৬০Hz</span><span class="en">110V 60Hz</span></button>
+        <button data-i="1"><span class="bn">২২০V ৫০Hz</span><span class="en">220V 50Hz</span></button>
+        <button data-i="2"><span class="bn">১২V DC</span><span class="en">12V DC</span></button>
+        <button data-i="3"><span class="bn">৪৪০V DC</span><span class="en">440V DC</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 বাংলাদেশে সিঙ্গেল ফেজ ২২০–২৩০V AC, ৫০Hz।</span><span class="en">Bangladesh single-phase supply is 220–230V AC, 50Hz.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>6.</b> <span class="bn">ওহমের সূত্র কোনটা?</span><span class="en">Which is Ohm's law?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">V = I × R</span><span class="en">V = I × R</span></button>
+        <button data-i="1"><span class="bn">P = R ÷ I</span><span class="en">P = R ÷ I</span></button>
+        <button data-i="2"><span class="bn">I = V × R</span><span class="en">I = V × R</span></button>
+        <button data-i="3"><span class="bn">R = V × I</span><span class="en">R = V × I</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 V = I × R। যেমন ১২V আর ৬Ω হলে I = ১২ ÷ ৬ = ২A।</span><span class="en">V = I × R. E.g. 12V across 6Ω gives I = 12 ÷ 6 = 2A.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>7.</b> <span class="bn">টেস্টার স্ক্রুড্রাইভার কোন তারে জ্বলে?</span><span class="en">A tester screwdriver lights on which wire?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">নিউট্রাল</span><span class="en">Neutral</span></button>
+        <button data-i="1"><span class="bn">আর্থ</span><span class="en">Earth</span></button>
+        <button data-i="2"><span class="bn">ফেজ (লাইভ)</span><span class="en">Phase (live)</span></button>
+        <button data-i="3"><span class="bn">সবগুলোতে</span><span class="en">All of them</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 নিয়ন টেস্টার ফেজ তারে জ্বলে। নিউট্রালে জ্বললে বুঝবেন নিউট্রাল কাটা বা সমস্যা আছে।</span><span class="en">A neon tester lights on phase. If it lights on neutral, the neutral is broken or faulty.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>8.</b> <span class="bn">সিলিং ফ্যান খুব ধীরে ঘোরে — সবচেয়ে সম্ভাব্য কারণ?</span><span class="en">Ceiling fan runs very slowly — most likely cause?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">ব্লেড বাঁকা</span><span class="en">Bent blade</span></button>
+        <button data-i="1"><span class="bn">ফ্যান ক্যাপাসিটর দুর্বল</span><span class="en">Weak fan capacitor</span></button>
+        <button data-i="2"><span class="bn">সুইচ নতুন</span><span class="en">New switch</span></button>
+        <button data-i="3"><span class="bn">বাল্ব নষ্ট</span><span class="en">Bulb broken</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 ফ্যান ধীরে ঘোরার প্রধান কারণ দুর্বল ক্যাপাসিটর — একই µF ও ৪৪০V AC রেটিং দিয়ে বদলান।</span><span class="en">The usual cause is a weak capacitor — replace with the same µF and 440V AC rating.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>9.</b> <span class="bn">মাল্টিমিটারে কন্টিনিউটি টেস্টে বিপ শব্দ মানে কী?</span><span class="en">A beep in multimeter continuity mode means…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">পথ জোড়া আছে (শর্ট/কম রোধ)</span><span class="en">The path is connected (low resistance)</span></button>
+        <button data-i="1"><span class="bn">পথ কাটা</span><span class="en">The path is broken</span></button>
+        <button data-i="2"><span class="bn">ভোল্টেজ বেশি</span><span class="en">Voltage is high</span></button>
+        <button data-i="3"><span class="bn">মিটার নষ্ট</span><span class="en">Meter is broken</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 বিপ = দুই বিন্দুর মধ্যে খুব কম রোধ, অর্থাৎ সংযোগ আছে। সবসময় বিদ্যুৎ বন্ধ রেখে কন্টিনিউটি মাপুন।</span><span class="en">Beep = very low resistance between the points, i.e. connected. Always test continuity with power OFF.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>10.</b> <span class="bn">রিলে কী কাজে লাগে?</span><span class="en">What is a relay used for?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">আলো মাপা</span><span class="en">Measuring light</span></button>
+        <button data-i="1"><span class="bn">ছোট DC দিয়ে বড় AC লোড চালু/বন্ধ</span><span class="en">Switching a big AC load with small DC</span></button>
+        <button data-i="2"><span class="bn">ভোল্টেজ বাড়ানো</span><span class="en">Boosting voltage</span></button>
+        <button data-i="3"><span class="bn">ব্যাটারি চার্জ</span><span class="en">Charging a battery</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 রিলে হলো বিদ্যুৎ-চালিত সুইচ — ৫V/১২V কয়েল দিয়ে ২২০V লোড আলাদা রেখে নিয়ন্ত্রণ করে।</span><span class="en">A relay is an electrically operated switch — a 5V/12V coil controls a 220V load while keeping them isolated.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>11.</b> <span class="bn">7805 রেগুলেটরের আউটপুট কত?</span><span class="en">What is the output of a 7805 regulator?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">৭.৮V</span><span class="en">7.8V</span></button>
+        <button data-i="1"><span class="bn">৮V</span><span class="en">8V</span></button>
+        <button data-i="2"><span class="bn">৫V</span><span class="en">5V</span></button>
+        <button data-i="3"><span class="bn">১২V</span><span class="en">12V</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 78xx-এর শেষের দুই অঙ্ক = আউটপুট ভোল্টেজ: 7805 = ৫V, 7812 = ১২V। ইনপুট অন্তত ৭V লাগে।</span><span class="en">The last two digits of 78xx = output volts: 7805 = 5V, 7812 = 12V. Needs at least 7V in.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>12.</b> <span class="bn">রেজিস্টরে বাদামি-কালো-লাল ব্যান্ড মানে কত?</span><span class="en">Brown-black-red bands on a resistor mean…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">১০Ω</span><span class="en">10Ω</span></button>
+        <button data-i="1"><span class="bn">১০০Ω</span><span class="en">100Ω</span></button>
+        <button data-i="2"><span class="bn">১kΩ</span><span class="en">1kΩ</span></button>
+        <button data-i="3"><span class="bn">১০kΩ</span><span class="en">10kΩ</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 বাদামি=১, কালো=০, লাল=×১০০ → ১০ × ১০০ = ১০০০Ω = ১kΩ।</span><span class="en">Brown=1, black=0, red=×100 → 10 × 100 = 1000Ω = 1kΩ.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>13.</b> <span class="bn">ফোলা লিথিয়াম ব্যাটারি পেলে কী করবেন?</span><span class="en">What should you do with a swollen lithium battery?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">আবার চার্জ দেব</span><span class="en">Charge it again</span></button>
+        <button data-i="1"><span class="bn">চেপে সমান করব</span><span class="en">Press it flat</span></button>
+        <button data-i="2"><span class="bn">ব্যবহার বন্ধ করে নিরাপদে রিসাইকেল</span><span class="en">Stop using it and recycle safely</span></button>
+        <button data-i="3"><span class="bn">ফ্রিজে রাখব</span><span class="en">Put it in the fridge</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 ফোলা ব্যাটারি আগুন ধরাতে পারে — চার্জ বা চাপ নয়; দাহ্য জিনিস থেকে দূরে রেখে রিসাইকেলে দিন।</span><span class="en">A swollen battery can catch fire — no charging or pressing; keep it away from flammables and recycle.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>14.</b> <span class="bn">সার্কিটে ডায়োডের কাজ কী?</span><span class="en">What does a diode do in a circuit?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">কারেন্টকে এক দিকে চলতে দেয়</span><span class="en">Lets current flow one way</span></button>
+        <button data-i="1"><span class="bn">আলো মাপে</span><span class="en">Measures light</span></button>
+        <button data-i="2"><span class="bn">ভোল্টেজ জমায়</span><span class="en">Stores voltage</span></button>
+        <button data-i="3"><span class="bn">শব্দ করে</span><span class="en">Makes sound</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 ডায়োড একমুখী গেট — রেক্টিফায়ার, রিভার্স-পোলারিটি সুরক্ষা ও রিলে কয়েলের স্পাইক ঠেকাতে লাগে।</span><span class="en">A diode is a one-way gate — used in rectifiers, reverse-polarity protection and relay-coil spike suppression.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>15.</b> <span class="bn">২২০V যন্ত্র খোলার আগে প্রথম কাজ কী?</span><span class="en">First thing before opening a 220V appliance?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">টেস্টার দিয়ে ছোঁয়া</span><span class="en">Touch it with a tester</span></button>
+        <button data-i="1"><span class="bn">প্লাগ খুলে নেওয়া</span><span class="en">Unplug it</span></button>
+        <button data-i="2"><span class="bn">হাত ভেজানো</span><span class="en">Wet your hands</span></button>
+        <button data-i="3"><span class="bn">ফ্যান চালানো</span><span class="en">Turn on the fan</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 সবসময় আগে প্লাগ খুলুন/মেইন বন্ধ করুন, তারপর বড় ক্যাপাসিটর ডিসচার্জ করুন। ছোটরা বড়দের ছাড়া করবে না।</span><span class="en">Always unplug / switch off the mains first, then discharge big capacitors. Kids never without an adult.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>16.</b> <span class="bn">আরডুইনোর একটা পিন থেকে নিরাপদে কত কারেন্ট নেওয়া যায়?</span><span class="en">How much current can one Arduino pin safely supply?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">~২০mA</span><span class="en">~20mA</span></button>
+        <button data-i="1"><span class="bn">২A</span><span class="en">2A</span></button>
+        <button data-i="2"><span class="bn">১০A</span><span class="en">10A</span></button>
+        <button data-i="3"><span class="bn">যত খুশি</span><span class="en">Unlimited</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 ~২০mA নিরাপদ (৪০mA একেবারে সর্বোচ্চ)। মোটর/রিলে কয়েল চালাতে ট্রানজিস্টর বা মডিউল লাগে।</span><span class="en">~20mA is safe (40mA absolute max). Motors/relay coils need a transistor or module.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>17.</b> <span class="bn">২০০০mAh ব্যাটারি ২০০mA লোডে প্রায় কতক্ষণ চলবে (আদর্শ হিসাবে)?</span><span class="en">A 2000mAh battery with a 200mA load lasts about (ideal)…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">১ ঘণ্টা</span><span class="en">1 hour</span></button>
+        <button data-i="1"><span class="bn">১০ ঘণ্টা</span><span class="en">10 hours</span></button>
+        <button data-i="2"><span class="bn">১০০ ঘণ্টা</span><span class="en">100 hours</span></button>
+        <button data-i="3"><span class="bn">২০ মিনিট</span><span class="en">20 minutes</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 ২০০০ ÷ ২০০ = ১০ ঘণ্টা (বাস্তবে একটু কম, ~৭ ঘণ্টা)।</span><span class="en">2000 ÷ 200 = 10 hours (a bit less in reality, ~7 h).</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>18.</b> <span class="bn">কোন সেন্সর মানুষের নড়াচড়া টের পায়?</span><span class="en">Which sensor detects a person moving?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">LDR</span><span class="en">LDR</span></button>
+        <button data-i="1"><span class="bn">PIR</span><span class="en">PIR</span></button>
+        <button data-i="2"><span class="bn">LM35</span><span class="en">LM35</span></button>
+        <button data-i="3"><span class="bn">MQ-2</span><span class="en">MQ-2</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 PIR (প্যাসিভ ইনফ্রারেড) শরীরের তাপের নড়াচড়া টের পায় — অটো লাইট ও অ্যালার্মে ব্যবহার হয়।</span><span class="en">PIR (passive infrared) senses moving body heat — used in auto lights and alarms.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>19.</b> <span class="bn">দুইটা ১.৫V সেল সিরিজে জুড়লে মোট ভোল্টেজ?</span><span class="en">Two 1.5V cells in series give…</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">১.৫V</span><span class="en">1.5V</span></button>
+        <button data-i="1"><span class="bn">৩V</span><span class="en">3V</span></button>
+        <button data-i="2"><span class="bn">০.৭৫V</span><span class="en">0.75V</span></button>
+        <button data-i="3"><span class="bn">৬V</span><span class="en">6V</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 সিরিজে ভোল্টেজ যোগ হয়: ১.৫ + ১.৫ = ৩V। প্যারালালে ভোল্টেজ একই থাকে, সময় বাড়ে।</span><span class="en">In series voltages add: 1.5 + 1.5 = 3V. In parallel voltage stays the same, run time grows.</span></p>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>20.</b> <span class="bn">ইলেকট্রোলাইটিক ক্যাপাসিটর উল্টো লাগালে কী হতে পারে?</span><span class="en">What can happen if an electrolytic capacitor is connected backwards?</span></p>
+      <div class="opts">
+        <button data-i="0"><span class="bn">কিছুই না</span><span class="en">Nothing</span></button>
+        <button data-i="1"><span class="bn">ফুলে যায় বা ফেটে যায়</span><span class="en">It can bulge or burst</span></button>
+        <button data-i="2"><span class="bn">ভালো কাজ করে</span><span class="en">Works better</span></button>
+        <button data-i="3"><span class="bn">রং বদলায়</span><span class="en">Changes colour</span></button>
+      </div>
+      <p class="explain"><span class="bn">💬 উল্টো পোলারিটিতে ইলেকট্রোলাইটিক ক্যাপ গরম হয়ে ফুলে/ফেটে যেতে পারে। বডির সাদা দাগ (−) দেখে লাগান।</span><span class="en">Reversed, an electrolytic cap heats and can bulge or pop. Follow the stripe (−) on the body.</span></p>
+    </div>
+  </div>
+
+  <div class="box kid" id="r-quiz-done" style="display:none"><b>🎉 <span class="bn">শেষ!</span><span class="en">Finished!</span></b>
+    <span class="bn" id="r-quiz-msg-bn"></span><span class="en" id="r-quiz-msg-en"></span>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">ভুল হলে মন খারাপ নয় — ব্যাখ্যা পড়ে সংশ্লিষ্ট পেজে ফিরে যান। ভালো টেকনিশিয়ান মুখস্থ করে না, "কেন" বোঝে।</span><span class="en">Wrong answers are fine — read the explanation and revisit that page. Good technicians don't memorise; they understand "why".</span>
+  </div>
+
+  <script>
+  (function () {
+    var qs = Array.prototype.slice.call(document.querySelectorAll('#r-quiz-list .quiz-q'));
+    var scoreEl = document.getElementById('r-quiz-score');
+    var done = document.getElementById('r-quiz-done');
+    var right = 0, answered = 0, total = qs.length;
+    function paint() {
+      scoreEl.textContent = '✅ ' + right + ' / ' + total + '  ·  ' + answered + ' / ' + total + ' উত্তর দেওয়া · answered';
+      if (answered === total) {
+        var pct = Math.round(right * 100 / total);
+        var bn = pct >= 80 ? 'দারুণ! তুমি একজন ইলেকট্রনিক্স স্টার ⭐' : pct >= 50 ? 'ভালো হয়েছে! আরেকবার পড়ে আবার চেষ্টা করো।' : 'চিন্তা নেই — পেজগুলো আবার পড়ে আবার খেলো!';
+        var en = pct >= 80 ? 'Excellent! You are an electronics star ⭐' : pct >= 50 ? 'Good job! Review and try again.' : 'No worries — reread the pages and play again!';
+        document.getElementById('r-quiz-msg-bn').textContent = pct + '% — ' + bn;
+        document.getElementById('r-quiz-msg-en').textContent = pct + '% — ' + en;
+        done.style.display = '';
+      }
+    }
+    qs.forEach(function (q) {
+      var c = parseInt(q.dataset.correct, 10);
+      var btns = Array.prototype.slice.call(q.querySelectorAll('.opts button'));
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (q.classList.contains('answered')) return;
+          var i = parseInt(b.dataset.i, 10);
+          q.classList.add('answered');
+          btns[c].classList.add('right');
+          if (i === c) right++; else b.classList.add('wrong');
+          answered++;
+          paint();
+        });
+      });
+    });
+    document.getElementById('r-quiz-reset').addEventListener('click', function () {
+      right = 0; answered = 0; done.style.display = 'none';
+      qs.forEach(function (q) {
+        q.classList.remove('answered');
+        q.querySelectorAll('.opts button').forEach(function (b) { b.classList.remove('right', 'wrong'); });
+      });
+      paint();
+      window.scrollTo({ top: 0 });
+    });
+    paint();
+  })();
+  </script>
+</section>

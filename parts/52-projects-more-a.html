@@ -1,0 +1,789 @@
+<!-- ===================== MORE MINI PROJECTS (A) ===================== -->
+
+<!-- ========== p-steady-hand ========== -->
+<section class="page" id="p-steady-hand">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🎯 <span class="bn">স্থির হাতের খেলা (বাজ ওয়্যার)</span><span class="en">Steady-hand buzz-wire game</span></h2>
+    <p class="lead"><span class="bn">আঁকাবাঁকা তারের উপর দিয়ে একটা রিং নিয়ে যেতে হবে — ছুঁয়ে গেলেই "বিইইপ!" আর লাল বাতি। মেলার সেই মজার খেলাটা নিজেই বানাও!</span><span class="en">Guide a loop along a wiggly wire — touch it and "BEEEP!" plus a red light. Build the classic fair-ground game yourself!</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ৪৫ মিনিট</span><span class="en">45 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১০০–২০০ (আনুমানিক)</span><span class="en">~৳100–200</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৮+</span><span class="en">Age 8+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">বুঝা যে "সুইচ" মানে শুধু বোতাম না — দুইটা ধাতু ছুঁয়ে গেলেই সার্কিট বন্ধ (closed) হয়। এখানে তারের ট্র্যাক আর রিং মিলে একটা সুইচ!</span><span class="en">Learn that a "switch" isn't only a button — whenever two metal parts touch, the circuit closes. Here the wire track and the loop together are the switch!</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">খালি (রং ছাড়া) শক্ত তার</span><span class="en">Bare stiff wire</span></td><td><span class="bn">তামার তার ১.৫–২.৫mm² বা কাপড়ের হ্যাঙ্গার (রং ঘষে তোলা)</span><span class="en">1.5–2.5 mm² copper, or a clothes hanger (paint sanded off)</span></td><td><span class="bn">৫০–৭০ সেমি</span><span class="en">50–70 cm</span></td><td>৳10–30</td></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার</span><span class="en">Active buzzer</span></td><td><span class="bn">3–12V টাইপ</span><span class="en">3–12V type</span></td><td>1</td><td>৳15–30</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল 5mm</span><span class="en">Red 5 mm</span></td><td>1</td><td>৳2–3</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td><span class="bn">1kΩ (9V-এ) বা 68Ω (3V-এ)</span><span class="en">1 kΩ (for 9V) or 68 Ω (for 3V)</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td><span class="bn">9V + স্ন্যাপ, অথবা ২×AA হোল্ডার (3V)</span><span class="en">9V + snap, or 2×AA holder (3V)</span></td><td>1</td><td>৳50–90</td></tr>
+    <tr><td><span class="bn">কাঠ/মোটা কার্ডবোর্ডের বেস</span><span class="en">Wood / thick cardboard base</span></td><td><span class="bn">২০×৪০ সেমি প্রায়</span><span class="en">about 20×40 cm</span></td><td>1</td><td><span class="bn">বাসায় আছে</span><span class="en">at home</span></td></tr>
+    <tr><td><span class="bn">ইনসুলেশন টেপ, তার, কুমিরমুখো ক্লিপ</span><span class="en">Insulation tape, wire, crocodile clips</span></td><td>—</td><td>—</td><td>৳30–50</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 520 260" role="img" aria-label="Schematic: battery plus to wire track; wand loop to buzzer and LED with resistor, both to battery minus">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="60,100 60,40 120,40"/>
+          <line x1="60" y1="116" x2="60" y2="225"/>
+          <line x1="60" y1="225" x2="430" y2="225"/>
+          <polyline points="230,56 230,120 430,120"/>
+          <line x1="330" y1="120" x2="330" y2="148"/>
+          <line x1="330" y1="188" x2="330" y2="225"/>
+          <line x1="430" y1="120" x2="430" y2="135"/>
+          <line x1="430" y1="165" x2="430" y2="180"/>
+          <line x1="430" y1="202" x2="430" y2="225"/>
+        </g>
+        <path d="M120,40 q15,-22 30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#b45309" stroke-width="4"/>
+        <ellipse cx="226" cy="40" rx="12" ry="16" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <text x="250" y="16" font-size="13" fill="#b45309">bare wire track</text>
+        <text x="150" y="92" font-size="13" fill="#2563eb">wand loop</text>
+        <line x1="38" y1="100" x2="82" y2="100" stroke="#dc2626" stroke-width="4"/>
+        <line x1="48" y1="116" x2="72" y2="116" stroke="#111827" stroke-width="7"/>
+        <text x="16" y="98" font-size="15" fill="#dc2626">+</text>
+        <text x="16" y="124" font-size="15" fill="#111827">−</text>
+        <text x="74" y="150" font-size="14" fill="#0f172a">9V</text>
+        <circle cx="230" cy="120" r="4" fill="#334155"/><circle cx="330" cy="120" r="4" fill="#334155"/><circle cx="330" cy="225" r="4" fill="#334155"/>
+        <rect x="312" y="148" width="36" height="40" rx="6" fill="#1f2937"/>
+        <text x="320" y="173" font-size="12" fill="#fff">BZ</text>
+        <text x="352" y="160" font-size="11" fill="#dc2626">+</text>
+        <text x="352" y="182" font-size="12" fill="#0f172a">buzzer</text>
+        <rect x="420" y="135" width="20" height="30" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="446" y="155" font-size="13" fill="#0f172a">1kΩ</text>
+        <polygon points="419,180 441,180 430,202" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="418" y1="202" x2="442" y2="202" stroke="#334155" stroke-width="3"/>
+        <text x="446" y="196" font-size="13" fill="#0f172a">LED</text>
+        <text x="150" y="250" font-size="13" fill="#2563eb">touch = circuit closed → beep + light</text>
+      </svg>
+      <div class="caption"><span class="bn">ব্যাটারি + → তারের ট্র্যাক। রিং (ওয়ান্ড) → বাজার ও (রেজিস্টর + LED) → ব্যাটারি −। রিং তার ছুঁলেই পথ পূর্ণ।</span><span class="en">Battery + → wire track. Loop (wand) → buzzer and (resistor + LED) → battery −. The loop touching the track completes the path.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Real-life buzz-wire game on a wooden base">
+        <rect x="20" y="190" width="400" height="40" rx="6" fill="#d6a76c" stroke="#92400e" stroke-width="2"/>
+        <rect x="48" y="120" width="14" height="72" fill="#92400e"/>
+        <rect x="378" y="120" width="14" height="72" fill="#92400e"/>
+        <path d="M55,125 C95,40 125,170 165,90 S235,40 265,110 S335,160 385,125" fill="none" stroke="#b45309" stroke-width="5"/>
+        <rect x="52" y="112" width="32" height="18" rx="3" fill="#475569"/>
+        <rect x="358" y="112" width="32" height="18" rx="3" fill="#475569"/>
+        <text x="40" y="106" font-size="11" fill="#475569">START (tape)</text>
+        <text x="340" y="106" font-size="11" fill="#475569">END (tape)</text>
+        <ellipse cx="200" cy="74" rx="14" ry="18" fill="none" stroke="#2563eb" stroke-width="4"/>
+        <rect x="194" y="90" width="12" height="50" rx="4" fill="#2563eb"/>
+        <path d="M200,140 C200,175 260,170 270,200" fill="none" stroke="#111827" stroke-width="2"/>
+        <rect x="240" y="196" width="70" height="26" rx="4" fill="#1f2937"/>
+        <text x="250" y="214" font-size="12" fill="#fff">9V box</text>
+        <circle cx="120" cy="208" r="11" fill="#111827"/>
+        <circle cx="160" cy="208" r="7" fill="#ef4444"/>
+        <circle cx="160" cy="208" r="13" fill="#fde047" opacity="0.4"/>
+        <text x="90" y="246" font-size="11" fill="#0f172a">buzzer</text>
+        <text x="150" y="246" font-size="11" fill="#0f172a">LED</text>
+      </svg>
+      <div class="caption"><span class="bn">কাঠের বেসে দুই খুঁটি, মাঝে আঁকাবাঁকা খালি তার। দুই মাথায় টেপ দেওয়া — রিং সেখানে রাখলে বাজবে না।</span><span class="en">Two posts on a wooden base with the wiggly bare wire between them. Both ends are taped — the loop can rest there without beeping.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">তার যদি রং বা প্লাস্টিক মোড়ানো হয়, শিরিষ কাগজ দিয়ে ঘষে চকচকে করো (বড়দের সাহায্য নাও)। রং থাকলে কারেন্ট যাবে না।</span><span class="en">If the wire is painted or plastic-coated, sand it shiny (ask an adult to help). Paint blocks the current.</span></li>
+    <li><span class="bn">তারটা হাত দিয়ে আঁকাবাঁকা করো — প্রথমে সহজ ঢেউ, পরে কঠিন প্যাঁচ।</span><span class="en">Bend the wire into wiggles — gentle waves first, tricky twists later.</span></li>
+    <li><span class="bn">আরেক টুকরা তার দিয়ে ছোট রিং (২–৩ সেমি) বানাও, প্রথমে ট্র্যাকে ঢুকিয়ে তারপর রিং বন্ধ করো। রিংয়ের হাতলে টেপ পেঁচাও।</span><span class="en">Make a small loop (2–3 cm) from another piece — thread it onto the track first, then close the loop. Wrap tape around the handle.</span></li>
+    <li><span class="bn">ট্র্যাকের দুই মাথা খুঁটিতে (বা কার্ডবোর্ডে ছিদ্র করে) শক্ত করে বসাও। দুই মাথার ৩ সেমি ইনসুলেশন টেপ দিয়ে মুড়ে দাও — এগুলো START ও END।</span><span class="en">Fix both ends of the track firmly in posts (or holes in cardboard). Wrap 3 cm at each end with insulation tape — these are START and END.</span></li>
+    <li><span class="bn">ব্যাটারির <b>+</b> তার ট্র্যাকের এক মাথায় জোড়া দাও (টেপের নিচে খালি অংশে)।</span><span class="en">Join the battery <b>+</b> wire to one end of the track (on the bare part under the tape).</span></li>
+    <li><span class="bn">রিংয়ের হাতল থেকে একটা লম্বা নরম তার বাজারের <b>+</b> পায়ে, আর 1k রেজিস্টর হয়ে LED-এর লম্বা পায়ে দাও।</span><span class="en">Run a long flexible wire from the loop handle to the buzzer's <b>+</b> leg, and through the 1k resistor to the LED's long leg.</span></li>
+    <li><span class="bn">বাজারের − পা আর LED-এর খাটো পা একসাথে করে ব্যাটারির <b>−</b> এ দাও।</span><span class="en">Join the buzzer's − leg and the LED's short leg together to battery <b>−</b>.</span></li>
+    <li><span class="bn">পরীক্ষা: রিং দিয়ে ট্র্যাক ছোঁও — বিপ + আলো! এখন খেলা শুরু। 🏆</span><span class="en">Test: touch the track with the loop — beep + light! Now let the game begin. 🏆</span></li>
+  </ol>
+  <div class="box note"><b>ℹ️ <span class="bn">৩V ভার্সন</span><span class="en">3V version</span></b>
+    <span class="bn">২×AA (3V) ব্যবহার করলে রেজিস্টর 68Ω দাও আর "3V" বা "3–12V" লেখা বাজার নাও। 9V-এ শুধু "9V" বা "3–12V" লেখা বাজার — 5V বাজার 9V-এ গরম হতে পারে।</span><span class="en">With 2×AA (3V) use a 68 Ω resistor and a buzzer marked "3V" or "3–12V". On 9V use only a "9V" or "3–12V" buzzer — a 5V buzzer may overheat on 9V.</span>
+  </div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ট্র্যাক সবসময় ব্যাটারির + এর সাথে যুক্ত। রিং বাজার ও LED হয়ে − এর সাথে যুক্ত। দুটো আলাদা থাকলে সার্কিট খোলা (open) — কিছু হয় না। রিং তার ছুঁলেই ধাতু-ধাতু মিলে পথ পূর্ণ হয়, কারেন্ট বাজার ও LED দিয়ে যায়। মানে তোমার হাতের কাঁপুনিটাই সুইচ টিপছে!</span><span class="en">The track is always connected to battery +. The loop goes to − through the buzzer and LED. While they're apart the circuit is open — nothing happens. When the loop touches the track, metal meets metal, the path is complete and current flows through the buzzer and LED. Your shaky hand is pressing the switch!</span></p>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">মোবাইলের স্টপওয়াচ চালিয়ে কে সবচেয়ে কম সময়ে আর কম বিপ দিয়ে শেষ করতে পারে — প্রতিযোগিতা করো! প্রতি বিপ = ৫ সেকেন্ড জরিমানা।</span><span class="en">Use a phone stopwatch and race to finish fastest with the fewest beeps! Each beep = 5-second penalty.</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">ছুঁলেও বাজে না</span><span class="en">No beep when touching</span></td><td><span class="bn">তারে রং/মরিচা আছে</span><span class="en">Paint or rust on the wire</span></td><td><span class="bn">শিরিষ কাগজে ঘষো; মাল্টিমিটারের কন্টিনিউটি দিয়ে চেক করো</span><span class="en">Sand it; check with the multimeter's continuity beep</span></td></tr>
+    <tr><td><span class="bn">LED জ্বলে, বাজার চুপ</span><span class="en">LED lights, buzzer silent</span></td><td><span class="bn">বাজার উল্টো বা প্যাসিভ বাজার</span><span class="en">Buzzer reversed, or it's a passive buzzer</span></td><td><span class="bn">লম্বা পা/+ চিহ্ন + দিকে; "অ্যাকটিভ" বাজার নাও</span><span class="en">Long leg/+ mark to the + side; use an "active" buzzer</span></td></tr>
+    <tr><td><span class="bn">সবসময় বাজতে থাকে</span><span class="en">Beeps all the time</span></td><td><span class="bn">রিং টেপ ছাড়া খালি জায়গায় ঠেকে আছে, বা নিচের তার শর্ট</span><span class="en">Loop resting on bare wire, or a short in the base wiring</span></td><td><span class="bn">রিং টেপের উপর রাখো; তারের জোড়া আলাদা করো</span><span class="en">Rest the loop on the tape; separate the wiring joints</span></td></tr>
+    <tr><td><span class="bn">খুব আস্তে বাজে</span><span class="en">Very quiet</span></td><td><span class="bn">ব্যাটারি দুর্বল</span><span class="en">Weak battery</span></td><td><span class="bn">নতুন ব্যাটারি; 9V-এ 8V-এর কম হলে বদলাও</span><span class="en">New battery; replace a 9V below 8V</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>১ সেকেন্ডের বিপ:</b> ছোট্ট ছোঁয়াও যেন ধরা পড়ে — 555 মনোস্টেবল ব্যবহার করো। ট্র্যাক GND-এ, রিং 555-এর পিন ২-এ (পিন ২ থেকে +9V-এ 10k)। R = 100k, C = 10µF → t = 1.1 × R × C ≈ 1.1 সেকেন্ড। দেখো <a href="#c-ic555" data-section="c-ic555">555 পেজ</a>।</span><span class="en"><b>1-second beep:</b> so even a tiny touch is caught — use a 555 monostable. Track to GND, loop to 555 pin 2 (10k from pin 2 to +9V). R = 100k, C = 10 µF → t = 1.1 × R × C ≈ 1.1 s. See the <a href="#c-ic555" data-section="c-ic555">555 page</a>.</span></li>
+    <li><span class="bn"><b>স্কোর গণনা:</b> আরডুইনো দিয়ে প্রতিটি ছোঁয়া গুনে Serial Monitor-এ দেখাও (ট্র্যাক GND, রিং D2 INPUT_PULLUP)।</span><span class="en"><b>Score counter:</b> use an Arduino to count each touch and show it on the Serial Monitor (track to GND, loop to D2 with INPUT_PULLUP).</span></li>
+    <li><span class="bn">END-এ পৌঁছালে সবুজ LED জ্বালাও — END-এর খালি অংশে আরেকটা ছোট তামার পাত বসাও।</span><span class="en">Light a green LED at the END — add a small copper pad on the bare part of the END.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">রিংয়ের তার যত নরম আর লম্বা (মাল্টি-স্ট্র্যান্ড), খেলা তত আরামের। শক্ত তার বারবার বাঁকালে ভেতরে ভেঙে যায় — তখন "মাঝে মাঝে বাজে" সমস্যা হয়।</span><span class="en">Use a soft, long multi-strand wire for the wand. Solid wire breaks inside after repeated bending — that causes "only beeps sometimes" faults.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">দুটো ধাতু ছুঁলে সার্কিট বন্ধ হয় — এটাও একটা সুইচ</span><span class="en">Two metals touching close a circuit — that's a switch too</span></li>
+    <li><span class="bn">রং/মরিচা কারেন্ট আটকায় (ইনসুলেটর)</span><span class="en">Paint/rust blocks current (insulator)</span></li>
+    <li><span class="bn">একই সুইচ দিয়ে দুইটা জিনিস (বাজার + LED) প্যারালালে চালানো যায়</span><span class="en">One switch can drive two things (buzzer + LED) in parallel</span></li>
+    <li><span class="bn">অ্যাকটিভ বাজারে +/− আছে</span><span class="en">An active buzzer has + and −</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-bristlebot ========== -->
+<section class="page" id="p-bristlebot">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🪥 <span class="bn">টুথব্রাশ রোবট (ব্রিসলবট)</span><span class="en">Toothbrush robot (bristlebot)</span></h2>
+    <p class="lead"><span class="bn">পুরোনো টুথব্রাশের মাথা + একটা কাঁপুনি মোটর + একটা কয়েন সেল = টেবিলে ছুটে বেড়ানো খুদে রোবট! ১০ মিনিটেই বানানো যায়।</span><span class="en">An old toothbrush head + a vibration motor + a coin cell = a tiny robot that scurries across the table! Ready in 10 minutes.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ২০ মিনিট</span><span class="en">20 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ৬০–১২০ (আনুমানিক)</span><span class="en">~৳60–120</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৭+ (বড়দের সাথে)</span><span class="en">Age 7+ (with an adult)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">কয়েন সেল গিলে ফেলা খুবই বিপজ্জনক</span><span class="en">Swallowed coin cells are extremely dangerous</span></b>
+    <span class="bn">CR2032-এর মতো বোতাম ব্যাটারি গিলে ফেললে ২ ঘণ্টার মধ্যে খাদ্যনালি পুড়িয়ে ফেলতে পারে। ছোট ভাইবোন/শিশুর নাগালের বাইরে রাখো। কেউ গিলেছে সন্দেহ হলে দেরি না করে সাথে সাথে হাসপাতালে যাও — বমি করানোর চেষ্টা করো না।</span><span class="en">A button cell like a CR2032 can burn through the food pipe within 2 hours if swallowed. Keep cells away from toddlers and younger siblings. If you even suspect one was swallowed, go to hospital immediately — do not try to make the child vomit.</span>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">মোটর কীভাবে বিদ্যুৎকে নড়াচড়ায় বদলায় তা দেখা, আর বুঝা যে কাঁপুনি (vibration) + বাঁকা ব্রিসল মিলে সামনে এগোনোর শক্তি তৈরি হয়।</span><span class="en">See how a motor turns electricity into movement, and discover how vibration plus slanted bristles creates forward motion.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">কয়েন ভাইব্রেশন মোটর</span><span class="en">Coin vibration motor</span></td><td><span class="bn">3V, 10mm (পুরোনো ফোন থেকেও পাওয়া যায়)</span><span class="en">3V, 10 mm (also found in old phones)</span></td><td>1</td><td>৳30–60</td></tr>
+    <tr><td><span class="bn">কয়েন সেল</span><span class="en">Coin cell</span></td><td>CR2032 3V</td><td>1</td><td>৳25–50</td></tr>
+    <tr><td><span class="bn">পুরোনো টুথব্রাশ</span><span class="en">Old toothbrush</span></td><td><span class="bn">ব্রিসল একদিকে হেলানো হলে ভালো</span><span class="en">Slanted bristles work best</span></td><td>1</td><td><span class="bn">বাসায় আছে</span><span class="en">at home</span></td></tr>
+    <tr><td><span class="bn">ডাবল-সাইড ফোম টেপ</span><span class="en">Double-sided foam tape</span></td><td>—</td><td><span class="bn">ছোট টুকরা</span><span class="en">small piece</span></td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">বিকল্প: CR2032 হোল্ডার (সুইচসহ)</span><span class="en">Optional: CR2032 holder (with switch)</span></td><td>—</td><td>1</td><td>৳15–30</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Schematic: 3V coin cell connected directly to a vibration motor">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="80,92 80,40 260,40 260,85"/>
+          <polyline points="80,108 80,180 260,180 260,135"/>
+        </g>
+        <line x1="58" y1="92" x2="102" y2="92" stroke="#dc2626" stroke-width="4"/>
+        <line x1="68" y1="108" x2="92" y2="108" stroke="#111827" stroke-width="7"/>
+        <text x="30" y="90" font-size="15" fill="#dc2626">+</text>
+        <text x="30" y="116" font-size="15" fill="#111827">−</text>
+        <text x="96" y="140" font-size="13" fill="#0f172a">CR2032 3V</text>
+        <circle cx="260" cy="110" r="25" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <text x="250" y="117" font-size="20" fill="#0f172a" font-weight="700">M</text>
+        <text x="292" y="100" font-size="12" fill="#0f172a">vibration</text>
+        <text x="292" y="116" font-size="12" fill="#0f172a">motor 3V</text>
+        <text x="110" y="210" font-size="13" fill="#2563eb">no resistor needed: 3V cell, 3V motor</text>
+      </svg>
+      <div class="caption"><span class="bn">সবচেয়ে সহজ সার্কিট: সেলের + → মোটরের লাল তার, সেলের − → মোটরের নীল/কালো তার।</span><span class="en">The simplest circuit: cell + → motor's red wire, cell − → motor's blue/black wire.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Bristlebot: toothbrush head with slanted bristles, coin cell and vibration motor on top">
+        <rect x="70" y="110" width="250" height="26" rx="12" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+        <g stroke="#e2e8f0" stroke-width="4">
+          <line x1="90" y1="136" x2="104" y2="182"/><line x1="112" y1="136" x2="126" y2="182"/><line x1="134" y1="136" x2="148" y2="182"/>
+          <line x1="156" y1="136" x2="170" y2="182"/><line x1="178" y1="136" x2="192" y2="182"/><line x1="200" y1="136" x2="214" y2="182"/>
+          <line x1="222" y1="136" x2="236" y2="182"/><line x1="244" y1="136" x2="258" y2="182"/><line x1="266" y1="136" x2="280" y2="182"/>
+          <line x1="288" y1="136" x2="302" y2="182"/>
+        </g>
+        <line x1="40" y1="186" x2="380" y2="186" stroke="#94a3b8" stroke-width="3"/>
+        <rect x="120" y="96" width="70" height="14" fill="#fde68a" stroke="#ca8a04"/>
+        <ellipse cx="155" cy="88" rx="32" ry="10" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <text x="138" y="92" font-size="10" fill="#0f172a">CR2032</text>
+        <circle cx="255" cy="96" r="14" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+        <path d="M241,96 C220,70 190,72 175,80" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <path d="M262,84 C262,60 150,60 140,98" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="236" y="70" font-size="11" fill="#0f172a">motor</text>
+        <text x="122" y="122" font-size="10" fill="#92400e">foam tape</text>
+        <path d="M330,160 L390,160" stroke="#16a34a" stroke-width="3" marker-end="url(#bbarrow)"/>
+        <defs><marker id="bbarrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#16a34a"/></marker></defs>
+        <text x="330" y="150" font-size="12" fill="#16a34a">moves this way</text>
+        <text x="70" y="210" font-size="12" fill="#64748b">bristles lean back → robot walks forward</text>
+      </svg>
+      <div class="caption"><span class="bn">ব্রাশের মাথার উপরে ফোম টেপ, তার উপর সেল আর মোটর। ব্রিসল পেছনে হেলানো থাকলে রোবট সামনে যায়।</span><span class="en">Foam tape on top of the brush head, then the cell and motor. With the bristles leaning back, the robot walks forward.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>বড়রা করবেন:</b> টুথব্রাশের হাতল কেটে শুধু মাথাটা রাখুন (হ্যাকস' বা গরম কাটার দিয়ে)। কাটা জায়গা শিরিষে মসৃণ করুন।</span><span class="en"><b>Adult step:</b> cut off the handle and keep just the head (hacksaw or hot cutter). Smooth the cut with sandpaper.</span></li>
+    <li><span class="bn">ব্রিসলগুলো আঙুল দিয়ে একদিকে (পেছনে) একটু হেলিয়ে দাও।</span><span class="en">Comb the bristles with your finger so they lean slightly one way (backwards).</span></li>
+    <li><span class="bn">মাথার উপরে ফোম টেপ লাগাও। মোটরটা সামনের দিকে বসাও — ওজনের কেন্দ্র সামনে থাকলে ভালো চলে।</span><span class="en">Stick foam tape on top of the head. Place the motor towards the front — a front-heavy bot runs better.</span></li>
+    <li><span class="bn">মোটরের নীল/কালো তার সেলের নিচে (− পাশে) চেপে রেখে সেলটা টেপে বসাও।</span><span class="en">Trap the motor's blue/black wire under the cell (− side) and press the cell onto the tape.</span></li>
+    <li><span class="bn">লাল তার সেলের উপরে (+ পাশে) ছোঁয়াও — মোটর ঝিঁঝিঁ করে কাঁপবে, রোবট দৌড়াবে! বন্ধ করতে লাল তার তুলে দাও।</span><span class="en">Touch the red wire to the top (+ side) of the cell — the motor buzzes and the robot runs! Lift the red wire to stop.</span></li>
+    <li><span class="bn">লাল তারটা ছোট টেপ দিয়ে চেপে রাখো যাতে চলতে চলতে খুলে না যায়।</span><span class="en">Hold the red wire down with a small piece of tape so it doesn't come loose while running.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ভাইব্রেশন মোটরের ভেতরে একটা অসমান (একপাশে ভারী) ওজন ঘোরে। ঘোরার সময় পুরো রোবট উপর-নিচে ঝাঁকি খায়। প্রতিবার নিচে নামার সময় হেলানো ব্রিসল একটু বেঁকে যায় আর স্প্রিংয়ের মতো রোবটকে সামনে ঠেলে দেয় — সেকেন্ডে শত শত ছোট্ট লাফ মিলে হাঁটার মতো লাগে। এটাই তোমার ফোনের "ভাইব্রেট" মোটর!</span><span class="en">Inside the vibration motor an off-centre (one-side heavy) weight spins. As it spins the whole robot jiggles up and down. Each time it comes down the slanted bristles bend and spring it forward — hundreds of tiny hops per second look like walking. It's the same motor that makes your phone "vibrate"!</span></p>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">বই দিয়ে দুই পাশে দেয়াল বানিয়ে "রেস ট্র্যাক" করো। বন্ধুদের সাথে ব্রিসলবট রেস — কারটা আগে শেষ লাইনে পৌঁছায়? কাগজের টুপি বা চোখ লাগিয়ে সাজাও!</span><span class="en">Build a "race track" with books as walls. Bristlebot race with friends — whose reaches the finish first? Decorate with paper hats or googly eyes!</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">মোটর ঘোরে না</span><span class="en">Motor doesn't run</span></td><td><span class="bn">তার সেলে ঠিকমতো ছোঁয়নি / সেল শেষ</span><span class="en">Wire not touching the cell / flat cell</span></td><td><span class="bn">তারের মাথা খালি করো, টেপে চেপে দাও; মাল্টিমিটারে সেল ≥2.8V কিনা দেখো</span><span class="en">Bare the wire tip, tape it down; check cell ≥2.8V with a multimeter</span></td></tr>
+    <tr><td><span class="bn">কাঁপে কিন্তু গোল গোল ঘোরে</span><span class="en">Vibrates but spins in circles</span></td><td><span class="bn">ওজন একপাশে বেশি</span><span class="en">Weight is off to one side</span></td><td><span class="bn">মোটর/সেল মাঝখানে সরাও</span><span class="en">Move the motor/cell to the centre line</span></td></tr>
+    <tr><td><span class="bn">উল্টে পড়ে যায়</span><span class="en">Falls over</span></td><td><span class="bn">উপরে খুব ভারী</span><span class="en">Too top-heavy</span></td><td><span class="bn">সেল শুইয়ে নিচু করে বসাও; ব্রিসল একটু ছেঁটে সমান করো</span><span class="en">Mount the cell flat and low; trim bristles level</span></td></tr>
+    <tr><td><span class="bn">শুধু জায়গায় নাচে</span><span class="en">Just dances on the spot</span></td><td><span class="bn">ব্রিসল সোজা দাঁড়ানো</span><span class="en">Bristles stand straight</span></td><td><span class="bn">ব্রিসল পেছনে হেলাও, মসৃণ টেবিলে চালাও</span><span class="en">Lean the bristles back; run it on a smooth table</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">সুইচসহ CR2032 হোল্ডার লাগাও — তার চেপে রাখার ঝামেলা নেই।</span><span class="en">Fit a CR2032 holder with a switch — no more taping wires.</span></li>
+    <li><span class="bn">দুইটা ব্রাশের মাথা পাশাপাশি জোড়া দিয়ে বড় "ব্রিসল-ট্যাংক" বানাও।</span><span class="en">Join two brush heads side by side for a bigger "bristle-tank".</span></li>
+    <li><span class="bn">ছোট LED (রেজিস্টর ছাড়াই 3V কয়েন সেলে চলে, কারণ সেলের ভেতরের রেজিস্ট্যান্স কারেন্ট সীমিত রাখে) লাগিয়ে "হেডলাইট" দাও।</span><span class="en">Add a tiny LED "headlight" (it can run on a 3V coin cell without a resistor because the cell's internal resistance limits current).</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">নষ্ট পুরোনো মোবাইল ফোন খুললেই একটা কয়েন ভাইব্রেশন মোটর পাবে — রিসাইকেল করে বিনা খরচে রোবট! মোটরের তার খুব সরু, সোল্ডার করার সময় কম তাপ দাও। দেখো <a href="#c-motor" data-section="c-motor">মোটর পেজ</a>।</span><span class="en">Open a dead old mobile phone and you'll find a coin vibration motor — a free, recycled robot! Its wires are very thin, so use little heat when soldering. See the <a href="#c-motor" data-section="c-motor">motor page</a>.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">মোটর বিদ্যুৎকে নড়াচড়ায় বদলায়</span><span class="en">A motor turns electricity into motion</span></li>
+    <li><span class="bn">একপাশে ভারী ওজন ঘুরলে কাঁপুনি হয়</span><span class="en">A spinning off-centre weight makes vibration</span></li>
+    <li><span class="bn">ভোল্টেজ মিলালে (3V সেল + 3V মোটর) রেজিস্টর লাগে না</span><span class="en">Matching voltages (3V cell + 3V motor) need no resistor</span></li>
+    <li><span class="bn">কয়েন সেল নিরাপদে রাখতে হয়</span><span class="en">Coin cells must be stored safely</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-night-lamp ========== -->
+<section class="page" id="p-night-lamp">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🌙 <span class="bn">অটো নাইট ল্যাম্প (ব্যাটারি)</span><span class="en">Auto night lamp (battery)</span></h2>
+    <p class="lead"><span class="bn">অন্ধকার হলে নিজে নিজে জ্বলে, আলো এলে নিজেই নিভে যায় — ব্যাটারিতে চলা নিরাপদ নাইট ল্যাম্প। কোনো ২২০V নেই!</span><span class="en">Turns itself on when it gets dark and off when it's light — a safe battery-powered night lamp. No 220V at all!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১ ঘণ্টা</span><span class="en">1 hour</span></span>
+      <span class="tag cost"><span class="bn">৳ ১২০–২৫০ (আনুমানিক)</span><span class="en">~৳120–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">LDR (আলো সেন্সর) দিয়ে "অন্ধকার হলে জ্বলো" — এই শর্ত মানানো। ট্রানজিস্টর কীভাবে ছোট্ট সিগন্যাল দিয়ে বড় কারেন্ট (LED) নিয়ন্ত্রণ করে, সেটা দেখা।</span><span class="en">Use an LDR (light sensor) to obey the rule "turn on when dark". See how transistors let a tiny signal control a bigger current (the LEDs).</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td>LDR</td><td><span class="bn">5mm (GL5528 ধরনের)</span><span class="en">5 mm (GL5528 type)</span></td><td>1</td><td>৳5–10</td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC547 (Q1, Q2)</td><td>2</td><td>৳4–8</td></tr>
+    <tr><td><span class="bn">রেজিস্টর R1</span><span class="en">Resistor R1</span></td><td>47kΩ</td><td>1</td><td>৳1</td></tr>
+    <tr><td><span class="bn">প্রিসেট VR1</span><span class="en">Preset VR1</span></td><td>100kΩ</td><td>1</td><td>৳5–10</td></tr>
+    <tr><td><span class="bn">সাদা LED</span><span class="en">White LEDs</span></td><td>5mm</td><td>3</td><td>৳6–12</td></tr>
+    <tr><td><span class="bn">LED রেজিস্টর</span><span class="en">LED resistors</span></td><td><span class="bn">100Ω (6V-এ) বা 220Ω (9V-এ)</span><span class="en">100 Ω (6V) or 220 Ω (9V)</span></td><td>3</td><td>৳3</td></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td><span class="bn">৪×AA হোল্ডার (6V) বা 9V</span><span class="en">4×AA holder (6V) or 9V</span></td><td>1</td><td>৳60–120</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড বা ভেরোবোর্ড, সুইচ</span><span class="en">Breadboard or veroboard, switch</span></td><td>—</td><td>1</td><td>৳60–120</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 520 300" role="img" aria-label="Schematic: 47k plus 100k preset to LDR divider driving a BC547 Darlington pair with three white LEDs in the collector">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <line x1="40" y1="30" x2="470" y2="30"/>
+          <line x1="40" y1="275" x2="340" y2="275"/>
+          <line x1="120" y1="30" x2="120" y2="45"/>
+          <line x1="120" y1="85" x2="120" y2="100"/>
+          <line x1="120" y1="140" x2="120" y2="185"/>
+          <line x1="120" y1="235" x2="120" y2="275"/>
+          <line x1="120" y1="160" x2="243" y2="160"/>
+          <polyline points="243,154 262,142 262,105"/>
+          <polyline points="243,166 262,178 262,200 311,200"/>
+          <polyline points="311,194 330,182 330,105"/>
+          <polyline points="311,206 330,218 330,275"/>
+          <line x1="262" y1="105" x2="460" y2="105"/>
+          <line x1="380" y1="30" x2="380" y2="42"/><line x1="380" y1="68" x2="380" y2="76"/><line x1="380" y1="96" x2="380" y2="105"/>
+          <line x1="420" y1="30" x2="420" y2="42"/><line x1="420" y1="68" x2="420" y2="76"/><line x1="420" y1="96" x2="420" y2="105"/>
+          <line x1="460" y1="30" x2="460" y2="42"/><line x1="460" y1="68" x2="460" y2="76"/><line x1="460" y1="96" x2="460" y2="105"/>
+        </g>
+        <line x1="243" y1="146" x2="243" y2="174" stroke="#334155" stroke-width="4"/>
+        <line x1="311" y1="186" x2="311" y2="214" stroke="#334155" stroke-width="4"/>
+        <circle cx="252" cy="160" r="22" fill="none" stroke="#334155" stroke-width="2"/>
+        <circle cx="320" cy="200" r="22" fill="none" stroke="#334155" stroke-width="2"/>
+        <text x="200" y="136" font-size="12" fill="#0f172a">Q1</text><text x="345" y="226" font-size="12" fill="#0f172a">Q2 BC547</text>
+        <rect x="110" y="45" width="20" height="40" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="136" y="70" font-size="13" fill="#0f172a">R1 47k</text>
+        <rect x="110" y="100" width="20" height="40" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <line x1="96" y1="132" x2="140" y2="106" stroke="#2563eb" stroke-width="2"/>
+        <text x="136" y="126" font-size="13" fill="#0f172a">VR1 100k</text>
+        <circle cx="120" cy="160" r="4" fill="#334155"/><text x="128" y="178" font-size="12" fill="#2563eb">B</text>
+        <circle cx="120" cy="210" r="22" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <rect x="112" y="193" width="16" height="34" fill="#fde68a" stroke="#334155"/>
+        <line x1="70" y1="190" x2="92" y2="202" stroke="#f59e0b" stroke-width="2"/><line x1="70" y1="208" x2="92" y2="218" stroke="#f59e0b" stroke-width="2"/>
+        <text x="148" y="222" font-size="13" fill="#0f172a">LDR</text>
+        <g fill="#e7d3a8" stroke="#334155" stroke-width="2">
+          <rect x="372" y="42" width="16" height="26"/><rect x="412" y="42" width="16" height="26"/><rect x="452" y="42" width="16" height="26"/>
+        </g>
+        <g fill="#f8fafc" stroke="#334155" stroke-width="2">
+          <polygon points="370,76 390,76 380,96"/><polygon points="410,76 430,76 420,96"/><polygon points="450,76 470,76 460,96"/>
+        </g>
+        <text x="476" y="60" font-size="11" fill="#0f172a">100Ω</text>
+        <text x="476" y="92" font-size="11" fill="#0f172a">LED×3</text>
+        <text x="40" y="22" font-size="13" fill="#dc2626">+6V (4×AA)</text>
+        <text x="40" y="295" font-size="13" fill="#111827">GND (−)</text>
+      </svg>
+      <div class="caption"><span class="bn">R1 + VR1 উপরে, LDR নিচে — একটা ভোল্টেজ ডিভাইডার। B বিন্দু Q1-এর বেসে; Q1 ও Q2 মিলে "ডার্লিংটন" জোড়া, যার কালেক্টরে ৩টা LED।</span><span class="en">R1 + VR1 on top, LDR at the bottom — a voltage divider. Point B feeds Q1's base; Q1 and Q2 form a "Darlington" pair with three LEDs in the collector.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 420 260" role="img" aria-label="Night lamp in a box with LDR facing the window">
+        <rect x="90" y="110" width="240" height="120" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <ellipse cx="210" cy="110" rx="120" ry="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <circle cx="210" cy="70" r="60" fill="#fde047" opacity="0.35"/>
+        <circle cx="170" cy="104" r="8" fill="#f8fafc" stroke="#94a3b8"/><circle cx="210" cy="104" r="8" fill="#f8fafc" stroke="#94a3b8"/><circle cx="250" cy="104" r="8" fill="#f8fafc" stroke="#94a3b8"/>
+        <circle cx="330" cy="160" r="9" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <path d="M340,160 L392,140" stroke="#334155" stroke-dasharray="4 3"/>
+        <text x="345" y="128" font-size="11" fill="#0f172a">LDR peeks out</text>
+        <text x="345" y="142" font-size="11" fill="#0f172a">(away from LEDs!)</text>
+        <rect x="120" y="160" width="90" height="40" rx="4" fill="#1f2937"/>
+        <text x="128" y="185" font-size="11" fill="#fff">4×AA 6V</text>
+        <rect x="225" y="165" width="70" height="30" fill="#15803d" rx="3"/>
+        <text x="234" y="184" font-size="10" fill="#fff">circuit</text>
+        <path d="M30,40 l12,-12 M20,60 l16,0 M30,80 l12,12" stroke="#334155" stroke-width="2"/>
+        <text x="20" y="20" font-size="11" fill="#64748b">night</text>
+      </svg>
+      <div class="caption"><span class="bn">বাক্সের উপরে LED, ভেতরে ব্যাটারি ও সার্কিট। LDR বাইরের দিকে — LED-এর আলো যেন LDR-এ না পড়ে।</span><span class="en">LEDs on top of the box, battery and circuit inside. The LDR faces outward — the LEDs' own light must not fall on it.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">ব্রেডবোর্ডের উপরের রেল + (লাল) আর নিচের রেল − (নীল) ধরো। ব্যাটারি এখনো লাগিও না।</span><span class="en">Use the top rail as + (red) and the bottom rail as − (blue). Don't connect the battery yet.</span></li>
+    <li><span class="bn">+ রেল থেকে R1 (47k), তারপর প্রিসেট VR1 (মাঝের পা + একপাশের পা ব্যবহার করো) — এর শেষ মাথা হলো বিন্দু B।</span><span class="en">From the + rail: R1 (47k), then preset VR1 (use the middle leg + one side leg) — its far end is point B.</span></li>
+    <li><span class="bn">LDR-এর এক পা B-তে, আরেক পা − রেলে। (LDR-এর কোনো +/− নেই।)</span><span class="en">One LDR leg to B, the other to the − rail. (An LDR has no +/−.)</span></li>
+    <li><span class="bn">BC547-এর চ্যাপ্টা দিক তোমার দিকে, পা নিচে: বাম থেকে C–B–E। Q1-এর B → বিন্দু B। Q1-এর E → Q2-এর B। Q2-এর E → − রেল।</span><span class="en">BC547 flat face towards you, legs down: left to right C–B–E. Q1's B → point B. Q1's E → Q2's B. Q2's E → − rail.</span></li>
+    <li><span class="bn">Q1-এর C আর Q2-এর C একসাথে জোড়া দাও — এটা "LED বাস"।</span><span class="en">Join Q1's C and Q2's C together — this is the "LED bus".</span></li>
+    <li><span class="bn">প্রতিটা LED: + রেল → 100Ω → LED লম্বা পা; LED খাটো পা → LED বাস। (প্রতিটা LED-এর আলাদা রেজিস্টর!)</span><span class="en">Each LED: + rail → 100 Ω → LED long leg; LED short leg → LED bus. (Each LED gets its own resistor!)</span></li>
+    <li><span class="bn">ব্যাটারি লাগাও। LDR আঙুলে ঢাকো — LED জ্বলবে। আঙুল সরাও — নিভবে।</span><span class="en">Connect the battery. Cover the LDR with your finger — LEDs light. Uncover — they go off.</span></li>
+    <li><span class="bn"><b>ক্যালিব্রেশন:</b> সন্ধ্যার আলোয় (যখন বাতি জ্বলা উচিত) প্রিসেট আস্তে ঘোরাও যতক্ষণ না LED ঠিক জ্বলতে শুরু করে। ব্যস!</span><span class="en"><b>Calibrate:</b> at dusk (when you want the lamp on), slowly turn the preset until the LEDs just start to glow. Done!</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">LDR-এর রেজিস্ট্যান্স আলোতে কম (কয়েক kΩ), অন্ধকারে অনেক বেশি (প্রায় ১MΩ)। R1+VR1 আর LDR মিলে একটা দাঁড়িপাল্লা: দিনে LDR কম রেজিস্ট্যান্স তাই B বিন্দুর ভোল্টেজ প্রায় ০ — ট্রানজিস্টর বন্ধ, LED নিভে। রাতে LDR-এর রেজিস্ট্যান্স বাড়ে, B-এর ভোল্টেজ উঠে যায় (~১.৩V এর বেশি) — ট্রানজিস্টর চালু, LED জ্বলে। দুইটা ট্রানজিস্টর একসাথে (ডার্লিংটন) রাখায় খুব কম বেস কারেন্টেই ৬০mA পর্যন্ত LED কারেন্ট চালানো যায়।</span><span class="en">An LDR has low resistance in light (a few kΩ) and very high resistance in the dark (about 1 MΩ). R1+VR1 and the LDR form a see-saw: by day the LDR is low, so point B is near 0V — transistors off, LEDs off. At night the LDR rises, B goes up (above ~1.3V) — transistors on, LEDs on. Using two transistors together (Darlington) lets a tiny base current drive up to ~60 mA of LED current.</span></p>
+  <div class="flow">
+    <div class="node in">🌑 <span class="bn">অন্ধকার?</span><span class="en">Dark?</span><small>LDR ≈ 1MΩ</small></div><div class="arrow">→</div>
+    <div class="node cpu">⬆️ <span class="bn">B-তে ভোল্ট বাড়ে</span><span class="en">B voltage rises</span><small>Q1+Q2 ON</small></div><div class="arrow">→</div>
+    <div class="node out">💡 <span class="bn">LED জ্বলে</span><span class="en">LEDs on</span><small>~20mA each</small></div>
+  </div>
+  <div class="box note"><b>ℹ️ <span class="bn">হিসাবটা</span><span class="en">The numbers</span></b>
+    <span class="bn">6V-এ: LED কারেন্ট ≈ (6 − 3 LED − 0.9 ডার্লিংটন) ÷ 100Ω ≈ 21mA প্রতিটা, মোট ~৬৩mA — BC547 (সর্বোচ্চ 100mA) এর মধ্যে। 9V হলে 220Ω দাও: (9 − 3 − 0.9) ÷ 220 ≈ 23mA।</span><span class="en">On 6V: LED current ≈ (6 − 3 LED − 0.9 Darlington) ÷ 100 Ω ≈ 21 mA each, ~63 mA total — within the BC547's 100 mA limit. On 9V use 220 Ω: (9 − 3 − 0.9) ÷ 220 ≈ 23 mA.</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">সবসময় জ্বলে</span><span class="en">Always on</span></td><td><span class="bn">প্রিসেট বেশি / LDR-এ আলো পড়ছে না</span><span class="en">Preset too high / no light reaching the LDR</span></td><td><span class="bn">প্রিসেট উল্টো দিকে ঘোরাও; LDR খোলা জায়গায় রাখো</span><span class="en">Turn the preset the other way; expose the LDR</span></td></tr>
+    <tr><td><span class="bn">কখনো জ্বলে না</span><span class="en">Never turns on</span></td><td><span class="bn">ট্রানজিস্টরের পা ভুল (CBE) / LED উল্টো</span><span class="en">Transistor legs wrong (CBE) / LED reversed</span></td><td><span class="bn">চ্যাপ্টা দিক মিলিয়ে আবার বসাও; LED ঘুরাও</span><span class="en">Re-seat using the flat face; flip the LEDs</span></td></tr>
+    <tr><td><span class="bn">জ্বলে-নিভে কাঁপে (ফ্লিকার)</span><span class="en">Flickers on/off</span></td><td><span class="bn">LED-এর আলো LDR-এ পড়ছে (ফিডব্যাক)</span><span class="en">LED light falls on the LDR (feedback)</span></td><td><span class="bn">LDR-কে কালো স্ট্র/টিউবে ঢেকে বাইরের দিকে মুখ করাও</span><span class="en">Put the LDR in a black straw/tube pointing outward</span></td></tr>
+    <tr><td><span class="bn">আস্তে আস্তে জ্বলে (হঠাৎ নয়)</span><span class="en">Fades in slowly (not a snap)</span></td><td><span class="bn">এই সরল সার্কিটের স্বভাব</span><span class="en">Normal for this simple circuit</span></td><td><span class="bn">ঝটপট অন-অফ চাইলে রিলে/কম্পারেটর ভার্সন (নিচে) দেখো</span><span class="en">For a crisp switch use the relay/comparator version (below)</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">রিলে লাগিয়ে বড় বাতি চালাও — পুরো ভার্সন <a href="#k-auto-light" data-section="k-auto-light">অটো নাইট লাইট (LDR+রিলে)</a> পেজে। ২২০V অংশ শুধু বড়দের কাজ।</span><span class="en">Add a relay to switch a bigger lamp — full version on the <a href="#k-auto-light" data-section="k-auto-light">auto night light (LDR+relay)</a> page. The 220V part is adults-only.</span></li>
+    <li><span class="bn">LED বাসের সাথে একটা সুইচ রাখো যাতে দিনে পুরো সার্কিট বন্ধ রাখা যায় — দিনে ডিভাইডার প্রায় ০.১mA খরচ করে।</span><span class="en">Add a main switch so you can turn it fully off — by day the divider still draws about 0.1 mA.</span></li>
+    <li><span class="bn">সোলার প্যানেল + TP4056 + 18650 দিয়ে দিনে চার্জ হয়ে রাতে জ্বলা "সোলার গার্ডেন লাইট" বানাও।</span><span class="en">Make a "solar garden light" with a small panel + TP4056 + 18650 that charges by day and shines at night.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">LDR-এর রেজিস্ট্যান্স মাল্টিমিটারে মেপে দেখো: ঘরের আলোয় কত, হাতে ঢাকলে কত। এই দুই সংখ্যা জানলে R1+VR1 কত হবে নিজেই ঠিক করতে পারবে — উপরের রেজিস্ট্যান্স মোটামুটি "সন্ধ্যার LDR মানের" কাছাকাছি রাখো। দেখো <a href="#c-ldr" data-section="c-ldr">LDR পেজ</a>।</span><span class="en">Measure your LDR with a multimeter: in room light and when covered by your hand. Knowing those two numbers lets you choose R1+VR1 yourself — keep the top resistance close to the LDR's value at dusk. See the <a href="#c-ldr" data-section="c-ldr">LDR page</a>.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">LDR আলো বুঝে রেজিস্ট্যান্স বদলায়</span><span class="en">An LDR changes resistance with light</span></li>
+    <li><span class="bn">দুই রেজিস্ট্যান্স মিলে ভোল্টেজ ডিভাইডার</span><span class="en">Two resistances make a voltage divider</span></li>
+    <li><span class="bn">ট্রানজিস্টর = ছোট কারেন্ট দিয়ে বড় কারেন্টের সুইচ</span><span class="en">A transistor = a switch for big current using a small one</span></li>
+    <li><span class="bn">"যদি অন্ধকার, তাহলে জ্বলো" — একটা শর্ত (দেখো <a href="#k-logic" data-section="k-logic">যদি-তাহলে</a>)</span><span class="en">"If dark, then light" — a condition (see <a href="#k-logic" data-section="k-logic">if-then</a>)</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-led-chaser ========== -->
+<section class="page" id="p-led-chaser">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>✨ <span class="bn">LED চেজার (555 + 4017)</span><span class="en">LED chaser (555 + 4017)</span></h2>
+    <p class="lead"><span class="bn">১০টা LED একটার পর একটা দৌড়ে জ্বলবে — বিয়েবাড়ির আলোকসজ্জার মতো! দুইটা IC দিয়ে: 555 দেয় "টিক-টিক", 4017 গোনে ১ থেকে ১০।</span><span class="en">Ten LEDs light up one after another in a running pattern — like wedding decoration lights! Two ICs: the 555 makes the "tick-tick", the 4017 counts 1 to 10.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১.৫ ঘণ্টা</span><span class="en">1.5 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ১৫০–২৮০ (আনুমানিক)</span><span class="en">~৳150–280</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+</span><span class="en">Age 11+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">"ঘড়ি" (clock) সিগন্যাল আর "কাউন্টার" কী — বুঝা। একটা IC আরেকটা IC-কে চালায়, এভাবেই বড় ডিজিটাল সার্কিট তৈরি হয়।</span><span class="en">Understand what a "clock" signal and a "counter" are. One IC drives another — that's how big digital circuits are built.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">টাইমার IC</span><span class="en">Timer IC</span></td><td>NE555</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">কাউন্টার IC</span><span class="en">Counter IC</span></td><td>CD4017</td><td>1</td><td>৳15–30</td></tr>
+    <tr><td>R1</td><td>1kΩ</td><td>1</td><td>৳1</td></tr>
+    <tr><td>R2</td><td><span class="bn">10kΩ (ফিক্সড)</span><span class="en">10 kΩ (fixed)</span></td><td>1</td><td>৳1</td></tr>
+    <tr><td><span class="bn">স্পিড পট VR1</span><span class="en">Speed pot VR1</span></td><td>100kΩ</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td>C1</td><td><span class="bn">2.2µF ইলেক্ট্রোলাইটিক (≥16V)</span><span class="en">2.2 µF electrolytic (≥16V)</span></td><td>1</td><td>৳2–3</td></tr>
+    <tr><td>C2</td><td>10nF (103)</td><td>1</td><td>৳1</td></tr>
+    <tr><td>LED</td><td><span class="bn">5mm, যেকোনো রং</span><span class="en">5 mm, any colour</span></td><td>10</td><td>৳20–30</td></tr>
+    <tr><td><span class="bn">LED রেজিস্টর (কমন)</span><span class="en">LED resistor (common)</span></td><td>470Ω–1kΩ</td><td>1</td><td>৳1</td></tr>
+    <tr><td><span class="bn">9V ব্যাটারি + স্ন্যাপ, ব্রেডবোর্ড, জাম্পার</span><span class="en">9V battery + snap, breadboard, jumpers</span></td><td>—</td><td>—</td><td>৳150–220</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও কীভাবে "দৌড়ায়"</span><span class="en">Circuit diagram &amp; how it "runs"</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Schematic: 555 astable output pin 3 to CD4017 clock pin 14; ten outputs to LEDs with a common resistor to ground">
+        <g stroke="#334155" stroke-width="2.5" fill="none">
+          <line x1="20" y1="25" x2="540" y2="25"/>
+          <line x1="20" y1="310" x2="540" y2="310"/>
+          <line x1="50" y1="25" x2="50" y2="40"/><line x1="50" y1="70" x2="50" y2="90"/>
+          <line x1="50" y1="120" x2="50" y2="140"/><line x1="50" y1="170" x2="50" y2="190"/>
+          <line x1="50" y1="190" x2="50" y2="230"/><line x1="50" y1="250" x2="50" y2="310"/>
+          <polyline points="50,80 100,80 100,120 120,120"/>
+          <polyline points="50,205 100,205 100,160 120,160"/>
+          <line x1="100" y1="180" x2="120" y2="180"/><line x1="100" y1="160" x2="100" y2="180"/>
+          <polyline points="160,60 160,25"/><polyline points="190,60 190,25"/>
+          <polyline points="175,220 175,310"/>
+          <polyline points="230,140 290,140"/>
+          <polyline points="210,220 210,255"/><line x1="210" y1="275" x2="210" y2="310"/>
+          <polyline points="390,60 390,25"/>
+          <polyline points="330,220 330,310"/><polyline points="360,220 360,310"/><polyline points="390,220 390,310"/>
+          <line x1="440" y1="70" x2="490" y2="70"/><line x1="440" y1="90" x2="490" y2="90"/><line x1="440" y1="190" x2="490" y2="190"/>
+          <line x1="510" y1="70" x2="525" y2="70"/><line x1="510" y1="90" x2="525" y2="90"/><line x1="510" y1="190" x2="525" y2="190"/>
+          <line x1="525" y1="65" x2="525" y2="240"/><line x1="525" y1="270" x2="525" y2="310"/>
+        </g>
+        <rect x="120" y="60" width="110" height="160" rx="6" fill="#1f2937"/>
+        <text x="152" y="145" font-size="16" fill="#fff" font-weight="700">555</text>
+        <g font-size="11" fill="#fde68a"><text x="150" y="76">8</text><text x="182" y="76">4</text><text x="124" y="124">7</text><text x="124" y="164">6</text><text x="124" y="184">2</text><text x="214" y="144">3</text><text x="168" y="214">1</text><text x="204" y="214">5</text></g>
+        <rect x="290" y="60" width="150" height="160" rx="6" fill="#1f2937"/>
+        <text x="330" y="145" font-size="16" fill="#fff" font-weight="700">CD4017</text>
+        <g font-size="11" fill="#fde68a"><text x="294" y="144">14 CLK</text><text x="382" y="76">16</text><text x="320" y="214">8</text><text x="349" y="214">13</text><text x="378" y="214">15</text><text x="400" y="74">Q0 (3)</text><text x="400" y="94">Q1 (2)</text><text x="400" y="194">Q9 (11)</text></g>
+        <text x="455" y="140" font-size="16" fill="#64748b">⋮</text>
+        <rect x="40" y="40" width="20" height="30" fill="#e7d3a8" stroke="#334155"/><text x="64" y="60" font-size="11" fill="#0f172a">R1 1k</text>
+        <rect x="40" y="90" width="20" height="30" fill="#e7d3a8" stroke="#334155"/><text x="64" y="104" font-size="11" fill="#0f172a">R2 10k</text>
+        <rect x="40" y="140" width="20" height="30" fill="#fff" stroke="#334155"/><line x1="30" y1="166" x2="70" y2="144" stroke="#2563eb" stroke-width="2"/><text x="64" y="156" font-size="11" fill="#0f172a">VR1 100k</text>
+        <line x1="36" y1="230" x2="64" y2="230" stroke="#1d4ed8" stroke-width="4"/><line x1="36" y1="250" x2="64" y2="250" stroke="#1d4ed8" stroke-width="4"/><text x="66" y="245" font-size="11" fill="#0f172a">C1 2.2µF</text>
+        <line x1="196" y1="255" x2="224" y2="255" stroke="#f59e0b" stroke-width="4"/><line x1="196" y1="275" x2="224" y2="275" stroke="#f59e0b" stroke-width="4"/><text x="228" y="270" font-size="11" fill="#0f172a">C2 10nF</text>
+        <g fill="#ef4444" stroke="#334155"><polygon points="490,62 490,78 510,70"/><polygon points="490,82 490,98 510,90"/><polygon points="490,182 490,198 510,190"/></g>
+        <rect x="515" y="240" width="20" height="30" fill="#e7d3a8" stroke="#334155"/><text x="470" y="262" font-size="11" fill="#0f172a">470Ω</text>
+        <text x="24" y="18" font-size="12" fill="#dc2626">+9V</text><text x="24" y="326" font-size="12" fill="#111827">GND</text>
+        <text x="236" y="132" font-size="11" fill="#2563eb">clock</text>
+      </svg>
+      <div class="caption"><span class="bn">555-এর পিন ৩ (ঘড়ি) → 4017-এর পিন ১৪। 4017-এর ১০টা আউটপুট → ১০টা LED → একটা কমন রেজিস্টর → GND। পিন ৮, ১৩, ১৫ → GND; পিন ১৬ → +9V।</span><span class="en">555 pin 3 (clock) → 4017 pin 14. The 4017's ten outputs → ten LEDs → one common resistor → GND. Pins 8, 13, 15 → GND; pin 16 → +9V.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 420 260" role="img" aria-label="Timing diagram: each clock pulse moves the lit output from Q0 to Q1 to Q2">
+        <g font-size="12" fill="#0f172a"><text x="10" y="45">CLK</text><text x="10" y="105">Q0</text><text x="10" y="155">Q1</text><text x="10" y="205">Q2</text></g>
+        <polyline points="50,55 70,55 70,30 100,30 100,55 130,55 130,30 160,30 160,55 190,55 190,30 220,30 220,55 250,55 250,30 280,30 280,55 400,55" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <polyline points="50,90 70,90 70,115 400,115" fill="none" stroke="#ef4444" stroke-width="3"/>
+        <polyline points="50,165 70,165 130,165 130,140 190,140 190,165 400,165" fill="none" stroke="#ef4444" stroke-width="3"/>
+        <polyline points="50,215 190,215 190,190 250,190 250,215 400,215" fill="none" stroke="#ef4444" stroke-width="3"/>
+        <line x1="70" y1="20" x2="70" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <line x1="130" y1="20" x2="130" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <line x1="190" y1="20" x2="190" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <line x1="250" y1="20" x2="250" y2="230" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <text x="60" y="250" font-size="12" fill="#64748b">each rising edge of CLK → next LED</text>
+        <text x="290" y="205" font-size="12" fill="#64748b">… Q3 … Q9 → Q0</text>
+      </svg>
+      <div class="caption"><span class="bn">ঘড়ির প্রতিটা "উপরে ওঠা" (rising edge) পরের আউটপুট HIGH করে — একসাথে সবসময় একটাই LED জ্বলে।</span><span class="en">Each "rising edge" of the clock makes the next output HIGH — only one LED is ever on at a time.</span></div>
+    </div>
+  </div>
+
+  <h3>📌 <span class="bn">পিন সংযোগ তালিকা</span><span class="en">Pin connection list</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>NE555</h4>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th><span class="bn">পিন</span><span class="en">Pin</span></th><th><span class="bn">কোথায় যাবে</span><span class="en">Goes to</span></th></tr>
+        <tr><td>1</td><td>GND</td></tr>
+        <tr><td>2 + 6</td><td><span class="bn">একসাথে জোড়া → C1 (+); C1 (−) → GND</span><span class="en">Tied together → C1 (+); C1 (−) → GND</span></td></tr>
+        <tr><td>3</td><td><span class="bn">আউটপুট → 4017 পিন ১৪</span><span class="en">Output → 4017 pin 14</span></td></tr>
+        <tr><td>4, 8</td><td>+9V</td></tr>
+        <tr><td>5</td><td><span class="bn">C2 10nF → GND</span><span class="en">C2 10 nF → GND</span></td></tr>
+        <tr><td>7</td><td><span class="bn">R1 (থেকে +9V) ও R2+VR1 (থেকে পিন ২/৬) এর মাঝখানে</span><span class="en">Between R1 (from +9V) and R2+VR1 (to pins 2/6)</span></td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h4>CD4017</h4>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th><span class="bn">পিন</span><span class="en">Pin</span></th><th><span class="bn">কোথায় যাবে</span><span class="en">Goes to</span></th></tr>
+        <tr><td>16</td><td>+9V (VDD)</td></tr>
+        <tr><td>8</td><td>GND (VSS)</td></tr>
+        <tr><td>13</td><td><span class="bn">GND (ক্লক চালু রাখে)</span><span class="en">GND (clock enable)</span></td></tr>
+        <tr><td>15</td><td><span class="bn">GND (রিসেট বন্ধ)</span><span class="en">GND (reset off)</span></td></tr>
+        <tr><td>14</td><td><span class="bn">555 পিন ৩ থেকে ক্লক</span><span class="en">Clock from 555 pin 3</span></td></tr>
+        <tr><td>3, 2, 4, 7, 10, 1, 5, 6, 9, 11</td><td><span class="bn">Q0 থেকে Q9 — এই ক্রমে LED ১ থেকে ১০</span><span class="en">Q0 to Q9 — LEDs 1 to 10 in this order</span></td></tr>
+        <tr><td>12</td><td><span class="bn">খালি (ক্যারি আউট)</span><span class="en">Unused (carry out)</span></td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">চেজার কত দ্রুত চলবে?</span><span class="en">How fast will it chase?</span></h4>
+    <p><span class="bn">f = 1.44 ÷ ((R1 + 2×R2) × C)। এখানে R2 = ১০k + পটের মান।</span><span class="en">f = 1.44 ÷ ((R1 + 2×R2) × C). Here R2 = 10k + the pot setting.</span></p>
+    <div class="row">
+      <label><span class="bn">R1 (kΩ)</span><span class="en">R1 (kΩ)</span><input id="p-led-chaser-r1" type="number" value="1" min="0.1" step="0.1"></label>
+      <label><span class="bn">R2 মোট (kΩ)</span><span class="en">R2 total (kΩ)</span><input id="p-led-chaser-r2" type="number" value="60" min="1" step="1"></label>
+      <label><span class="bn">C (µF)</span><span class="en">C (µF)</span><input id="p-led-chaser-c" type="number" value="2.2" min="0.01" step="0.1"></label>
+    </div>
+    <div class="result" id="p-led-chaser-out"></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">দুইটা IC ব্রেডবোর্ডের মাঝের খাঁজের দুই পাশে বসাও — খাঁজ (notch)/বিন্দু বাম দিকে। পিন ১ নিচের বাম কোণে। দেখো <a href="#e-breadboard" data-section="e-breadboard">ব্রেডবোর্ড</a>।</span><span class="en">Seat both ICs across the breadboard's centre gap — notch/dot to the left. Pin 1 is bottom-left. See <a href="#e-breadboard" data-section="e-breadboard">breadboard</a>.</span></li>
+    <li><span class="bn">প্রথমে পাওয়ার: 555 এর ৮ ও ৪ → +, ১ → −। 4017 এর ১৬ → +, ৮, ১৩, ১৫ → −।</span><span class="en">Power first: 555 pins 8 & 4 → +, pin 1 → −. 4017 pin 16 → +, pins 8, 13, 15 → −.</span></li>
+    <li><span class="bn">555-এর টাইমিং অংশ: +9V → R1 → পিন ৭ → R2 → VR1 → পিন ২ ও ৬ (একসাথে) → C1 (+); C1 (−) → GND। পিন ৫ → 10nF → GND।</span><span class="en">555 timing: +9V → R1 → pin 7 → R2 → VR1 → pins 2 & 6 (tied) → C1 (+); C1 (−) → GND. Pin 5 → 10 nF → GND.</span></li>
+    <li><span class="bn">555 পিন ৩ থেকে একটা জাম্পার 4017 পিন ১৪-এ।</span><span class="en">One jumper from 555 pin 3 to 4017 pin 14.</span></li>
+    <li><span class="bn">LED গুলো সারি করে বসাও: প্রতিটার লম্বা পা 4017-এর আউটপুটে (৩, ২, ৪, ৭, ১০, ১, ৫, ৬, ৯, ১১ — এই ক্রমে)। সব খাটো পা একটা সারিতে জোড়া → 470Ω → GND।</span><span class="en">Line up the LEDs: each long leg to a 4017 output (3, 2, 4, 7, 10, 1, 5, 6, 9, 11 — in that order). All short legs join one row → 470 Ω → GND.</span></li>
+    <li><span class="bn">সব আরেকবার মিলিয়ে নিয়ে ব্যাটারি লাগাও — LED দৌড় শুরু! পট ঘুরিয়ে গতি বদলাও।</span><span class="en">Double-check everything, then connect the battery — the LEDs start running! Turn the pot to change speed.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">555 এখানে "অ্যাস্টেবল" মোডে — C1 বারবার চার্জ-ডিসচার্জ হয়ে পিন ৩-এ স্কয়ার ওয়েভ (টিক-টিক) দেয়। 4017 হলো "দশক কাউন্টার": প্রতিটা টিকে সে পরের আউটপুটে চলে যায় — Q0, Q1, Q2 … Q9, তারপর আবার Q0। যেহেতু একসাথে মাত্র একটা আউটপুট HIGH থাকে, তাই সব LED-এর জন্য একটাই কমন রেজিস্টর যথেষ্ট।</span><span class="en">The 555 runs in "astable" mode — C1 charges and discharges over and over, making a square wave (tick-tick) on pin 3. The 4017 is a "decade counter": on every tick it moves to the next output — Q0, Q1, Q2 … Q9, then back to Q0. Because only one output is HIGH at a time, one common resistor is enough for all the LEDs.</span></p>
+  <div class="box note"><b>ℹ️ <span class="bn">গতির হিসাব</span><span class="en">Speed maths</span></b>
+    <span class="bn">পট মাঝামাঝি (R2 ≈ 10k + 50k = 60k): f = 1.44 ÷ ((1k + 120k) × 2.2µF) ≈ 5.4 Hz। পট সর্বোচ্চ (R2 = 110k): ≈ 2.9 Hz। পট শূন্য (R2 = 10k): ≈ 31 Hz — এত দ্রুত যে সব LED একসাথে জ্বলছে মনে হবে!</span><span class="en">Pot mid-way (R2 ≈ 10k + 50k = 60k): f = 1.44 ÷ ((1k + 120k) × 2.2 µF) ≈ 5.4 Hz. Pot at max (R2 = 110k): ≈ 2.9 Hz. Pot at zero (R2 = 10k): ≈ 31 Hz — so fast all the LEDs seem lit at once!</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">একটা LED জ্বলে থাকে, নড়ে না</span><span class="en">One LED stays lit, doesn't move</span></td><td><span class="bn">ক্লক আসছে না (555 চলছে না) বা পিন ১৩ GND-এ নেই</span><span class="en">No clock (555 not running) or pin 13 not grounded</span></td><td><span class="bn">555 পিন ৩-এ একটা LED+1k লাগিয়ে দেখো ঝিকমিক করে কিনা; পিন ১৩ GND করো</span><span class="en">Put an LED+1k on 555 pin 3 to see it blink; ground pin 13</span></td></tr>
+    <tr><td><span class="bn">এলোমেলো লাফায়</span><span class="en">Jumps around randomly</span></td><td><span class="bn">পিন ১৫ (রিসেট) ভাসমান, বা LED ক্রম ভুল</span><span class="en">Pin 15 (reset) floating, or LEDs in wrong order</span></td><td><span class="bn">পিন ১৫ GND; পিন তালিকা আবার মিলাও</span><span class="en">Ground pin 15; re-check the pin list</span></td></tr>
+    <tr><td><span class="bn">কিছু LED কখনো জ্বলে না</span><span class="en">Some LEDs never light</span></td><td><span class="bn">সেই LED উল্টো বা ভুল পিনে</span><span class="en">That LED reversed or on the wrong pin</span></td><td><span class="bn">LED ঘোরাও, পিন নম্বর দেখো</span><span class="en">Flip the LED, check the pin number</span></td></tr>
+    <tr><td><span class="bn">সব LED একসাথে আবছা জ্বলে</span><span class="en">All LEDs dimly lit together</span></td><td><span class="bn">খুব দ্রুত চলছে</span><span class="en">Running too fast</span></td><td><span class="bn">পট ঘোরাও বা C1 বড় (4.7µF) দাও</span><span class="en">Turn the pot or use a bigger C1 (4.7 µF)</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>ছোট সিকোয়েন্স:</b> ৬টা LED চাইলে পিন ১৫ GND থেকে খুলে Q6 (পিন ৫)-এর সাথে জোড়া দাও — Q6 আসামাত্র রিসেট হয়ে Q0-তে ফিরবে, অর্থাৎ Q0–Q5 চলবে।</span><span class="en"><b>Shorter sequence:</b> for 6 LEDs, take pin 15 off GND and join it to Q6 (pin 5) — reaching Q6 resets to Q0 at once, so Q0–Q5 run.</span></li>
+    <li><span class="bn"><b>"নাইট রাইডার" (আসা-যাওয়া):</b> ৬টা LED-কে ১০টা আউটপুট থেকে ডায়োড (1N4148) দিয়ে এমনভাবে জোড়া দাও যাতে আলো সামনে গিয়ে আবার পেছনে ফেরে।</span><span class="en"><b>"Knight Rider" (back and forth):</b> wire 6 LEDs to the 10 outputs through diodes (1N4148) so the light runs forward then back.</span></li>
+    <li><span class="bn">কার্ডবোর্ডে হার্ট বা নাম আকারে LED সাজিয়ে উপহার বানাও।</span><span class="en">Arrange the LEDs in a heart or a name on card for a gift.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">CD4017 হলো CMOS IC — শুকনো দিনে শরীরের স্ট্যাটিকেই নষ্ট হতে পারে। ধরার আগে কোনো ধাতব কল/জানালার গ্রিল ছুঁয়ে নাও, আর কখনো কোনো ইনপুট পিন (১৩, ১৪, ১৫) খোলা রেখো না। IC সকেট ব্যবহার করলে সোল্ডারিংয়ের তাপেও IC বাঁচে। দেখো <a href="#c-ic555" data-section="c-ic555">IC ও 555</a>।</span><span class="en">The CD4017 is a CMOS IC — body static on a dry day can kill it. Touch a metal tap/window grill before handling, and never leave an input pin (13, 14, 15) floating. Using an IC socket also protects the IC from soldering heat. See <a href="#c-ic555" data-section="c-ic555">ICs &amp; 555</a>.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">555 দিয়ে "ঘড়ি" (clock) সিগন্যাল বানানো যায়</span><span class="en">A 555 can make a "clock" signal</span></li>
+    <li><span class="bn">কাউন্টার প্রতিটা ক্লকে এক ধাপ এগোয়</span><span class="en">A counter moves one step per clock pulse</span></li>
+    <li><span class="bn">R ও C বদলে গতি বদলানো যায়</span><span class="en">Changing R and C changes the speed</span></li>
+    <li><span class="bn">IC-এর পিন নম্বর গোনা (খাঁজ থেকে ঘড়ির উল্টো দিকে)</span><span class="en">Counting IC pins (anticlockwise from the notch)</span></li>
+  </ul>
+  <script>
+  (function () {
+    var r1 = document.getElementById('p-led-chaser-r1'), r2 = document.getElementById('p-led-chaser-r2'),
+        c = document.getElementById('p-led-chaser-c'), out = document.getElementById('p-led-chaser-out');
+    if (!r1 || !r2 || !c || !out) return;
+    function calc() {
+      var R1 = parseFloat(r1.value) * 1000, R2 = parseFloat(r2.value) * 1000, C = parseFloat(c.value) / 1e6;
+      if (!(R1 > 0 && R2 > 0 && C > 0)) { out.textContent = '—'; return; }
+      var f = 1.44 / ((R1 + 2 * R2) * C);
+      var lap = 10 / f;
+      var mood = f > 20 ? '⚡ too fast to see · দেখা যাবে না' : (f > 8 ? '🏃 fast · দ্রুত' : (f >= 2 ? '✨ nice chase · সুন্দর' : '🐢 slow · ধীর'));
+      out.textContent = 'f ≈ ' + f.toFixed(2) + ' Hz  •  one round of 10 LEDs ≈ ' + lap.toFixed(2) + ' s  •  ' + mood;
+    }
+    [r1, r2, c].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ========== p-quiz-buzzer ========== -->
+<section class="page" id="p-quiz-buzzer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🔔 <span class="bn">কুইজ বাজার (কে আগে চাপল?)</span><span class="en">Quiz buzzer (who pressed first?)</span></h2>
+    <p class="lead"><span class="bn">টিভির কুইজ শোর মতো — তিনজন খেলোয়াড়, যে আগে বোতাম চাপবে শুধু তার বাতি জ্বলবে আর বাজার বাজবে। বাকিরা "লক"! স্কুলের কুইজ প্রতিযোগিতায় কাজে লাগাও।</span><span class="en">Just like a TV quiz show — three players, and only whoever presses first gets their light and the beep. Everyone else is "locked out"! Use it for school quiz contests.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১.৫ ঘণ্টা</span><span class="en">1.5 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ৪৫০–৭০০ (আনুমানিক)</span><span class="en">~৳450–700</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+</span><span class="en">Age 11+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">আরডুইনোতে "যদি প্রথম চাপ, তাহলে লক করো" — এমন সিদ্ধান্তের লজিক লেখা। ইনপুট (বোতাম), সিদ্ধান্ত (কোড) আর আউটপুট (LED, বাজার) — তিনটাই একসাথে।</span><span class="en">Write decision logic in an Arduino: "if first press, then lock". Inputs (buttons), decision (code) and outputs (LEDs, buzzer) all together.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">আরডুইনো</span><span class="en">Arduino</span></td><td><span class="bn">Nano বা Uno</span><span class="en">Nano or Uno</span></td><td>1</td><td>৳350–550</td></tr>
+    <tr><td><span class="bn">বড় পুশ বোতাম (খেলোয়াড়)</span><span class="en">Big push buttons (players)</span></td><td><span class="bn">12mm বা আর্কেড বোতাম</span><span class="en">12 mm or arcade buttons</span></td><td>3</td><td>৳30–150</td></tr>
+    <tr><td><span class="bn">ছোট পুশ বোতাম (হোস্ট রিসেট)</span><span class="en">Small push button (host reset)</span></td><td>6mm tactile</td><td>1</td><td>৳3–5</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল, সবুজ, নীল</span><span class="en">Red, green, blue</span></td><td>3</td><td>৳6–10</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistors</span></td><td>220Ω</td><td>3</td><td>৳3</td></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার</span><span class="en">Active buzzer</span></td><td><span class="bn">5V (≤25mA) বা বাজার মডিউল</span><span class="en">5V (≤25 mA) or buzzer module</span></td><td>1</td><td>৳15–40</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড, জাম্পার, লম্বা তার</span><span class="en">Breadboard, jumpers, long wires</span></td><td>—</td><td>—</td><td>৳150–250</td></tr>
+    <tr><td><span class="bn">পাওয়ার</span><span class="en">Power</span></td><td><span class="bn">USB পাওয়ার ব্যাংক, বা 9V → VIN</span><span class="en">USB power bank, or 9V → VIN</span></td><td>1</td><td><span class="bn">বাসায় আছে</span><span class="en">at home</span></td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ওয়্যারিং ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Wiring diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 540 320" role="img" aria-label="Wiring: three player buttons on D2 D3 D4 to GND, reset button on D9 to GND, LEDs on D5 D6 D7 through 220 ohm to GND, buzzer on D8">
+        <rect x="190" y="30" width="140" height="250" rx="8" fill="#1d4ed8"/>
+        <text x="218" y="160" font-size="16" fill="#fff" font-weight="700">Arduino</text>
+        <text x="228" y="180" font-size="13" fill="#fff">Nano/Uno</text>
+        <g font-size="12" fill="#fde68a">
+          <text x="196" y="64">D2</text><text x="196" y="104">D3</text><text x="196" y="144">D4</text><text x="196" y="224">D9</text><text x="196" y="264">GND</text>
+          <text x="302" y="64">D5</text><text x="302" y="104">D6</text><text x="302" y="144">D7</text><text x="302" y="224">D8</text><text x="296" y="264">GND</text>
+        </g>
+        <g stroke="#334155" stroke-width="2.5" fill="none">
+          <line x1="190" y1="60" x2="120" y2="60"/><line x1="190" y1="100" x2="120" y2="100"/><line x1="190" y1="140" x2="120" y2="140"/><line x1="190" y1="220" x2="120" y2="220"/>
+          <line x1="80" y1="60" x2="40" y2="60"/><line x1="80" y1="100" x2="40" y2="100"/><line x1="80" y1="140" x2="40" y2="140"/><line x1="80" y1="220" x2="40" y2="220"/>
+          <polyline points="40,60 40,300 500,300"/><line x1="190" y1="260" x2="160" y2="260"/><line x1="160" y1="260" x2="160" y2="300"/>
+          <line x1="330" y1="60" x2="380" y2="60"/><line x1="330" y1="100" x2="380" y2="100"/><line x1="330" y1="140" x2="380" y2="140"/>
+          <line x1="410" y1="60" x2="440" y2="60"/><line x1="410" y1="100" x2="440" y2="100"/><line x1="410" y1="140" x2="440" y2="140"/>
+          <line x1="462" y1="60" x2="500" y2="60"/><line x1="462" y1="100" x2="500" y2="100"/><line x1="462" y1="140" x2="500" y2="140"/>
+          <polyline points="500,60 500,300"/><line x1="330" y1="220" x2="420" y2="220"/><line x1="440" y1="240" x2="440" y2="270"/><line x1="440" y1="270" x2="500" y2="270"/>
+          <line x1="330" y1="260" x2="360" y2="260"/><line x1="360" y1="260" x2="360" y2="300"/>
+        </g>
+        <g fill="#fff" stroke="#334155" stroke-width="2">
+          <rect x="80" y="50" width="40" height="20" rx="4"/><rect x="80" y="90" width="40" height="20" rx="4"/><rect x="80" y="130" width="40" height="20" rx="4"/><rect x="80" y="210" width="40" height="20" rx="4"/>
+        </g>
+        <g font-size="11" fill="#0f172a"><text x="84" y="44">P1</text><text x="84" y="84">P2</text><text x="84" y="124">P3</text><text x="76" y="204">RESET</text></g>
+        <g fill="#e7d3a8" stroke="#334155"><rect x="380" y="52" width="30" height="16"/><rect x="380" y="92" width="30" height="16"/><rect x="380" y="132" width="30" height="16"/></g>
+        <text x="378" y="44" font-size="11" fill="#0f172a">220Ω</text>
+        <polygon points="440,50 440,70 462,60" fill="#ef4444" stroke="#334155"/><polygon points="440,90 440,110 462,100" fill="#22c55e" stroke="#334155"/><polygon points="440,130 440,150 462,140" fill="#3b82f6" stroke="#334155"/>
+        <rect x="420" y="205" width="40" height="35" rx="6" fill="#1f2937"/><text x="428" y="227" font-size="11" fill="#fff">BZ+</text>
+        <text x="40" y="316" font-size="12" fill="#111827">common GND</text>
+      </svg>
+      <div class="caption"><span class="bn">বোতাম: এক পা পিনে, আরেক পা GND-এ (কোডে INPUT_PULLUP)। LED: পিন → 220Ω → LED → GND। বাজার: D8 → বাজার + ; বাজার − → GND।</span><span class="en">Buttons: one leg to the pin, other leg to GND (INPUT_PULLUP in code). LEDs: pin → 220 Ω → LED → GND. Buzzer: D8 → buzzer +, buzzer − → GND.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 420 240" role="img" aria-label="Quiz table with three players' big buttons and lights, host in the middle">
+        <rect x="20" y="150" width="380" height="20" rx="4" fill="#92400e"/>
+        <rect x="40" y="170" width="12" height="60" fill="#78350f"/><rect x="368" y="170" width="12" height="60" fill="#78350f"/>
+        <g><circle cx="80" cy="140" r="16" fill="#ef4444"/><circle cx="80" cy="70" r="14" fill="#ef4444"/><circle cx="80" cy="70" r="26" fill="#fde047" opacity="0.5"/></g>
+        <g><circle cx="210" cy="140" r="16" fill="#22c55e"/><circle cx="210" cy="70" r="14" fill="#14532d"/></g>
+        <g><circle cx="340" cy="140" r="16" fill="#3b82f6"/><circle cx="340" cy="70" r="14" fill="#1e3a8a"/></g>
+        <g font-size="12" fill="#0f172a"><text x="60" y="30">Team 1</text><text x="190" y="30">Team 2</text><text x="320" y="30">Team 3</text></g>
+        <text x="58" y="112" font-size="11" fill="#b91c1c">FIRST!</text>
+        <rect x="140" y="200" width="140" height="22" rx="4" fill="#334155" opacity="0.85"/>
+        <text x="150" y="215" font-size="12" fill="#fff">host: RESET button</text>
+      </svg>
+      <div class="caption"><span class="bn">প্রতিটা দলের সামনে বড় বোতাম, উপরে তাদের রঙের বাতি। লাল দল আগে চেপেছে — শুধু লাল জ্বলছে।</span><span class="en">Each team has a big button in front and its coloured light above. Red pressed first — only red is lit.</span></div>
+    </div>
+  </div>
+
+  <h3>💻 <span class="bn">কোড (Arduino IDE-তে আপলোড করো)</span><span class="en">Code (upload in the Arduino IDE)</span></h3>
+<pre class="code"><code><span class="c">// Quiz buzzer: first of 3 players wins, others locked until host presses RESET</span>
+<span class="k">const int</span> btn[<span class="n">3</span>] = {<span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>};   <span class="c">// player buttons (to GND)</span>
+<span class="k">const int</span> led[<span class="n">3</span>] = {<span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>};   <span class="c">// player LEDs (via 220R to GND)</span>
+<span class="k">const int</span> BUZZER = <span class="n">8</span>;
+<span class="k">const int</span> RESET_BTN = <span class="n">9</span>;
+<span class="k">int</span> winner = -<span class="n">1</span>;                   <span class="c">// -1 = nobody yet</span>
+
+<span class="k">bool</span> <span class="f">anyPressed</span>() {
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+    <span class="k">if</span> (<span class="f">digitalRead</span>(btn[i]) == LOW) <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">return</span> <span class="k">false</span>;
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+    <span class="f">pinMode</span>(btn[i], INPUT_PULLUP);
+    <span class="f">pinMode</span>(led[i], OUTPUT);
+  }
+  <span class="f">pinMode</span>(BUZZER, OUTPUT);
+  <span class="f">pinMode</span>(RESET_BTN, INPUT_PULLUP);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (winner &lt; <span class="n">0</span>) {                  <span class="c">// waiting for the first press</span>
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+      <span class="k">if</span> (<span class="f">digitalRead</span>(btn[i]) == LOW) {
+        winner = i;                    <span class="c">// lock in the winner</span>
+        <span class="f">digitalWrite</span>(led[i], HIGH);
+        <span class="f">digitalWrite</span>(BUZZER, HIGH);
+        <span class="f">delay</span>(<span class="n">600</span>);
+        <span class="f">digitalWrite</span>(BUZZER, LOW);
+        <span class="k">break</span>;
+      }
+    }
+  } <span class="k">else if</span> (<span class="f">digitalRead</span>(RESET_BTN) == LOW) {   <span class="c">// host resets</span>
+    <span class="f">digitalWrite</span>(led[winner], LOW);
+    winner = -<span class="n">1</span>;
+    <span class="f">delay</span>(<span class="n">300</span>);                       <span class="c">// debounce</span>
+    <span class="k">while</span> (<span class="f">anyPressed</span>()) { }           <span class="c">// wait until all players let go</span>
+  }
+}</code></pre>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">আরডুইনো পিন</span><span class="en">Arduino pin</span></th><th><span class="bn">কী লাগবে</span><span class="en">Connects to</span></th></tr>
+    <tr><td>D2, D3, D4</td><td><span class="bn">খেলোয়াড় ১, ২, ৩ এর বোতাম → অপর পা GND</span><span class="en">Player 1, 2, 3 buttons → other leg to GND</span></td></tr>
+    <tr><td>D5, D6, D7</td><td><span class="bn">220Ω → LED (লম্বা পা) → LED খাটো পা GND</span><span class="en">220 Ω → LED (long leg) → LED short leg to GND</span></td></tr>
+    <tr><td>D8</td><td><span class="bn">অ্যাকটিভ বাজার + (বাজার − GND)। জোরে বাজাতে চাইলে BC547 + 1k দিয়ে চালাও</span><span class="en">Active buzzer + (buzzer − to GND). For a louder buzzer drive it through a BC547 + 1k</span></td></tr>
+    <tr><td>D9</td><td><span class="bn">হোস্টের রিসেট বোতাম → অপর পা GND</span><span class="en">Host reset button → other leg to GND</span></td></tr>
+    <tr><td>GND</td><td><span class="bn">সব বোতাম, LED, বাজারের কমন</span><span class="en">Common for all buttons, LEDs, buzzer</span></td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">কম্পিউটারে Arduino IDE ইন্সটল করো, বোর্ড USB-তে লাগাও, Tools → Board ও Port ঠিক করো। দেখো <a href="#c-arduino" data-section="c-arduino">আরডুইনো পেজ</a>।</span><span class="en">Install the Arduino IDE, plug the board into USB, set Tools → Board and Port. See the <a href="#c-arduino" data-section="c-arduino">Arduino page</a>.</span></li>
+    <li><span class="bn">ব্রেডবোর্ডে প্রথমে LED ও রেজিস্টর লাগাও, তারপর বাজার।</span><span class="en">On the breadboard fit the LEDs and resistors first, then the buzzer.</span></li>
+    <li><span class="bn">খেলোয়াড়দের বোতাম লম্বা তার (১–২ মিটার) দিয়ে টেবিলের দূরে বসাও। প্রতিটা বোতামের এক পা পিনে, আরেক পা GND-এ।</span><span class="en">Put the player buttons on long wires (1–2 m) out on the table. One leg of each button to its pin, the other to GND.</span></li>
+    <li><span class="bn">কোড কপি করে Upload চাপো।</span><span class="en">Copy the code and press Upload.</span></li>
+    <li><span class="bn">পরীক্ষা: P2 চাপো → সবুজ জ্বলবে + বিপ। এখন P1, P3 চাপলেও কিছু হবে না। RESET চাপো → সব নিভবে, আবার খেলা।</span><span class="en">Test: press P2 → green lights + beep. Now P1 and P3 do nothing. Press RESET → all off, play again.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">INPUT_PULLUP মানে আরডুইনোর ভেতরের একটা রেজিস্টর পিনকে HIGH রাখে; বোতাম চাপলে পিন GND-এ যায়, মানে LOW। কোড সেকেন্ডে হাজার হাজার বার বোতামগুলো দেখে। "winner" নামের একটা ভেরিয়েবল মনে রাখে কে জিতল। winner ঠিক হয়ে গেলে কোড আর খেলোয়াড়দের বোতাম দেখেই না — শুধু হোস্টের RESET খোঁজে। এটাই "লক"।</span><span class="en">INPUT_PULLUP means a resistor inside the Arduino holds the pin HIGH; pressing the button pulls it to GND, i.e. LOW. The code checks the buttons thousands of times per second. A variable called "winner" remembers who won. Once a winner is set, the code stops looking at the player buttons — it only watches the host's RESET. That's the "lock".</span></p>
+  <div class="flow">
+    <div class="node in">🔘 <span class="bn">বোতাম চাপ</span><span class="en">Button press</span><small>pin → LOW</small></div><div class="arrow">→</div>
+    <div class="node cpu">🧠 <span class="bn">winner খালি?</span><span class="en">No winner yet?</span><small>if (winner &lt; 0)</small></div><div class="arrow">→</div>
+    <div class="node out">💡🔔 <span class="bn">তার বাতি + বিপ, বাকিরা লক</span><span class="en">Their light + beep, others locked</span><small>until RESET</small></div>
+  </div>
+  <div class="box note"><b>ℹ️ <span class="bn">টাই হলে?</span><span class="en">What about a tie?</span></b>
+    <span class="bn">কোড প্রতি কয়েক মাইক্রোসেকেন্ডে সব বোতাম দেখে — মানুষের পক্ষে এত কাছাকাছি চাপা প্রায় অসম্ভব। আর RESET-এর পর কেউ বোতাম চেপে ধরে রাখলে, সে না ছাড়া পর্যন্ত খেলা শুরু হয় না — তাই আগেভাগে চেপে রাখার চালাকি চলবে না!</span><span class="en">The code checks every button every few microseconds — humans can't press that close together. And if anyone is holding a button after RESET, the game waits until they let go — so no cheating by holding it down early!</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">চালু করতেই একজন জিতে যায়</span><span class="en">Someone "wins" at power-up</span></td><td><span class="bn">বোতাম ভুল দুই পায়ে (সবসময় চাপা), বা GND-এ না গিয়ে 5V-এ</span><span class="en">Button on the wrong two legs (always closed), or wired to 5V instead of GND</span></td><td><span class="bn">৪-পায়ের বোতামে কোনাকুনি দুই পা ব্যবহার করো; অপর পা GND</span><span class="en">On a 4-leg button use two diagonal legs; other leg to GND</span></td></tr>
+    <tr><td><span class="bn">LED জ্বলে না, বিপ হয়</span><span class="en">Beep but no LED</span></td><td><span class="bn">LED উল্টো</span><span class="en">LED reversed</span></td><td><span class="bn">লম্বা পা রেজিস্টরের দিকে</span><span class="en">Long leg towards the resistor</span></td></tr>
+    <tr><td><span class="bn">বিপ নেই</span><span class="en">No beep</span></td><td><span class="bn">প্যাসিভ বাজার</span><span class="en">Passive buzzer</span></td><td><span class="bn">অ্যাকটিভ বাজার নাও, বা কোডে tone(BUZZER, 2000, 600) লিখো</span><span class="en">Use an active buzzer, or write tone(BUZZER, 2000, 600) in the code</span></td></tr>
+    <tr><td><span class="bn">লম্বা তারে মাঝে মাঝে ভুল ট্রিগার</span><span class="en">Random triggers on long wires</span></td><td><span class="bn">নয়েজ</span><span class="en">Electrical noise</span></td><td><span class="bn">প্রতিটা বোতামে 100nF ক্যাপাসিটর পিন থেকে GND-এ; তার পেঁচিয়ে (twisted) নাও</span><span class="en">Add 100 nF from each pin to GND; twist the button wires</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">৪–৬ জন খেলোয়াড়: অ্যারেতে আরও পিন যোগ করো (A0–A5 ও ডিজিটাল ইনপুট হিসেবে চলে)।</span><span class="en">4–6 players: add more pins to the arrays (A0–A5 also work as digital inputs).</span></li>
+    <li><span class="bn">১০ সেকেন্ডের টাইমার: কেউ না চাপলে লম্বা বিপ দিয়ে "সময় শেষ"।</span><span class="en">10-second timer: if nobody presses, a long beep says "time up".</span></li>
+    <li><span class="bn"><b>শুধু হার্ডওয়্যার (আরডুইনো ছাড়া):</b> প্রতিটা খেলোয়াড়ের জন্য একটা SCR (যেমন BT169) "লক" হিসেবে কাজ করতে পারে — একবার ট্রিগার হলে নিজেই চালু থাকে। একটা কমন রেজিস্টর দিয়ে বাকিদের আটকানো যায়, কিন্তু মান ঠিক রাখা জটিল — এটা অ্যাডভান্সড প্রজেক্ট।</span><span class="en"><b>Hardware-only (no Arduino):</b> one SCR (e.g. BT169) per player can act as a "latch" — once triggered it stays on. A shared resistor can lock the others out, but getting the values right is fiddly — that's an advanced project.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">আরডুইনো পিন থেকে সর্বোচ্চ ২০mA নাও — LED-এ 220Ω দিলে ~১৩mA, নিরাপদ। বড় বাজার, রিলে বা মোটর কখনো সরাসরি পিনে নয়, ট্রানজিস্টর দিয়ে চালাও। দেখো <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর</a> ও <a href="#k-arduino-if" data-section="k-arduino-if">আরডুইনো if/else প্রজেক্ট</a>।</span><span class="en">Take at most 20 mA from an Arduino pin — an LED with 220 Ω draws ~13 mA, safe. Never drive a big buzzer, relay or motor straight from a pin; use a transistor. See <a href="#c-transistor" data-section="c-transistor">transistor</a> and <a href="#k-arduino-if" data-section="k-arduino-if">Arduino if/else projects</a>.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">INPUT_PULLUP দিয়ে বোতাম পড়া (চাপলে LOW)</span><span class="en">Reading buttons with INPUT_PULLUP (pressed = LOW)</span></li>
+    <li><span class="bn">ভেরিয়েবল দিয়ে "মনে রাখা" (winner)</span><span class="en">"Remembering" with a variable (winner)</span></li>
+    <li><span class="bn">if/else দিয়ে লক ও রিসেট</span><span class="en">Locking and resetting with if/else</span></li>
+    <li><span class="bn">ইনপুট → সিদ্ধান্ত → আউটপুট</span><span class="en">Input → decision → output</span></li>
+  </ul>
+</section>

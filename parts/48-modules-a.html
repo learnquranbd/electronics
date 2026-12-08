@@ -1,0 +1,902 @@
+<!-- ===================== READY-MADE MODULES (A) ===================== -->
+
+<!-- ============ MODULE OVERVIEW ============ -->
+<section class="page" id="m-overview">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>📦 <span class="bn">মডিউল চেনা ও টার্মিনাল পড়া</span><span class="en">Know modules &amp; read terminal labels</span></h2>
+    <p class="lead"><span class="bn">মডিউল হলো আগে থেকে বানানো ছোট সার্কিট বোর্ড — একটা নির্দিষ্ট কাজ করে। শুধু ঠিক টার্মিনালে তার লাগালেই কাজ শুরু। টেকনিশিয়ানের কাছে এগুলো "লেগো ব্লক"-এর মতো।</span><span class="en">A module is a small pre-built circuit board that does one job. Connect the right wires to the right terminals and it works. For a technician, modules are like LEGO blocks.</span></p>
+    <div class="tags">
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">২০ মিনিট পড়া</span><span class="en">20 min read</span></span>
+      <span class="tag cost"><span class="bn">৳১০০–৳১,৫০০ (আনুমানিক)</span><span class="en">৳100–৳1,500 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 330" role="img" aria-label="Generic relay module board with labelled terminals, LED, preset and jumper">
+      <rect x="110" y="40" width="380" height="230" rx="10" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+      <!-- input header -->
+      <rect x="125" y="120" width="34" height="90" rx="3" fill="#111827"/>
+      <g fill="#fbbf24"><circle cx="142" cy="135" r="5"/><circle cx="142" cy="165" r="5"/><circle cx="142" cy="195" r="5"/></g>
+      <g font-size="13" fill="#f8fafc"><text x="166" y="139">VCC</text><text x="166" y="169">GND</text><text x="166" y="199">IN</text></g>
+      <!-- relay -->
+      <rect x="260" y="80" width="120" height="90" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="320" y="122" text-anchor="middle" font-size="14" fill="#fff">RELAY</text>
+      <text x="320" y="142" text-anchor="middle" font-size="11" fill="#dbeafe">10A 250VAC</text>
+      <!-- output terminal -->
+      <rect x="410" y="85" width="60" height="120" rx="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+      <g fill="#94a3b8"><circle cx="440" cy="105" r="9"/><circle cx="440" cy="145" r="9"/><circle cx="440" cy="185" r="9"/></g>
+      <!-- led, pot, jumper -->
+      <circle cx="220" cy="230" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+      <rect x="290" y="205" width="34" height="34" rx="4" fill="#1d4ed8"/><circle cx="307" cy="222" r="9" fill="#f8fafc"/><line x1="301" y1="222" x2="313" y2="222" stroke="#1f2937" stroke-width="3"/>
+      <rect x="350" y="210" width="34" height="18" rx="2" fill="#111827"/><rect x="352" y="212" width="16" height="14" fill="#facc15"/>
+      <!-- labels -->
+      <g font-size="13" fill="#0f172a">
+        <line x1="470" y1="105" x2="510" y2="80" stroke="#334155"/><text x="514" y="84">NO</text>
+        <line x1="470" y1="145" x2="510" y2="145" stroke="#334155"/><text x="514" y="149">COM</text>
+        <line x1="470" y1="185" x2="510" y2="210" stroke="#334155"/><text x="514" y="214">NC</text>
+        <line x1="142" y1="120" x2="90" y2="70" stroke="#334155"/><text x="20" y="66">Input pins</text>
+        <line x1="220" y1="238" x2="190" y2="300" stroke="#334155"/><text x="130" y="316">Status LED</text>
+        <line x1="307" y1="240" x2="300" y2="300" stroke="#334155"/><text x="262" y="316">Preset (pot)</text>
+        <line x1="367" y1="228" x2="410" y2="300" stroke="#334155"/><text x="392" y="316">Jumper</text>
+        <line x1="320" y1="80" x2="320" y2="25" stroke="#334155"/><text x="268" y="20">Relay (the switch)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">একটি সাধারণ মডিউলের অংশ: ইনপুট পিন, স্ট্যাটাস LED, প্রিসেট, জাম্পার, রিলে ও আউটপুট টার্মিনাল।</span><span class="en">Parts of a typical module: input pins, status LED, preset, jumper, relay and output terminals.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">মডিউল কী ও কেন</span><span class="en">What a module is and why use it</span></h3>
+  <p><span class="bn">একটা ব্যাটারি চার্জ কন্ট্রোলার নিজে বানাতে লাগে কম্প্যারেটর, রেফারেন্স ভোল্টেজ, ট্রানজিস্টর, রিলে, ডিসপ্লে… — অনেক সময় আর ভুলের সুযোগ। একই কাজের তৈরি মডিউল দোকানে ৳৩০০–৭০০-এ পাওয়া যায়, পরীক্ষিত ও সেটিং বাটনসহ। তাই মেরামত ও DIY-তে মডিউল ব্যবহার করলে সময় বাঁচে, কাজ নির্ভরযোগ্য হয়।</span><span class="en">Building a battery charge controller yourself needs a comparator, reference voltage, transistor, relay, display… lots of time and room for mistakes. A ready-made module doing the same job costs about ৳300–700, already tested and with setting buttons. Modules save time and make repairs and DIY work more reliable.</span></p>
+  <div class="flow">
+    <div class="node in"><span class="bn">ইনপুট / সেন্সর</span><span class="en">Input / sensor</span><small>V, °C, time, signal</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">মডিউলের মগজ</span><span class="en">Module brain</span><small>IC / MCU + settings</small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">আউটপুট</span><span class="en">Output</span><small>relay / MOSFET / voltage</small></div>
+  </div>
+
+  <h3>📋 <span class="bn">টার্মিনাল লেবেল পড়ার টেবিল</span><span class="en">Terminal label cheat-sheet</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লেবেল</span><span class="en">Label</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th><th><span class="bn">কী লাগাবেন</span><span class="en">What to connect</span></th></tr>
+    <tr><td>VCC / V+ / 5V / 12V</td><td><span class="bn">মডিউলের নিজের পাওয়ার (+)</span><span class="en">Module's own supply (+)</span></td><td><span class="bn">বোর্ডে লেখা ভোল্টেজ — বেশি দিলে পুড়বে</span><span class="en">The voltage printed on board — more will burn it</span></td></tr>
+    <tr><td>GND / G / − / V−</td><td><span class="bn">গ্রাউন্ড / নেগেটিভ (০V)</span><span class="en">Ground / negative (0V)</span></td><td><span class="bn">সাপ্লাইয়ের (−)। কন্ট্রোলারের সাথে কমন করতে হয়</span><span class="en">Supply (−). Usually shared with the controller</span></td></tr>
+    <tr><td>IN+ / IN− (DC)</td><td><span class="bn">যেখানে শক্তি ঢোকে</span><span class="en">Where power comes in</span></td><td><span class="bn">অ্যাডাপ্টার/চার্জার/সোলার প্যানেল</span><span class="en">Adapter / charger / solar panel</span></td></tr>
+    <tr><td>OUT+ / OUT−</td><td><span class="bn">যেখান দিয়ে শক্তি বের হয়</span><span class="en">Where power goes out</span></td><td><span class="bn">লোড (LED, ফ্যান, মোটর)</span><span class="en">The load (LED, fan, motor)</span></td></tr>
+    <tr><td>BAT+ / BAT−</td><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td><span class="bn">ব্যাটারির টার্মিনাল — ফিউজসহ, পোলারিটি সাবধানে</span><span class="en">Battery terminals — with a fuse, check polarity</span></td></tr>
+    <tr><td>VIN</td><td><span class="bn">ইনপুট ভোল্টেজ (কখনো "মাপার" ইনপুট)</span><span class="en">Input voltage (sometimes the "measure" input)</span></td><td><span class="bn">লিফলেট দেখুন — বোর্ডভেদে আলাদা</span><span class="en">Check the leaflet — varies by board</span></td></tr>
+    <tr><td>SIG / S / IN / TRIG</td><td><span class="bn">সিগন্যাল/ট্রিগার — কাজ শুরুর আদেশ</span><span class="en">Signal / trigger — the "start" command</span></td><td><span class="bn">আরডুইনো পিন, সেন্সর আউটপুট, সুইচ</span><span class="en">Arduino pin, sensor output, switch</span></td></tr>
+    <tr><td>NO / COM / NC</td><td><span class="bn">রিলের কন্টাক্ট: সাধারণত খোলা / কমন / সাধারণত বন্ধ</span><span class="en">Relay contacts: normally open / common / normally closed</span></td><td><span class="bn">লোডের এক তার COM-এ, অন্যটা NO (চালু হলে চলবে) বা NC-তে</span><span class="en">Load wire to COM, the other to NO (runs when ON) or NC</span></td></tr>
+    <tr><td>K0 / K1, OUT (relay)</td><td><span class="bn">শুকনো রিলে কন্টাক্ট (নিজে ভোল্টেজ দেয় না)</span><span class="en">Dry relay contacts (supply no voltage themselves)</span></td><td><span class="bn">সুইচের মতো সিরিজে বসান</span><span class="en">Put in series like a switch</span></td></tr>
+    <tr><td>L / N / AC IN</td><td><span class="bn">২২০V লাইন (ফেজ) ও নিউট্রাল</span><span class="en">220V line (phase) and neutral</span></td><td><span class="bn">⚡ শুধু বড়দের — ফিউজ ও বক্সসহ</span><span class="en">⚡ Adults only — with fuse and enclosure</span></td></tr>
+    <tr><td>DC+ / DC−</td><td><span class="bn">ডিসি পাওয়ার পোলারিটি</span><span class="en">DC power polarity</span></td><td><span class="bn">উল্টো দিলে অনেক বোর্ড পুড়ে যায়</span><span class="en">Reversing it kills many boards</span></td></tr>
+  </table></div>
+
+  <h3>⚙️ <span class="bn">অ্যাকটিভ-হাই বনাম অ্যাকটিভ-লো</span><span class="en">Active-high vs active-low</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>⬆️ <span class="bn">অ্যাকটিভ-হাই</span><span class="en">Active-high</span></h4>
+      <p><span class="bn">ইনপুটে ভোল্টেজ (HIGH) দিলে কাজ করে। যেমন XY-J02 টাইমারের ট্রিগার (৩–২৪V)।</span><span class="en">Works when the input gets voltage (HIGH). Example: the XY-J02 timer trigger (3–24V).</span></p></div>
+    <div class="card"><h4>⬇️ <span class="bn">অ্যাকটিভ-লো</span><span class="en">Active-low</span></h4>
+      <p><span class="bn">ইনপুট GND-এ (LOW) টানলে কাজ করে। অনেক নীল রিলে মডিউল এমন — আরডুইনো চালু হওয়ার মুহূর্তে রিলে চালু হয়ে যেতে পারে!</span><span class="en">Works when the input is pulled to GND (LOW). Many blue relay modules are like this — the relay may click ON while the Arduino is booting!</span></p></div>
+  </div>
+  <div class="box note"><b>🔀 <span class="bn">জাম্পার ও প্রিসেট</span><span class="en">Jumpers &amp; presets</span></b>
+    <p><span class="bn">H/L জাম্পার = হাই/লো ট্রিগার বাছাই। JD-VCC জাম্পার = রিলে কয়েলের আলাদা পাওয়ার। নীল প্রিসেট ঘুরালে সেন্সিটিভিটি/সময়/ভোল্টেজ বদলায় — ছোট স্ক্রু-ড্রাইভারে আস্তে ঘুরান।</span><span class="en">H/L jumper = choose high or low trigger. JD-VCC jumper = separate power for the relay coil. Turning the blue preset changes sensitivity/time/voltage — turn gently with a small screwdriver.</span></p></div>
+
+  <h3>🧪 <span class="bn">নতুন মডিউল বেঞ্চে টেস্ট করুন</span><span class="en">Bench-test every new module</span></h3>
+  <ol class="steps">
+    <li><span class="bn">বোর্ড দেখে নিন: পোড়া দাগ, ঢিলা টার্মিনাল, ভাঙা কম্পোনেন্ট আছে কি না।</span><span class="en">Inspect: burn marks, loose terminals, broken parts.</span></li>
+    <li><span class="bn">বেঞ্চ পাওয়ার সাপ্লাই দিন, কারেন্ট লিমিট কম রাখুন (যেমন ২০০–৩০০mA)। না থাকলে ছোট অ্যাডাপ্টার + ফিউজ।</span><span class="en">Power from a bench supply with low current limit (e.g. 200–300mA). If you don't have one, a small adapter + fuse.</span></li>
+    <li><span class="bn">ডিসপ্লে জ্বলে কি না, ভোল্টেজ রিডিং মাল্টিমিটারের সাথে মেলে কি না দেখুন।</span><span class="en">Check the display lights and its reading matches your multimeter.</span></li>
+    <li><span class="bn">রিলের ক্লিক শুনুন ও NO-COM কন্টিনিউটি মাপুন।</span><span class="en">Listen for the relay click and measure NO-COM continuity.</span></li>
+    <li><span class="bn">আসল লোডের বদলে ডামি লোড (১২V বাল্ব / ছোট LED বাতি) দিয়ে কয়েক ঘণ্টা চালান।</span><span class="en">Run it for a few hours on a dummy load (12V bulb / small LED lamp) instead of the real load.</span></li>
+    <li><span class="bn">তারপর আসল জায়গায় বসান — বক্সে, ফিউজসহ।</span><span class="en">Then install for real — in a box, with a fuse.</span></li>
+  </ol>
+
+  <div class="box warn"><b>⚠️ <span class="bn">নকল রেটিং ও ডিরেটিং</span><span class="en">Fake ratings &amp; derating</span></b>
+    <p><span class="bn">সস্তা ক্লোন বোর্ডে "10A" লেখা থাকলেও PCB-র ট্রেস, টার্মিনাল ও রিলে আসলে কম সহ্য করে। নিয়ম: লেবেলের ৫০–৭০% পর্যন্ত ব্যবহার করুন। মোটর/পাম্প/হিটারের জন্য আরও কম, বা কন্টাক্টর ব্যবহার করুন।</span><span class="en">Cheap clone boards may say "10A", but the PCB traces, terminals and relay can't really handle it. Rule: use only 50–70% of the label rating. Even less for motors/pumps/heaters, or use a contactor.</span></p></div>
+  <div class="box danger"><b>🔥 <span class="bn">বক্স ও ফিউজের নিয়ম</span><span class="en">Enclosure &amp; fuse rule</span></b>
+    <p><span class="bn">খোলা বোর্ডে ২২০V কখনো নয়। প্লাস্টিক বক্স, টার্মিনাল ব্লক, ইনপুটে ফিউজ। ব্যাটারির পজিটিভ তারে ব্যাটারির কাছেই ফিউজ — ব্যাটারি শর্ট হলে তার আগুন হয়ে যায়।</span><span class="en">Never leave a 220V board open. Use a plastic box, terminal block and an input fuse. Put a fuse on the battery positive wire close to the battery — a shorted battery turns wires into fire.</span></p></div>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">২০২৫–২৬ সালে বাজারের মডিউলগুলো কয়েকটা দিকে বদলেছে। নতুন কিছু কেনার আগে এই টেবিলটা দেখে নিন — প্রতিটা সারির লিংকে বিস্তারিত পাবেন।</span><span class="en">Modules on the market changed in a few clear ways during 2025–26. Check this table before buying something new — each row links to the detailed page.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">মাইক্রো-USB ইনপুট (চার্জার ও পাওয়ার বোর্ড)</span><span class="en">Micro-USB input (charger &amp; power boards)</span></td><td><span class="bn">USB-C ইনপুট সংস্করণ — <a href="#m-dcdc" data-section="m-dcdc">বাক/বুস্ট ও TP4056</a></span><span class="en">USB-C input versions — <a href="#m-dcdc" data-section="m-dcdc">buck/boost &amp; TP4056</a></span></td><td><span class="bn">মজবুত পোর্ট, যেকোনো দিকে ঢোকে। সস্তা বোর্ডে CC-রেজিস্টর (৫.১k) না থাকলে C-টু-C কেবলে চার্জ হয় না — তখন A-টু-C কেবল দিন।</span><span class="en">Sturdier port, plugs in either way. Cheap boards without the CC resistors (5.1k) get no power from a C-to-C cable — use an A-to-C cable then.</span></td><td><span class="bn">+১০–৩০</span><span class="en">+10–30</span></td><td><span class="bn">নতুন কেনার সময় সবসময়</span><span class="en">Always, for new purchases</span></td></tr>
+    <tr><td><span class="bn">জাম্পার তার দিয়ে সেন্সর জোড়া</span><span class="en">Sensors wired with loose jumpers</span></td><td><span class="bn">I²C প্লাগ কানেক্টর — Qwiic / STEMMA QT (৪-পিন), Grove</span><span class="en">I²C plug connectors — Qwiic / STEMMA QT (4-pin), Grove</span></td><td><span class="bn">প্লাগ লাগালেই হলো, উল্টো লাগার ভয় নেই; একই ২টা তারে অনেক সেন্সর চেইন করা যায়। Qwiic/STEMMA QT সাধারণত ৩.৩V।</span><span class="en">Just plug in, no reversed wiring; many sensors chain on the same 2 wires. Qwiic/STEMMA QT is normally 3.3V.</span></td><td><span class="bn">কেবল ৫০–১৫০</span><span class="en">cable 50–150</span></td><td><span class="bn">স্কুল/ক্লাসরুম ও বাচ্চাদের প্রজেক্ট</span><span class="en">School/classroom and kids' projects</span></td></tr>
+    <tr><td><span class="bn">ESP8266 (NodeMCU) বা Uno + আলাদা Wi-Fi</span><span class="en">ESP8266 (NodeMCU) or Uno + separate Wi-Fi</span></td><td><span class="bn">ESP32-C3 / C6 / S3 বোর্ড — <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi সুইচ</a></span><span class="en">ESP32-C3 / C6 / S3 boards — <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi switch</a></span></td><td><span class="bn">বেশি পিন ও মেমরি, ব্লুটুথ LE বিল্ট-ইন। C6-তে Wi-Fi 6 আর Thread/Zigbee রেডিও; S3 ক্যামেরা/ভয়েস কাজে।</span><span class="en">More pins and memory, Bluetooth LE built in. C6 adds Wi-Fi 6 and a Thread/Zigbee radio; S3 suits camera/voice work.</span></td><td><span class="bn">৪০০–১,২০০</span><span class="en">400–1,200</span></td><td><span class="bn">নতুন স্মার্ট সুইচ/সেন্সর প্রজেক্ট</span><span class="en">New smart switch / sensor projects</span></td></tr>
+    <tr><td><span class="bn">৫V-লজিক মডিউল</span><span class="en">5V-logic modules</span></td><td><span class="bn">৩.৩V-লজিক মডিউল (বেশিরভাগ নতুন সেন্সর) — <a href="#m-distance" data-section="m-distance">দূরত্ব সেন্সর</a></span><span class="en">3.3V-logic modules (most new sensors) — <a href="#m-distance" data-section="m-distance">distance sensors</a></span></td><td><span class="bn">কম কারেন্ট। কিন্তু ESP32-এর পিন ৫V সহ্য করে না — ৫V মডিউলের আউটপুট দিতে লেভেল শিফটার বা ভোল্টেজ ডিভাইডার লাগবে।</span><span class="en">Lower power. But ESP32 pins are not 5V tolerant — feeding them a 5V module's output needs a level shifter or voltage divider.</span></td><td><span class="bn">শিফটার ৪০–৮০</span><span class="en">shifter 40–80</span></td><td><span class="bn">পুরোনো ৫V আর নতুন ৩.৩V বোর্ড মেশালে</span><span class="en">When mixing old 5V and new 3.3V boards</span></td></tr>
+    <tr><td><span class="bn">আইসোলেশন ছাড়া রিলে বোর্ড</span><span class="en">Relay board without isolation</span></td><td><span class="bn">অপটোকাপলার + High/Low ট্রিগার জাম্পারসহ রিলে মডিউল — <a href="#m-relay" data-section="m-relay">রিলে মডিউল</a></span><span class="en">Relay module with optocoupler + High/Low trigger jumper — <a href="#m-relay" data-section="m-relay">relay module</a></span></td><td><span class="bn">৩.৩V ESP32 ও ৫V আরডুইনো দুটোতেই চলে; কন্ট্রোল পাশ ২২০V থেকে বেশি নিরাপদে আলাদা থাকে।</span><span class="en">Works with both 3.3V ESP32 and 5V Arduino; the control side stays better isolated from 220V.</span></td><td><span class="bn">১-চ্যানেল ১০০–১৮০</span><span class="en">1-channel 100–180</span></td><td><span class="bn">যেকোনো নতুন রিলে কাজ</span><span class="en">Any new relay job</span></td></tr>
+    <tr><td><span class="bn">এক কোম্পানির ক্লাউডে বাঁধা Wi-Fi সুইচ</span><span class="en">Wi-Fi switch locked to one company's cloud</span></td><td><span class="bn">Matter-সমর্থিত বা লোকাল-কন্ট্রোল (ESPHome/Tasmota) স্মার্ট মডিউল — <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi সুইচ</a></span><span class="en">Matter-compatible or local-control (ESPHome/Tasmota) smart modules — <a href="#m-wifi-switch" data-section="m-wifi-switch">Wi-Fi switch</a></span></td><td><span class="bn">Google/Alexa/Apple/Home Assistant সবার সাথে চলে; ইন্টারনেট গেলেও বাসার নেটওয়ার্কে কাজ করে।</span><span class="en">Works with Google/Alexa/Apple/Home Assistant; keeps working on the home network when the internet is down.</span></td><td><span class="bn">৯০০–২,৫০০</span><span class="en">900–2,500</span></td><td><span class="bn">নতুন স্মার্ট-হোম শুরু করলে</span><span class="en">Starting a new smart home</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">নতুন মডিউল কেনার নিয়ম</span><span class="en">Rules for buying new modules</span></b>
+    <ul>
+      <li><span class="bn">একই নামের বোর্ডের অনেক রিভিশন থাকে — অনলাইনের ছবি নয়, হাতের বোর্ডের সিল্কস্ক্রিনে লেখা পিন দেখে তার দিন।</span><span class="en">One board name can have many revisions — wire by the silkscreen on the board in your hand, not the online photo.</span></li>
+      <li><span class="bn">নকল/রিমার্ক করা চিপ (সেন্সর, কারেন্ট IC, MOSFET) বাজারে আছে। প্রথমবার কারেন্ট-লিমিট সাপ্লাই (১০০–৩০০mA) দিয়ে চালান, আইডল কারেন্ট মাপুন, ১০ মিনিট পর গরম হয় কিনা দেখুন।</span><span class="en">Fake/remarked chips (sensors, current ICs, MOSFETs) are on the market. First power-up on a current-limited supply (100–300mA), measure idle current, and feel for heat after 10 minutes.</span></li>
+      <li><span class="bn">প্রথমে রেটিং-এর ৫০–৭০% লোডে টেস্ট করুন; ফেরত দেওয়া যায় এমন দোকান থেকে কিনুন আর রসিদ রাখুন।</span><span class="en">Test at 50–70% of the rated load first; buy from shops that accept returns and keep the receipt.</span></li>
+    </ul>
+  </div>
+
+  <h3>🗂️ <span class="bn">এই সেকশনের মডিউলগুলো</span><span class="en">Modules in this section</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পেজ</span><span class="en">Page</span></th><th><span class="bn">কী কাজে</span><span class="en">Used for</span></th></tr>
+    <tr><td><a href="#m-charge-ctrl" data-section="m-charge-ctrl">XH-M601 / M602 / M603 / M609</a></td><td><span class="bn">ব্যাটারি ফুল হলে চার্জার বন্ধ, খালি হলে চালু; লো-ভোল্ট কাটঅফ</span><span class="en">Stop charger when battery full, restart when low; low-voltage cut-off</span></td></tr>
+    <tr><td><a href="#m-solar" data-section="m-solar">PWM / MPPT solar controller</a></td><td><span class="bn">সোলার প্যানেল থেকে নিরাপদে ব্যাটারি চার্জ</span><span class="en">Safely charge a battery from solar panels</span></td></tr>
+    <tr><td><a href="#m-thermostat" data-section="m-thermostat">W1209, XH-W3001</a></td><td><span class="bn">তাপমাত্রা অনুযায়ী ফ্যান/হিটার চালু-বন্ধ (ইনকিউবেটর)</span><span class="en">Fan/heater ON-OFF by temperature (incubator)</span></td></tr>
+    <tr><td><a href="#m-timer" data-section="m-timer">XY-J02, NE555 delay, KG316T</a></td><td><span class="bn">সময় অনুযায়ী লাইট/পাম্প চালু-বন্ধ</span><span class="en">Lights/pumps ON-OFF by time</span></td></tr>
+    <tr><td><a href="#m-dcdc" data-section="m-dcdc">LM2596, XL4015, MT3608, HLK-PM01, TP4056</a></td><td><span class="bn">ভোল্টেজ কমানো/বাড়ানো, ২২০V→৫V, লিথিয়াম চার্জ</span><span class="en">Step voltage down/up, 220V→5V, lithium charging</span></td></tr>
+    <tr><td><a href="#m-meters" data-section="m-meters">Volt-amp meters, sensors</a></td><td><span class="bn">ভোল্ট, অ্যাম্প, ওয়াট দেখা</span><span class="en">See volts, amps, watts</span></td></tr>
+    <tr><td><a href="#m-relay" data-section="m-relay">Relay module, SSR, RF/IR/WiFi</a></td><td><span class="bn">ছোট সিগন্যালে বড় লোড চালানো, রিমোট কন্ট্রোল</span><span class="en">Switch big loads from small signals, remote control</span></td></tr>
+    <tr><td><a href="#m-motor-ac" data-section="m-motor-ac">L298N, PWM, SCR 2000W</a></td><td><span class="bn">মোটরের দিক ও গতি, হিটারের পাওয়ার কম-বেশি</span><span class="en">Motor direction and speed, heater power control</span></td></tr>
+    <tr><td><a href="#m-audio" data-section="m-audio">PAM8403, TPA3116, MP3 board</a></td><td><span class="bn">স্পিকার বাজানো, ব্লুটুথ গান</span><span class="en">Drive speakers, Bluetooth music</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">কেনার সময় মডিউলের মডেল নম্বর ও লিফলেটের ছবি তুলে রাখুন — পরে সেটিং ভুলে গেলে কাজে লাগবে।</span><span class="en">Photograph the model number and leaflet when you buy — handy when you forget the settings later.</span></li>
+      <li><span class="bn">একই মডেলের ২টা কিনুন — একটা নষ্ট হলে সাথে সাথে বদলানো যায়, গ্রাহক খুশি।</span><span class="en">Buy two of the same model — swap instantly if one fails, and the customer stays happy.</span></li>
+      <li><span class="bn">টার্মিনালের স্ক্রু টাইট করে ২–৩ দিন পর আবার টাইট দিন — তার বসে গেলে ঢিলা হয়, গরম হয়।</span><span class="en">Tighten terminal screws, then re-tighten after 2–3 days — wires settle, get loose and heat up.</span></li>
+      <li><span class="bn">মোটা তারের মাথায় ফেরুল/লগ লাগান — ছেঁড়া আঁশ শর্ট করে।</span><span class="en">Use ferrules/lugs on thick wires — stray strands cause shorts.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">বাসায় কোন কোন যন্ত্রে "মডিউল" লুকিয়ে আছে খুঁজে দেখো — রিমোট-কন্ট্রোল খেলনা গাড়ি, ব্লুটুথ স্পিকার, ডিজিটাল ঘড়ি। প্রতিটার ভেতরে ছোট ছোট বোর্ড একসাথে কাজ করে!</span><span class="en">Find which gadgets at home hide "modules" — RC toy car, Bluetooth speaker, digital clock. Inside each, small boards work together!</span></p></div>
+</section>
+
+<!-- ============ CHARGE CONTROLLER XH-M60x ============ -->
+<section class="page" id="m-charge-ctrl">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔋 <span class="bn">অটো ব্যাটারি চার্জ কন্ট্রোলার — XH-M601 / M602 / M603 / M609</span><span class="en">Auto battery charge controller — XH-M601 / M602 / M603 / M609</span></h2>
+    <p class="lead"><span class="bn">ব্যাটারি ফুল হলে চার্জার নিজে নিজে বন্ধ, ভোল্টেজ কমে গেলে আবার চালু — ওভারচার্জে ব্যাটারি নষ্ট হওয়া থেকে বাঁচায়। IPS, সোলার, ই-বাইক/ইজিবাইক ব্যাটারির জন্য খুব কাজের।</span><span class="en">Switches the charger OFF when the battery is full and back ON when the voltage drops — protecting the battery from overcharging. Very useful for IPS, solar and e-bike/easy-bike batteries.</span></p>
+    <div class="tags">
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১ ঘণ্টা</span><span class="en">1 hour</span></span>
+      <span class="tag cost"><span class="bn">৳১৫০–৳৭০০ (আনুমানিক)</span><span class="en">৳150–৳700 (approx)</span></span>
+      <span class="tag mains"><span class="bn">XH-M602 = ২২০V, শুধু বড়রা</span><span class="en">XH-M602 = 220V, adults only</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 620 330" role="img" aria-label="XH-M602 style board: display, Start and Stop buttons, relay, transformer, AC and battery terminals">
+      <rect x="60" y="30" width="420" height="250" rx="10" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+      <!-- display -->
+      <rect x="90" y="55" width="150" height="62" rx="5" fill="#111827"/>
+      <text x="165" y="100" text-anchor="middle" font-size="36" font-family="monospace" fill="#ef4444">13.6</text>
+      <!-- buttons -->
+      <circle cx="110" cy="160" r="15" fill="#e5e7eb" stroke="#475569" stroke-width="3"/>
+      <circle cx="175" cy="160" r="15" fill="#e5e7eb" stroke="#475569" stroke-width="3"/>
+      <g font-size="12" fill="#f8fafc" text-anchor="middle"><text x="110" y="192">START</text><text x="175" y="192">STOP</text></g>
+      <!-- transformer & relay -->
+      <rect x="270" y="55" width="80" height="70" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+      <text x="310" y="95" text-anchor="middle" font-size="11" fill="#78350f">TRANSF.</text>
+      <rect x="370" y="55" width="90" height="70" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="415" y="88" text-anchor="middle" font-size="12" fill="#fff">RELAY</text>
+      <text x="415" y="105" text-anchor="middle" font-size="10" fill="#dbeafe">10A 250VAC</text>
+      <!-- terminals -->
+      <rect x="250" y="200" width="210" height="50" rx="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+      <g fill="#94a3b8"><circle cx="275" cy="225" r="10"/><circle cx="315" cy="225" r="10"/><circle cx="355" cy="225" r="10"/><circle cx="395" cy="225" r="10"/><circle cx="435" cy="225" r="10"/></g>
+      <rect x="90" y="215" width="120" height="40" rx="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+      <g fill="#94a3b8"><circle cx="120" cy="235" r="10"/><circle cx="180" cy="235" r="10"/></g>
+      <g font-size="13" fill="#0f172a">
+        <line x1="295" y1="250" x2="295" y2="300" stroke="#334155"/><text x="230" y="318">AC IN (L, N)</text>
+        <line x1="415" y1="250" x2="440" y2="300" stroke="#334155"/><text x="390" y="318">AC OUT → charger</text>
+        <line x1="150" y1="255" x2="150" y2="300" stroke="#334155"/><text x="96" y="318">BAT + / − (sense)</text>
+        <line x1="240" y1="85" x2="500" y2="40" stroke="#334155" stroke-dasharray="3 3"/><text x="505" y="44">Display</text>
+        <line x1="190" y1="160" x2="500" y2="160" stroke="#334155" stroke-dasharray="3 3"/><text x="505" y="164">Buttons</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">XH-M602 ধরনের বোর্ড (আঁকা)। টার্মিনালের লেবেল ও ক্রম বোর্ডভেদে ভিন্ন — অবশ্যই বোর্ডের লেবেল/লিফলেট দেখুন।</span><span class="en">XH-M602-style board (drawing). Terminal labels and order differ between batches — always check the board label/leaflet.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে</span><span class="en">What it does</span></h3>
+  <p><span class="bn">মডিউলটা সবসময় ব্যাটারির ভোল্টেজ মাপে। দুটো মান আপনি সেট করেন: <b>START</b> (এর নিচে নামলে চার্জ শুরু) আর <b>STOP</b> (এর উপরে উঠলে চার্জ বন্ধ)। ভেতরের রিলে চার্জারের লাইন জোড়া দেয় বা কেটে দেয়।</span><span class="en">The module constantly measures battery voltage. You set two values: <b>START</b> (below this, charging starts) and <b>STOP</b> (above this, charging stops). Its relay connects or cuts the charger's line.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 620 210" role="img" aria-label="Concept: charger, controller relay and battery with sense wire">
+      <rect x="20" y="70" width="140" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <text x="90" y="110" text-anchor="middle" font-size="15" fill="#0f172a">CHARGER</text>
+      <rect x="240" y="55" width="150" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+      <text x="315" y="85" text-anchor="middle" font-size="14" fill="#0f172a">CONTROLLER</text>
+      <line x1="280" y1="115" x2="300" y2="115" stroke="#334155" stroke-width="3"/><line x1="300" y1="115" x2="330" y2="100" stroke="#334155" stroke-width="3"/><line x1="330" y1="115" x2="350" y2="115" stroke="#334155" stroke-width="3"/>
+      <text x="315" y="140" text-anchor="middle" font-size="11" fill="#475569">relay</text>
+      <rect x="470" y="70" width="130" height="70" rx="8" fill="#1f2937"/>
+      <rect x="490" y="60" width="20" height="10" fill="#dc2626"/><rect x="560" y="60" width="20" height="10" fill="#111827" stroke="#94a3b8"/>
+      <text x="535" y="110" text-anchor="middle" font-size="15" fill="#f8fafc">BATTERY</text>
+      <line x1="160" y1="105" x2="240" y2="105" stroke="#dc2626" stroke-width="3"/>
+      <line x1="390" y1="105" x2="470" y2="105" stroke="#dc2626" stroke-width="3"/>
+      <path d="M535 140 V185 H315 V155" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="425" y="200" text-anchor="middle" font-size="12" fill="#6d28d9">voltage sense</text>
+      <g font-size="12" fill="#0f172a"><text x="315" y="35" text-anchor="middle">V &lt; START → relay ON (charge)</text><text x="315" y="50" text-anchor="middle">V &gt; STOP → relay OFF</text></g>
+    </svg>
+    <div class="caption"><span class="bn">ধারণা: কন্ট্রোলার মাঝখানে "গেটকিপার" — ব্যাটারির ভোল্টেজ দেখে চার্জারকে ঢুকতে দেয় বা থামায়।</span><span class="en">Concept: the controller is a "gatekeeper" — it watches battery voltage and lets the charger in or stops it.</span></div>
+  </div>
+
+  <div class="box warn"><b>⚠️ <span class="bn">এটা চার্জার নয়!</span><span class="en">This is NOT a charger!</span></b>
+    <p><span class="bn">এই মডিউল কারেন্ট সীমিত করে না, ভোল্টেজও বানায় না — শুধু সুইচ। ব্যাটারির জন্য উপযুক্ত চার্জার (সঠিক ভোল্টেজ ও কারেন্ট) লাগবেই। লিথিয়াম প্যাকে অবশ্যই BMS থাকতে হবে।</span><span class="en">This module doesn't limit current or make voltage — it's only a switch. You still need a proper charger for the battery (right voltage and current). Lithium packs must also have a BMS.</span></p></div>
+
+  <h3>📋 <span class="bn">চার মডেল — পার্থক্য</span><span class="en">Four models compared</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডেল</span><span class="en">Model</span></th><th><span class="bn">নিজের পাওয়ার</span><span class="en">Powered from</span></th><th><span class="bn">কী সুইচ করে</span><span class="en">Switches</span></th><th><span class="bn">সেটিং</span><span class="en">Setting</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td>XH-M601</td><td><span class="bn">চার্জারের দিক থেকে, ১৩.৮–১৪.৮V (শুধু ১২V সিস্টেম)</span><span class="en">Charger side, 13.8–14.8V (12V systems only)</span></td><td><span class="bn">চার্জার→ব্যাটারি DC লাইন; রিলে টানে ~১২.৪V, কাটে ~১৪.৮V (অ্যাডজাস্টেবল)</span><span class="en">Charger→battery DC line; relay pulls in ~12.4V, cuts ~14.8V (adjustable)</span></td><td><span class="bn">RP1/RP2 ট্রিমার (ডিসপ্লে নেই)</span><span class="en">RP1/RP2 trimmers (no display)</span></td><td>৳150–250</td></tr>
+    <tr><td>XH-M602</td><td><span class="bn">AC ১১০–২২০V</span><span class="en">AC 110–220V</span></td><td><span class="bn">চার্জারে যাওয়া ২২০V; রিলে 10A 250VAC / 10A 30VDC</span><span class="en">The 220V going into the charger; relay 10A 250VAC / 10A 30VDC</span></td><td><span class="bn">৩-ডিজিট ডিসপ্লে, START/STOP বাটন, ০.১V ধাপ</span><span class="en">3-digit display, START/STOP buttons, 0.1V steps</span></td><td>৳450–700</td></tr>
+    <tr><td>XH-M603</td><td><span class="bn">DC ১০–৩০V (চার্জার ইনপুট)</span><span class="en">DC 10–30V (charger input)</span></td><td><span class="bn">IN (চার্জার) → BAT DC লাইন; কারেন্ট লিমিট নেই</span><span class="en">IN (charger) → BAT DC line; no current limiting</span></td><td><span class="bn">ডিসপ্লে, UP/DOWN; ডিফল্ট START ১২.০V, STOP ১৪.৫V</span><span class="en">Display, UP/DOWN; defaults START 12.0V, STOP 14.5V</span></td><td>৳300–450</td></tr>
+    <tr><td>XH-M609</td><td><span class="bn">ব্যাটারি থেকে, সাধারণত ১২–৩৬V (কিছু ৭–৫০V)</span><span class="en">From battery, typically 12–36V (some 7–50V)</span></td><td><span class="bn">ব্যাটারি → <b>লোড</b> লাইন (লো-ভোল্ট কাটঅফ)</span><span class="en">Battery → <b>load</b> line (low-voltage disconnect)</span></td><td><span class="bn">ডিসপ্লে + বাটন: কাটঅফ ও রিকভারি ভোল্ট</span><span class="en">Display + button: cut-off and recovery volts</span></td><td>৳250–400</td></tr>
+  </table></div>
+  <div class="box note"><b>ℹ️ <span class="bn">ব্যাটারি রেঞ্জ</span><span class="en">Battery range</span></b>
+    <p><span class="bn">XH-M602-এর বিক্রেতার তালিকায় ব্যাটারি ৩.৭–১২০V লেখা থাকে, কিন্তু কিছু ভ্যারিয়েন্ট ৬–৬০V। ৪৮V/৬০V ইজিবাইক প্যাকে বসানোর আগে বোর্ডের লেবেল/লিফলেট দেখুন।</span><span class="en">Seller listings for XH-M602 say 3.7–120V batteries, but some variants are 6–60V. Before fitting on a 48V/60V easy-bike pack, check the board label/leaflet.</span></p></div>
+
+  <h3>🔌 <span class="bn">XH-M602 ওয়্যারিং</span><span class="en">XH-M602 wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 330" role="img" aria-label="XH-M602 wiring: 220V socket to module, relay output to charger AC input, charger DC to battery through fuse, sense wires to battery">
+      <!-- socket -->
+      <rect x="15" y="60" width="90" height="90" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <text x="60" y="50" text-anchor="middle" font-size="13" fill="#0f172a">220V AC</text>
+      <circle cx="45" cy="105" r="7" fill="#dc2626"/><circle cx="75" cy="105" r="7" fill="#111827"/>
+      <text x="45" y="135" text-anchor="middle" font-size="11">L</text><text x="75" y="135" text-anchor="middle" font-size="11">N</text>
+      <!-- module -->
+      <rect x="180" y="40" width="170" height="150" rx="8" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+      <text x="265" y="70" text-anchor="middle" font-size="14" fill="#f8fafc">XH-M602</text>
+      <rect x="215" y="80" width="100" height="34" rx="3" fill="#111827"/><text x="265" y="105" text-anchor="middle" font-size="20" font-family="monospace" fill="#ef4444">13.6</text>
+      <g font-size="11" fill="#f8fafc"><text x="188" y="145">AC IN</text><text x="282" y="145">AC OUT</text><text x="188" y="180">BAT+</text><text x="300" y="180">BAT−</text></g>
+      <!-- charger -->
+      <rect x="430" y="40" width="130" height="80" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <text x="495" y="75" text-anchor="middle" font-size="14" fill="#0f172a">CHARGER</text>
+      <text x="495" y="95" text-anchor="middle" font-size="11" fill="#475569">AC in → DC out</text>
+      <!-- battery -->
+      <rect x="430" y="230" width="150" height="70" rx="6" fill="#1f2937"/>
+      <text x="505" y="272" text-anchor="middle" font-size="14" fill="#f8fafc">BATTERY 12V</text>
+      <rect x="445" y="220" width="20" height="10" fill="#dc2626"/><rect x="545" y="220" width="20" height="10" fill="#111827" stroke="#94a3b8"/>
+      <!-- AC wires -->
+      <path d="M45 112 V160 H195 V150" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M75 112 V170 H220 V150" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M300 150 V25 H470 V40" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <text x="385" y="20" text-anchor="middle" font-size="11" fill="#b91c1c">switched L</text>
+      <path d="M75 170 H160 V205 H600 V20 H530 V40" fill="none" stroke="#111827" stroke-width="2.5" stroke-dasharray="1 0"/>
+      <text x="610" y="110" font-size="11" fill="#111827" transform="rotate(90 610 110)">N direct</text>
+      <!-- charger DC out -->
+      <path d="M455 120 V220" stroke="#dc2626" stroke-width="3"/>
+      <rect x="445" y="160" width="20" height="26" rx="3" fill="#fde047" stroke="#a16207"/>
+      <text x="472" y="178" font-size="11" fill="#0f172a">FUSE</text>
+      <path d="M545 120 V220" stroke="#111827" stroke-width="3"/>
+      <!-- sense -->
+      <path d="M200 190 V300 H440" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M320 190 V290 H425" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="2 3"/>
+      <text x="250" y="320" font-size="11" fill="#6d28d9">sense wires (+ to BAT+, − to BAT−)</text>
+    </svg>
+    <div class="caption"><span class="bn">মডিউল ২২০V থেকে নিজে চলে; রিলে চার্জারের ফেজ (L) জোড়া দেয়/কাটে; সেন্স তার সরাসরি ব্যাটারির টার্মিনালে। টার্মিনালের নাম বোর্ডে মিলিয়ে নিন।</span><span class="en">The module runs from 220V; its relay connects/cuts the charger's phase (L); the sense wires go straight to the battery terminals. Match terminal names to your board.</span></div>
+  </div>
+  <div class="box danger"><b>⚡ <span class="bn">২২০V সাবধানতা</span><span class="en">220V safety</span></b>
+    <p><span class="bn">XH-M602-এর AC অংশ খোলা অবস্থায় ছুঁলে শক লাগবে। মেইন বন্ধ করে তার লাগান, প্লাস্টিক বক্সে বসান, ইনপুটে ১–২A ফিউজ দিন (চার্জারের কারেন্ট অনুযায়ী)। বাচ্চারা একা কখনো নয়।</span><span class="en">The AC side of the XH-M602 will shock you if touched while live. Wire it with mains OFF, fit it in a plastic box, and fuse the input (1–2A, to suit the charger). Never for kids alone.</span></p></div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting step by step</span></h3>
+  <h4><span class="bn">XH-M602</span><span class="en">XH-M602</span></h4>
+  <ol class="steps">
+    <li><span class="bn">চালু করুন — ডিসপ্লে ব্যাটারির ভোল্টেজ দেখাবে। মাল্টিমিটারে ব্যাটারি মেপে মিলিয়ে নিন।</span><span class="en">Power up — the display shows battery voltage. Compare with your multimeter on the battery.</span></li>
+    <li><span class="bn">START একবার চাপুন — বর্তমান স্টার্ট ভোল্টেজ দেখাবে।</span><span class="en">Press START once — it shows the current start voltage.</span></li>
+    <li><span class="bn">START ~৩ সেকেন্ড চেপে রাখুন যতক্ষণ না ডিসপ্লে জ্বলা-নেভা (ফ্ল্যাশ) করে। এবার START/STOP দিয়ে মান বাড়ান/কমান। ছেড়ে দিন — কিছুক্ষণ পর সেভ হয়।</span><span class="en">Hold START ~3 s until the display flashes. Now use START/STOP to raise/lower the value. Let go — it saves after a moment.</span></li>
+    <li><span class="bn">STOP-এর জন্য একই কাজ: STOP চেপে দেখুন, ~৩ সেকেন্ড ধরে রাখুন, START/STOP দিয়ে বদলান।</span><span class="en">Same for STOP: press to view, hold ~3 s, adjust with START/STOP.</span></li>
+    <li><span class="bn">ফ্যাক্টরি রিসেট: চালু অবস্থায় START আর STOP একসাথে চাপুন।</span><span class="en">Factory reset: press START and STOP together while powered.</span></li>
+  </ol>
+  <h4><span class="bn">XH-M603</span><span class="en">XH-M603</span></h4>
+  <ol class="steps">
+    <li><span class="bn">UP (START) ~৩ সেকেন্ড চেপে রাখুন → ডিসপ্লে ফ্ল্যাশ → UP/DOWN দিয়ে স্টার্ট ভোল্টেজ সেট।</span><span class="en">Hold UP (START) ~3 s → display flashes → set start voltage with UP/DOWN.</span></li>
+    <li><span class="bn">DOWN (STOP) ~৩ সেকেন্ড চেপে রাখুন → ফ্ল্যাশ → UP/DOWN দিয়ে স্টপ ভোল্টেজ সেট।</span><span class="en">Hold DOWN (STOP) ~3 s → flashes → set stop voltage with UP/DOWN.</span></li>
+    <li><span class="bn">ফ্যাক্টরি রিসেট: UP+DOWN একসাথে ~৩ সেকেন্ড, "888" দেখাবে → START ১২.০V, STOP ১৪.৫V।</span><span class="en">Factory reset: UP+DOWN together ~3 s, shows "888" → START 12.0V, STOP 14.5V.</span></li>
+  </ol>
+  <h4><span class="bn">XH-M601 ও XH-M609</span><span class="en">XH-M601 and XH-M609</span></h4>
+  <p><span class="bn">XH-M601-এ ডিসপ্লে নেই — RP1/RP2 ট্রিমার ঘুরিয়ে বেঞ্চ পাওয়ার সাপ্লাইয়ে ভোল্টেজ বাড়িয়ে-কমিয়ে দেখুন কোথায় রিলে ক্লিক করে। XH-M609 লোডের দিকে বসে: কাটঅফ (যেমন ১২V ব্যাটারিতে ~১১.০V) আর রিকভারি (~১২.৪V) সেট করুন — বাটন ক্রম বোর্ডের লিফলেট দেখুন।</span><span class="en">XH-M601 has no display — turn RP1/RP2 while raising/lowering voltage on a bench supply to see where the relay clicks. XH-M609 sits on the load side: set cut-off (e.g. ~11.0V on a 12V battery) and recovery (~12.4V) — check the board leaflet for the button sequence.</span></p>
+
+  <h3>📏 <span class="bn">START/STOP কত দেবেন</span><span class="en">What START/STOP to use</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ব্যাটারি</span><span class="en">Battery</span></th><th>START</th><th>STOP</th><th><span class="bn">মন্তব্য</span><span class="en">Notes</span></th></tr>
+    <tr><td><span class="bn">১২V লেড-এসিড (IPS টিউবুলার)</span><span class="en">12V lead-acid (IPS tubular)</span></td><td>12.4V</td><td>13.8–14.4V</td><td><span class="bn">ব্যাটারির গায়ের চার্জ ভোল্টেজ মানুন</span><span class="en">Follow the battery's printed charge voltage</span></td></tr>
+    <tr><td><span class="bn">২৪V লেড-এসিড (২টা সিরিজে)</span><span class="en">24V lead-acid (2 in series)</span></td><td>24.8V</td><td>27.6–28.8V</td><td><span class="bn">১২V মান × ২</span><span class="en">12V values × 2</span></td></tr>
+    <tr><td><span class="bn">৪৮V লেড-এসিড (ইজিবাইক, ৪টা)</span><span class="en">48V lead-acid (easy-bike, 4 pcs)</span></td><td>49.6V</td><td>55.2–57.6V</td><td><span class="bn">বোর্ডের রেঞ্জ ৬০V-এর বেশি কিনা দেখুন</span><span class="en">Make sure the board's range goes above 60V</span></td></tr>
+    <tr><td><span class="bn">৩S লিথিয়াম-আয়ন (১১.১V)</span><span class="en">3S Li-ion (11.1V)</span></td><td>~11.4V</td><td>12.3–12.5V</td><td><span class="bn">BMS অবশ্যই</span><span class="en">BMS required</span></td></tr>
+    <tr><td><span class="bn">৪S LiFePO4 (১২.৮V)</span><span class="en">4S LiFePO4 (12.8V)</span></td><td>~13.0V</td><td>14.0–14.4V</td><td><span class="bn">LiFePO4 চার্জার ব্যবহার করুন</span><span class="en">Use a LiFePO4 charger</span></td></tr>
+    <tr><td><span class="bn">১S লিথিয়াম-আয়ন (৩.৭V)</span><span class="en">1S Li-ion (3.7V)</span></td><td>~3.8V</td><td>4.10–4.15V</td><td><span class="bn">শুধু XH-M602 (৩.৭V থেকে); M603 নয়</span><span class="en">XH-M602 only (from 3.7V); not M603</span></td></tr>
+  </table></div>
+  <p><span class="bn">⚠️ এগুলো নিরাপদ শুরু-মান। ব্যাটারি নির্মাতার দেওয়া মান সবসময় আগে।</span><span class="en">⚠️ These are safe starting points. The battery maker's values always come first.</span></p>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">START/STOP হিসাব</span><span class="en">START/STOP helper</span></h4>
+    <div class="row">
+      <label><span class="bn">ব্যাটারির ধরন</span><span class="en">Battery type</span>
+        <select id="mcc-type">
+          <option value="la">Lead-acid (per 12V block)</option>
+          <option value="li">Li-ion NMC (per cell)</option>
+          <option value="lfp">LiFePO4 (per cell)</option>
+        </select></label>
+      <label><span class="bn">সংখ্যা (ব্লক/সেল)</span><span class="en">Count (blocks/cells)</span><input id="mcc-n" type="number" min="1" max="40" value="1"></label>
+    </div>
+    <div class="result" id="mcc-out"></div>
+  </div>
+  <script>
+  (function () {
+    var t = document.getElementById('mcc-type'), n = document.getElementById('mcc-n'), o = document.getElementById('mcc-out');
+    var per = { la: [12.4, 13.8, 14.4], li: [3.8, 4.10, 4.15], lfp: [3.25, 3.50, 3.60] };
+    function calc() {
+      var k = Math.max(1, Math.min(40, parseInt(n.value, 10) || 1)), p = per[t.value];
+      o.textContent = 'START ≈ ' + (p[0] * k).toFixed(1) + ' V   |   STOP ≈ ' + (p[1] * k).toFixed(1) + '–' + (p[2] * k).toFixed(1) + ' V';
+    }
+    t.addEventListener('change', calc); n.addEventListener('input', calc); calc();
+  })();
+  </script>
+
+  <div class="box tip"><b>🔁 <span class="bn">হিস্টেরেসিস — START আর STOP-এর ফাঁক</span><span class="en">Hysteresis — the START/STOP gap</span></b>
+    <p><span class="bn">চার্জ চলার সময় ব্যাটারির ভোল্টেজ একটু বেশি দেখায়, চার্জার বন্ধ হলে কয়েক মিনিটে নেমে আসে। START আর STOP কাছাকাছি হলে রিলে বারবার চালু-বন্ধ (চ্যাটারিং) করবে। ১২V লেড-এসিডে অন্তত ১–১.৫V ফাঁক রাখুন।</span><span class="en">While charging, battery voltage reads a bit high, and it drops within minutes once the charger stops. If START and STOP are too close, the relay keeps clicking ON/OFF (chattering). Keep at least a 1–1.5V gap on 12V lead-acid.</span></p></div>
+
+  <h3>🏠 <span class="bn">ব্যবহার / প্রজেক্ট আইডিয়া</span><span class="en">Uses / project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">IPS ব্যাটারির ওভারচার্জ গার্ড — পুরোনো IPS-এর চার্জিং ঠিকমতো না কাটলে।</span><span class="en">IPS battery overcharge guard — when an old IPS doesn't cut off charging properly.</span></li>
+    <li><span class="bn">সাধারণ "অটো-কাট নেই" এমন চার্জারকে অটো চার্জার বানানো।</span><span class="en">Turn a plain charger with no auto-cut into an automatic one.</span></li>
+    <li><span class="bn">ইজিবাইক/ই-বাইক ব্যাটারি রাতভর চার্জে রাখলেও ওভারচার্জ নয়।</span><span class="en">Easy-bike/e-bike battery left charging overnight without overcharging.</span></li>
+    <li><span class="bn">DIY ব্যাকআপ/সোলার সেটআপে গ্রিড চার্জার কন্ট্রোল।</span><span class="en">Control the grid charger in a DIY backup/solar setup.</span></li>
+    <li><span class="bn">XH-M609 দিয়ে ব্যাটারি একদম খালি হয়ে যাওয়া (ডিপ ডিসচার্জ) আটকানো।</span><span class="en">Use XH-M609 to stop the battery from being drained completely (deep discharge).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">XH-M60x এখনো সস্তা আর কাজের। কিন্তু এখন একই দামে বা একটু বেশিতে আরও স্মার্ট বোর্ড পাওয়া যায় — কোনটা ভোল্টেজ ছাড়াও কারেন্ট আর আসল চার্জ % দেখায়।</span><span class="en">XH-M60x boards are still cheap and useful. But for the same or a little more money there are now smarter boards — some show current and the real charge % as well as voltage.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">XH-M603 / M609 (শুধু চার্জ বা শুধু কাটঅফ)</span><span class="en">XH-M603 / M609 (charge-stop or cut-off only)</span></td><td><span class="bn">ডিসপ্লেসহ ওয়াইড-রেঞ্জ চার্জ/ডিসচার্জ কন্ট্রোলার (XY-CD60L ক্লাস, প্রায় ৬–৬০V)</span><span class="en">Wide-range charge/discharge controller with display (XY-CD60L class, about 6–60V)</span></td><td><span class="bn">এক বোর্ডে ফুল-চার্জ কাট আর লো-ভোল্ট কাট দুটোই; ১২/২৪/৪৮V সব সিস্টেমে। রিলের রেটিং বোর্ডে দেখে নিন।</span><span class="en">One board does both full-charge stop and low-voltage cut-off, for 12/24/48V systems. Check the relay rating on the board.</span></td><td><span class="bn">৫০০–৯০০</span><span class="en">500–900</span></td><td><span class="bn">একই ব্যাটারিতে চার্জার আর লোড দুটোই সামলাতে</span><span class="en">To manage both charger and load on one battery</span></td></tr>
+    <tr><td><span class="bn">শুধু ভোল্টেজ দেখে চার্জ আন্দাজ</span><span class="en">Guessing charge from voltage only</span></td><td><span class="bn">শান্টসহ কুলম্ব-কাউন্টার ব্যাটারি মনিটর (Juntek KG-F ক্লাস)</span><span class="en">Coulomb-counter battery monitor with shunt (Juntek KG-F class)</span></td><td><span class="bn">ঢোকা-বের হওয়া অ্যাম্প-আওয়ার গুনে আসল চার্জ % দেখায়; অনেক মডেলে প্রোগ্রামেবল রিলে আউটপুট, কোনোটায় ব্লুটুথ অ্যাপ।</span><span class="en">Counts amp-hours in and out to show the real charge %; many models have a programmable relay output, some a Bluetooth app.</span></td><td><span class="bn">৩,০০০–৭,০০০</span><span class="en">3,000–7,000</span></td><td><span class="bn">সোলার/IPS, বিশেষ করে LiFePO4 (এর ভোল্টেজ প্রায় সমান থাকে, তাই ভোল্ট দেখে % বোঝা যায় না)</span><span class="en">Solar/IPS, especially LiFePO4 (its voltage stays almost flat, so volts don't tell the %)</span></td></tr>
+    <tr><td><span class="bn">IPS-এর অ্যানালগ ভোল্টমিটার</span><span class="en">Analogue voltmeter on the IPS</span></td><td><span class="bn">ব্লুটুথ ১২V ব্যাটারি মনিটর (টার্মিনালে লাগে, ফোনে অ্যাপ)</span><span class="en">Bluetooth 12V battery monitor (clips on the terminals, phone app)</span></td><td><span class="bn">কয়েক দিনের ভোল্টেজ গ্রাফ, চার্জিং ঠিক হচ্ছে কিনা দেখা, লো-ভোল্ট সতর্কতা। এটা শুধু ভোল্টেজ-ভিত্তিক।</span><span class="en">Voltage graph over days, check that charging works, low-voltage alert. It is voltage-based only.</span></td><td><span class="bn">১,২০০–২,৫০০</span><span class="en">1,200–2,500</span></td><td><span class="bn">IPS/গাড়ি/বাইকের ব্যাটারির স্বাস্থ্য নজরে রাখতে</span><span class="en">Keeping an eye on IPS/car/bike battery health</span></td></tr>
+    <tr><td><span class="bn">রিলে দিয়ে লো-ভোল্ট কাটঅফ (XH-M609)</span><span class="en">Relay low-voltage cut-off (XH-M609)</span></td><td><span class="bn">MOSFET-ভিত্তিক লো-ভোল্ট ডিসকানেক্ট ("ব্যাটারি প্রোটেক্ট" মডিউল)</span><span class="en">MOSFET-based low-voltage disconnect ("battery protect" module)</span></td><td><span class="bn">ক্লিক নেই, কন্টাক্ট ক্ষয় নেই, নিজের খরচ প্রায় শূন্য। শুধু DC লোডের জন্য — কারেন্ট রেটিং মেনে।</span><span class="en">No click, no contact wear, almost zero self-consumption. DC loads only — within its current rating.</span></td><td><span class="bn">৩০০–৮০০</span><span class="en">300–800</span></td><td><span class="bn">সারাক্ষণ চলা DC লোড (রাউটার, CCTV, LED)</span><span class="en">DC loads that run all the time (router, CCTV, LED)</span></td></tr>
+    <tr><td><span class="bn">১২V লেড-অ্যাসিড ব্যাটারি</span><span class="en">12V lead-acid battery</span></td><td><span class="bn">বিল্ট-ইন BMS-সহ ১২.৮V LiFePO4 ব্যাটারি — <a href="#m-bms" data-section="m-bms">BMS পেজ</a></span><span class="en">12.8V LiFePO4 battery with built-in BMS — <a href="#m-bms" data-section="m-bms">BMS page</a></span></td><td><span class="bn">কয়েক গুণ বেশি সাইকেল, হালকা, দ্রুত চার্জ। তবে চার্জ সেটিং আলাদা — পুরোনো IPS-এর চার্জার উপযুক্ত কিনা আগে দেখুন।</span><span class="en">Many times more cycles, lighter, faster charging. But charge settings differ — check first that the old IPS charger suits it.</span></td><td><span class="bn">লেড-অ্যাসিডের প্রায় ২–৩ গুণ</span><span class="en">about 2–3× lead-acid</span></td><td><span class="bn">রোজ লোডশেডিং, ব্যাটারি ঘনঘন বদলাতে হলে</span><span class="en">Daily load-shedding, batteries wearing out often</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">লেড-অ্যাসিড আর LiFePO4 — সেটিং এক নয়</span><span class="en">Lead-acid and LiFePO4 — the settings are not the same</span></b>
+    <ul>
+      <li><span class="bn">৪S LiFePO4 (১২.৮V): STOP প্রায় ১৪.০–১৪.৪V (সর্বোচ্চ ১৪.৬V), START প্রায় ১৩.০–১৩.৩V। লেড-অ্যাসিডের ইকুয়ালাইজ (১৫V+) কখনো LiFePO4-এ দেবেন না।</span><span class="en">4S LiFePO4 (12.8V): STOP about 14.0–14.4V (max 14.6V), START about 13.0–13.3V. Never apply a lead-acid equalise charge (15V+) to LiFePO4.</span></li>
+      <li><span class="bn">কুলম্ব মিটারের শান্ট ব্যাটারির নেগেটিভ তারে বসে — সব চার্জার আর সব লোডের নেগেটিভ শান্টের "লোড" পাশ দিয়ে যেতে হবে, নইলে হিসাব ভুল হবে।</span><span class="en">A coulomb meter's shunt goes in the battery negative — every charger and load negative must go through the shunt's "load" side, or the count will be wrong.</span></li>
+      <li><span class="bn">কুলম্ব মিটারকে মাঝে মাঝে ফুল চার্জে ১০০% এ সিঙ্ক করুন আর ব্যাটারির আসল Ah সেট করুন।</span><span class="en">Sync the coulomb meter to 100% at a full charge now and then, and enter the battery's real Ah.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">রিলে বারবার টিক-টিক করে</span><span class="en">Relay keeps clicking</span></td><td><span class="bn">START-STOP ফাঁক কম; লম্বা চিকন তারে ভোল্টেজ ড্রপ</span><span class="en">START-STOP gap too small; voltage drop on long thin wires</span></td><td><span class="bn">ফাঁক বাড়ান; মোটা তার; সেন্স তার আলাদা করে সরাসরি ব্যাটারিতে</span><span class="en">Widen the gap; thicker wires; run separate sense wires straight to the battery</span></td></tr>
+    <tr><td><span class="bn">কখনো বন্ধ হয় না</span><span class="en">Never cuts off</span></td><td><span class="bn">STOP খুব বেশি; চার্জার ওই ভোল্টেজ পর্যন্ত যেতেই পারে না</span><span class="en">STOP too high; the charger can't reach that voltage</span></td><td><span class="bn">চার্জারের সর্বোচ্চ আউটপুট মাপুন, STOP তার চেয়ে কম দিন</span><span class="en">Measure the charger's max output and set STOP below it</span></td></tr>
+    <tr><td><span class="bn">চার্জ শুরুই হয় না</span><span class="en">Charging never starts</span></td><td><span class="bn">START খুব কম; ভুল টার্মিনালে চার্জার</span><span class="en">START too low; charger on the wrong terminal</span></td><td><span class="bn">START বাড়ান; NO/OUT টার্মিনাল মিলিয়ে দেখুন</span><span class="en">Raise START; check the NO/OUT terminal</span></td></tr>
+    <tr><td><span class="bn">ডিসপ্লে আর মিটারের মান আলাদা</span><span class="en">Display differs from meter</span></td><td><span class="bn">ক্যালিব্রেশন ভুল; তারে ড্রপ</span><span class="en">Calibration off; drop in wires</span></td><td><span class="bn">ক্যালিব্রেশন অপশন থাকলে মাল্টিমিটারের সাথে মেলান (লিফলেট দেখুন); নইলে সেটিং সেই অনুযায়ী এডজাস্ট করুন</span><span class="en">Calibrate against a multimeter if supported (see leaflet); otherwise offset your settings</span></td></tr>
+    <tr><td><span class="bn">ডিসপ্লে জ্বলে না</span><span class="en">Display dead</span></td><td><span class="bn">পাওয়ার নেই; ইনপুট ফিউজ গেছে; উল্টো পোলারিটি</span><span class="en">No power; input fuse blown; reversed polarity</span></td><td><span class="bn">ইনপুট ভোল্টেজ মাপুন; ফিউজ চেক</span><span class="en">Measure input voltage; check fuse</span></td></tr>
+    <tr><td><span class="bn">রিলে কন্টাক্ট পুড়ে গেছে</span><span class="en">Relay contacts burnt</span></td><td><span class="bn">বড় চার্জারের ইনরাশ কারেন্ট / ওভারলোড</span><span class="en">Big charger inrush current / overload</span></td><td><span class="bn">রিলে দিয়ে কন্টাক্টর চালান</span><span class="en">Let the relay drive a contactor</span></td></tr>
+  </table></div>
+
+  <h3>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">মডিউলকে চার্জার ভেবে সরাসরি অ্যাডাপ্টার থেকে ব্যাটারি চার্জ।</span><span class="en">Treating the module as a charger and charging straight from an adapter.</span></li>
+    <li><span class="bn">লিথিয়াম প্যাকে BMS ছাড়া ব্যবহার।</span><span class="en">Using it on a lithium pack without a BMS.</span></li>
+    <li><span class="bn">ব্যাটারির পজিটিভে ফিউজ না দেওয়া।</span><span class="en">No fuse on the battery positive.</span></li>
+    <li><span class="bn">STOP ভোল্টেজ ব্যাটারির সর্বোচ্চ সীমার বেশি সেট করা।</span><span class="en">Setting STOP above the battery's maximum.</span></li>
+    <li><span class="bn">খোলা বোর্ডে ২২০V।</span><span class="en">220V on an open board.</span></li>
+  </ul>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সেন্স তার (মাপার তার) আলাদা করে সরাসরি ব্যাটারির পোস্টে লাগান — চার্জিং কারেন্টের তারে না। রিডিং অনেক ঠিক হয়।</span><span class="en">Run the sense wires separately to the battery posts — not on the charging-current wires. Readings become far more accurate.</span></li>
+      <li><span class="bn">IPS-এর ব্যাটারি গরম হলে STOP ০.২–০.৩V কমান — গরমে চার্জ ভোল্টেজ কম লাগে।</span><span class="en">If the IPS battery runs hot, lower STOP by 0.2–0.3V — hot batteries need less charge voltage.</span></li>
+      <li><span class="bn">XH-M602 + XH-M609 একসাথে = চার্জের দিক ও খরচের দিক দুটোই সুরক্ষিত।</span><span class="en">XH-M602 + XH-M609 together = both charge side and load side protected.</span></li>
+      <li><span class="bn">কাস্টমারের জন্য বক্সের গায়ে START/STOP মান লিখে দিন।</span><span class="en">Write the START/STOP values on the box for the customer.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">পানির ট্যাংকের ফ্লোট সুইচের মতো! পানি কমলে পাম্প চালু, ভরলে বন্ধ। এখানে "পানি" = ভোল্টেজ, "পাম্প" = চার্জার।</span><span class="en">It's like a water tank float switch! Water low → pump ON, full → OFF. Here "water" = voltage, "pump" = charger.</span></p></div>
+</section>
+
+<!-- ============ SOLAR CHARGE CONTROLLER ============ -->
+<section class="page" id="m-solar">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>☀️ <span class="bn">সোলার চার্জ কন্ট্রোলার (PWM / MPPT)</span><span class="en">Solar charge controller (PWM / MPPT)</span></h2>
+    <p class="lead"><span class="bn">সোলার প্যানেল আর ব্যাটারির মাঝের "ট্রাফিক পুলিশ" — ব্যাটারি ফুল হলে চার্জ কমায়, খালি হলে লোড কেটে দেয়, রাতে প্যানেলে উল্টো কারেন্ট যেতে দেয় না।</span><span class="en">The "traffic police" between solar panel and battery — slows charging when full, cuts the load when the battery is low, and blocks reverse current into the panel at night.</span></p>
+    <div class="tags">
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">PWM ৳৫০০–১,৩০০, MPPT ৳৩,০০০+ (আনুমানিক)</span><span class="en">PWM ৳500–1,300, MPPT ৳3,000+ (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 300" role="img" aria-label="PWM solar charge controller with LCD, buttons and terminals for panel, battery and load">
+      <rect x="90" y="30" width="420" height="220" rx="16" fill="#1e3a8a" stroke="#172554" stroke-width="3"/>
+      <rect x="200" y="55" width="200" height="70" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+      <text x="300" y="100" text-anchor="middle" font-size="28" font-family="monospace" fill="#0c4a6e">12.8V</text>
+      <circle cx="235" cy="150" r="11" fill="#e5e7eb"/><circle cx="365" cy="150" r="11" fill="#e5e7eb"/>
+      <g font-size="11" fill="#e0e7ff" text-anchor="middle"><text x="235" y="178">MENU</text><text x="365" y="178">ON/OFF</text></g>
+      <!-- icons -->
+      <g transform="translate(150,195)"><rect x="-22" y="-10" width="44" height="20" fill="#0ea5e9" stroke="#e0f2fe"/><line x1="-22" y1="0" x2="22" y2="0" stroke="#e0f2fe"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#e0f2fe"/></g>
+      <g transform="translate(300,195)"><rect x="-20" y="-10" width="40" height="20" fill="#111827" stroke="#e0f2fe"/><rect x="-14" y="-15" width="8" height="5" fill="#dc2626"/><rect x="6" y="-15" width="8" height="5" fill="#e0f2fe"/></g>
+      <g transform="translate(450,195)"><circle r="11" fill="#fde047" stroke="#e0f2fe"/></g>
+      <!-- terminals -->
+      <g fill="#94a3b8" stroke="#334155"><circle cx="130" cy="232" r="9"/><circle cx="170" cy="232" r="9"/><circle cx="280" cy="232" r="9"/><circle cx="320" cy="232" r="9"/><circle cx="430" cy="232" r="9"/><circle cx="470" cy="232" r="9"/></g>
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="150" y="285">PANEL + −</text><text x="300" y="285">BATTERY + −</text><text x="450" y="285">LOAD + −</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সাধারণ ১০–৩০A PWM কন্ট্রোলার: তিন জোড়া টার্মিনাল — প্যানেল, ব্যাটারি, লোড। আইকন দেখে চেনা যায়।</span><span class="en">Typical 10–30A PWM controller: three terminal pairs — panel, battery, load. The icons tell you which is which.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে</span><span class="en">What it does</span></h3>
+  <ul class="check">
+    <li><span class="bn">ব্যাটারি ভরলে চার্জ কমিয়ে "ফ্লোট"-এ রাখে — ওভারচার্জ নেই।</span><span class="en">Reduces charging to "float" when full — no overcharge.</span></li>
+    <li><span class="bn">ব্যাটারি খুব কমলে (LVD) লোড কেটে দেয়, আবার চার্জ হলে (LVR) চালু করে।</span><span class="en">Cuts the load when the battery is too low (LVD) and reconnects when it recharges (LVR).</span></li>
+    <li><span class="bn">রাতে ব্যাটারি থেকে প্যানেলে কারেন্ট ফেরত যাওয়া আটকায়।</span><span class="en">Stops current flowing back from battery to panel at night.</span></li>
+    <li><span class="bn">অনেকগুলো ১২V/২৪V অটো-ডিটেক্ট করে, কিছুতে USB আউটপুট ও টাইমার (সন্ধ্যায় বাতি) থাকে।</span><span class="en">Many auto-detect 12V/24V; some have USB outputs and a timer (dusk lighting).</span></li>
+  </ul>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন (সাধারণ মান)</span><span class="en">Specification (typical values)</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th><span class="bn">সাধারণ মান</span><span class="en">Typical value</span></th></tr>
+    <tr><td><span class="bn">সিস্টেম ভোল্টেজ</span><span class="en">System voltage</span></td><td><span class="bn">১২V / ২৪V অটো</span><span class="en">12V / 24V auto</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট রেটিং</span><span class="en">Current rating</span></td><td>10A, 20A, 30A, 40A…</td></tr>
+    <tr><td><span class="bn">সর্বোচ্চ প্যানেল ভোল্টেজ (Voc)</span><span class="en">Max panel voltage (Voc)</span></td><td><span class="bn">লেবেলে লেখা — এর বেশি দিলে পুড়বে</span><span class="en">Printed on label — exceed it and it burns</span></td></tr>
+    <tr><td><span class="bn">লো-ভোল্ট কাট (LVD), ১২V</span><span class="en">Low-voltage disconnect (LVD), 12V</span></td><td><span class="bn">সাধারণত ~১০.৭–১১.১V (সেটেবল)</span><span class="en">Usually ~10.7–11.1V (settable)</span></td></tr>
+    <tr><td><span class="bn">রিকানেক্ট (LVR), ১২V</span><span class="en">Reconnect (LVR), 12V</span></td><td><span class="bn">সাধারণত ~১২.৪–১২.৬V</span><span class="en">Usually ~12.4–12.6V</span></td></tr>
+    <tr><td><span class="bn">বুস্ট / ফ্লোট, ১২V লেড-এসিড</span><span class="en">Boost / float, 12V lead-acid</span></td><td><span class="bn">~১৪.৪V / ~১৩.৭V (ব্যাটারি টাইপ অনুযায়ী)</span><span class="en">~14.4V / ~13.7V (depends on battery type)</span></td></tr>
+  </table></div>
+  <p><span class="bn">মেনু বোর্ডভেদে আলাদা — সাধারণত MENU চেপে রেখে ব্যাটারি টাইপ (Sealed/Gel/Flooded/Lithium), LVD/LVR ও লোড মোড বাছাই করা যায়। নির্দিষ্ট ধাপের জন্য বোর্ডের লেবেল/লিফলেট দেখুন।</span><span class="en">Menus differ by board — usually you hold MENU to choose battery type (Sealed/Gel/Flooded/Lithium), LVD/LVR and load mode. For exact steps, check the board label/leaflet.</span></p>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং ও সংযোগের ক্রম</span><span class="en">Wiring &amp; connection order</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Solar wiring: panel to controller, controller to battery with fuse, controller to load; numbered order battery first, panel second, load third">
+      <!-- panel -->
+      <g transform="translate(30,40)"><rect width="140" height="90" fill="#0369a1" stroke="#0c4a6e" stroke-width="3"/>
+        <g stroke="#bae6fd"><line x1="35" y1="0" x2="35" y2="90"/><line x1="70" y1="0" x2="70" y2="90"/><line x1="105" y1="0" x2="105" y2="90"/><line x1="0" y1="45" x2="140" y2="45"/></g></g>
+      <text x="100" y="30" text-anchor="middle" font-size="13" fill="#0f172a">SOLAR PANEL</text>
+      <!-- controller -->
+      <rect x="250" y="80" width="150" height="100" rx="10" fill="#1e3a8a"/>
+      <text x="325" y="125" text-anchor="middle" font-size="14" fill="#fff">CONTROLLER</text>
+      <!-- battery -->
+      <rect x="250" y="230" width="150" height="55" rx="6" fill="#1f2937"/><text x="325" y="263" text-anchor="middle" font-size="13" fill="#fff">BATTERY 12V</text>
+      <!-- load -->
+      <circle cx="560" cy="130" r="30" fill="#fde047" stroke="#a16207" stroke-width="2"/><text x="560" y="135" text-anchor="middle" font-size="12">LOAD</text>
+      <!-- wires -->
+      <path d="M120 130 V160 H260 V180" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M80 130 V170 H280 V180" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M310 180 V230" stroke="#dc2626" stroke-width="3"/>
+      <rect x="300" y="192" width="20" height="24" rx="3" fill="#fde047" stroke="#a16207"/>
+      <path d="M345 180 V230" stroke="#111827" stroke-width="3"/>
+      <path d="M400 120 H530" stroke="#dc2626" stroke-width="3"/>
+      <path d="M400 150 H530" stroke="#111827" stroke-width="3"/>
+      <!-- order badges -->
+      <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+        <circle cx="430" cy="255" r="14" fill="#16a34a"/><text x="430" y="260">1</text>
+        <circle cx="200" cy="150" r="14" fill="#f59e0b"/><text x="200" y="155">2</text>
+        <circle cx="465" cy="100" r="14" fill="#7c3aed"/><text x="465" y="105">3</text>
+      </g>
+      <text x="450" y="285" font-size="11" fill="#0f172a">fuse near battery</text>
+    </svg>
+    <div class="caption"><span class="bn">লাগানোর ক্রম: ১ ব্যাটারি → ২ প্যানেল → ৩ লোড। খোলার সময় উল্টো: লোড → প্যানেল → ব্যাটারি।</span><span class="en">Connect in order: 1 battery → 2 panel → 3 load. Disconnect in reverse: load → panel → battery.</span></div>
+  </div>
+  <div class="box danger"><b>🔥 <span class="bn">কেন ক্রম জরুরি</span><span class="en">Why the order matters</span></b>
+    <p><span class="bn">কন্ট্রোলার ব্যাটারি দেখে বোঝে সিস্টেম ১২V না ২৪V। ব্যাটারি ছাড়া আগে প্যানেল লাগালে ভুল ডিটেক্ট বা বোর্ড পুড়তে পারে। ব্যাটারির পজিটিভ তারে ব্যাটারির কাছে ফিউজ দিন। দিনের রোদে প্যানেল লাগানোর সময় প্যানেল ঢেকে নিন।</span><span class="en">The controller decides 12V or 24V by looking at the battery. Connecting the panel first without a battery can mis-detect or burn the board. Fuse the battery positive close to the battery. Cover the panel while wiring in sunlight.</span></p></div>
+
+  <h3>⚖️ <span class="bn">PWM বনাম MPPT</span><span class="en">PWM vs MPPT</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th>PWM</th><th>MPPT</th></tr>
+    <tr><td><span class="bn">কীভাবে</span><span class="en">How</span></td><td><span class="bn">প্যানেলকে সরাসরি ব্যাটারিতে জুড়ে দ্রুত অন-অফ করে</span><span class="en">Connects panel to battery directly, switching fast ON/OFF</span></td><td><span class="bn">প্যানেলের বাড়তি ভোল্টেজকে কারেন্টে রূপান্তর করে (DC-DC)</span><span class="en">Converts extra panel voltage into current (DC-DC)</span></td></tr>
+    <tr><td><span class="bn">দক্ষতা</span><span class="en">Efficiency</span></td><td><span class="bn">কম (প্যানেলের বাড়তি ভোল্ট নষ্ট)</span><span class="en">Lower (extra panel volts wasted)</span></td><td><span class="bn">বেশি — সাধারণত ১৫–৩০% বেশি শক্তি</span><span class="en">Higher — usually 15–30% more energy</span></td></tr>
+    <tr><td><span class="bn">প্যানেল</span><span class="en">Panel</span></td><td><span class="bn">১২V ব্যাটারির জন্য "১২V" প্যানেল (Vmp ~১৭–১৮V)</span><span class="en">"12V" panel (Vmp ~17–18V) for a 12V battery</span></td><td><span class="bn">বেশি ভোল্টেজের প্যানেল/সিরিজ চলে (Voc সীমার ভেতরে)</span><span class="en">Higher-voltage panels/series OK (within Voc limit)</span></td></tr>
+    <tr><td><span class="bn">দাম</span><span class="en">Price</span></td><td><span class="bn">সস্তা</span><span class="en">Cheap</span></td><td><span class="bn">দামি; নকল "MPPT" সাবধান</span><span class="en">Expensive; beware fake "MPPT"</span></td></tr>
+    <tr><td><span class="bn">কখন</span><span class="en">When</span></td><td><span class="bn">ছোট সিস্টেম (&lt;২০০W)</span><span class="en">Small systems (&lt;200W)</span></td><td><span class="bn">বড় সিস্টেম, শীতকাল/মেঘলা বেশি</span><span class="en">Bigger systems, more cloudy/cold days</span></td></tr>
+  </table></div>
+
+  <h3>🧮 <span class="bn">কন্ট্রোলার কত অ্যাম্প লাগবে</span><span class="en">How many amps of controller</span></h3>
+  <p><span class="bn">সবচেয়ে ভালো: প্যানেলের লেবেলের Isc × প্যারালাল প্যানেল সংখ্যা × ১.২৫। আনুমানিক: মোট প্যানেল ওয়াট ÷ ব্যাটারি ভোল্ট × ১.২৫।</span><span class="en">Best: panel label Isc × panels in parallel × 1.25. Rough: total panel watts ÷ battery volts × 1.25.</span></p>
+  <div class="tool">
+    <h4>🧮 <span class="bn">সাইজ ক্যালকুলেটর</span><span class="en">Sizing calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">প্রতি প্যানেল ওয়াট</span><span class="en">Watts per panel</span><input id="msol-w" type="number" min="1" value="150"></label>
+      <label><span class="bn">প্যানেল সংখ্যা</span><span class="en">Number of panels</span><input id="msol-n" type="number" min="1" value="1"></label>
+      <label><span class="bn">ব্যাটারি ভোল্ট</span><span class="en">Battery volts</span>
+        <select id="msol-v"><option value="12">12V</option><option value="24">24V</option><option value="48">48V</option></select></label>
+    </div>
+    <div class="result" id="msol-out"></div>
+  </div>
+  <script>
+  (function () {
+    var w = document.getElementById('msol-w'), n = document.getElementById('msol-n'), v = document.getElementById('msol-v'), o = document.getElementById('msol-out');
+    var sizes = [10, 20, 30, 40, 50, 60, 80, 100];
+    function calc() {
+      var W = (parseFloat(w.value) || 0) * (parseInt(n.value, 10) || 0), V = parseFloat(v.value);
+      var A = W / V * 1.25, pick = sizes.find(function (s) { return s >= A; });
+      o.textContent = W + ' W ÷ ' + V + ' V × 1.25 ≈ ' + A.toFixed(1) + ' A  →  ' + (pick ? pick + ' A controller' : 'use multiple controllers');
+    }
+    [w, n, v].forEach(function (el) { el.addEventListener('input', calc); }); calc();
+  })();
+  </script>
+
+  <h3>🏠 <span class="bn">ব্যবহার</span><span class="en">Uses</span></h3>
+  <ul class="check">
+    <li><span class="bn">গ্রামের বাড়িতে সোলার হোম সিস্টেম (বাতি, ফ্যান, মোবাইল চার্জ)।</span><span class="en">Village solar home system (lights, fan, phone charging).</span></li>
+    <li><span class="bn">মাছের ঘের/খামারে রাতের বাতি — কন্ট্রোলারের "ডাস্ক-টু-ডন" লোড মোড।</span><span class="en">Night light at fish farm/poultry — the controller's "dusk-to-dawn" load mode.</span></li>
+    <li><span class="bn">দোকানের সাইনবোর্ড, CCTV ব্যাকআপ।</span><span class="en">Shop signboard, CCTV backup.</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">সোলার কন্ট্রোলারের বাজার দ্রুত বদলাচ্ছে — লিথিয়াম প্রোফাইল, ফোন অ্যাপ আর অল-ইন-ওয়ান হাইব্রিড ইনভার্টার এখন বাংলাদেশে সাধারণ।</span><span class="en">The solar controller market is changing fast — lithium profiles, phone apps and all-in-one hybrid inverters are now common in Bangladesh.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">সস্তা হালকা বাক্সে "MPPT" লেখা</span><span class="en">Cheap light box labelled "MPPT"</span></td><td><span class="bn">আসল MPPT কন্ট্রোলার</span><span class="en">Genuine MPPT controller</span></td><td><span class="bn">আসলটা ভারী, ভেতরে বড় ইন্ডাক্টর ও হিটসিংক। পরীক্ষা: বেশি-ভোল্টের প্যানেলে ব্যাটারির কারেন্ট প্যানেলের কারেন্টের চেয়ে বেশি হবে। নকলটা আসলে PWM।</span><span class="en">The real one is heavy with a big inductor and heatsink inside. Test: with a higher-voltage panel, battery current is higher than panel current. The fake one is really PWM.</span></td><td><span class="bn">২০–৪০A: ৪,০০০–১২,০০০+</span><span class="en">20–40A: 4,000–12,000+</span></td><td><span class="bn">২০০W-এর বেশি বা সিরিজ প্যানেল</span><span class="en">Over 200W or series panels</span></td></tr>
+    <tr><td><span class="bn">শুধু লেড-অ্যাসিড প্রোফাইল (Sealed/Gel/Flooded)</span><span class="en">Lead-acid profiles only (Sealed/Gel/Flooded)</span></td><td><span class="bn">লিথিয়াম/LiFePO4 ও USER (নিজের মান) প্রোফাইলসহ কন্ট্রোলার</span><span class="en">Controller with lithium/LiFePO4 and USER (custom) profiles</span></td><td><span class="bn">বুস্ট/ফ্লোট/LVD নিজে সেট করা যায়, লিথিয়ামে ইকুয়ালাইজ বন্ধ থাকে।</span><span class="en">Boost/float/LVD can be set by you; equalise stays off for lithium.</span></td><td><span class="bn">প্রায় একই</span><span class="en">about the same</span></td><td><span class="bn">LiFePO4 ব্যাটারি লাগালে</span><span class="en">When using a LiFePO4 battery</span></td></tr>
+    <tr><td><span class="bn">শুধু LED/LCD ডিসপ্লে</span><span class="en">LED/LCD display only</span></td><td><span class="bn">ব্লুটুথ/Wi-Fi মনিটরিং (বিল্ট-ইন, বা RS485 ডংগল + অ্যাপ)</span><span class="en">Bluetooth/Wi-Fi monitoring (built-in, or RS485 dongle + app)</span></td><td><span class="bn">ফোনে দৈনিক kWh, ইতিহাস ও এরর কোড দেখা যায়; সেটিং বদলাতে ছাদে উঠতে হয় না।</span><span class="en">See daily kWh, history and error codes on the phone; no climbing to the roof to change settings.</span></td><td><span class="bn">+১,০০০–৩,০০০</span><span class="en">+1,000–3,000</span></td><td><span class="bn">দূরে বা উঁচুতে বসানো সিস্টেম</span><span class="en">Systems installed far away or up high</span></td></tr>
+    <tr><td><span class="bn">আলাদা কন্ট্রোলার + পুরোনো IPS</span><span class="en">Separate controller + old IPS</span></td><td><span class="bn">অল-ইন-ওয়ান হাইব্রিড সোলার ইনভার্টার (MPPT + ইনভার্টার + গ্রিড চার্জার)</span><span class="en">All-in-one hybrid solar inverter (MPPT + inverter + grid charger)</span></td><td><span class="bn">এক বাক্সে সব, পিওর সাইন ওয়েভ, "সোলার আগে" প্রায়োরিটি সেটিং, সাধারণত উঁচু PV ইনপুট ভোল্টেজ।</span><span class="en">Everything in one box, pure sine wave, "solar first" priority setting, usually a high PV input voltage.</span></td><td><span class="bn">১kW-ক্লাস ২৫,০০০+</span><span class="en">1kW class 25,000+</span></td><td><span class="bn">বাসার ব্যাকআপ + সোলার একসাথে</span><span class="en">Home backup and solar together</span></td></tr>
+    <tr><td><span class="bn">১২V-এ সব প্যানেল প্যারালাল</span><span class="en">All panels in parallel at 12V</span></td><td><span class="bn">উঁচু PV-ভোল্টের MPPT-তে সিরিজ স্ট্রিং</span><span class="en">Series strings on a high-PV-voltage MPPT</span></td><td><span class="bn">কম কারেন্ট, তাই সরু তারে কম লস; সকালে আগে চার্জ শুরু হয়।</span><span class="en">Lower current, so less loss in thinner cable; charging starts earlier in the morning.</span></td><td><span class="bn">কন্ট্রোলারভেদে</span><span class="en">depends on controller</span></td><td><span class="bn">প্যানেল ব্যাটারি থেকে দূরে হলে</span><span class="en">Panels far from the battery</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">কেনা ও বসানোর আগে</span><span class="en">Before buying and installing</span></b>
+    <ul>
+      <li><span class="bn">সিরিজ প্যানেলের মোট Voc কন্ট্রোলারের সর্বোচ্চ PV ভোল্টের চেয়ে অন্তত ১০–১৫% কম রাখুন — ঠান্ডা সকালে Voc বেড়ে যায়।</span><span class="en">Keep the series panels' total Voc at least 10–15% below the controller's max PV voltage — Voc rises on cool mornings.</span></li>
+      <li><span class="bn">LiFePO4-এ USER প্রোফাইল দিলে ব্যাটারির নির্মাতার দেওয়া মান বসান; BMS কাটঅফের চেয়ে কন্ট্রোলারের LVD একটু উঁচুতে রাখুন।</span><span class="en">With a USER profile for LiFePO4, enter the battery maker's values; set the controller's LVD a little above the BMS cut-off.</span></li>
+      <li><span class="bn">হাইব্রিড ইনভার্টারে ২২০V আর বড় DC কারেন্ট দুটোই থাকে — ব্যাটারি ও ইনভার্টারের মাঝে DC ব্রেকার/ফিউজ, আর বসাবেন অভিজ্ঞ ইলেকট্রিশিয়ান। শিশুরা নয়।</span><span class="en">A hybrid inverter has both 220V and large DC currents — fit a DC breaker/fuse between battery and inverter, and let an experienced electrician install it. Not for kids.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">করণীয়</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">রাতে চার্জ দেখায় না</span><span class="en">No charging at night</span></td><td><span class="bn">স্বাভাবিক — রোদ নেই</span><span class="en">Normal — no sun</span></td><td><span class="bn">কিছু না</span><span class="en">Nothing</span></td></tr>
+    <tr><td><span class="bn">দিনেও চার্জ হয় না</span><span class="en">No charging in daytime</span></td><td><span class="bn">ছায়া, ঢিলা/উল্টো প্যানেল তার, প্যানেল ডায়োড নষ্ট</span><span class="en">Shade, loose/reversed panel wire, failed panel diode</span></td><td><span class="bn">রোদে প্যানেলের Voc মাপুন (১২V প্যানেলে ~২০–২২V); তার ঠিক করুন</span><span class="en">Measure panel Voc in sun (~20–22V for a 12V panel); fix wiring</span></td></tr>
+    <tr><td><span class="bn">লোড বন্ধ হয়ে যায়</span><span class="en">Load switches off</span></td><td><span class="bn">LVD — ব্যাটারি কম</span><span class="en">LVD — battery low</span></td><td><span class="bn">লোড কমান/ব্যাটারি বা প্যানেল বড় করুন</span><span class="en">Reduce load / bigger battery or panel</span></td></tr>
+    <tr><td><span class="bn">২৪V ব্যাটারিকে ১২V ভাবে</span><span class="en">Detects 24V battery as 12V</span></td><td><span class="bn">ব্যাটারি খুব খালি অবস্থায় লাগানো</span><span class="en">Battery connected while deeply discharged</span></td><td><span class="bn">আগে আলাদা চার্জ করুন বা মেনুতে ২৪V ফিক্স করুন</span><span class="en">Charge it separately first or fix 24V in the menu</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি দ্রুত নষ্ট</span><span class="en">Battery dies early</span></td><td><span class="bn">ভুল ব্যাটারি টাইপ সেটিং; লোড কাট ভোল্ট খুব কম</span><span class="en">Wrong battery type setting; load cut-off set too low</span></td><td><span class="bn">টাইপ ঠিক করুন; LVD ১১V-এর কাছে রাখুন</span><span class="en">Correct the type; keep LVD near 11V</span></td></tr>
+    <tr><td><span class="bn">কন্ট্রোলার গরম</span><span class="en">Controller hot</span></td><td><span class="bn">রেটিংয়ের কাছাকাছি চলছে, বাতাস নেই, ঢিলা টার্মিনাল</span><span class="en">Running near rating, no airflow, loose terminal</span></td><td><span class="bn">বড় রেটিং, ছায়ায় খোলা জায়গায় বসান, স্ক্রু টাইট</span><span class="en">Bigger rating, mount in shade with airflow, tighten screws</span></td></tr>
+  </table></div>
+
+  <h3>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">ইনভার্টার/IPS কন্ট্রোলারের LOAD টার্মিনালে লাগানো — বড় কারেন্টে পুড়বে; ইনভার্টার সরাসরি ব্যাটারিতে (ফিউজসহ)।</span><span class="en">Connecting an inverter/IPS to the controller's LOAD terminals — the big current burns it; inverters go straight to the battery (with fuse).</span></li>
+    <li><span class="bn">প্যানেলের Voc কন্ট্রোলারের সীমার বেশি।</span><span class="en">Panel Voc above the controller's limit.</span></li>
+    <li><span class="bn">ব্যাটারি খুলে রেখে প্যানেল লাগানো রাখা।</span><span class="en">Leaving the panel connected with the battery removed.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">কন্ট্রোলার ব্যাটারির কাছে বসান (তার ছোট) — ভোল্টেজ রিডিং ঠিক থাকে।</span><span class="en">Mount the controller close to the battery (short wires) — the voltage reading stays accurate.</span></li>
+      <li><span class="bn">প্যানেল দক্ষিণমুখী, বাংলাদেশে ~২৩–২৪° কাত — মাসে একবার ধুলো মুছুন।</span><span class="en">Face panels south, tilted ~23–24° in Bangladesh — wipe off dust monthly.</span></li>
+      <li><span class="bn">"MPPT" লেখা সস্তা কন্ট্রোলার অনেক সময় আসলে PWM — ওজন হালকা ও দাম খুব কম হলে সন্দেহ করুন।</span><span class="en">Cheap controllers labelled "MPPT" are often really PWM — suspect it if it's very light and very cheap.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">একটা ছোট ৬V সোলার প্যানেল রোদে আর ছায়ায় রেখে মাল্টিমিটারে ভোল্ট দেখো — মেঘ এলে কতটা কমে?</span><span class="en">Put a small 6V solar panel in sun and shade and read the volts on a multimeter — how much does it drop when a cloud passes?</span></p></div>
+</section>
+
+<!-- ============ THERMOSTAT MODULES ============ -->
+<section class="page" id="m-thermostat">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🌡️ <span class="bn">থার্মোস্ট্যাট মডিউল — W1209 ও XH-W3001</span><span class="en">Thermostat modules — W1209 &amp; XH-W3001</span></h2>
+    <p class="lead"><span class="bn">তাপমাত্রা দেখে রিলে চালু-বন্ধ করে। ডিম ফোটানোর ইনকিউবেটর, ব্যাটারি রুমের ফ্যান, অ্যাকুয়ারিয়াম হিটার — সবই সহজে।</span><span class="en">Switches a relay by temperature. Egg incubators, battery-room fans, aquarium heaters — all made easy.</span></p>
+    <div class="tags">
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">W1209 ৳১৫০–৩০০, XH-W3001 ৳৩৫০–৬০০ (আনুমানিক)</span><span class="en">W1209 ৳150–300, XH-W3001 ৳350–600 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 300" role="img" aria-label="W1209 board with display, SET plus minus buttons, relay, power and K0 K1 terminals and NTC probe">
+      <rect x="120" y="30" width="300" height="210" rx="8" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+      <rect x="150" y="50" width="130" height="55" rx="4" fill="#111827"/><text x="215" y="90" text-anchor="middle" font-size="30" font-family="monospace" fill="#ef4444">37.5</text>
+      <g fill="#e5e7eb" stroke="#475569" stroke-width="2"><circle cx="165" cy="135" r="11"/><circle cx="215" cy="135" r="11"/><circle cx="265" cy="135" r="11"/></g>
+      <g font-size="11" fill="#f8fafc" text-anchor="middle"><text x="165" y="162">SET</text><text x="215" y="162">+</text><text x="265" y="162">−</text></g>
+      <rect x="305" y="50" width="95" height="75" rx="5" fill="#2563eb"/><text x="352" y="92" text-anchor="middle" font-size="12" fill="#fff">RELAY</text>
+      <circle cx="390" cy="150" r="5" fill="#ef4444"/>
+      <rect x="140" y="190" width="90" height="36" rx="3" fill="#0ea5e9"/><g fill="#94a3b8"><circle cx="163" cy="208" r="8"/><circle cx="207" cy="208" r="8"/></g>
+      <rect x="300" y="190" width="90" height="36" rx="3" fill="#0ea5e9"/><g fill="#94a3b8"><circle cx="323" cy="208" r="8"/><circle cx="367" cy="208" r="8"/></g>
+      <rect x="425" y="120" width="20" height="26" fill="#f8fafc" stroke="#334155"/>
+      <path d="M445 133 C 490 133, 500 200, 540 200" fill="none" stroke="#111827" stroke-width="3"/>
+      <rect x="535" y="192" width="40" height="16" rx="7" fill="#94a3b8" stroke="#475569"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="140" y="262">+12V   GND</text><text x="315" y="262">K0    K1</text>
+        <text x="500" y="230">NTC 10k probe</text>
+        <text x="300" y="285" font-size="11">relay contacts (dry)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">W1209: ডিসপ্লে, SET/+/− বাটন, ১২V পাওয়ার টার্মিনাল, K0/K1 রিলে কন্টাক্ট, NTC প্রোব।</span><span class="en">W1209: display, SET/+/− buttons, 12V power terminals, K0/K1 relay contacts, NTC probe.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে</span><span class="en">What it does</span></h3>
+  <p><span class="bn">প্রোবের NTC থার্মিস্টর তাপমাত্রা মাপে (<a href="#c-thermistor" data-section="c-thermistor">থার্মিস্টর</a> দেখুন)। আপনি একটা টার্গেট তাপমাত্রা সেট করেন। <b>হিটিং মোড (H)</b>: ঠান্ডা হলে রিলে চালু (হিটার চলে)। <b>কুলিং মোড (C)</b>: গরম হলে রিলে চালু (ফ্যান চলে)। চালু আর বন্ধের মাঝে একটা ফাঁক (হিস্টেরেসিস) থাকে, যাতে রিলে বারবার ক্লিক না করে।</span><span class="en">The NTC thermistor in the probe measures temperature (see <a href="#c-thermistor" data-section="c-thermistor">thermistor</a>). You set a target temperature. <b>Heating mode (H)</b>: relay ON when cold (heater runs). <b>Cooling mode (C)</b>: relay ON when hot (fan runs). There's a gap (hysteresis) between ON and OFF so the relay doesn't click constantly.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specification</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th>W1209</th><th>XH-W3001</th></tr>
+    <tr><td><span class="bn">পাওয়ার</span><span class="en">Power</span></td><td>12V DC</td><td><span class="bn">১২V / ২৪V / ২২০V — আলাদা ভার্সন, লেবেল দেখুন</span><span class="en">12V / 24V / 220V — separate versions, check label</span></td></tr>
+    <tr><td><span class="bn">রেঞ্জ</span><span class="en">Range</span></td><td>−50…110°C</td><td><span class="bn">প্রায় −50…110°C (লিফলেট দেখুন)</span><span class="en">About −50…110°C (check leaflet)</span></td></tr>
+    <tr><td><span class="bn">সেন্সর</span><span class="en">Sensor</span></td><td>NTC 10k (waterproof probe)</td><td>NTC probe</td></tr>
+    <tr><td><span class="bn">আউটপুট</span><span class="en">Output</span></td><td><span class="bn">ছোট রিলে, K0/K1 শুকনো কন্টাক্ট</span><span class="en">Small relay, K0/K1 dry contacts</span></td><td><span class="bn">রিলে (রেটিং রিলের গায়ে)</span><span class="en">Relay (rating printed on relay)</span></td></tr>
+    <tr><td><span class="bn">সুবিধা</span><span class="en">Plus</span></td><td><span class="bn">খুব সস্তা, প্যারামিটার অনেক</span><span class="en">Very cheap, many parameters</span></td><td><span class="bn">বড় ডিসপ্লে, বক্সে বসানো সহজ, ২২০V ভার্সন</span><span class="en">Bigger display, easy to box, 220V version</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: ১২V ফ্যান/হিটার</span><span class="en">Wiring: 12V fan/heater</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 620 260" role="img" aria-label="12V adapter powers W1209; 12V positive goes through K0 K1 relay contacts to the fan; fan negative to ground">
+      <rect x="20" y="70" width="120" height="80" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <text x="80" y="105" text-anchor="middle" font-size="13">12V ADAPTER</text><text x="80" y="125" text-anchor="middle" font-size="11" fill="#475569">1A+</text>
+      <rect x="240" y="50" width="160" height="120" rx="8" fill="#15803d"/>
+      <text x="320" y="80" text-anchor="middle" font-size="14" fill="#fff">W1209</text>
+      <g font-size="11" fill="#fff"><text x="250" y="160">+12V</text><text x="290" y="160">GND</text><text x="340" y="160">K0</text><text x="375" y="160">K1</text></g>
+      <circle cx="530" cy="110" r="38" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <path d="M530 110 L530 80 M530 110 L556 125 M530 110 L504 125" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+      <text x="530" y="170" text-anchor="middle" font-size="13">12V FAN</text>
+      <!-- + wire -->
+      <path d="M140 95 H200 V200 H262 V170" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M200 200 H200 V215 H348 V170" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M383 170 V230 H530 V148" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <!-- − wire -->
+      <path d="M140 125 H180 V245 H600 V110 H568" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M180 245 H302 V170" fill="none" stroke="#111827" stroke-width="3"/>
+      <text x="460" y="225" font-size="11" fill="#b91c1c">switched +12V</text>
+    </svg>
+    <div class="caption"><span class="bn">K0/K1 শুধু সুইচ — তাই +১২V K0-তে, K1 থেকে ফ্যানের (+), ফ্যানের (−) GND-এ। হিটারের জন্য K0/K1 দিয়ে বড় রিলে/কন্টাক্টরের কয়েল চালান।</span><span class="en">K0/K1 is only a switch — so +12V into K0, K1 to the fan (+), fan (−) to GND. For heaters, use K0/K1 to drive a bigger relay/contactor coil.</span></div>
+  </div>
+  <div class="box danger"><b>🔥 <span class="bn">হিটার = বড় কারেন্ট</span><span class="en">Heater = big current</span></b>
+    <p><span class="bn">W1209-এর রিলে ছোট, PCB ট্রেস সরু। ১০০W-এর বেশি ২২০V বাল্ব/হিটার সরাসরি চালাবেন না — W1209 দিয়ে কন্টাক্টর বা ৩০A রিলের কয়েল চালান। ২২০V অংশ বক্সে, ফিউজসহ, শুধু বড়রা।</span><span class="en">The W1209's relay is small and its PCB traces are thin. Don't run 220V bulbs/heaters above ~100W directly — let the W1209 drive a contactor or a 30A relay coil. 220V part in a box, with fuse, adults only.</span></p></div>
+
+  <h3>⚙️ <span class="bn">W1209 সেটিং ধাপে ধাপে</span><span class="en">W1209 setting step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">টার্গেট তাপমাত্রা: SET একবার চাপুন → ডিসপ্লে ফ্ল্যাশ → +/− দিয়ে মান → কয়েক সেকেন্ড অপেক্ষা বা SET চাপুন, সেভ।</span><span class="en">Target temperature: press SET once → display flashes → set value with +/− → wait a few seconds or press SET to save.</span></li>
+    <li><span class="bn">প্যারামিটার মেনু: SET ~৫ সেকেন্ড চেপে রাখুন → "P0" দেখাবে → +/− দিয়ে P0…P6 বাছুন → SET চেপে মান বদলান → SET চেপে ফিরুন।</span><span class="en">Parameter menu: hold SET ~5 s → shows "P0" → choose P0…P6 with +/− → press SET to edit → SET to go back.</span></li>
+    <li><span class="bn">কয়েক সেকেন্ড কোনো বাটন না চাপলে মেনু থেকে বেরিয়ে স্বাভাবিক তাপমাত্রা দেখাবে।</span><span class="en">If no button is pressed for a few seconds, it exits and shows the temperature again.</span></li>
+  </ol>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">প্যারামিটার</span><span class="en">Parameter</span></th><th><span class="bn">কাজ</span><span class="en">Function</span></th><th><span class="bn">রেঞ্জ</span><span class="en">Range</span></th><th><span class="bn">ডিফল্ট</span><span class="en">Default</span></th></tr>
+    <tr><td>P0</td><td><span class="bn">মোড: C = কুলিং (গরমে চালু), H = হিটিং (ঠান্ডায় চালু)</span><span class="en">Mode: C = cooling (ON when hot), H = heating (ON when cold)</span></td><td>C / H</td><td>C</td></tr>
+    <tr><td>P1</td><td><span class="bn">হিস্টেরেসিস — চালু ও বন্ধের মাঝের ফাঁক</span><span class="en">Hysteresis — gap between ON and OFF</span></td><td>0.1–15°C</td><td>2</td></tr>
+    <tr><td>P2</td><td><span class="bn">সর্বোচ্চ যত সেট করা যাবে (নিরাপত্তা)</span><span class="en">Highest settable target (safety)</span></td><td>−50…110°C</td><td>110</td></tr>
+    <tr><td>P3</td><td><span class="bn">সর্বনিম্ন যত সেট করা যাবে</span><span class="en">Lowest settable target</span></td><td>−50…110°C</td><td>−50</td></tr>
+    <tr><td>P4</td><td><span class="bn">তাপমাত্রা সংশোধন (ক্যালিব্রেশন)</span><span class="en">Temperature correction (calibration)</span></td><td>−15…+15°C</td><td>0</td></tr>
+    <tr><td>P5</td><td><span class="bn">রিলে চালুর আগে বিলম্ব (কম্প্রেসর সুরক্ষা)</span><span class="en">Delay before relay ON (compressor protection)</span></td><td>0–10 min</td><td>0</td></tr>
+    <tr><td>P6</td><td><span class="bn">উচ্চ-তাপমাত্রা অ্যালার্ম সীমা</span><span class="en">High-temperature alarm limit</span></td><td>−50…110°C</td><td><span class="bn">বোর্ডভেদে</span><span class="en">varies</span></td></tr>
+  </table></div>
+  <p><span class="bn">XH-W3001: সাধারণত SET চেপে রেখে H/C মোড বেছে নিয়ে "শুরু" ও "থামা" তাপমাত্রা আলাদা সেট করা যায়। ধাপগুলো ব্যাচভেদে আলাদা — বোর্ডের লেবেল/লিফলেট দেখুন।</span><span class="en">XH-W3001: usually you hold SET, choose H/C mode, then set separate "start" and "stop" temperatures. Steps vary by batch — check the board label/leaflet.</span></p>
+
+  <h3>🏠 <span class="bn">প্রজেক্ট আইডিয়া ও সেটিং</span><span class="en">Project ideas &amp; settings</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">প্রজেক্ট</span><span class="en">Project</span></th><th><span class="bn">মোড</span><span class="en">Mode</span></th><th><span class="bn">টার্গেট</span><span class="en">Target</span></th><th><span class="bn">হিস্টেরেসিস</span><span class="en">Hysteresis</span></th></tr>
+    <tr><td><span class="bn">ডিম ফোটানোর ইনকিউবেটর (মুরগি)</span><span class="en">Egg incubator (chicken)</span></td><td>H</td><td>37.5°C</td><td>0.3–0.5</td></tr>
+    <tr><td><span class="bn">ব্যাটারি/IPS রুমের এগজস্ট ফ্যান</span><span class="en">Battery/IPS room exhaust fan</span></td><td>C</td><td>35°C</td><td>2</td></tr>
+    <tr><td><span class="bn">অ্যাকুয়ারিয়াম হিটার (শীতকাল)</span><span class="en">Aquarium heater (winter)</span></td><td>H</td><td>26°C</td><td>0.5–1</td></tr>
+    <tr><td><span class="bn">ডিপ ফ্রিজ উচ্চ-তাপ অ্যালার্ম/কন্ট্রোল</span><span class="en">Deep-freezer high-temp alarm/control</span></td><td>C</td><td>−15°C</td><td><span class="bn">২–৩ + P5 বিলম্ব ৩ মিনিট</span><span class="en">2–3 + P5 delay 3 min</span></td></tr>
+    <tr><td><span class="bn">সোলার ওয়াটার হিটার পাম্প (ট্যাংক গরম হলে চালু)</span><span class="en">Solar water heater pump (ON when collector hot)</span></td><td>C</td><td>55°C</td><td>5</td></tr>
+  </table></div>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">W1209 আর XH-W3001 শেখার জন্য দারুণ। বেশি নির্ভুলতা, গরম-ঠান্ডা দুটো নিয়ন্ত্রণ, ১১০°C-এর বেশি তাপ বা ফোন থেকে নজর — এসবের জন্য নতুন বিকল্প আছে।</span><span class="en">W1209 and XH-W3001 are great for learning. For more accuracy, both heating and cooling, heat above 110°C or watching from your phone, there are newer options.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">NTC প্রোব (W1209)</span><span class="en">NTC probe (W1209)</span></td><td><span class="bn">DS18B20 ওয়াটারপ্রুফ ডিজিটাল প্রোব + আরডুইনো/ESP32</span><span class="en">DS18B20 waterproof digital probe + Arduino/ESP32</span></td><td><span class="bn">−১০…+৮৫°C-এ ±০.৫°C নির্ভুল, লম্বা তারেও ঠিক থাকে, এক তারে কয়েকটা প্রোব, ডেটা লগ। ৪.৭k পুল-আপ লাগে।</span><span class="en">±0.5°C accurate from −10…+85°C, fine on long cables, several probes on one wire, data logging. Needs a 4.7k pull-up.</span></td><td><span class="bn">প্রোব ১৫০–৩০০</span><span class="en">probe 150–300</span></td><td><span class="bn">নির্ভুল ইনকিউবেটর, তাপমাত্রার রেকর্ড</span><span class="en">Precise incubator, temperature records</span></td></tr>
+    <tr><td><span class="bn">এক রিলে (শুধু গরম বা শুধু ঠান্ডা)</span><span class="en">Single relay (heat or cool only)</span></td><td><span class="bn">STC-1000 ক্লাস দুই-রিলে (হিট + কুল) ২২০V কন্ট্রোলার</span><span class="en">STC-1000 class dual-relay (heat + cool) 220V controller</span></td><td><span class="bn">হিটার আর কুলার দুটোই নিজে বদলায়; কম্প্রেসরের জন্য রিস্টার্ট ডিলে।</span><span class="en">Switches heater and cooler automatically; restart delay for compressors.</span></td><td><span class="bn">৮০০–১,৫০০</span><span class="en">800–1,500</span></td><td><span class="bn">অ্যাকোয়ারিয়াম, ফ্রিজকে নিয়ন্ত্রিত চেম্বার বানানো</span><span class="en">Aquarium, turning a fridge into a controlled chamber</span></td></tr>
+    <tr><td><span class="bn">খালি মডিউল + নিজে বক্সে তার</span><span class="en">Bare module wired into a box yourself</span></td><td><span class="bn">প্লাগ-অ্যান্ড-প্লে কন্ট্রোলার (Inkbird ITC-308 ক্লাস) — হিট ও কুল সকেটসহ</span><span class="en">Plug-and-play controller (Inkbird ITC-308 class) — with heat and cool sockets</span></td><td><span class="bn">কোনো ২২০V তার জোড়া লাগে না: দেয়ালে প্লাগ, লোড সকেটে, তাপমাত্রা সেট।</span><span class="en">No 220V wiring at all: plug into the wall, load into its socket, set the temperature.</span></td><td><span class="bn">৩,০০০–৫,০০০ (আমদানি)</span><span class="en">3,000–5,000 (imported)</span></td><td><span class="bn">নতুনদের জন্য, তার জুড়তে না চাইলে</span><span class="en">Beginners who don't want to do wiring</span></td></tr>
+    <tr><td><span class="bn">রিলে অন-অফ, ১১০°C পর্যন্ত</span><span class="en">Relay on/off, up to 110°C</span></td><td><span class="bn">PID কন্ট্রোলার (REX-C100 ক্লাস) + SSR + K-টাইপ থার্মোকাপল</span><span class="en">PID controller (REX-C100 class) + SSR + K-type thermocouple</span></td><td><span class="bn">কয়েকশো °C পর্যন্ত; PID তাপমাত্রা ওঠানামা ছাড়া স্থির রাখে। SSR-এ হিটসিংক বাধ্যতামূলক।</span><span class="en">Up to several hundred °C; PID holds the temperature steady without big swings. The SSR must have a heatsink.</span></td><td><span class="bn">কিট ১,২০০–২,৫০০</span><span class="en">kit 1,200–2,500</span></td><td><span class="bn">ওভেন, হিট প্রেস, প্লাস্টিক সিলার</span><span class="en">Oven, heat press, plastic sealer</span></td></tr>
+    <tr><td><span class="bn">শুধু বোর্ডে দেখা</span><span class="en">Visible only on the board</span></td><td><span class="bn">প্রোবসহ Wi-Fi থার্মোস্ট্যাট রিলে (Sonoff TH Origin/Elite ক্লাস)</span><span class="en">Wi-Fi thermostat relay with probe (Sonoff TH Origin/Elite class)</span></td><td><span class="bn">ফোনে গ্রাফ, সতর্কতা ও শিডিউল; Alexa/Google-এর সাথে চলে।</span><span class="en">Graphs, alerts and schedules on the phone; works with Alexa/Google.</span></td><td><span class="bn">২,৫০০–৪,৫০০</span><span class="en">2,500–4,500</span></td><td><span class="bn">খামার, সার্ভার/IPS রুম দূর থেকে দেখা</span><span class="en">Farms, server/IPS rooms watched remotely</span></td></tr>
+    <tr><td><span class="bn">শুধু তাপমাত্রা</span><span class="en">Temperature only</span></td><td><span class="bn">তাপ + আর্দ্রতা কন্ট্রোলার মডিউল (ডিজিটাল আর্দ্রতা সেন্সরসহ)</span><span class="en">Temperature + humidity controller module (with digital humidity sensor)</span></td><td><span class="bn">হিউমিডিফায়ার/ফ্যানও চালায় — ডিম ফোটাতে আর্দ্রতা তাপের মতোই জরুরি (মুরগি: সাধারণত ৫০–৫৫%, শেষ ৩ দিন ৬৫–৭০%)।</span><span class="en">Also runs a humidifier/fan — for hatching eggs humidity matters as much as heat (chicken: usually 50–55%, last 3 days 65–70%).</span></td><td><span class="bn">৫০০–১,২০০</span><span class="en">500–1,200</span></td><td><span class="bn">ইনকিউবেটর</span><span class="en">Incubators</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড করার সময় সাবধানতা</span><span class="en">Care when upgrading</span></b>
+    <ul>
+      <li><span class="bn">STC-1000, PID কন্ট্রোলার, Wi-Fi রিলে — সবগুলোর টার্মিনালে ২২০V। মেইন বন্ধ করে, বক্সে, ফিউজসহ বড়রা লাগাবেন; শিশুরা একা কখনো নয়।</span><span class="en">STC-1000, PID controllers, Wi-Fi relays — all have 220V on their terminals. Adults wire them with mains OFF, in a box, with a fuse; never kids alone.</span></li>
+      <li><span class="bn">হিট-কুল কন্ট্রোলারে দুই সেটপয়েন্টের মাঝে ফাঁক রাখুন যেন হিটার আর কুলার একসাথে না চলে।</span><span class="en">On a heat/cool controller keep a gap between the two setpoints so heater and cooler never run together.</span></li>
+      <li><span class="bn">বাজারের অনেক SSR নকল — লেবেলের অর্ধেক কারেন্ট ধরুন, হিটসিংক দিন। থার্মোকাপলের +/− উল্টো দিলে তাপ বাড়লে রিডিং কমে।</span><span class="en">Many SSRs on the market are fake — assume half the label current and use a heatsink. A thermocouple wired +/− reversed reads lower as it gets hotter.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">করণীয়</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">ডিসপ্লেতে "LLL" / "HHH"</span><span class="en">Display shows "LLL" / "HHH"</span></td><td><span class="bn">প্রোব খোলা/শর্ট বা খুলে গেছে</span><span class="en">Probe open/shorted or unplugged</span></td><td><span class="bn">প্রোব ঢুকিয়ে দিন; ২৫°C-এ প্রোব ~১০kΩ মাপা উচিত</span><span class="en">Plug it in; probe should read ~10kΩ at 25°C</span></td></tr>
+    <tr><td><span class="bn">তাপমাত্রা ভুল দেখায়</span><span class="en">Wrong temperature</span></td><td><span class="bn">ক্যালিব্রেশন</span><span class="en">Calibration</span></td><td><span class="bn">ভালো থার্মোমিটারের সাথে মিলিয়ে P4 সেট করুন</span><span class="en">Compare with a good thermometer, set P4</span></td></tr>
+    <tr><td><span class="bn">রিলে উল্টো কাজ করে</span><span class="en">Relay works backwards</span></td><td><span class="bn">P0 মোড ভুল</span><span class="en">Wrong P0 mode</span></td><td><span class="bn">হিটারে H, ফ্যানে C</span><span class="en">H for heater, C for fan</span></td></tr>
+    <tr><td><span class="bn">টার্গেট সেট হচ্ছে না</span><span class="en">Can't set target</span></td><td><span class="bn">P2/P3 সীমার বাইরে</span><span class="en">Outside P2/P3 limits</span></td><td><span class="bn">P2/P3 বদলান</span><span class="en">Change P2/P3</span></td></tr>
+    <tr><td><span class="bn">রিলে ক্লিক করে কিন্তু লোড চলে না</span><span class="en">Relay clicks but load doesn't run</span></td><td><span class="bn">K0/K1-এ পাওয়ার দেওয়া হয়নি (শুকনো কন্টাক্ট)</span><span class="en">No supply wired to K0/K1 (dry contacts)</span></td><td><span class="bn">উপরের ওয়্যারিং ছবি মানুন</span><span class="en">Follow the wiring diagram above</span></td></tr>
+  </table></div>
+
+  <h3>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">১২V W1209-এ ২২০V পাওয়ার দেওয়া (তৎক্ষণাৎ পুড়বে)।</span><span class="en">Feeding 220V to a 12V W1209 (instant death).</span></li>
+    <li><span class="bn">প্রোবের তার হিটারের গায়ে লাগানো — ভুল রিডিং; বাতাস/বস্তুর তাপ মাপার জায়গায় রাখুন।</span><span class="en">Taping the probe onto the heater — wrong reading; place it where you want to measure air/object temperature.</span></li>
+    <li><span class="bn">ইনকিউবেটরে হিস্টেরেসিস ২°C রাখা — ডিম ঠান্ডা-গরম হয়ে নষ্ট।</span><span class="en">Leaving hysteresis at 2°C in an incubator — eggs swing hot/cold and fail.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ইনকিউবেটরে দুটো থার্মোস্ট্যাট সিরিজে দিন: একটা ৩৭.৫°C কন্ট্রোল, আরেকটা ৩৯°C "সেফটি কাট" — একটা আটকে গেলেও ডিম বাঁচে।</span><span class="en">In incubators, put two thermostats in series: one controls at 37.5°C, the other is a 39°C "safety cut" — eggs survive even if one sticks.</span></li>
+      <li><span class="bn">প্রোবের তার লম্বা করতে হলে টুইস্টেড জোড়া তার ব্যবহার করুন, হিট-শ্রিংক দিয়ে জোড়া ঢাকুন।</span><span class="en">To extend the probe cable, use a twisted pair and cover joints with heat-shrink.</span></li>
+      <li><span class="bn">P5 বিলম্ব ফ্রিজ/AC-এর কম্প্রেসরকে বারবার চালু হওয়া থেকে বাঁচায়।</span><span class="en">The P5 delay protects fridge/AC compressors from rapid restarts.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">বড়দের সাথে W1209-এর প্রোব হাতের মুঠোয় ধরো — ডিসপ্লেতে তোমার হাতের তাপমাত্রা উঠবে (~৩৩–৩৫°C)। তারপর ঠান্ডা পানির গ্লাসে ডুবাও!</span><span class="en">With an adult, hold the W1209 probe in your fist — the display shows your hand temperature (~33–35°C). Then dip it in a glass of cold water!</span></p></div>
+</section>
+
+<!-- ============ TIMER MODULES ============ -->
+<section class="page" id="m-timer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>⏱️ <span class="bn">টাইমার মডিউল — XY-J02, NE555 ডিলে, KG316T</span><span class="en">Timer modules — XY-J02, NE555 delay, KG316T</span></h2>
+    <p class="lead"><span class="bn">"এত সেকেন্ড পর চালু", "এত মিনিট চলে বন্ধ", "প্রতিদিন সন্ধ্যা ৬টায় বাতি জ্বলবে" — সময়ভিত্তিক সব কাজ রেডিমেড টাইমার দিয়ে।</span><span class="en">"Turn on after X seconds", "run for Y minutes then stop", "light ON every day at 6 pm" — all time-based jobs with ready-made timers.</span></p>
+    <div class="tags">
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳১০০–৳৬০০ (আনুমানিক)</span><span class="en">৳100–৳600 (approx)</span></span>
+      <span class="tag mains"><span class="bn">KG316T = ২২০V</span><span class="en">KG316T = 220V</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 600 300" role="img" aria-label="XY-J02 timer relay board with display, four buttons, power and trigger terminals, relay NO COM NC and micro USB">
+      <rect x="90" y="30" width="400" height="200" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+      <rect x="120" y="50" width="140" height="56" rx="4" fill="#111827"/><text x="190" y="90" text-anchor="middle" font-size="30" font-family="monospace" fill="#ef4444">P1.2</text>
+      <g fill="#e5e7eb" stroke="#475569" stroke-width="2"><circle cx="130" cy="140" r="11"/><circle cx="175" cy="140" r="11"/><circle cx="220" cy="140" r="11"/><circle cx="265" cy="140" r="11"/></g>
+      <g font-size="10" fill="#f8fafc" text-anchor="middle"><text x="130" y="166">SET</text><text x="175" y="166">UP</text><text x="220" y="166">DOWN</text><text x="265" y="166">STOP</text></g>
+      <rect x="300" y="50" width="90" height="70" rx="5" fill="#f8fafc" stroke="#475569"/><text x="345" y="90" text-anchor="middle" font-size="12">RELAY</text>
+      <rect x="410" y="55" width="60" height="110" rx="3" fill="#0ea5e9"/><g fill="#94a3b8"><circle cx="440" cy="75" r="8"/><circle cx="440" cy="110" r="8"/><circle cx="440" cy="145" r="8"/></g>
+      <rect x="120" y="185" width="200" height="34" rx="3" fill="#0ea5e9"/><g fill="#94a3b8"><circle cx="145" cy="202" r="7"/><circle cx="190" cy="202" r="7"/><circle cx="250" cy="202" r="7"/><circle cx="295" cy="202" r="7"/></g>
+      <rect x="350" y="190" width="30" height="16" rx="3" fill="#cbd5e1" stroke="#475569"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="480" y="80">NO</text><text x="480" y="115">COM</text><text x="480" y="150">NC</text>
+        <text x="122" y="250">DC+  DC−</text><text x="232" y="250">IN+  IN−</text>
+        <text x="335" y="250">microUSB 5V</text>
+        <text x="130" y="275" font-size="11">power 6–30V</text><text x="232" y="275" font-size="11">trigger 3–24V</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">XY-J02 ধরনের টাইমার রিলে বোর্ড (আঁকা)। ছাপা লেবেল ব্যাচভেদে আলাদা হতে পারে — বোর্ডের লেবেল/লিফলেট দেখুন।</span><span class="en">XY-J02-style timer relay board (drawing). Printed labels may vary by batch — check the board label/leaflet.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে</span><span class="en">What it does</span></h3>
+  <p><span class="bn">XY-J02 (ও XY-LJ02) একটা ট্রিগার পেলে ঠিক করা সময় ধরে রিলে চালু/বন্ধ করে। সময়ের তিনটা মান: <b>OP</b> = রিলে চালু থাকার সময়, <b>CL</b> = বন্ধ থাকার সময়, <b>LOP</b> = কতবার ঘুরবে (১–৯৯৯, "---" = অসীম)। এই মানগুলো সব মোডে শেয়ার হয়।</span><span class="en">The XY-J02 (and XY-LJ02) switches its relay for set times after a trigger. Three time values: <b>OP</b> = relay ON time, <b>CL</b> = OFF time, <b>LOP</b> = number of cycles (1–999, "---" = endless). These values are shared by all modes.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specification</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Item</span></th><th>XY-J02 / XY-LJ02</th></tr>
+    <tr><td><span class="bn">পাওয়ার</span><span class="en">Power</span></td><td><span class="bn">৬–৩০V DC বা microUSB ৫V; উল্টো পোলারিটি সুরক্ষা</span><span class="en">6–30V DC or microUSB 5V; reverse-polarity protected</span></td></tr>
+    <tr><td><span class="bn">ট্রিগার</span><span class="en">Trigger</span></td><td><span class="bn">অ্যাকটিভ-হাই ৩–২৪V, অপটোকাপলার দিয়ে আলাদা</span><span class="en">Active-high 3–24V, optocoupler isolated</span></td></tr>
+    <tr><td><span class="bn">রিলে</span><span class="en">Relay</span></td><td>5A 30VDC / 5A 220VAC <span class="bn">(শুকনো কন্টাক্ট)</span><span class="en">(dry contacts)</span></td></tr>
+    <tr><td><span class="bn">সময়</span><span class="en">Time</span></td><td><span class="bn">০.১ সেকেন্ড থেকে ৯৯৯ মিনিট</span><span class="en">0.1 s to 999 min</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট খরচ</span><span class="en">Consumption</span></td><td><span class="bn">~২০mA স্থির, ~৫০mA রিলে চালু</span><span class="en">~20mA idle, ~50mA relay on</span></td></tr>
+    <tr><td><span class="bn">অন্য</span><span class="en">Other</span></td><td><span class="bn">STOP = জরুরি বন্ধ; পাওয়ার গেলেও সেটিং থাকে; স্লিপ মোডে ডিসপ্লে বন্ধ</span><span class="en">STOP = emergency stop; settings survive power loss; sleep mode turns display off</span></td></tr>
+  </table></div>
+
+  <h3>🕹️ <span class="bn">XY-J02-এর মোডগুলো</span><span class="en">XY-J02 modes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মোড</span><span class="en">Mode</span></th><th><span class="bn">কী হয়</span><span class="en">What happens</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+    <tr><td>P1.1</td><td><span class="bn">ট্রিগার → রিলে OP সময় চালু, তারপর বন্ধ। মাঝে আবার ট্রিগার — উপেক্ষা।</span><span class="en">Trigger → relay ON for OP, then OFF. Re-trigger during OP is ignored.</span></td><td><span class="bn">বাটন চাপলে ৩০ সেকেন্ড বেল</span><span class="en">Bell for 30 s on button press</span></td></tr>
+    <tr><td>P1.2</td><td><span class="bn">P1.1-এর মতো, কিন্তু আবার ট্রিগারে সময় শূন্য থেকে গোনা শুরু।</span><span class="en">Like P1.1, but a re-trigger restarts the count.</span></td><td><span class="bn">PIR মোশন লাইট — মানুষ নড়লেই আরও ৬০ সেকেন্ড</span><span class="en">PIR motion light — every movement adds another 60 s</span></td></tr>
+    <tr><td>P1.3</td><td><span class="bn">P1.1-এর মতো, কিন্তু আবার ট্রিগারে রিলে বন্ধ ও টাইমার থামে।</span><span class="en">Like P1.1, but a re-trigger turns the relay OFF and stops.</span></td><td><span class="bn">এক বাটনে চালু/বন্ধ, ভুলে গেলে নিজে বন্ধ</span><span class="en">One button ON/OFF, auto-off if forgotten</span></td></tr>
+    <tr><td>P-2</td><td><span class="bn">ট্রিগার → CL সময় বন্ধ থেকে অপেক্ষা → OP সময় চালু → বন্ধ।</span><span class="en">Trigger → wait OFF for CL → ON for OP → OFF.</span></td><td><span class="bn">বিলম্বে চালু (ডিলে-অন)</span><span class="en">Delayed start (delay-on)</span></td></tr>
+    <tr><td>P3.1</td><td><span class="bn">ট্রিগার → OP চালু / CL বন্ধ, LOP বার ঘোরে। মাঝে ট্রিগার দিলে থামে।</span><span class="en">Trigger → ON for OP / OFF for CL, repeats LOP times. Trigger again to stop.</span></td><td><span class="bn">৫ বার স্প্রে করা</span><span class="en">Spray 5 times</span></td></tr>
+    <tr><td>P3.2</td><td><span class="bn">ট্রিগার লাগে না — পাওয়ার দিলেই OP চালু / CL বন্ধ, LOP বার (বা সারাক্ষণ)।</span><span class="en">No trigger needed — from power-up ON for OP / OFF for CL, LOP times (or forever).</span></td><td><span class="bn">অ্যাকুয়ারিয়াম এয়ার পাম্প ১০ মিনিট চালু, ২০ মিনিট বন্ধ</span><span class="en">Aquarium air pump 10 min ON, 20 min OFF</span></td></tr>
+    <tr><td>P-4</td><td><span class="bn">সিগন্যাল থাকা পর্যন্ত রিলে চালু; সিগন্যাল চলে গেলে OP সময় পর বন্ধ। মাঝে সিগন্যাল এলে আবার শূন্য থেকে।</span><span class="en">Relay ON while the signal is present; OFF after OP once the signal goes. A new signal resets timing.</span></td><td><span class="bn">বাথরুমের বাতি বন্ধের পরও ২ মিনিট এগজস্ট ফ্যান</span><span class="en">Bathroom exhaust fan runs 2 min after the light is switched off</span></td></tr>
+  </table></div>
+
+  <div class="figure">
+    <svg viewBox="0 0 640 330" role="img" aria-label="Timing diagrams for modes P1.1, P-2, P3.2 and P-4 showing trigger and relay states">
+      <g font-size="12" fill="#0f172a">
+        <text x="10" y="30" font-weight="700">P1.1</text><text x="10" y="110" font-weight="700">P-2</text><text x="10" y="190" font-weight="700">P3.2</text><text x="10" y="270" font-weight="700">P-4</text>
+        <text x="60" y="30">TRIG</text><text x="60" y="62">RELAY</text>
+        <text x="60" y="110">TRIG</text><text x="60" y="142">RELAY</text>
+        <text x="60" y="190">POWER</text><text x="60" y="222">RELAY</text>
+        <text x="60" y="270">SIGNAL</text><text x="60" y="302">RELAY</text>
+      </g>
+      <!-- P1.1 -->
+      <path d="M120 30 H160 V15 H175 V30 H300 V15 H315 V30 H620" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <path d="M120 62 H160 V47 H400 V62 H620" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="280" y="44" font-size="11" fill="#b91c1c" text-anchor="middle">OP (re-trigger ignored)</text>
+      <!-- P-2 -->
+      <path d="M120 110 H160 V95 H175 V110 H620" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <path d="M120 142 H300 V127 H450 V142 H620" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="230" y="156" font-size="11" fill="#475569" text-anchor="middle">CL (wait)</text><text x="375" y="122" font-size="11" fill="#b91c1c" text-anchor="middle">OP</text>
+      <!-- P3.2 -->
+      <path d="M120 190 H140 V175 H620" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <path d="M120 222 H140 V207 H220 V222 H300 V207 H380 V222 H460 V207 H540 V222 H620" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="180" y="202" font-size="11" fill="#b91c1c" text-anchor="middle">OP</text><text x="260" y="236" font-size="11" fill="#475569" text-anchor="middle">CL</text>
+      <!-- P-4 -->
+      <path d="M120 270 H160 V255 H300 V270 H620" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <path d="M120 302 H160 V287 H430 V302 H620" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="365" y="282" font-size="11" fill="#b91c1c" text-anchor="middle">OP after signal ends</text>
+    </svg>
+    <div class="caption"><span class="bn">সবুজ = ট্রিগার/সিগন্যাল, লাল = রিলে। উঁচু মানে চালু।</span><span class="en">Green = trigger/signal, red = relay. High means ON.</span></div>
+  </div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: PIR মোশন লাইট (১২V)</span><span class="en">Wiring: PIR motion light (12V)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 250" role="img" aria-label="12V adapter powers XY-J02 and PIR; PIR output to IN+; relay COM and NO switch 12V to LED lamp">
+      <rect x="15" y="85" width="110" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="70" y="125" text-anchor="middle" font-size="13">12V DC</text>
+      <rect x="200" y="20" width="90" height="60" rx="30" fill="#f8fafc" stroke="#334155" stroke-width="2"/><text x="245" y="55" text-anchor="middle" font-size="13">PIR</text>
+      <rect x="300" y="110" width="170" height="110" rx="8" fill="#1d4ed8"/><text x="385" y="140" text-anchor="middle" font-size="14" fill="#fff">XY-J02 (P1.2)</text>
+      <g font-size="11" fill="#fff"><text x="306" y="210">DC+ DC− IN+ IN−</text><text x="430" y="160">COM</text><text x="430" y="195">NO</text></g>
+      <circle cx="580" cy="130" r="30" fill="#fde047" stroke="#a16207" stroke-width="2"/><text x="580" y="134" text-anchor="middle" font-size="11">12V LED</text>
+      <!-- + -->
+      <path d="M125 105 H170 V40 H200" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M170 105 V235 H312 V215" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M170 235 H170 V245 H500 V156 H470" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M470 191 H520 V130 H550" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <!-- − -->
+      <path d="M125 135 H150 V230 H333 V215" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M150 230 H150 V90 H230 V80" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M333 230 H380 V215" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M610 130 H625 V240 H380 V230" fill="none" stroke="#111827" stroke-width="3"/>
+      <!-- signal -->
+      <path d="M260 80 V100 H355 V215" fill="none" stroke="#16a34a" stroke-width="3"/>
+      <text x="268" y="96" font-size="11" fill="#15803d">OUT → IN+</text>
+    </svg>
+    <div class="caption"><span class="bn">PIR-এর OUT → IN+, IN− → GND (কমন গ্রাউন্ড)। মোড P1.2, OP = ৬০ সেকেন্ড। রিলের COM-এ +১২V, NO থেকে বাতিতে।</span><span class="en">PIR OUT → IN+, IN− → GND (common ground). Mode P1.2, OP = 60 s. +12V to relay COM, NO to the lamp.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">XY-J02 সেটিং ধাপে ধাপে</span><span class="en">XY-J02 setting step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">পাওয়ার দিন — আগে মোডের নাম, তারপর মূল স্ক্রিন ("000") দেখাবে। ডিফল্ট মোড P1.1।</span><span class="en">Power up — it shows the mode name, then the main screen ("000"). Default mode is P1.1.</span></li>
+    <li><span class="bn">SET ~২ সেকেন্ড চেপে ছাড়ুন → মোড বাছাই স্ক্রিন → UP/DOWN দিয়ে P1.1…P-4 বাছুন।</span><span class="en">Hold SET ~2 s and release → mode select → choose P1.1…P-4 with UP/DOWN.</span></li>
+    <li><span class="bn">SET একবার চাপুন → OP ফ্ল্যাশ করবে → UP/DOWN দিয়ে মান (চেপে রাখলে দ্রুত)।</span><span class="en">Short-press SET → OP flashes → set value with UP/DOWN (hold for fast change).</span></li>
+    <li><span class="bn">STOP একবার চেপে দশমিক বিন্দু সরিয়ে রেঞ্জ বাছুন: <code>XXX.</code> = ১–৯৯৯ সেকেন্ড, <code>XX.X</code> = ০.১–৯৯.৯ সেকেন্ড, <code>X.X.X.</code> = ১–৯৯৯ মিনিট।</span><span class="en">Short-press STOP to move the decimal point and pick the range: <code>XXX.</code> = 1–999 s, <code>XX.X</code> = 0.1–99.9 s, <code>X.X.X.</code> = 1–999 min.</span></li>
+    <li><span class="bn">মোডে CL/LOP থাকলে SET চেপে পরেরটায় যান, একইভাবে সেট করুন।</span><span class="en">If the mode has CL/LOP, short-press SET to move on and set them the same way.</span></li>
+    <li><span class="bn">শেষে SET ~২ সেকেন্ড চেপে ছাড়ুন — মোডের নাম একবার জ্বলে মূল স্ক্রিনে ফিরবে। সেভ হয়ে গেল।</span><span class="en">Finally hold SET ~2 s and release — the mode name blinks once and returns to the main screen. Saved.</span></li>
+  </ol>
+  <p><span class="bn">মূল স্ক্রিনে SET একবার চাপলে বর্তমান মোডের OP/CL/LOP দেখা যায়।</span><span class="en">On the main screen, a short SET press shows the current mode's OP/CL/LOP.</span></p>
+
+  <h3>🧩 <span class="bn">আরও দুটো টাইমার</span><span class="en">Two more timers</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>⏲️ <span class="bn">NE555 ডিলে রিলে মডিউল</span><span class="en">NE555 delay relay module</span></h4>
+      <p><span class="bn">৫V/১২V সংস্করণ, একটা নীল পট ঘুরিয়ে সময় ঠিক হয়, ট্রিগার বাটন বা পিন। ডিসপ্লে নেই, খুব সস্তা (~৳১০০–১৮০)। সময়ের রেঞ্জ বোর্ডভেদে — লেবেল/লিফলেট দেখুন। ভেতরে কী হচ্ছে বুঝতে <a href="#k-timer" data-section="k-timer">555 টাইমার প্রজেক্ট</a> দেখুন।</span><span class="en">5V/12V versions, time set by a blue pot, trigger by button or pin. No display, very cheap (~৳100–180). Time range varies by board — check the label/leaflet. To see what's inside, read the <a href="#k-timer" data-section="k-timer">555 timer project</a>.</span></p></div>
+    <div class="card"><h4>📅 <span class="bn">KG316T ডিজিটাল টাইম সুইচ (২২০V)</span><span class="en">KG316T digital time switch (220V)</span></h4>
+      <p><span class="bn">দেয়ালঘড়ির মতো — দিন ও সময় দিয়ে অনেকগুলো চালু/বন্ধ প্রোগ্রাম সেট করা যায়, ভেতরের ব্যাটারি লোডশেডিংয়েও সময় ধরে রাখে। কন্টাক্ট "২৫A" লেখা থাকে, কিন্তু পাম্প/মোটরে কন্টাক্টর দিয়ে চালান। প্রোগ্রাম সংখ্যা ও বাটনের ধাপ লিফলেট দেখুন।</span><span class="en">Like a wall clock — set many ON/OFF programs by day and time; an internal battery keeps time during load-shedding. Contacts say "25A", but drive pumps/motors through a contactor. Check the leaflet for program count and button steps.</span></p></div>
+  </div>
+  <div class="box danger"><b>⚡ <span class="bn">KG316T ২২০V</span><span class="en">KG316T is 220V</span></b>
+    <p><span class="bn">KG316T-এর পেছনের টার্মিনালে সরাসরি ২২০V। গায়ে আঁকা ওয়্যারিং ছবি মেনে মেইন বন্ধ করে লাগান, বক্স/প্যানেলে বসান, ফিউজ/MCB দিন। শুধু বড়রা।</span><span class="en">The KG316T's rear terminals carry 220V. Wire it per the diagram printed on its body with mains OFF, mount it in a box/panel, add a fuse/MCB. Adults only.</span></p></div>
+
+  <h3>🏠 <span class="bn">ব্যবহার / প্রজেক্ট আইডিয়া</span><span class="en">Uses / project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">রাস্তা/সাইনবোর্ডের বাতি সন্ধ্যা ৬টা–রাত ১১টা (KG316T)।</span><span class="en">Street/signboard lights 6 pm–11 pm (KG316T).</span></li>
+    <li><span class="bn">পানির পাম্প সকালে ২০ মিনিট (KG316T + কন্টাক্টর) — ট্যাংক উপচানো বন্ধ।</span><span class="en">Water pump 20 min each morning (KG316T + contactor) — no tank overflow.</span></li>
+    <li><span class="bn">মুরগির খামারে আলো চক্র (KG316T বা XY-J02 P3.2)।</span><span class="en">Poultry-farm light cycle (KG316T or XY-J02 P3.2).</span></li>
+    <li><span class="bn">সিঁড়ির মোশন লাইট (PIR + XY-J02 P1.2)।</span><span class="en">Staircase motion light (PIR + XY-J02 P1.2).</span></li>
+    <li><span class="bn">অ্যাকুয়ারিয়াম এয়ার পাম্প/ফিডার চক্র (XY-J02 P3.2)।</span><span class="en">Aquarium air pump/feeder cycle (XY-J02 P3.2).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">সময় ধরে চালানোর কাজে এখন ঘড়ি-নির্ভুল মডিউল আর ফোন থেকে সেট করা যায় এমন টাইমার সহজলভ্য — কিছু সূর্যোদয়-সূর্যাস্তের সাথে নিজে থেকেই সময় বদলায়।</span><span class="en">For time-based jobs there are now clock-accurate modules and timers you set from a phone — some even shift with sunrise and sunset by themselves.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What's better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">XY-J02 (৩-ডিজিট, একটা মান দেখায়)</span><span class="en">XY-J02 (3 digits, shows one value)</span></td><td><span class="bn">LCD মাল্টি-মোড ডিলে রিলে</span><span class="en">LCD multi-mode delay relay</span></td><td><span class="bn">এক স্ক্রিনে ON সময়, OFF সময় আর কত বার লুপ হলো দেখা যায়; বেশি মোড ও বড় সময়-রেঞ্জ। মোড তালিকা লিফলেটে দেখুন।</span><span class="en">Shows ON time, OFF time and loop count on one screen; more modes and a wider time range. Check the leaflet for its mode list.</span></td><td><span class="bn">২৫০–৫০০</span><span class="en">250–500</span></td><td><span class="bn">সাইকেল টাইমার, গোনা দরকার এমন কাজ</span><span class="en">Cycle timers, jobs that need counting</span></td></tr>
+    <tr><td><span class="bn">৫৫৫ ডিলে বা XY-J02 (ঘড়ি নেই)</span><span class="en">555 delay or XY-J02 (no clock)</span></td><td><span class="bn">DS3231 RTC মডিউল + আরডুইনো/ESP32</span><span class="en">DS3231 RTC module + Arduino/ESP32</span></td><td><span class="bn">কয়েন-সেল ব্যাকআপসহ আসল ঘড়ি, বছরে প্রায় ১ মিনিটের মতো ভুল; কোডে যত খুশি শিডিউল।</span><span class="en">A real clock with coin-cell backup, only about a minute off per year; as many schedules as you like in code.</span></td><td><span class="bn">২০০–৩৫০</span><span class="en">200–350</span></td><td><span class="bn">ঘড়ি ধরে চলা DIY প্রজেক্ট</span><span class="en">Clock-based DIY projects</span></td></tr>
+    <tr><td><span class="bn">KG316T (বোতাম টিপে প্রোগ্রাম)</span><span class="en">KG316T (programmed with buttons)</span></td><td><span class="bn">শিডিউল ও সূর্যোদয়/সূর্যাস্ত টাইমিংসহ Wi-Fi স্মার্ট সুইচ/সকেট</span><span class="en">Wi-Fi smart switch/socket with schedules and sunrise/sunset timing</span></td><td><span class="bn">ফোন থেকে সেট; ঋতুর সাথে দিন ছোট-বড় হলে নিজে সময় বদলায়; কাউন্টডাউন। কিছু মডেল ইন্টারনেট ছাড়াও শিডিউল চালায় — কেনার আগে দেখুন।</span><span class="en">Set from the phone; shifts the time as days get shorter/longer; countdown. Some models run schedules without internet — check before buying.</span></td><td><span class="bn">১,০০০–২,৫০০</span><span class="en">1,000–2,500</span></td><td><span class="bn">দোকানের সাইনবোর্ড, বারান্দা/রাস্তার আলো</span><span class="en">Shop signboards, veranda/street lights</span></td></tr>
+    <tr><td><span class="bn">সাধারণ ডিজিটাল টাইমার</span><span class="en">Basic digital timer</span></td><td><span class="bn">ব্যাটারি ব্যাকআপ ও অ্যাস্ট্রোনমিক্যাল মোডসহ সাপ্তাহিক DIN-রেল টাইমার</span><span class="en">Weekly DIN-rail timer with battery backup and astronomical mode</span></td><td><span class="bn">প্যানেলে বসে; ইন্টারনেট ছাড়াই অবস্থান দিলে সূর্যোদয়-সূর্যাস্ত হিসাব করে।</span><span class="en">Mounts in the panel; works out sunrise/sunset from your location with no internet.</span></td><td><span class="bn">১,৫০০–৪,০০০</span><span class="en">1,500–4,000</span></td><td><span class="bn">DB বোর্ডে স্থায়ী আলো/পাম্প নিয়ন্ত্রণ</span><span class="en">Permanent light/pump control in the DB board</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">লোডশেডিং ও নিরাপত্তা</span><span class="en">Load-shedding and safety</span></b>
+    <ul>
+      <li><span class="bn">টাইমারের পাশে একটা ম্যানুয়াল বাইপাস সুইচ রাখুন — টাইমার নষ্ট হলেও পাম্প/আলো হাতে চালানো যাবে।</span><span class="en">Fit a manual bypass switch next to the timer — so the pump/light can still be run by hand if the timer fails.</span></li>
+      <li><span class="bn">কারেন্ট গেলে কী হয় তা টেস্ট করুন: সময় আর প্রোগ্রাম থাকে কিনা; Wi-Fi ডিভাইসে "পাওয়ার-অন স্টেট" (আগের অবস্থা/বন্ধ) ঠিক করে দিন। পাম্পে সাধারণত "বন্ধ" নিরাপদ।</span><span class="en">Test what happens after a power cut: are the time and program kept? On Wi-Fi devices set the "power-on state" (last state/off). "Off" is usually safest for pumps.</span></li>
+      <li><span class="bn">DS3231 মডিউলে চার্জিং সার্কিট থাকলে সাধারণ CR2032 (রিচার্জেবল নয়) লাগালে চার্জিং রেজিস্টর/ডায়োড খুলে দিন, নয়তো LIR2032 ব্যবহার করুন।</span><span class="en">If your DS3231 module has a charging circuit, remove its charging resistor/diode when using a plain (non-rechargeable) CR2032, or use an LIR2032.</span></li>
+      <li><span class="bn">২২০V স্মার্ট সুইচ/DIN টাইমার বড়রা মেইন বন্ধ করে লাগাবেন; পাম্প/মোটর কন্টাক্টর দিয়ে চালান।</span><span class="en">Adults fit 220V smart switches/DIN timers with mains OFF; drive pumps/motors through a contactor.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">করণীয়</span><span class="en">What to do</span></th></tr>
+    <tr><td><span class="bn">ট্রিগারে কিছু হয় না</span><span class="en">Nothing on trigger</span></td><td><span class="bn">IN− কমন গ্রাউন্ডে নেই; ট্রিগার ভোল্ট &lt;৩V; ভুল মোড (P3.2)</span><span class="en">IN− not on common ground; trigger &lt;3V; wrong mode (P3.2)</span></td><td><span class="bn">IN− কে সেন্সরের GND-এ জুড়ুন; মোড দেখুন</span><span class="en">Join IN− to the sensor GND; check mode</span></td></tr>
+    <tr><td><span class="bn">সময় ৬০ গুণ বেশি/কম</span><span class="en">Time 60× too long/short</span></td><td><span class="bn">দশমিক বিন্দু (রেঞ্জ) ভুল</span><span class="en">Decimal point (range) wrong</span></td><td><span class="bn">STOP চেপে রেঞ্জ ঠিক করুন</span><span class="en">Fix the range with STOP</span></td></tr>
+    <tr><td><span class="bn">ডিসপ্লে বন্ধ কিন্তু কাজ করছে</span><span class="en">Display off but working</span></td><td><span class="bn">স্লিপ মোড</span><span class="en">Sleep mode</span></td><td><span class="bn">যেকোনো বাটন চাপুন</span><span class="en">Press any button</span></td></tr>
+    <tr><td><span class="bn">KG316T সময় ভুলে যায়</span><span class="en">KG316T loses time</span></td><td><span class="bn">ভেতরের ব্যাটারি দুর্বল / নতুন, চার্জ হয়নি</span><span class="en">Internal battery weak / new and not charged yet</span></td><td><span class="bn">কিছুদিন পাওয়ারে রাখুন; পরও ভুললে ব্যাটারি/ইউনিট বদলান</span><span class="en">Keep it powered for a few days; replace battery/unit if it still forgets</span></td></tr>
+    <tr><td><span class="bn">পাম্প চালাতে গিয়ে কন্টাক্ট পুড়ে গেছে</span><span class="en">Contacts burnt running a pump</span></td><td><span class="bn">মোটরের স্টার্টিং কারেন্ট বেশি</span><span class="en">Motor starting current is high</span></td><td><span class="bn">টাইমার দিয়ে কন্টাক্টরের কয়েল চালান</span><span class="en">Use the timer to drive a contactor coil</span></td></tr>
+  </table></div>
+
+  <h3>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">XY-J02-এর ৫A রিলে দিয়ে সরাসরি পাম্প/মোটর চালানো।</span><span class="en">Running a pump/motor straight from the XY-J02's 5A relay.</span></li>
+    <li><span class="bn">২২০V লোডের তার আর ১২V ট্রিগারের তার একসাথে পেঁচিয়ে রাখা।</span><span class="en">Bundling 220V load wires together with 12V trigger wires.</span></li>
+    <li><span class="bn">"রিলে ভোল্টেজ দেয়" ভাবা — কন্টাক্ট শুকনো, পাওয়ার আলাদা দিতে হয়।</span><span class="en">Thinking "the relay gives voltage" — contacts are dry, you must supply power.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সেট করার আগে কাগজে লিখুন: মোড, OP, CL, LOP, রেঞ্জ — তারপর বোর্ডে দিন। কাস্টমারের বক্সেও লিখে দিন।</span><span class="en">Write mode, OP, CL, LOP and range on paper before setting — then key it in. Write it on the customer's box too.</span></li>
+      <li><span class="bn">প্রথমে ছোট সময় (৫ সেকেন্ড) দিয়ে লজিক টেস্ট করুন, তারপর আসল সময় দিন।</span><span class="en">Test the logic with short times (5 s) first, then enter the real times.</span></li>
+      <li><span class="bn">লোডশেডিং বেশি এলাকায় KG316T বা মেমরিসহ টাইমার নিন — সাধারণ ঘড়ি টাইমার সময় হারায়।</span><span class="en">In areas with frequent load-shedding, pick a KG316T or a timer with memory — plain clock timers lose time.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">বড়দের সাথে XY-J02 + ৫V USB + একটা ছোট LED দিয়ে P3.2 মোডে "১ সেকেন্ড জ্বলে, ১ সেকেন্ড নেভে" বাতিঘর বানাও!</span><span class="en">With an adult, use an XY-J02 + 5V USB + a small LED in P3.2 mode to make a "1 s on, 1 s off" lighthouse!</span></p></div>
+</section>

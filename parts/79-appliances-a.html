@@ -1,0 +1,900 @@
+<!-- ============================================================
+     79-appliances-a.html — Rice cooker, electric geyser, induction cooker
+     Picture-based problem cards (photos from parts/_issue_photos.json / images/photos.json)
+     ============================================================ -->
+
+<!-- =================== RICE COOKER =================== -->
+<section class="page" id="f-ricecooker">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🍚 <span class="bn">রাইস কুকার</span><span class="en">Rice cooker</span></h2>
+    <p class="lead"><span class="bn">বাংলাদেশের প্রায় প্রতিটি ঘরে আছে। ভেতরে আছে শুধু একটা হিটার প্লেট আর একটা "চালাক" চুম্বক-সুইচ — তাই বেশিরভাগ সমস্যা নিজেই খুঁজে বের করা যায়।</span><span class="en">Found in almost every Bangladeshi home. Inside there is just a heater plate and a "clever" magnetic switch — so most faults are easy to find yourself.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳২০–৮০০ (আনুমানিক)</span><span class="en">৳20–800 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">প্লাগ খুলুন। ভাত/পানি সরিয়ে কুকার পুরো ঠান্ডা হতে দিন (প্লেট অনেকক্ষণ গরম থাকে)।</span><span class="en">Unplug. Remove rice/water and let the cooker cool completely (the plate stays hot for a long time).</span></li>
+      <li><span class="bn">শিশুরা খুলবে না — বড়দের সাথে। মাপজোখ সব <b>প্লাগ খোলা অবস্থায়</b> (Ω ও বিপ মোডে)।</span><span class="en">Kids must not open it — adults only. All measurements with the <b>plug out</b> (Ω and beep modes).</span></li>
+      <li><span class="bn">থার্মাল ফিউজ উড়ে গেলে কখনো তার দিয়ে জোড়া দেবেন না — এটা আগুন থেকে বাঁচানোর শেষ পাহারাদার।</span><span class="en">Never bridge a blown thermal fuse with wire — it is the last guard against fire.</span></li>
+    </ul>
+  </div>
+
+  <h3>⚙️ <span class="bn">ভেতরে কী আছে ও কীভাবে কাজ করে</span><span class="en">What's inside and how it works</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Rice cooker cut-away: inner pot, heater plate, magnetic thermostat, lever, thermal fuse">
+        <rect x="60" y="30" width="220" height="190" rx="30" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+        <rect x="90" y="60" width="160" height="100" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+        <path d="M100,130 Q170,115 240,130 L240,150 Q170,160 100,150 Z" fill="#fef3c7"/>
+        <rect x="95" y="165" width="150" height="14" rx="5" fill="#b45309"/>
+        <circle cx="170" cy="190" r="10" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+        <path d="M170,200 V212" stroke="#334155" stroke-width="3"/>
+        <path d="M170,212 L250,212 L262,198" stroke="#334155" stroke-width="4" fill="none"/>
+        <rect x="255" y="185" width="22" height="16" rx="3" fill="#2563eb"/>
+        <rect x="100" y="196" width="34" height="10" rx="3" fill="#fde68a" stroke="#ca8a04"/>
+        <g font-size="12" fill="#0f172a">
+          <text x="170" y="52" text-anchor="middle">LID</text>
+          <text x="170" y="100" text-anchor="middle">INNER POT</text>
+          <text x="170" y="146" text-anchor="middle" font-size="11" fill="#92400e">rice + water</text>
+          <text x="10" y="175">HEATER</text><text x="10" y="189">PLATE</text>
+          <text x="10" y="215">T-FUSE</text>
+          <text x="186" y="194" font-size="11">magnet sensor</text>
+          <text x="286" y="197" font-size="11">COOK</text><text x="286" y="210" font-size="11">lever</text>
+        </g>
+        <path d="M58,182 L95,172" stroke="#64748b"/><path d="M58,211 L100,203" stroke="#64748b"/>
+      </svg>
+      <div class="caption"><span class="bn">প্লেটের মাঝে স্প্রিং-চাপা চুম্বক সেন্সর পাত্রের তলায় লেগে থাকে। পানি শুকিয়ে তাপ ~১০৩°C ছাড়ালে চুম্বক তার শক্তি হারায় → লিভার পড়ে যায় → Cook বন্ধ, Warm চালু।</span><span class="en">A spring-loaded magnet sensor touches the pot bottom. When the water is gone and the temperature passes ~103°C the magnet loses its pull → the lever drops → Cook off, Warm on.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Rice cooker wiring: thermal fuse, cook switch with warm heater across it, main heater">
+        <g fill="none" stroke-width="3">
+          <path d="M20,50 H70" stroke="#dc2626"/>
+          <rect x="70" y="38" width="56" height="24" rx="4" fill="#fefce8" stroke="#ca8a04"/>
+          <path d="M126,50 H160 V80" stroke="#334155"/>
+          <path d="M160,80 H180 L212,64 M218,80 H250" stroke="#334155"/>
+          <path d="M160,80 V135 H180 l5,-8 l8,16 l8,-16 l8,16 l8,-16 l5,8 H250" stroke="#f97316"/>
+          <path d="M250,80 V135 M250,108 H300 V135" stroke="#334155"/>
+          <path d="M300,135 l-12,7 l24,8 l-24,8 l24,8 l-24,8 l12,5" stroke="#b45309"/>
+          <path d="M300,179 V215 H20" stroke="#111827"/>
+        </g>
+        <circle cx="180" cy="80" r="4" fill="#334155"/><circle cx="218" cy="80" r="4" fill="#334155"/>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <text x="98" y="54">T-FUSE</text><text x="98" y="78" fill="#64748b">185–216°C</text>
+          <text x="200" y="56">COOK SW</text><text x="205" y="160" fill="#f97316">WARM heater (~1kΩ)</text>
+          <text x="300" y="200">MAIN</text><text x="300" y="232" fill="#64748b">700W ≈ 69Ω</text>
+          <text x="35" y="44" fill="#dc2626">L</text><text x="35" y="209" fill="#111827">N</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">Cook সুইচ বন্ধ (লিভার নিচে) → পুরো ২২০V মেইন হিটারে। সুইচ খুললে ছোট Warm হিটার সিরিজে আসে → কম তাপে গরম রাখে।</span><span class="en">Cook switch closed (lever down) → full 220V to the main heater. When it opens, the small warm heater comes in series → gentle keep-warm heat.</span></div>
+    </div>
+  </div>
+
+  <div class="box note">
+    <b>📏 <span class="bn">প্লাগে মাপুন (প্লাগ খোলা, Ω মোড)</span><span class="en">Measure at the plug (unplugged, Ω mode)</span></b>
+    <ul>
+      <li><span class="bn">লিভার নিচে (Cook): ≈ মেইন হিটার = 220² ÷ ওয়াট। ৫০০W ≈ ৯৭Ω, ৭০০W ≈ ৬৯Ω, ১০০০W ≈ ৪৮Ω।</span><span class="en">Lever down (Cook): ≈ main heater = 220² ÷ watts. 500W ≈ 97Ω, 700W ≈ 69Ω, 1000W ≈ 48Ω.</span></li>
+      <li><span class="bn">লিভার উপরে (Warm): অনেক বেশি, সাধারণত কয়েকশো Ω থেকে ~১.৫kΩ (মেইন + Warm হিটার সিরিজে)।</span><span class="en">Lever up (Warm): much higher, usually a few hundred Ω to ~1.5kΩ (main + warm heater in series).</span></li>
+      <li><span class="bn">দুই অবস্থাতেই OL = থার্মাল ফিউজ, কর্ড বা মেইন হিটার খোলা।</span><span class="en">OL in both positions = open thermal fuse, cord or main heater.</span></li>
+    </ul>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-thermal-fuse-0.jpg" alt="Thermal fuse (229°C) on a heating element" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Ambiano_thermal_coffee_machine_-_Resistance_heating_element_-_Microtemp_G4A00-48116.jpg" target="_blank" rel="noopener">Raimond Spekking</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">একদম মরা — বাতিও জ্বলে না</span><span class="en">Totally dead — no lamp at all</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লিভার নামালেও কোনো বাতি নেই, গরমও হয় না।</span><span class="en">Lever goes down but no lamp and no heat.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সবচেয়ে বেশি: থার্মাল ফিউজ উড়ে গেছে (ছবির মতো ছোট নল, গায়ে ১৮৫°C/২১৬°C লেখা)। এরপর: সকেট/কর্ড।</span><span class="en">Most often: the thermal fuse has blown (a small tube like the photo, marked 185°C/216°C). Next: socket/cord.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অন্য যন্ত্রে সকেট পরীক্ষা। তলার ঢাকনা খুলে ফিউজে বিপ — ভালো = ~০Ω, নষ্ট = OL।</span><span class="en">Test the socket with another appliance. Open the bottom cover and beep the fuse — good ≈ 0Ω, blown = OL.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই তাপমাত্রা ও অ্যাম্প রেটিং-এর ফিউজ ক্রিম্প করে লাগান (সোল্ডার করলে গলে যেতে পারে)। কেন উড়ল খুঁজুন — শুকনো পাত্রে চালানো বা আটকে থাকা সুইচ।</span><span class="en">Crimp in a fuse with the same temperature and amp rating (soldering heat can blow it). Find why it blew — running dry or a stuck switch.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-cord-damage-5.jpg" alt="Frayed, damaged power cord" loading="lazy">
+        <small class="credit">📷 <a href="https://www.flickr.com/photos/8344964@N04/9138433395" target="_blank" rel="noopener">Adam the Alien</a> · CC BY 2.0 · Flickr</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">কর্ড ছেঁড়া / মাঝে মাঝে বন্ধ</span><span class="en">Damaged cord / cuts in and out</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">তার নাড়ালে বাতি জ্বলে-নেভে; প্লাগ বা কুকারের মুখে কালো দাগ।</span><span class="en">Lamp flickers when the cord moves; black marks at the plug or cooker inlet.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বারবার বাঁকানোয় ভেতরের তামা ভাঙা, বা আলগা সকেট-পিন গরম হয়ে পুড়েছে।</span><span class="en">Copper broken inside from repeated bending, or a loose socket pin that overheated.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ পিন থেকে কুকারের দিকের মাথা পর্যন্ত প্রতিটি তারে বিপ, তার বাঁকিয়ে বাঁকিয়ে।</span><span class="en">Beep each wire from plug pin to the cooker end while flexing the cord.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পুরো কর্ড বদলান (কমপক্ষে ০.৭৫–১mm², তাপ-সহ)। টেপ দিয়ে জোড়া নয়।</span><span class="en">Replace the whole cord (at least 0.75–1 mm², heat-resistant). No taped joints.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Heater plate with open element: meter shows OL">
+          <ellipse cx="120" cy="110" rx="95" ry="38" fill="#94a3b8"/>
+          <ellipse cx="120" cy="100" rx="95" ry="38" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <ellipse cx="120" cy="100" rx="70" ry="26" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="40 6"/>
+          <path d="M66,92 l8,8 l-8,6" stroke="#dc2626" stroke-width="3" fill="none"/>
+          <text x="40" y="160" font-size="12" fill="#dc2626">break in element</text>
+          <rect x="222" y="40" width="64" height="100" rx="10" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+          <rect x="230" y="50" width="48" height="26" rx="3" fill="#bef264"/>
+          <text x="254" y="69" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="700">OL</text>
+          <text x="254" y="100" font-size="12" text-anchor="middle" fill="#0f172a">Ω</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">Cook বাতি জ্বলে, কিন্তু গরম হয় না</span><span class="en">Cook lamp on, but no heat</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাতি জ্বলছে, ২০ মিনিটেও পানি গরম নয়।</span><span class="en">Lamp is on but the water isn't warm after 20 minutes.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্লেটের ভেতরের এলিমেন্ট খোলা (বাতিটা অন্য পথে জ্বলে), বা প্লেটের টার্মিনাল-স্ক্রু পুড়ে ঢিলা।</span><span class="en">The element inside the plate is open (the lamp lights through another path), or the plate's terminal screws are burnt/loose.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লেটের দুই টার্মিনালে Ω: ৭০০W ≈ ৬৯Ω ভালো; OL = এলিমেন্ট নষ্ট।</span><span class="en">Ω across the plate's two terminals: 700W ≈ 69Ω is good; OL = element dead.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">টার্মিনাল পরিষ্কার করে নতুন রিং-লাগ দিয়ে শক্ত করুন। এলিমেন্ট খোলা হলে একই মাপ/ওয়াটের প্লেট বদলান — দাম বেশি হলে নতুন কুকার ভাবুন।</span><span class="en">Clean terminals and refit with new ring lugs. If the element is open, replace with the same size/wattage plate — if expensive, consider a new cooker.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Cook lever springs back up because the magnet sensor does not hold">
+          <rect x="30" y="60" width="160" height="22" rx="6" fill="#b45309"/>
+          <circle cx="110" cy="105" r="18" fill="#475569"/>
+          <path d="M110,123 V150" stroke="#334155" stroke-width="4"/>
+          <path d="M110,150 L220,150 L250,110" stroke="#334155" stroke-width="5" fill="none"/>
+          <rect x="240" y="92" width="36" height="22" rx="4" fill="#2563eb"/>
+          <path d="M258,86 V60 M250,70 L258,58 L266,70" stroke="#dc2626" stroke-width="3" fill="none"/>
+          <text x="150" y="40" font-size="13" fill="#0f172a" text-anchor="middle">lever jumps back up</text>
+          <text x="110" y="176" font-size="12" fill="#64748b" text-anchor="middle">weak magnet / dirt</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">লিভার নিচে থাকে না</span><span class="en">Cook lever won't stay down</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চাপলে সাথে সাথে উঠে আসে, বা পাত্র ছাড়া থাকে কিন্তু পাত্রসহ থাকে না।</span><span class="en">Springs straight back up, or stays without the pot but not with it.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কুকার এখনও গরম (স্বাভাবিক), সেন্সরের উপর ভাত/ময়লা, পাত্র বসে না, বা চুম্বক দুর্বল।</span><span class="en">Cooker still hot (normal), rice/dirt on the sensor, pot not seating, or a weak magnet.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ঠান্ডা হলে চেষ্টা করুন। সেন্সর হাতে চাপলে মসৃণভাবে ওঠানামা করে কিনা দেখুন।</span><span class="en">Try when cold. Press the sensor by hand — it should move up and down smoothly.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সেন্সর ও প্লেট শুকনো কাপড়ে পরিষ্কার; শক্ত দাগ হলে মিহি শিরিস। চুম্বক দুর্বল হলে "ম্যাগনেটিক থার্মোস্ট্যাট" সেট বদলান।</span><span class="en">Clean sensor and plate with a dry cloth; fine sandpaper for stubborn marks. If the magnet is weak, replace the "magnetic thermostat" set.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Rice burnt at the bottom of the pot">
+          <path d="M60,50 H240 L230,150 Q150,165 70,150 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+          <path d="M66,90 H234 L228,140 Q150,152 72,140 Z" fill="#fef3c7"/>
+          <path d="M72,132 Q150,146 228,132 L227,141 Q150,154 73,141 Z" fill="#422006"/>
+          <path d="M120,40 q-8,-14 0,-26 M150,40 q-8,-14 0,-26 M180,40 q-8,-14 0,-26" stroke="#64748b" stroke-width="2" fill="none"/>
+          <text x="150" y="180" font-size="12" text-anchor="middle" fill="#7c2d12">burnt layer at bottom</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">তলায় ভাত পুড়ে যায়</span><span class="en">Rice burns at the bottom</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পোড়া গন্ধ, তলায় কালো শক্ত স্তর, লিভার দেরিতে ওঠে।</span><span class="en">Burnt smell, hard black layer at the bottom, lever clicks up late.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সুইচ/লিভার আটকে থাকা, পাত্রের তলা বাঁকা (সেন্সর ঠিকমতো ছোঁয় না), কম পানি।</span><span class="en">Sticking switch/lever, dented pot bottom (sensor doesn't touch properly), too little water.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাত্র টেবিলে রেখে দেখুন দোলে কিনা। শুধু পানি দিয়ে চালান — ফুটে শুকিয়ে গেলে লিভার উঠছে কিনা।</span><span class="en">Put the pot on a table — does it rock? Run with water only — does the lever pop up once the water has boiled away?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বাঁকা পাত্র বদলান। লিভার মেকানিজম পরিষ্কার; না সারলে থার্মোস্ট্যাট সেট বদল।</span><span class="en">Replace a dented pot. Clean the lever mechanism; if still bad, replace the thermostat set.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Grain of rice stuck between pot and heater plate leaves a gap">
+          <rect x="40" y="120" width="220" height="22" rx="6" fill="#b45309"/>
+          <path d="M50,60 H250 L246,108 Q150,116 54,108 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="3" transform="rotate(-4 150 90)"/>
+          <ellipse cx="225" cy="116" rx="9" ry="5" fill="#fef3c7" stroke="#a16207"/>
+          <path d="M212,100 L222,110" stroke="#dc2626" stroke-width="2"/>
+          <text x="150" y="170" font-size="12" text-anchor="middle" fill="#0f172a">a grain lifts the pot → poor contact</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ভাত কাঁচা থাকে / তাড়াতাড়ি Warm</span><span class="en">Undercooked / goes to Warm too early</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লিভার আগেভাগে ওঠে, উপরের ভাত শক্ত।</span><span class="en">Lever clicks up early, top rice is hard.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্লেটে একটা ভাত বা ময়লা → পাত্র উঁচু হয়ে থাকে; পাত্রের বাইরে পানি; কম পানি; লো ভোল্টেজে (১৭০–১৮০V) কম তাপ।</span><span class="en">A grain or dirt on the plate lifts the pot; water on the outside of the pot; too little water; low voltage (170–180V) gives less heat.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাত্র তুলে প্লেট দেখুন; সন্ধ্যায় সকেটে ভোল্টেজ মাপুন।</span><span class="en">Lift the pot and look at the plate; measure socket voltage in the evening.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">প্লেট ও পাত্রের তলা শুকনো ও পরিষ্কার রাখুন; পাত্র একটু ঘুরিয়ে বসান। মাপমতো পানি (দাগ অনুযায়ী)।</span><span class="en">Keep plate and pot bottom clean and dry; twist the pot slightly to seat it. Correct water (follow the marks).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Warm lamp problems: too hot or not warm">
+          <rect x="40" y="40" width="220" height="110" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="110" cy="95" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <circle cx="190" cy="95" r="16" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+          <text x="110" y="135" font-size="13" text-anchor="middle" fill="#0f172a">COOK</text>
+          <text x="190" y="135" font-size="13" text-anchor="middle" fill="#0f172a">WARM</text>
+          <text x="150" y="175" font-size="12" text-anchor="middle" fill="#64748b">warm heater / bimetal switch</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">Warm কাজ করে না / বেশি গরম</span><span class="en">Warm not working / too hot</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">রান্না শেষে ভাত ঠান্ডা হয়ে যায়, বা Warm-এ থেকেও তলা শুকিয়ে শক্ত হয়।</span><span class="en">Rice goes cold after cooking, or the bottom dries hard while on Warm.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">Warm হিটার খোলা; বা Warm-এর বাইমেটাল সুইচ আটকে বন্ধ।</span><span class="en">Open warm heater; or the warm bimetal switch stuck closed.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">লিভার উপরে রেখে প্লাগে Ω: OL = Warm হিটার খোলা; ~৬৯Ω (Cook-এর মতো) = Warm সুইচ শর্ট।</span><span class="en">Lever up, Ω at plug: OL = warm heater open; ~69Ω (same as Cook) = warm switch shorted.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই মানের Warm হিটার বা বাইমেটাল সুইচ বদলান। ৪–৫ ঘণ্টার বেশি Warm-এ রাখবেন না।</span><span class="en">Replace the warm heater or bimetal switch with the same rating. Don't keep rice on Warm for more than 4–5 hours.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Tingling shock from cooker body: stop and test insulation">
+          <rect x="70" y="50" width="130" height="110" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <path d="M215,60 L235,95 L222,95 L245,140" stroke="#dc2626" stroke-width="5" fill="none"/>
+          <circle cx="250" cy="150" r="14" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <text x="135" y="112" font-size="20" text-anchor="middle" fill="#dc2626" font-weight="700">STOP</text>
+          <text x="150" y="184" font-size="12" text-anchor="middle" fill="#0f172a">L/N → body must read OL</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">বডি ছুঁলে ঝিনঝিন / শক</span><span class="en">Tingling / shock from the body</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ভেজা হাতে বা পাত্র ধরলে ঝিনঝিন লাগে; টেস্টার বডিতে জ্বলে।</span><span class="en">Tingle when touched with wet hands or when lifting the pot; tester glows on the body.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ভেতরে পানি ঢুকেছে, এলিমেন্টের ইনসুলেশন নষ্ট, আর্থ তার নেই।</span><span class="en">Water got inside, element insulation failed, no earth wire.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খোলা অবস্থায় L ও N পিন → ধাতব বডি: দুটোতেই OL হতে হবে। কোনো মান আসলে লিক।</span><span class="en">Unplugged: L and N pins → metal body must both read OL. Any value = leakage.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ব্যবহার বন্ধ। ২–৩ দিন শুকিয়ে আবার মাপুন; তবুও লিক হলে প্লেট বদল বা কুকার বদল। ৩-পিন আর্থযুক্ত সকেট ব্যবহার করুন।</span><span class="en">Stop using it. Dry for 2–3 days and test again; if still leaking, replace the plate or the cooker. Use an earthed 3-pin socket.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Inner pot with peeling coating and worn lid gasket">
+          <path d="M40,50 H150 L144,140 Q95,150 46,140 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <path d="M60,90 q10,-8 22,0 q-6,12 -22,0 Z M100,110 q12,-6 20,4 q-10,8 -20,-4 Z" fill="#cbd5e1"/>
+          <text x="95" y="172" font-size="12" text-anchor="middle" fill="#0f172a">coating peeling</text>
+          <ellipse cx="225" cy="95" rx="58" ry="40" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+          <ellipse cx="225" cy="95" rx="48" ry="31" fill="none" stroke="#94a3b8" stroke-width="6" stroke-dasharray="30 8"/>
+          <text x="225" y="172" font-size="12" text-anchor="middle" fill="#0f172a">torn lid gasket</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">পাত্রের কোটিং উঠছে / ঢাকনা দিয়ে ভাপ বের হয়</span><span class="en">Pot coating peeling / steam leaks from lid</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ভাতে কালো টুকরো; ঢাকনার পাশ দিয়ে পানি গড়িয়ে পড়ে।</span><span class="en">Black flakes in rice; water dribbles from the lid edge.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">স্টিলের চামচ/ঘষা স্পঞ্জে নন-স্টিক নষ্ট; রাবার গ্যাসকেট শক্ত বা ছেঁড়া।</span><span class="en">Steel spoons/scrubbers damaged the non-stick; rubber gasket hardened or torn.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">আলোয় পাত্রের ভেতর দেখুন; গ্যাসকেট আঙুলে চেপে দেখুন নরম কিনা।</span><span class="en">Look inside the pot under light; press the gasket — is it still soft?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই মডেলের ভেতরের পাত্র কিনুন; প্লাস্টিক/কাঠের চামচ ব্যবহার। গ্যাসকেট বদল ও স্টিম-ভেন্ট পরিষ্কার।</span><span class="en">Buy the same-model inner pot; use plastic/wooden spoons. Replace the gasket and clean the steam vent.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে পূর্ণ চেক</span><span class="en">Full step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">সকেটে অন্য যন্ত্র লাগিয়ে দেখুন সকেট ঠিক আছে। সন্ধ্যায় ভোল্টেজ ১৮০V-এর নিচে কিনা মাপুন।</span><span class="en">Plug another appliance into the socket to confirm it works. Check if evening voltage drops below 180V.</span></li>
+    <li><span class="bn">প্লাগ খুলে Ω মোডে প্লাগের দুই পিনে মাপুন — লিভার নিচে ও উপরে (উপরের নোট বক্সের মান)।</span><span class="en">Unplug and measure Ω across the plug pins — lever down and up (values in the note box above).</span></li>
+    <li><span class="bn">দুটোতেই OL হলে: কুকার উল্টে তলার স্ক্রু খুলুন। কর্ড → থার্মাল ফিউজ → সুইচ → হিটার — একটা একটা করে বিপ দিন।</span><span class="en">If OL in both: turn the cooker over and remove the bottom screws. Beep cord → thermal fuse → switch → heater one by one.</span></li>
+    <li><span class="bn">সব টার্মিনালে পোড়া/সবুজ জং দেখুন; ঢিলা লাগ নতুন করে ক্রিম্প করুন।</span><span class="en">Look for burnt or green-corroded terminals; re-crimp any loose lugs.</span></li>
+    <li><span class="bn">L ও N পিন → ধাতব বডি: OL নিশ্চিত করুন (ইনসুলেশন টেস্ট)।</span><span class="en">L and N pins → metal body: confirm OL (insulation test).</span></li>
+    <li><span class="bn">জোড়া লাগিয়ে শুধু ১ কাপ পানি দিয়ে চালান — ফুটে শুকালে লিভার উঠে Warm-এ যাবে। তারপর ভাত।</span><span class="en">Reassemble and run with 1 cup of water only — after it boils dry the lever should pop to Warm. Then try rice.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">প্রতিবার পাত্রের বাইরের তলা মুছে শুকনো করে বসান।</span><span class="en">Wipe the outside bottom of the pot dry every time before placing it.</span></li>
+    <li><span class="bn">মাসে একবার ঠান্ডা অবস্থায় প্লেট ও সেন্সর হালকা ভেজা কাপড়ে পরিষ্কার।</span><span class="en">Once a month, clean the plate and sensor with a slightly damp cloth (cold, unplugged).</span></li>
+    <li><span class="bn">পাত্র খালি অবস্থায় কখনো চালু করবেন না।</span><span class="en">Never switch on with an empty pot.</span></li>
+    <li><span class="bn">স্টিম-ভেন্ট ও গ্যাসকেট সপ্তাহে একবার ধুয়ে নিন।</span><span class="en">Wash the steam vent and gasket weekly.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">নোট</span><span class="en">Note</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ</span><span class="en">Thermal fuse</span></td><td><span class="bn">১০A, ১৮৫°C বা ২১৬°C — পুরোনোটার লেখা মিলিয়ে</span><span class="en">10A, 185°C or 216°C — match the old one</span></td><td>৳২০–৫০</td></tr>
+    <tr><td><span class="bn">পাওয়ার কর্ড</span><span class="en">Power cord</span></td><td><span class="bn">কুকার-টাইপ প্লাগসহ</span><span class="en">With cooker-type connector</span></td><td>৳১০০–২০০</td></tr>
+    <tr><td><span class="bn">ম্যাগনেটিক থার্মোস্ট্যাট সেট</span><span class="en">Magnetic thermostat set</span></td><td><span class="bn">সেন্সর + লিভার</span><span class="en">Sensor + lever</span></td><td>৳১৫০–৩০০</td></tr>
+    <tr><td><span class="bn">হিটার প্লেট</span><span class="en">Heater plate</span></td><td><span class="bn">একই ব্যাস ও ওয়াট</span><span class="en">Same diameter and watts</span></td><td>৳৪০০–৮০০</td></tr>
+    <tr><td><span class="bn">ভেতরের পাত্র</span><span class="en">Inner pot</span></td><td><span class="bn">একই মডেল/লিটার</span><span class="en">Same model/litre</span></td><td>৳৩০০–৭০০</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">থার্মাল ফিউজ সোল্ডার করবেন না — ক্রিম্প করুন বা লম্বা পা রেখে প্লায়ার্সে তাপ শুষে খুব দ্রুত সোল্ডার।</span><span class="en">Don't solder a thermal fuse — crimp it, or keep long legs and heat-sink with pliers while soldering very quickly.</span></li>
+      <li><span class="bn">ফিউজ বারবার উড়লে থার্মোস্ট্যাট লিভার আটকে আছে — শুধু ফিউজ বদলে লাভ নেই।</span><span class="en">If the fuse keeps blowing, the thermostat lever is sticking — replacing the fuse alone won't help.</span></li>
+      <li><span class="bn">ভেতরের লাগ-সংযোগে সাধারণ PVC তার নয় — সিলিকন বা ফাইবারগ্লাস হাই-টেম্প তার।</span><span class="en">Use silicone or fibreglass high-temp wire inside — not ordinary PVC wire.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন / নতুন কিনবেন</span><span class="en">When to call a pro / buy new</span></b>
+    <ul>
+      <li><span class="bn">শক লাগে বা MCB/RCCB কাটে, ইনসুলেশন টেস্টে লিক।</span><span class="en">Shocks, or it trips the MCB/RCCB, or the insulation test shows leakage.</span></li>
+      <li><span class="bn">হিটার প্লেট খোলা এবং প্লেটের দাম নতুন কুকারের অর্ধেকের বেশি।</span><span class="en">Heater plate open and the plate costs more than half a new cooker.</span></li>
+      <li><span class="bn">ডিজিটাল/মাইকম কুকারে কন্ট্রোল বোর্ডের সমস্যা।</span><span class="en">Digital/micom cookers with control-board faults.</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- =================== ELECTRIC GEYSER =================== -->
+<section class="page" id="f-geyser">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🚿 <span class="bn">ইলেকট্রিক গিজার (ওয়াটার হিটার)</span><span class="en">Electric geyser (water heater)</span></h2>
+    <p class="lead"><span class="bn">শীতে গোসলের সঙ্গী — কিন্তু পানি + ২০০০W + বাথরুম মানে ভুল হলে প্রাণঘাতী। তাই এখানে "কী দেখবেন" বেশি, "কী খুলবেন" কম।</span><span class="en">Winter's bath companion — but water + 2000W + a bathroom can be deadly if done wrong. So this page is more "what to look for" than "what to open".</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl3"><span class="bn">অভিজ্ঞ</span><span class="en">Advanced</span></span>
+      <span class="tag time"><span class="bn">৩০–৯০ মিনিট</span><span class="en">30–90 min</span></span>
+      <span class="tag cost"><span class="bn">৳১৫০–২,৫০০ (আনুমানিক)</span><span class="en">৳150–2,500 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">জীবন বাঁচানোর নিয়ম</span><span class="en">Life-saving rules</span></b>
+    <ul>
+      <li><span class="bn">কাজের আগে গিজারের <b>MCB/DP সুইচ অফ</b>, টেস্টার দিয়ে নিশ্চিত হোন তারে বিদ্যুৎ নেই। শুধু দেওয়ালের সুইচ যথেষ্ট নয়।</span><span class="en">Before any work switch the geyser's <b>MCB/DP switch OFF</b> and confirm with a tester that the wires are dead. The wall switch alone is not enough.</span></li>
+      <li><span class="bn">গিজারের লাইনে <b>৩০mA RCCB/ELCB</b> ও ভালো আর্থ বাধ্যতামূলক। আর্থ না থাকলে গিজার চালু রেখে কখনো গোসল করবেন না — গোসলের আগে বন্ধ করুন।</span><span class="en">A <b>30mA RCCB/ELCB</b> and a good earth are a must on the geyser line. Without earth, never bathe with the geyser ON — switch it off before showering.</span></li>
+      <li><span class="bn">কলের পানিতে বা গিজারের গায়ে ঝিনঝিন লাগলে সাথে সাথে MCB অফ — আর চালু নয়।</span><span class="en">If the tap water or geyser body tingles, switch the MCB off at once — don't turn it on again.</span></li>
+      <li><span class="bn">ট্যাংক খোলার আগে ঠান্ডা পানির ভাল্ব বন্ধ, গরম পানির কল খুলে চাপ কমান, পানি ঠান্ডা হতে দিন (৭০°C পানি পুড়িয়ে দেয়)।</span><span class="en">Before opening the tank: close the cold inlet valve, open a hot tap to release pressure, let the water cool (70°C water scalds).</span></li>
+    </ul>
+  </div>
+
+  <h3>⚙️ <span class="bn">ভেতরে কী আছে ও কীভাবে কাজ করে</span><span class="en">What's inside and how it works</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <img src="images/a-geyser-0.jpg" alt="Wall-mounted electric water heater (geyser)" loading="lazy" style="width:100%;max-height:260px;object-fit:contain">
+      <div class="caption"><span class="bn">দেওয়ালে লাগানো স্টোরেজ গিজার।</span><span class="en">A wall-mounted storage geyser.</span>
+        <small class="credit" style="display:block;font-size:11px;color:#94a3b8">📷 <a href="https://commons.wikimedia.org/wiki/File:Japanese_Electric_Water_Heater.jpg" target="_blank" rel="noopener">DryPot</a> · CC BY-SA 3.0 · Wikimedia Commons</small></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 340 260" role="img" aria-label="Geyser tank cut-away: element, thermostat, cut-out, anode, relief valve">
+        <rect x="80" y="20" width="150" height="220" rx="40" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+        <rect x="92" y="34" width="126" height="192" rx="32" fill="#dbeafe"/>
+        <rect x="92" y="34" width="126" height="80" rx="30" fill="#fecaca" opacity=".7"/>
+        <path d="M110,200 H200 M110,200 q-10,-10 0,-20 H190 q10,-10 0,-20 H120" stroke="#b45309" stroke-width="5" fill="none"/>
+        <rect x="150" y="60" width="8" height="120" fill="#94a3b8"/>
+        <rect x="200" y="150" width="18" height="40" rx="4" fill="#fde68a" stroke="#ca8a04"/>
+        <rect x="222" y="200" width="16" height="16" rx="3" fill="#dc2626"/>
+        <path d="M230,30 h40 v-10" stroke="#16a34a" stroke-width="4" fill="none"/>
+        <path d="M100,240 v15 M210,240 v15" stroke="#334155" stroke-width="5"/>
+        <g font-size="11" fill="#0f172a">
+          <text x="236" y="16">T&amp;P relief valve</text>
+          <text x="10" y="196">ELEMENT</text><text x="10" y="209" fill="#64748b">2000W≈24Ω</text>
+          <text x="10" y="120">ANODE rod</text><path d="M68,117 L150,117" stroke="#64748b"/>
+          <text x="244" y="168">THERMOSTAT</text>
+          <text x="244" y="212">CUT-OUT</text><text x="244" y="225" fill="#64748b">reset button</text>
+          <text x="155" y="80" text-anchor="middle" fill="#991b1b">hot water</text>
+          <text x="90" y="256">cold in</text><text x="200" y="256">hot out</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">থার্মোস্ট্যাট সেট তাপে (৫০–৬০°C) এলিমেন্ট বন্ধ করে। থার্মোস্ট্যাট নষ্ট হলে কাট-আউট (~৮৫–৯০°C) কাটে। শেষ পাহারা: T&amp;P রিলিফ ভাল্ব — বেশি চাপ/তাপে পানি ছেড়ে দেয়।</span><span class="en">The thermostat switches the element off at the set temperature (50–60°C). If it fails, the cut-out (~85–90°C) trips. Last guard: the T&amp;P relief valve dumps water at excess pressure/heat.</span></div>
+    </div>
+  </div>
+
+  <div class="box note">
+    <b>📏 <span class="bn">এলিমেন্টের আনুমানিক রেজিস্ট্যান্স (ঠান্ডা)</span><span class="en">Expected element resistance (cold)</span></b>
+    <p><span class="bn">R = 220² ÷ ওয়াট → ১৫০০W ≈ ৩২Ω, ২০০০W ≈ ২৪Ω, ৩০০০W ≈ ১৬Ω। OL = এলিমেন্ট পোড়া। প্রায় ০Ω = শর্ট।</span><span class="en">R = 220² ÷ watts → 1500W ≈ 32Ω, 2000W ≈ 24Ω, 3000W ≈ 16Ω. OL = element burnt open. Nearly 0Ω = shorted.</span></p>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Geyser with lamp off and cold water">
+          <rect x="95" y="15" width="110" height="150" rx="28" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+          <circle cx="150" cy="140" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <text x="150" y="80" font-size="30" text-anchor="middle">❄️</text>
+          <text x="150" y="184" font-size="12" text-anchor="middle" fill="#0f172a">lamp off · water cold</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">গরম পানি নেই, বাতিও জ্বলে না</span><span class="en">No hot water, lamp off</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ অন, নিয়ন বাতি জ্বলে না, পানি ঠান্ডা।</span><span class="en">Switch on, neon lamp off, water cold.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">MCB/RCCB কেটে আছে, দেওয়ালের DP সুইচ পোড়া, তার ঢিলা।</span><span class="en">MCB/RCCB tripped, burnt wall DP switch, loose wire.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডিবি বোর্ডে MCB/RCCB দেখুন। সুইচের আউটপুট টার্মিনালে টেস্টার — ফেজ আসছে কিনা।</span><span class="en">Look at the MCB/RCCB in the DB. Tester on the switch output terminal — is phase arriving?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">MCB আবার তুলুন — আবার কাটলে নিচের "RCCB কাটে" কার্ড দেখুন। পোড়া সুইচ ২০A DP সুইচে বদলান।</span><span class="en">Reset the MCB — if it trips again, see the "RCCB trips" card below. Replace a burnt switch with a 20A DP switch.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-iron-thermostat-3.jpg" alt="Resettable thermal switch with red reset button" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:ELTH_Resettable_thermal_switch_2.jpg" target="_blank" rel="noopener">Alex P. Kok</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">বাতি জ্বলে না, কাট-আউট কেটে গেছে</span><span class="en">Safety cut-out has tripped</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বিদ্যুৎ আসছে, কিন্তু গিজার গরম হয় না; আগে একবার খুব গরম পানি এসেছিল।</span><span class="en">Power arrives but no heating; earlier the water came out very hot.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">থার্মোস্ট্যাট ঠিক সময়ে বন্ধ না হওয়ায় ছবির মতো ম্যানুয়াল-রিসেট কাট-আউট কেটেছে।</span><span class="en">The thermostat didn't switch off in time, so the manual-reset cut-out (like the photo) tripped.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB অফ, কভার খুলে কাট-আউটে বিপ — কাটা থাকলে OL।</span><span class="en">MCB off, remove the cover, beep the cut-out — OL if tripped.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ঠান্ডা হলে লাল বোতাম চাপুন। কিন্তু <b>কারণ</b> থার্মোস্ট্যাট — বারবার কাটলে থার্মোস্ট্যাট বদলান। কাট-আউট কখনো বাইপাস নয়।</span><span class="en">Press the red button once cool. But the <b>cause</b> is the thermostat — if it trips again, replace the thermostat. Never bypass the cut-out.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="RCCB tripped to OFF when geyser switches on">
+          <rect x="100" y="20" width="100" height="140" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+          <rect x="132" y="45" width="36" height="60" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <rect x="136" y="78" width="28" height="24" rx="3" fill="#2563eb"/>
+          <text x="150" y="40" font-size="11" text-anchor="middle" fill="#0f172a">RCCB 30mA</text>
+          <text x="150" y="125" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="700">OFF</text>
+          <circle cx="182" cy="140" r="7" fill="#facc15" stroke="#a16207"/><text x="182" y="144" font-size="9" text-anchor="middle">T</text>
+          <text x="150" y="182" font-size="12" text-anchor="middle" fill="#0f172a">trips when geyser is ON</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">গিজার চালালেই RCCB কাটে</span><span class="en">RCCB trips when the geyser is on</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গিজারের সুইচ দিলেই বা কিছুক্ষণ পর পুরো বাসার RCCB পড়ে যায়।</span><span class="en">The whole-house RCCB drops as soon as, or soon after, the geyser is switched on.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এলিমেন্টের খোলস ফেটে পানি → বডি/আর্থে লিক। RCCB ঠিক কাজই করছে — আপনাকে বাঁচাচ্ছে!</span><span class="en">The element sheath cracked → leakage to water/body/earth. The RCCB is doing its job — protecting you!</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB অফ, এলিমেন্টের তার খুলে: প্রতিটি টার্মিনাল → ট্যাংক বডি = OL হওয়া উচিত (মেগার দিয়ে ≥২MΩ)। কোনো মান এলে এলিমেন্ট লিক।</span><span class="en">MCB off, disconnect element wires: each terminal → tank body must be OL (≥2MΩ on a megger). Any reading = leaking element.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">এলিমেন্ট বদল (ট্যাংক খালি করে, নতুন গ্যাসকেটসহ)। RCCB কখনো সরিয়ে বা বাইপাস করে "সমস্যা সমাধান" নয়।</span><span class="en">Replace the element (tank drained, new gasket). Never "solve" it by removing or bypassing the RCCB.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-thermal-fuse-1.jpg" alt="KSD-01F bimetal thermostats (auto cut-off switches)" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:KSD-01F_thermal_switches_01.jpg" target="_blank" rel="noopener">Retired electrician</a> · CC0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">পানি কুসুম গরম / থার্মোস্ট্যাট সমস্যা</span><span class="en">Only lukewarm / thermostat fault</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাতি তাড়াতাড়ি নিভে যায়, পানি কখনো পুরো গরম হয় না।</span><span class="en">Lamp goes off quickly, water never gets properly hot.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">নব কম সেট, থার্মোস্ট্যাট কন্টাক্ট পোড়া/দুর্বল। ছোট গিজারে ছবির মতো বাইমেটাল ডিস্ক থার্মোস্ট্যাট থাকে, বড়টায় রড-টাইপ।</span><span class="en">Knob set low, thermostat contacts burnt/weak. Small geysers use bimetal disc thermostats like the photo; larger ones use rod types.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ঠান্ডা অবস্থায় থার্মোস্ট্যাট টার্মিনালে বিপ = বন্ধ (০Ω) থাকা উচিত। টার্মিনালে পোড়া দাগ দেখুন।</span><span class="en">When cold, beep across the thermostat — should be closed (0Ω). Look for burn marks at the terminals.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নব ৫০–৬০°C-এ রাখুন। পোড়া থার্মোস্ট্যাট একই রেঞ্জ ও অ্যাম্পের (≥১৬A) দিয়ে বদলান।</span><span class="en">Set the knob to 50–60°C. Replace a burnt thermostat with the same range and amp rating (≥16A).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Relief valve dripping and steam from hot tap">
+          <rect x="60" y="40" width="110" height="130" rx="28" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+          <path d="M150,40 V22 H215 V32" stroke="#16a34a" stroke-width="5" fill="none"/>
+          <path d="M215,40 q-4,10 0,16 q4,-6 0,-16 M215,66 q-4,10 0,16 q4,-6 0,-16" fill="#3b82f6"/>
+          <path d="M100,28 q-8,-10 0,-20 M120,28 q-8,-10 0,-20" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <text x="115" y="110" font-size="22" text-anchor="middle">🔥</text>
+          <text x="200" y="120" font-size="12" fill="#dc2626">valve dripping</text>
+          <text x="150" y="186" font-size="12" text-anchor="middle" fill="#0f172a">too hot · steam · hissing</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">অতিরিক্ত গরম / ভাপ / ভাল্ব দিয়ে পানি পড়ে</span><span class="en">Too hot / steam / relief valve dripping</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কলে ফুটন্ত পানি বা ভাপ, গিজারে শোঁ শোঁ শব্দ, রিলিফ ভাল্ব দিয়ে অনবরত পানি।</span><span class="en">Boiling water or steam at the tap, hissing from the geyser, relief valve constantly dripping.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">থার্মোস্ট্যাট কন্টাক্ট জোড়া লেগে গেছে + কাট-আউটও কাজ করছে না, বা লাইনের চাপ বেশি।</span><span class="en">Thermostat contacts welded shut + cut-out also failed, or mains water pressure too high.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে MCB অফ। গরম কল খুলে রাখুন যাতে চাপ কমে।</span><span class="en">MCB off immediately. Keep a hot tap open to relieve pressure.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">থার্মোস্ট্যাট + কাট-আউট দুটোই বদল (প্রফেশনাল)। রিলিফ ভাল্বের মুখ কখনো বন্ধ/প্লাগ করবেন না — না থাকলে ট্যাংক বিস্ফোরিত হতে পারে।</span><span class="en">Replace both thermostat and cut-out (professional). Never block or plug the relief valve — without it the tank can explode.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="New anode rod versus eaten-away anode rod">
+          <rect x="70" y="20" width="22" height="150" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+          <path d="M210,20 h22 v30 q-6,10 -2,20 q6,10 0,22 l2,30 q-8,6 -4,16 l2,32 h-6 v-150 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+          <rect x="219" y="20" width="4" height="150" fill="#57534e"/>
+          <text x="81" y="186" font-size="12" text-anchor="middle" fill="#166534">new anode</text>
+          <text x="221" y="186" font-size="12" text-anchor="middle" fill="#991b1b">eaten away</text>
+          <text x="150" y="100" font-size="12" text-anchor="middle" fill="#7c2d12">rusty water?</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">লালচে পানি / পচা ডিমের গন্ধ</span><span class="en">Rusty water / rotten-egg smell</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গরম পানি বাদামি, ঠান্ডা পানি পরিষ্কার; বা গন্ধ।</span><span class="en">Hot water is brown while cold water is clear; or a smell.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ম্যাগনেসিয়াম অ্যানোড রড ক্ষয় হয়ে শেষ — এবার ট্যাংক নিজেই মরিচা ধরছে।</span><span class="en">The magnesium anode rod is used up — now the tank itself is rusting.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ট্যাংক খালি করে অ্যানোড খুলে দেখুন — ভেতরের স্টিলের তার দেখা গেলে শেষ।</span><span class="en">Drain the tank and pull the anode — if the steel core wire shows, it's finished.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নতুন অ্যানোড (একই সাইজ/থ্রেড)। খর পানিতে প্রতি বছর চেক, ১–২ বছরে বদল।</span><span class="en">New anode (same size/thread). In hard water check yearly, replace every 1–2 years.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Heating element coated with white scale">
+          <path d="M40,110 H250 q20,0 20,-20 q0,-20 -20,-20 H60 q-20,0 -20,-20 q0,-20 20,-20 H250" stroke="#b45309" stroke-width="10" fill="none"/>
+          <path d="M40,110 H250 q20,0 20,-20 q0,-20 -20,-20 H60 q-20,0 -20,-20 q0,-20 20,-20 H250" stroke="#f5f5f4" stroke-width="16" fill="none" stroke-dasharray="14 6" opacity=".9"/>
+          <text x="150" y="150" font-size="13" text-anchor="middle" fill="#0f172a">white scale on element</text>
+          <text x="150" y="172" font-size="12" text-anchor="middle" fill="#64748b">crackle · slow heating · more bill</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">কড়কড় শব্দ, দেরিতে গরম</span><span class="en">Crackling noise, slow heating</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গরম হওয়ার সময় টিকটিক/কড়কড় শব্দ, বিল বেড়েছে।</span><span class="en">Ticking/crackling while heating, higher bill.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এলিমেন্টে ও ট্যাংকের তলায় চুনের স্তর (স্কেল) — তাপ আটকায়, এলিমেন্ট আগেই পুড়ে যায়।</span><span class="en">Lime scale on the element and tank bottom — it traps heat and kills the element early.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ড্রেন ভাল্ব দিয়ে পানি ছাড়লে সাদা কণা আসে কিনা।</span><span class="en">Open the drain valve — do white flakes come out?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বছরে ১–২ বার ট্যাংক ফ্লাশ করুন। এলিমেন্ট খুলে ভিনেগার/সাইট্রিক অ্যাসিডে ভিজিয়ে স্কেল তুলুন।</span><span class="en">Flush the tank 1–2 times a year. Remove the element and soak in vinegar/citric acid to dissolve scale.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Water leaking from bottom of geyser tank">
+          <rect x="95" y="15" width="110" height="130" rx="28" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+          <path d="M130,145 q-4,10 0,16 q4,-6 0,-16 M150,150 q-4,10 0,16 q4,-6 0,-16 M170,145 q-4,10 0,16 q4,-6 0,-16" fill="#3b82f6"/>
+          <ellipse cx="150" cy="178" rx="60" ry="7" fill="#93c5fd"/>
+          <text x="150" y="85" font-size="13" text-anchor="middle" fill="#0f172a">LEAK</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">ট্যাংক থেকে পানি পড়ে</span><span class="en">Water leaking from the tank</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">নিচে পানি জমে, কভারের ভেতর ভেজা।</span><span class="en">Water collects below, inside of the cover is wet.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পাইপের জোড়া ঢিলা (সহজ), এলিমেন্ট গ্যাসকেট নষ্ট (মাঝারি), বা ট্যাংক মরিচায় ফুটো (শেষ)।</span><span class="en">Loose pipe joint (easy), failed element gasket (medium), or tank rusted through (end of life).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB অফ করে শুকনো টিস্যু দিয়ে খুঁজুন পানি কোথা থেকে আসছে।</span><span class="en">MCB off, find the source with dry tissue.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">জোড়া হলে টেফলন টেপ দিয়ে টাইট; ট্যাংক ফুটো হলে নতুন গিজার। ভেজা বৈদ্যুতিক অংশ শুকানোর আগে চালু নয়।</span><span class="en">Joint: reseal with Teflon tape; tank holed: new geyser. Don't power on until all electrical parts are dry.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Shock from shower tap: switch off immediately">
+          <path d="M60,40 H170 V70" stroke="#94a3b8" stroke-width="10" fill="none"/>
+          <circle cx="170" cy="80" r="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <path d="M160,100 v20 M170,100 v24 M180,100 v20" stroke="#3b82f6" stroke-width="3"/>
+          <path d="M215,60 L235,95 L222,95 L245,140" stroke="#dc2626" stroke-width="5" fill="none"/>
+          <text x="150" y="170" font-size="18" text-anchor="middle" fill="#dc2626" font-weight="700">MCB OFF NOW</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">কল/শাওয়ারে শক লাগে</span><span class="en">Shock from the tap or shower</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পানি বা কল ছুঁলে ঝিনঝিন।</span><span class="en">Tingling when touching the water or tap.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এলিমেন্ট লিক + আর্থ নেই/খারাপ + RCCB নেই। এটা প্রাণঘাতী অবস্থা।</span><span class="en">Leaking element + no/poor earth + no RCCB. This is a deadly combination.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কিছু চেক নয় — আগে MCB অফ। তারপর ইলেকট্রিশিয়ান আর্থ ও এলিমেন্ট পরীক্ষা করবেন (<a href="#f-earth-check" data-section="f-earth-check">আর্থিং চেক</a>)।</span><span class="en">Don't test — switch the MCB off first. Then an electrician tests earth and element (<a href="#f-earth-check" data-section="f-earth-check">earthing check</a>).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">এলিমেন্ট বদল + আর্থ পিট/তার ঠিক + ৩০mA RCCB বসানো। সব ঠিক না হওয়া পর্যন্ত গিজার বন্ধ।</span><span class="en">Replace element + fix the earth pit/wire + fit a 30mA RCCB. Keep the geyser off until all are done.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে পূর্ণ চেক</span><span class="en">Full step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">ডিবি বোর্ডে গিজারের MCB অফ; সুইচের আউটপুটে টেস্টার দিয়ে নিশ্চিত — বিদ্যুৎ নেই।</span><span class="en">Switch the geyser MCB off in the DB; confirm with a tester at the switch output that there's no power.</span></li>
+    <li><span class="bn">নিচের কভার খুলুন। সব টার্মিনালে পোড়া, গলা প্লাস্টিক বা পানি দেখুন।</span><span class="en">Remove the bottom cover. Look for burnt terminals, melted plastic or water.</span></li>
+    <li><span class="bn">এলিমেন্টের তার খুলে Ω মাপুন — ২০০০W ≈ ২৪Ω।</span><span class="en">Disconnect element wires and measure Ω — 2000W ≈ 24Ω.</span></li>
+    <li><span class="bn">এলিমেন্টের প্রতিটি টার্মিনাল → ট্যাংক বডি: OL হতে হবে।</span><span class="en">Each element terminal → tank body: must be OL.</span></li>
+    <li><span class="bn">থার্মোস্ট্যাট (ঠান্ডা অবস্থায়) ও কাট-আউটে বিপ — দুটোই ~০Ω। কাট-আউট OL হলে রিসেট বোতাম চাপুন।</span><span class="en">Beep thermostat (when cold) and cut-out — both ~0Ω. If the cut-out is OL, press its reset button.</span></li>
+    <li><span class="bn">আর্থ তার গিজারের বডিতে শক্ত করে লাগানো কিনা দেখুন; L–E ভোল্টেজ ≈ L–N হওয়া উচিত।</span><span class="en">Check the earth wire is tight on the geyser body; L–E voltage should ≈ L–N.</span></li>
+    <li><span class="bn">সব লাগিয়ে আগে পানি ভরুন (গরম কল দিয়ে বাতাস বের করে), তারপর বিদ্যুৎ দিন। শুকনো ট্যাংকে কখনো চালু নয় — এলিমেন্ট সেকেন্ডে পুড়ে যায়।</span><span class="en">Reassemble, fill with water first (bleed air through a hot tap), then power on. Never power an empty tank — the element burns in seconds.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">প্রতি মাসে RCCB-র "T" টেস্ট বোতাম চাপুন — পড়ে গেলে ঠিক আছে।</span><span class="en">Press the RCCB "T" test button monthly — it should trip.</span></li>
+    <li><span class="bn">প্রতি শীতের শুরুতে ট্যাংক ফ্লাশ ও অ্যানোড চেক।</span><span class="en">At the start of every winter: flush the tank and check the anode.</span></li>
+    <li><span class="bn">থার্মোস্ট্যাট ৫০–৬০°C — বেশি দিলে স্কেল ও বিল দুটোই বাড়ে।</span><span class="en">Thermostat at 50–60°C — higher means more scale and a bigger bill.</span></li>
+    <li><span class="bn">রিলিফ ভাল্বের লিভার বছরে একবার একটু তুলে দেখুন পানি বের হয় কিনা (আটকে না যায়)।</span><span class="en">Lift the relief valve lever briefly once a year to check water flows (so it doesn't seize).</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">নোট</span><span class="en">Note</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">হিটিং এলিমেন্ট</span><span class="en">Heating element</span></td><td><span class="bn">একই ওয়াট, ফ্ল্যাঞ্জ ও থ্রেড</span><span class="en">Same watts, flange and thread</span></td><td>৳৪০০–১,২০০</td></tr>
+    <tr><td><span class="bn">থার্মোস্ট্যাট</span><span class="en">Thermostat</span></td><td><span class="bn">রড বা ডিস্ক টাইপ, ≥১৬A</span><span class="en">Rod or disc type, ≥16A</span></td><td>৳২৫০–৬০০</td></tr>
+    <tr><td><span class="bn">সেফটি কাট-আউট</span><span class="en">Safety cut-out</span></td><td><span class="bn">ম্যানুয়াল রিসেট</span><span class="en">Manual reset</span></td><td>৳১৫০–৪০০</td></tr>
+    <tr><td><span class="bn">ম্যাগনেসিয়াম অ্যানোড</span><span class="en">Magnesium anode</span></td><td><span class="bn">একই দৈর্ঘ্য/থ্রেড</span><span class="en">Same length/thread</span></td><td>৳৩০০–৭০০</td></tr>
+    <tr><td><span class="bn">৩০mA RCCB (২-পোল)</span><span class="en">30mA RCCB (2-pole)</span></td><td><span class="bn">গিজার লাইনের জন্য</span><span class="en">For the geyser circuit</span></td><td>৳১,২০০–২,৫০০</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">২০০০W গিজারে অন্তত ২.৫mm² তার ও ২০A DP সুইচ; ৩০০০W হলে ৪mm²। সাধারণ ৬A সুইচে চালালে সুইচ পুড়বে।</span><span class="en">For 2000W use at least 2.5 mm² wire and a 20A DP switch; for 3000W, 4 mm². A normal 6A switch will burn.</span></li>
+      <li><span class="bn">টাইমার (<a href="#m-timer" data-section="m-timer">টাইমার মডিউল</a>) দিয়ে সকালে ৩০–৪০ মিনিট চালালে বিল অনেক কমে।</span><span class="en">A timer (<a href="#m-timer" data-section="m-timer">timer modules</a>) running it 30–40 minutes in the morning cuts the bill a lot.</span></li>
+      <li><span class="bn">নতুন এলিমেন্ট লাগানোর পর ২৪ ঘণ্টা গ্যাসকেটে লিক দেখুন।</span><span class="en">After fitting a new element, watch the gasket for leaks for 24 hours.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a pro</span></b>
+    <ul>
+      <li><span class="bn">শক, RCCB কাটা, ভাপ/অতিরিক্ত গরম, রিলিফ ভাল্ব দিয়ে পানি — সবসময়।</span><span class="en">Shocks, RCCB tripping, steam/over-heating, relief valve discharging — always.</span></li>
+      <li><span class="bn">এলিমেন্ট বা অ্যানোড বদলাতে প্লাম্বিং খুলতে হলে, যদি আপনি অভ্যস্ত না হন।</span><span class="en">Element or anode replacement needing plumbing work, if you're not experienced.</span></li>
+      <li><span class="bn">বাসায় আর্থ পিট বা RCCB নেই — আগে ইলেকট্রিশিয়ান দিয়ে বসান।</span><span class="en">No earth pit or RCCB at home — have an electrician install them first.</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- =================== INDUCTION COOKER =================== -->
+<section class="page" id="f-induction">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🍳 <span class="bn">ইনডাকশন চুলা</span><span class="en">Induction cooker</span></h2>
+    <p class="lead"><span class="bn">গ্যাস সংকটে খুব জনপ্রিয়। এটা নিজে গরম হয় না — চুম্বকীয় তরঙ্গ পাত্রের তলাকে গরম করে। তাই "পাত্র" নিয়েই অর্ধেক সমস্যা!</span><span class="en">Very popular during gas shortages. It doesn't heat itself — a magnetic field heats the pot's base. That's why half the "faults" are really about the pot!</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১৫–৪৫ মিনিট</span><span class="en">15–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–১,৫০০ (আনুমানিক)</span><span class="en">৳0–1,500 (approx)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">প্লাগ খুলুন, উপরের কাচ ঠান্ডা হতে দিন (পাত্রের তাপে কাচও গরম থাকে)।</span><span class="en">Unplug and let the glass cool (the pot's heat makes the glass hot too).</span></li>
+      <li><span class="bn">ভেতরের বোর্ডে ২২০V থেকে চার্জ হওয়া ক্যাপাসিটর ও IGBT হিটসিংক থাকে — খোলা বোর্ডে হাত/স্ক্রু-ড্রাইভার দেবেন না। বোর্ড মেরামত প্রফেশনালের কাজ।</span><span class="en">The board has capacitors charged from 220V and an IGBT heatsink — don't poke an open board with hands or a screwdriver. Board repair is a professional job.</span></li>
+      <li><span class="bn">পেসমেকার আছে এমন কেউ চালু চুলার খুব কাছে ঝুঁকে থাকবেন না।</span><span class="en">People with pacemakers shouldn't lean very close to a running cooker.</span></li>
+    </ul>
+  </div>
+
+  <h3>⚙️ <span class="bn">ভেতরে কী আছে ও কীভাবে কাজ করে</span><span class="en">What's inside and how it works</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 340 240" role="img" aria-label="Induction cooker block diagram">
+        <rect x="70" y="20" width="200" height="40" rx="6" fill="#334155"/>
+        <path d="M110,20 h120 v-14 h-120 Z" fill="#94a3b8" stroke="#475569"/>
+        <text x="170" y="16" font-size="11" text-anchor="middle" fill="#0f172a">steel / iron pot (magnetic)</text>
+        <text x="170" y="45" font-size="12" text-anchor="middle" fill="#e2e8f0">glass-ceramic top</text>
+        <ellipse cx="170" cy="85" rx="80" ry="14" fill="none" stroke="#b45309" stroke-width="6"/>
+        <ellipse cx="170" cy="85" rx="55" ry="9" fill="none" stroke="#b45309" stroke-width="6"/>
+        <text x="270" y="90" font-size="11" fill="#0f172a">COIL</text>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <rect x="10" y="140" width="62" height="36" rx="6" fill="#fef3c7" stroke="#ca8a04"/><text x="41" y="162">220V+fuse</text>
+          <rect x="88" y="140" width="62" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1"/><text x="119" y="162">bridge</text>
+          <rect x="166" y="140" width="72" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="202" y="156">IGBT</text><text x="202" y="170" font-size="10">20–30 kHz</text>
+          <rect x="254" y="140" width="76" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="292" y="156">control</text><text x="292" y="170" font-size="10">sensors</text>
+          <rect x="120" y="196" width="100" height="32" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="170" y="216">FAN</text>
+        </g>
+        <path d="M72,158 H88 M150,158 H166 M238,158 H254 M202,140 V100" stroke="#334155" stroke-width="2"/>
+      </svg>
+      <div class="caption"><span class="bn">২২০V → ব্রিজ → IGBT ২০–৩০ কিলোহার্জে কয়েলে কারেন্ট দেয় → চুম্বকীয় তরঙ্গ পাত্রের লোহার তলায় ঘূর্ণি-কারেন্ট তৈরি করে → পাত্র গরম। ফ্যান IGBT ঠান্ডা রাখে।</span><span class="en">220V → bridge → IGBT drives the coil at 20–30 kHz → the magnetic field makes eddy currents in the pot's iron base → the pot heats. The fan cools the IGBT.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 340 240" role="img" aria-label="Magnet test: magnet sticks to steel pot, not to aluminium">
+        <path d="M40,70 H150 L144,170 Q95,180 46,170 Z" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+        <path d="M190,70 H300 L294,170 Q245,180 196,170 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/>
+        <path d="M80,185 h30 v12 h-8 v-6 h-14 v6 h-8 Z" fill="#dc2626"/>
+        <path d="M230,205 h30 v12 h-8 v-6 h-14 v6 h-8 Z" fill="#dc2626"/>
+        <text x="95" y="225" font-size="13" text-anchor="middle" fill="#166534">sticks ✔ works</text>
+        <text x="245" y="235" font-size="13" text-anchor="middle" fill="#991b1b">falls ✘ "no pot"</text>
+        <text x="95" y="60" font-size="12" text-anchor="middle" fill="#0f172a">steel / cast iron</text>
+        <text x="245" y="60" font-size="12" text-anchor="middle" fill="#0f172a">aluminium / glass</text>
+      </svg>
+      <div class="caption"><span class="bn">চুম্বক পরীক্ষা: পাত্রের তলায় ফ্রিজ-ম্যাগনেট শক্ত করে লেগে থাকলে পাত্র চলবে।</span><span class="en">Magnet test: if a fridge magnet sticks firmly to the pot's base, the pot will work.</span></div>
+    </div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-induction-top-0.jpg" alt="Induction hob with a pot" loading="lazy">
+        <small class="credit">📷 <a href="https://www.flickr.com/photos/13985356@N05/1808982517" target="_blank" rel="noopener">anamoly23</a> · CC BY 2.0 · Flickr</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">পাত্র আছে, তবু "E0"/বিপ বিপ</span><span class="en">Pot is on, but "E0" / beeping</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চালু করলে কয়েক সেকেন্ড বিপ দিয়ে বন্ধ, ডিসপ্লেতে "E0" বা পাত্রের চিহ্ন জ্বলে-নেভে।</span><span class="en">Beeps for a few seconds then stops; display shows "E0" or a flashing pot symbol.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পাত্র অ্যালুমিনিয়াম/কাচ/তামা (চুম্বক লাগে না), পাত্র খুব ছোট (&lt;১২cm), বা মাঝখানে বসানো নয়।</span><span class="en">Pot is aluminium/glass/copper (non-magnetic), too small (&lt;12 cm), or not centred.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">চুম্বক পরীক্ষা (উপরের ছবি)। জানা "ইনডাকশন" পাত্র দিয়ে চালান।</span><span class="en">Magnet test (picture above). Try a known "induction" pot.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ইনডাকশন চিহ্নওয়ালা স্টিল/লোহার পাত্র কিনুন। জানা ভালো পাত্রেও E0 হলে বোর্ড/কয়েল সমস্যা → প্রফেশনাল।</span><span class="en">Buy steel/iron pots with the induction symbol. If a known-good pot also gives E0, it's a board/coil fault → professional.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Induction display showing error code E3">
+          <rect x="40" y="40" width="220" height="100" rx="12" fill="#0f172a"/>
+          <rect x="70" y="60" width="90" height="50" rx="6" fill="#1e293b"/>
+          <text x="115" y="98" font-size="36" text-anchor="middle" fill="#ef4444" font-family="monospace">E3</text>
+          <circle cx="200" cy="75" r="10" fill="#334155"/><circle cx="230" cy="75" r="10" fill="#334155"/>
+          <circle cx="200" cy="110" r="10" fill="#334155"/><circle cx="230" cy="110" r="10" fill="#334155"/>
+          <text x="150" y="168" font-size="12" text-anchor="middle" fill="#0f172a">codes differ by brand — check the manual</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">ফ্যান চলে, গরম হয় না / E1–E5 কোড</span><span class="en">Fan runs, no heat / E1–E5 codes</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ডিসপ্লেতে E1, E2, E3… দেখায়, রান্না হয় না।</span><span class="en">Display shows E1, E2, E3… and doesn't cook.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সাধারণত: সেন্সর খোলা/শর্ট, ভোল্টেজ খুব কম/বেশি, IGBT অতিরিক্ত গরম। কোন কোড কী — ব্র্যান্ড ভেদে আলাদা।</span><span class="en">Usually: sensor open/short, voltage too low/high, IGBT over-heated. The exact meaning differs by brand.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ম্যানুয়ালে কোড দেখুন। সকেটে ভোল্টেজ মাপুন (১৮০–২৪০V ঠিক)। ১০ মিনিট ঠান্ডা করে আবার চালান।</span><span class="en">Look up the code in the manual. Measure socket voltage (180–240V is fine). Cool for 10 minutes and retry.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভোল্টেজ সমস্যা হলে স্ট্যাবিলাইজার/অন্য সময়ে রান্না। সেন্সর/বোর্ড কোড হলে সার্ভিস সেন্টার।</span><span class="en">Voltage problem: use a stabilizer or cook at another time. Sensor/board codes: service centre.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-induction-coil-0.jpg" alt="Opened induction cooker: coil, fan, board" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Induction_Cooker.JPG" target="_blank" rel="noopener">Twostaricebox</a> · Public domain · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">রান্নার মাঝে নিজে বন্ধ হয়ে যায়</span><span class="en">Switches off mid-cooking</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">১০–২০ মিনিট পর বন্ধ, ফ্যান জোরে চলে, ঠান্ডা হলে আবার চলে।</span><span class="en">Stops after 10–20 minutes, fan runs loudly, works again once cool.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">অতিরিক্ত তাপ সুরক্ষা: নিচের/পাশের বাতাসের ছিদ্র বন্ধ, ফ্যানে ধুলা-তেল (ছবিতে ভেতরের ফ্যান ও কয়েল)।</span><span class="en">Over-heat protection: air vents under/beside blocked, dust and grease on the fan (fan and coil visible in the photo).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">চুলা কাপড়/তোয়ালের উপর রাখা কিনা; ছিদ্রে টর্চ মেরে ধুলা দেখুন।</span><span class="en">Is it sitting on a cloth/towel? Shine a torch into the vents for dust.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শক্ত সমতল জায়গায়, দেওয়াল থেকে ১০cm দূরে রাখুন। প্লাগ খুলে বাইরের ছিদ্র ব্রাশ/ব্লোয়ার দিয়ে পরিষ্কার।</span><span class="en">Place on a hard flat surface, 10 cm from walls. Unplugged, clean the outside vents with a brush/blower.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-induction-coil-1.jpg" alt="Inside an induction cooker: copper coil and board" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Induktionskochfeld_Spule.jpg" target="_blank" rel="noopener">Wdwd</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">একদম মরা — ডিসপ্লে জ্বলে না</span><span class="en">Totally dead — no display</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">প্লাগ দিলে কোনো বিপ বা বাতি নেই; হয়তো "ঠাস" শব্দ হয়েছিল।</span><span class="en">No beep or light when plugged in; maybe there was a "bang".</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ভেতরের ১০–১৫A সিরামিক ফিউজ উড়েছে — প্রায় সবসময় IGBT বা ব্রিজ শর্ট হওয়ার কারণে।</span><span class="en">The internal 10–15A ceramic fuse has blown — almost always because the IGBT or bridge shorted.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সকেট ও কর্ড চেক করুন (বাইরে থেকে)। প্লাগ পিনে Ω — কয়েক Ω বা ০ হলে ভেতরে শর্ট।</span><span class="en">Check socket and cord (outside only). Ω across plug pins — a few Ω or 0 means a short inside.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শুধু ফিউজ বদলালে আবার উড়বে। IGBT + ফিউজ + সম্ভবত ব্রিজ বদল — প্রফেশনাল।</span><span class="en">Replacing just the fuse will blow it again. IGBT + fuse + maybe bridge — professional.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Cracked glass-ceramic top">
+          <rect x="40" y="35" width="220" height="120" rx="14" fill="#0f172a"/>
+          <circle cx="150" cy="95" r="45" fill="none" stroke="#475569" stroke-width="3"/>
+          <path d="M70,60 L110,90 L100,110 L150,120 L170,150 M110,90 L135,70" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+          <text x="150" y="178" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">cracked — stop using</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">উপরের কাচ ফাটা</span><span class="en">Cracked glass top</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কাচে ফাটল, ভারী পাত্র পড়ে বা ঠান্ডা পানি পড়ে।</span><span class="en">Crack in the glass, from a dropped heavy pot or cold water on hot glass.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ফাটল দিয়ে ঝোল/পানি ভেতরে → শর্ট বা শকের ঝুঁকি।</span><span class="en">Spills can get inside through the crack → risk of short or shock.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">চোখে দেখুন; ছোট হলেও বিপজ্জনক।</span><span class="en">Visual only; even a small crack is dangerous.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ব্যবহার বন্ধ। মডেলের কাচ পাওয়া গেলে সার্ভিস সেন্টারে বদল; নইলে নতুন চুলা।</span><span class="en">Stop using it. Replace the glass at a service centre if available; otherwise a new cooker.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Multimeter showing 172 volts at the socket in the evening">
+          <rect x="100" y="20" width="100" height="150" rx="14" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+          <rect x="112" y="34" width="76" height="40" rx="4" fill="#bef264"/>
+          <text x="150" y="62" font-size="22" text-anchor="middle" fill="#0f172a" font-family="monospace">172</text>
+          <text x="150" y="100" font-size="14" text-anchor="middle" fill="#0f172a">V~</text>
+          <text x="150" y="150" font-size="12" text-anchor="middle" fill="#0f172a">evening 7–10 pm</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">সন্ধ্যায় আঁচ কম / বারবার বন্ধ</span><span class="en">Weak heat / stops in the evening</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">দিনে ঠিক, কিন্তু সন্ধ্যার পিক আওয়ারে রান্না দেরি বা ভোল্টেজ কোড।</span><span class="en">Fine by day, but slow or showing a voltage code at evening peak hours.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">লাইনের ভোল্টেজ ১৭০–১৮০V-এ নেমে যায় (গ্রীষ্মে সাধারণ)। কম ভোল্টে শক্তি কমে, অনেক চুলা নিজেকে বন্ধ করে।</span><span class="en">Line voltage drops to 170–180V (common in summer). Power falls with voltage and many cookers shut themselves off.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">মাল্টিমিটার AC V-এ সকেটে মাপুন (<a href="#e-multimeter" data-section="e-multimeter">কীভাবে</a>)।</span><span class="en">Measure the socket on AC V with a multimeter (<a href="#e-multimeter" data-section="e-multimeter">how</a>).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">২০০০W+ রেটিং-এর স্ট্যাবিলাইজার (<a href="#h-ips-stabilizer" data-section="h-ips-stabilizer">দেখুন</a>), বা ভারী রান্না দুপুরে। ভারী তার ও ১৫A সকেট।</span><span class="en">A stabilizer rated 2000W+ (<a href="#h-ips-stabilizer" data-section="h-ips-stabilizer">see</a>), or do heavy cooking at midday. Heavy wire and a 15A socket.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/h-induction-2.jpg" alt="Pot at a rolling boil on an induction cooktop" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Induction_Cooktop_Rolling_Boil_Cropped.jpg" target="_blank" rel="noopener">Wtshymanski</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">গুনগুন / টিকটিক শব্দ</span><span class="en">Humming / ticking noise</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বেশি আঁচে পাত্র থেকে গুনগুন, কম আঁচে টিক-টিক শব্দ।</span><span class="en">Humming from the pot at high power, ticking at low power.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">স্বাভাবিক! পাতলা বা কয়েক স্তরের পাত্র কাঁপে; কম আঁচে চুলা চালু-বন্ধ করে (টিকটিক)।</span><span class="en">Normal! Thin or multi-layer pots vibrate; at low power the cooker pulses on and off (ticking).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অন্য, ভারী তলার পাত্রে শব্দ কমে কিনা দেখুন।</span><span class="en">Does a heavier-based pot reduce the noise?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভারী সমতল তলার পাত্র। শব্দের সাথে পোড়া গন্ধ বা কাঁপুনি বেশি হলে তবেই চেক করান।</span><span class="en">Use a heavy flat-based pot. Only get it checked if the noise comes with a burning smell or strong vibration.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/o-burntsocket-3.jpg" alt="Socket burnt by a loose connection" loading="lazy">
+        <small class="credit">📷 <a href="https://www.flickr.com/photos/23408922@N07/40701948384" target="_blank" rel="noopener">comedy_nose</a> · CC BY 2.0 · Flickr</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">প্লাগ/সকেট গরম হয়, পোড়া দাগ</span><span class="en">Plug/socket gets hot, burn marks</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">রান্নার পর প্লাগ ধরা যায় না, পোড়া প্লাস্টিকের গন্ধ।</span><span class="en">Plug too hot to hold after cooking, smell of burnt plastic.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">২০০০W ≈ ৯A — ঢিলা সকেট, সস্তা মাল্টিপ্লাগ বা পাতলা এক্সটেনশন সইতে পারে না।</span><span class="en">2000W ≈ 9A — a loose socket, cheap multiplug or thin extension can't handle it.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সকেটের ছিদ্র ঢিলা কিনা, পিনে কালো দাগ আছে কিনা।</span><span class="en">Are the socket holes loose? Black marks on the pins?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">দেওয়ালের ভালো ১৫A সকেট সরাসরি; পোড়া প্লাগ/সকেট বদল (<a href="#f-switchboard" data-section="f-switchboard">সুইচবোর্ড</a>)।</span><span class="en">Plug directly into a good 15A wall socket; replace a burnt plug/socket (<a href="#f-switchboard" data-section="f-switchboard">switchboard</a>).</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে পূর্ণ চেক</span><span class="en">Full step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">ভালো ইনডাকশন পাত্র (চুম্বক লাগে) মাঝখানে বসিয়ে চালান — অর্ধেক "সমস্যা" এখানেই শেষ।</span><span class="en">Try a good induction pot (magnet sticks), centred — half of all "faults" end here.</span></li>
+    <li><span class="bn">সকেটে ভোল্টেজ মাপুন; ১৮০V-এর নিচে হলে ভোল্টেজই সমস্যা।</span><span class="en">Measure socket voltage; below 180V, voltage is the problem.</span></li>
+    <li><span class="bn">ডিসপ্লের কোড লিখে ম্যানুয়ালের সাথে মেলান।</span><span class="en">Write down any display code and match it in the manual.</span></li>
+    <li><span class="bn">বাতাসের ছিদ্র পরিষ্কার, চুলা শক্ত সমতল জায়গায়।</span><span class="en">Clean the air vents; place on a hard flat surface.</span></li>
+    <li><span class="bn">প্লাগ ও কর্ড দেখুন — গলা/কালো হলে বদলান।</span><span class="en">Inspect plug and cord — replace if melted or blackened.</span></li>
+    <li><span class="bn">তবুও মরা বা কোড থাকে → সার্ভিস সেন্টার/অভিজ্ঞ মেকানিক। ভেতরের বোর্ড নিজে খুলবেন না।</span><span class="en">Still dead or showing codes → service centre / experienced mechanic. Don't open the board yourself.</span></li>
+  </ol>
+
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">কাচ ঠান্ডা হলে নরম ভেজা কাপড়ে মুছুন; স্টিলের ঘষনি নয়।</span><span class="en">Wipe the glass with a soft damp cloth when cool; no steel scrubbers.</span></li>
+    <li><span class="bn">খালি পাত্র বেশি আঁচে রাখবেন না — পাত্র ও কাচ দুটোই ক্ষতিগ্রস্ত হয়।</span><span class="en">Don't heat an empty pot on high — it damages both pot and glass.</span></li>
+    <li><span class="bn">রান্নার পর প্লাগ খোলার আগে ফ্যান নিজে বন্ধ হওয়া পর্যন্ত অপেক্ষা করুন (IGBT ঠান্ডা হয়)।</span><span class="en">After cooking, wait until the fan stops by itself before unplugging (lets the IGBT cool).</span></li>
+    <li><span class="bn">মাসে একবার বাতাসের ছিদ্র ব্রাশ করুন।</span><span class="en">Brush the air vents once a month.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস/কাজ</span><span class="en">Part / job</span></th><th><span class="bn">নোট</span><span class="en">Note</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
+    <tr><td><span class="bn">ইনডাকশন পাত্র</span><span class="en">Induction pot</span></td><td><span class="bn">চুম্বক লাগে এমন তলা</span><span class="en">Magnetic base</span></td><td>৳৩০০–১,২০০</td></tr>
+    <tr><td><span class="bn">পাওয়ার কর্ড</span><span class="en">Power cord</span></td><td><span class="bn">১.৫mm², ভালো প্লাগ</span><span class="en">1.5 mm², good plug</span></td><td>৳১৫০–২৫০</td></tr>
+    <tr><td><span class="bn">IGBT + ফিউজ বদল (মজুরিসহ)</span><span class="en">IGBT + fuse replacement (with labour)</span></td><td><span class="bn">প্রফেশনাল</span><span class="en">Professional</span></td><td>৳৬০০–১,৫০০</td></tr>
+    <tr><td><span class="bn">কুলিং ফ্যান</span><span class="en">Cooling fan</span></td><td><span class="bn">সাধারণত ১৮V DC</span><span class="en">Usually 18V DC</span></td><td>৳১৫০–৩০০</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">পাত্রের তলা যত সমতল ও কয়েলের মাপের কাছাকাছি, তত দ্রুত ও কম বিলে রান্না।</span><span class="en">The flatter the pot base and the closer to the coil size, the faster and cheaper the cooking.</span></li>
+      <li><span class="bn">ইনডাকশন আর রাইস কুকার একসাথে একই মাল্টিপ্লাগে নয় — একসাথে ২.৫kW+ হয়ে যায়।</span><span class="en">Don't run an induction cooker and rice cooker on the same multiplug — together that's 2.5 kW+.</span></li>
+      <li><span class="bn">IGBT বদলালে একই নম্বর বা সমতুল্য (যেমন ২৫–৪০A, ১২০০V) ও নতুন থার্মাল পেস্ট।</span><span class="en">When replacing an IGBT, use the same part or an equivalent (e.g. 25–40A, 1200V) and fresh thermal paste.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a pro</span></b>
+    <ul>
+      <li><span class="bn">"ঠাস" শব্দে মরা, ফিউজ উড়েছে, পোড়া গন্ধ ভেতর থেকে।</span><span class="en">Died with a bang, blown fuse, burning smell from inside.</span></li>
+      <li><span class="bn">ভালো পাত্র ও ভোল্টেজেও কোড থাকে।</span><span class="en">Codes persist with a good pot and normal voltage.</span></li>
+      <li><span class="bn">কাচ ফাটা বা ভেতরে পানি গেছে।</span><span class="en">Cracked glass or liquid got inside.</span></li>
+    </ul>
+  </div>
+</section>

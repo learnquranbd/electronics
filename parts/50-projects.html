@@ -1,0 +1,1157 @@
+<!-- ===================== MINI PROJECTS (KIDS) ===================== -->
+
+<!-- ========== p-first-led ========== -->
+<section class="page" id="p-first-led">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>💡 <span class="bn">প্রথম LED জ্বালাই</span><span class="en">Light your first LED</span></h2>
+    <p class="lead"><span class="bn">একটি ব্যাটারি, একটি রেজিস্টর আর একটি LED — এই তিনটি দিয়েই তোমার প্রথম সার্কিট! তারপর একটা সুইচ লাগিয়ে নিজেই অন-অফ করবে।</span><span class="en">One battery, one resistor and one LED — that's your very first circuit! Then you'll add a switch to turn it on and off yourself.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ১৫ মিনিট</span><span class="en">15 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ৮০–১৫০ (আনুমানিক)</span><span class="en">~৳80–150</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৮+</span><span class="en">Age 8+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">একটি সম্পূর্ণ (closed) সার্কিট বানানো, LED-এর লম্বা পা (+) ও খাটো পা (−) চেনা, আর বুঝা কেন LED-এর সাথে সবসময় রেজিস্টর লাগে।</span><span class="en">Build a complete (closed) circuit, learn the LED's long leg (+) and short leg (−), and understand why an LED always needs a resistor.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td>9V</td><td>1</td><td>৳40–80</td></tr>
+    <tr><td><span class="bn">ব্যাটারি স্ন্যাপ (ক্লিপ)</span><span class="en">Battery snap (clip)</span></td><td>9V</td><td>1</td><td>৳10–15</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>1kΩ <span class="bn">(বাদামি-কালো-লাল)</span><span class="en">(brown-black-red)</span> <span class="bn">বা 470Ω</span><span class="en">or 470Ω</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল, 5mm</span><span class="en">Red, 5mm</span></td><td>1</td><td>৳2–3</td></tr>
+    <tr><td><span class="bn">স্লাইড বা পুশ সুইচ</span><span class="en">Slide or push switch</span></td><td>SPST</td><td>1</td><td>৳5–10</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার তার</span><span class="en">Breadboard + jumper wires</span></td><td><span class="bn">ছোট (৪০০ পয়েন্ট)</span><span class="en">Mini (400 points)</span></td><td>1</td><td>৳80–150</td></tr>
+  </table></div>
+  <div class="box note"><b>ℹ️ <span class="bn">ব্রেডবোর্ড না থাকলে?</span><span class="en">No breadboard?</span></b>
+    <span class="bn">পা গুলো শক্ত করে পেঁচিয়ে দিন বা কুমিরমুখো ক্লিপ (alligator clip) দিয়ে জোড়া দিন — কাজ একই হবে।</span><span class="en">Just twist the legs tightly together or join them with crocodile (alligator) clips — it works the same.</span>
+  </div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 500 250" role="img" aria-label="Schematic: 9V battery, switch, 1k resistor, red LED in a loop">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="80,118 80,50 150,50"/>
+          <line x1="210" y1="50" x2="260" y2="50"/>
+          <polyline points="330,50 420,50 420,100"/>
+          <polyline points="420,124 420,210 80,210 80,134"/>
+          <line x1="150" y1="50" x2="203" y2="30"/>
+        </g>
+        <!-- battery -->
+        <line x1="58" y1="118" x2="102" y2="118" stroke="#dc2626" stroke-width="4"/>
+        <line x1="68" y1="134" x2="92" y2="134" stroke="#111827" stroke-width="7"/>
+        <text x="20" y="116" font-size="15" fill="#dc2626">+</text>
+        <text x="20" y="142" font-size="15" fill="#111827">−</text>
+        <text x="96" y="160" font-size="14" fill="#0f172a">9V</text>
+        <!-- switch -->
+        <circle cx="150" cy="50" r="4" fill="#334155"/><circle cx="210" cy="50" r="4" fill="#334155"/>
+        <text x="160" y="80" font-size="13" fill="#0f172a">S1 (step 2)</text>
+        <!-- resistor -->
+        <rect x="260" y="40" width="70" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="265" y="30" font-size="14" fill="#0f172a">R = 1kΩ</text>
+        <!-- LED -->
+        <polygon points="405,100 435,100 420,124" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="405" y1="124" x2="435" y2="124" stroke="#334155" stroke-width="3"/>
+        <line x1="440" y1="104" x2="456" y2="92" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="442" y1="116" x2="458" y2="104" stroke="#f59e0b" stroke-width="2"/>
+        <text x="350" y="160" font-size="14" fill="#0f172a">LED (red)</text>
+        <text x="430" y="92" font-size="12" fill="#dc2626">+</text>
+        <text x="200" y="235" font-size="14" fill="#2563eb">I ≈ (9 − 2) / 1000 ≈ 7 mA</text>
+      </svg>
+      <div class="caption"><span class="bn">সার্কিট ডায়াগ্রাম: ব্যাটারি + → সুইচ → রেজিস্টর → LED → ব্যাটারি −। একটা গোল পথ (লুপ) চাই!</span><span class="en">Schematic: battery + → switch → resistor → LED → battery −. It must be one closed loop!</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Real-life wiring of a 9V battery, resistor and LED">
+        <!-- glow -->
+        <circle cx="342" cy="66" r="34" fill="#fde047" opacity="0.45"/>
+        <!-- battery on its side, terminals on the right -->
+        <rect x="30" y="150" width="130" height="70" rx="6" fill="#1f2937"/>
+        <rect x="30" y="150" width="40" height="70" rx="6" fill="#f59e0b"/>
+        <text x="90" y="192" font-size="20" fill="#fff" font-weight="700">9V</text>
+        <rect x="160" y="158" width="10" height="14" fill="#94a3b8"/>
+        <rect x="160" y="198" width="10" height="14" fill="#94a3b8"/>
+        <!-- red wire + resistor -->
+        <line x1="170" y1="165" x2="220" y2="165" stroke="#dc2626" stroke-width="4"/>
+        <rect x="220" y="155" width="70" height="20" rx="8" fill="#e7d3a8" stroke="#a16207"/>
+        <rect x="232" y="155" width="6" height="20" fill="#7c2d12"/>
+        <rect x="246" y="155" width="6" height="20" fill="#111827"/>
+        <rect x="260" y="155" width="6" height="20" fill="#dc2626"/>
+        <rect x="276" y="155" width="5" height="20" fill="#ca8a04"/>
+        <line x1="290" y1="165" x2="332" y2="165" stroke="#94a3b8" stroke-width="3"/>
+        <!-- LED -->
+        <circle cx="342" cy="66" r="16" fill="#ef4444"/>
+        <rect x="326" y="66" width="32" height="26" fill="#ef4444"/>
+        <rect x="322" y="90" width="40" height="8" fill="#b91c1c"/>
+        <line x1="332" y1="98" x2="332" y2="165" stroke="#94a3b8" stroke-width="3"/>
+        <polyline points="352,98 352,125 400,125 400,205 170,205" fill="none" stroke="#94a3b8" stroke-width="3"/>
+        <line x1="352" y1="125" x2="400" y2="125" stroke="#111827" stroke-width="4"/>
+        <polyline points="400,125 400,205 170,205" fill="none" stroke="#111827" stroke-width="4"/>
+        <text x="230" y="140" font-size="12" fill="#0f172a">1kΩ: brown-black-red</text>
+        <text x="250" y="112" font-size="12" fill="#dc2626">long leg (+)</text>
+        <text x="362" y="140" font-size="12" fill="#111827">short leg (−)</text>
+        <text x="185" y="235" font-size="12" fill="#64748b">red wire = +, black wire = −</text>
+      </svg>
+      <div class="caption"><span class="bn">আসল চেহারা: লাল তার → রেজিস্টর → LED-এর লম্বা পা। LED-এর খাটো পা → কালো তার।</span><span class="en">Real life: red wire → resistor → LED's long leg. LED's short leg → black wire.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">LED হাতে নিয়ে দেখো: একটা পা লম্বা (অ্যানোড, +), একটা খাটো (ক্যাথোড, −)। খাটো পায়ের দিকে LED-এর কিনারা একটু চ্যাপ্টা থাকে।</span><span class="en">Look at the LED: one leg is long (anode, +), one is short (cathode, −). The rim is slightly flat on the short-leg side.</span></li>
+    <li><span class="bn">ব্যাটারির স্ন্যাপ লাগাও, কিন্তু এখনও সার্কিটে জোড়া দিও না।</span><span class="en">Clip the snap on the battery, but don't connect it to the circuit yet.</span></li>
+    <li><span class="bn">রেজিস্টরের এক পা লাল তারের সাথে, আরেক পা LED-এর লম্বা পায়ের সাথে জোড়া দাও (রেজিস্টরের কোনো দিক নেই — যেকোনো দিকে লাগানো যায়)।</span><span class="en">Join one resistor leg to the red wire and the other to the LED's long leg (resistors have no direction — either way is fine).</span></li>
+    <li><span class="bn">LED-এর খাটো পা কালো তারের সাথে জোড়া দাও। ✨ LED জ্বলে উঠবে!</span><span class="en">Join the LED's short leg to the black wire. ✨ The LED lights up!</span></li>
+    <li><span class="bn"><b>ধাপ ২ — সুইচ:</b> লাল তার আর রেজিস্টরের মাঝখানে সুইচ বসাও। এখন সুইচ টিপলে জ্বলবে, ছাড়লে নিভবে।</span><span class="en"><b>Step 2 — switch:</b> Put the switch between the red wire and the resistor. Now pressing the switch turns it on, releasing turns it off.</span></li>
+    <li><span class="bn"><b>৩V ভার্সন:</b> ২টা AA ব্যাটারি (১.৫V × ২ = ৩V) হোল্ডারে বসাও। রেজিস্টর বদলে 68Ω (47Ω–100Ω যেকোনোটা) দাও। লাল/হলুদ/সবুজ LED ভালো জ্বলবে।</span><span class="en"><b>3V version:</b> Put 2 AA cells (1.5V × 2 = 3V) in a holder. Swap the resistor for 68Ω (anything 47Ω–100Ω). Red/yellow/green LEDs will glow nicely.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">কত কারেন্ট যাচ্ছে? (নিজে হিসাব)</span><span class="en">How much current? (do the maths)</span></h4>
+    <p><span class="bn">সূত্র: I = (ব্যাটারি ভোল্ট − LED ভোল্ট) ÷ R। লাল LED ≈ 2V। নিরাপদ সীমা: ৫–২০ mA।</span><span class="en">Formula: I = (battery volts − LED volts) ÷ R. Red LED ≈ 2V. Safe range: 5–20 mA.</span></p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th><span class="bn">ব্যাটারি</span><span class="en">Battery</span></th><th>R</th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">ফল</span><span class="en">Result</span></th></tr>
+      <tr><td>9V</td><td>1kΩ</td><td>(9−2)/1000 ≈ 7 mA</td><td><span class="bn">সুন্দর উজ্জ্বল, ব্যাটারি টেকে বেশি</span><span class="en">Nice and bright, battery lasts long</span></td></tr>
+      <tr><td>9V</td><td>470Ω</td><td>(9−2)/470 ≈ 15 mA</td><td><span class="bn">বেশি উজ্জ্বল</span><span class="en">Brighter</span></td></tr>
+      <tr><td>3V (2×AA)</td><td>68Ω</td><td>(3−2)/68 ≈ 15 mA</td><td><span class="bn">ভালো</span><span class="en">Good</span></td></tr>
+      <tr><td>3V (2×AA)</td><td>100Ω</td><td>(3−2)/100 ≈ 10 mA</td><td><span class="bn">একটু কম উজ্জ্বল</span><span class="en">A little dimmer</span></td></tr>
+      <tr><td>9V</td><td><span class="bn">কিছুই না!</span><span class="en">None!</span></td><td><span class="bn">অনেক বেশি</span><span class="en">Way too much</span></td><td><span class="bn">💥 LED পুড়ে যাবে</span><span class="en">💥 LED burns out</span></td></tr>
+    </table></div>
+    <p><span class="bn">নিজের মান দিয়ে হিসাব করতে <a href="#c-led" data-section="c-led">LED পেজের ক্যালকুলেটর</a> ব্যবহার করো।</span><span class="en">To try your own values, use the <a href="#c-led" data-section="c-led">calculator on the LED page</a>.</span></p>
+  </div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ব্যাটারি হলো পানির পাম্পের মতো — সে ইলেকট্রনকে "ধাক্কা" দেয়। তার হলো পাইপ। রেজিস্টর হলো পাইপের সরু অংশ — পানি (কারেন্ট) কমিয়ে রাখে। LED হলো একমুখী দরজা: শুধু + থেকে − দিকে কারেন্ট যেতে দেয়, আর যাওয়ার সময় আলো দেয়। পথ যদি কোথাও কাটা থাকে (সুইচ অফ), পানি ঘুরতে পারে না — তাই আলো নেই।</span><span class="en">The battery is like a water pump — it "pushes" electrons. Wires are pipes. The resistor is a narrow part of the pipe — it keeps the flow (current) small. The LED is a one-way door: it only lets current go from + to −, and gives light as it passes. If the loop is broken anywhere (switch off), nothing can flow — so no light.</span></p>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">LED উল্টো লাগিয়ে দেখো — জ্বলবে না, কিন্তু নষ্টও হবে না (রেজিস্টর থাকলে)। এটাই "ডায়োড" — একমুখী রাস্তা! LED মানে Light Emitting Diode।</span><span class="en">Try the LED backwards — it won't light, but it won't break either (with the resistor). That's a "diode" — a one-way street! LED means Light Emitting Diode.</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">LED উল্টো</span><span class="en">LED backwards</span></td><td><span class="bn">LED ঘুরিয়ে দাও — লম্বা পা + দিকে</span><span class="en">Flip it — long leg to the + side</span></td></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">ব্যাটারি শেষ / ঢিলা জোড়া</span><span class="en">Dead battery / loose joint</span></td><td><span class="bn">মাল্টিমিটারে ব্যাটারি মাপো (৮V+ থাকা উচিত), জোড়া শক্ত করো</span><span class="en">Measure the battery (should be 8V+), tighten joints</span></td></tr>
+    <tr><td><span class="bn">খুব মিটমিটে</span><span class="en">Very dim</span></td><td><span class="bn">রেজিস্টর খুব বড় (যেমন 100k)</span><span class="en">Resistor too big (e.g. 100k)</span></td><td><span class="bn">কালার কোড আবার দেখো — 1k = বাদামি-কালো-লাল</span><span class="en">Re-check colours — 1k = brown-black-red</span></td></tr>
+    <tr><td><span class="bn">একবার ঝলক দিয়ে নিভে গেল</span><span class="en">Flashed once, then died</span></td><td><span class="bn">রেজিস্টর ছাড়া লাগানো হয়েছিল</span><span class="en">Connected without a resistor</span></td><td><span class="bn">নতুন LED লাগাও, এবার রেজিস্টরসহ</span><span class="en">Use a new LED, this time with the resistor</span></td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ডে কাজ করে না</span><span class="en">Doesn't work on breadboard</span></td><td><span class="bn">দুই পা একই সারিতে (শর্ট)</span><span class="en">Both legs in the same row (shorted)</span></td><td><span class="bn">প্রতিটি পা আলাদা সারিতে বসাও — <a href="#e-breadboard" data-section="e-breadboard">ব্রেডবোর্ড পেজ</a> দেখো</span><span class="en">Put each leg in a different row — see the <a href="#e-breadboard" data-section="e-breadboard">breadboard page</a></span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">বিভিন্ন রঙের LED লাগাও। নীল/সাদা LED-এর ভোল্ট বেশি (≈3V), তাই 3V ব্যাটারিতে ভালো জ্বলে না — 9V + 1k দিয়ে চালাও।</span><span class="en">Try different colours. Blue/white LEDs need more volts (≈3V), so they barely glow on 3V — run them on 9V + 1k.</span></li>
+    <li><span class="bn">1k-এর বদলে 10k দাও — আলো কতটা কমলো দেখো।</span><span class="en">Swap 1k for 10k — see how much dimmer it gets.</span></li>
+    <li><span class="bn">একটা ছোট কার্ডবোর্ডের ঘরে LED বসিয়ে "ডল হাউস লাইট" বানাও।</span><span class="en">Fit the LED in a small cardboard box to make a "doll-house light".</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">LED কোন পা কোনটা ভুলে গেলে মাল্টিমিটারের ডায়োড মোডে লাল প্রোব এক পায়ে, কালো আরেক পায়ে দাও — LED হালকা জ্বললে লাল প্রোবের পা-ই অ্যানোড (+)। পা কেটে ফেলা LED-এও এভাবে চেনা যায়।</span><span class="en">Forgot which leg is which? Put the multimeter in diode mode, red probe on one leg, black on the other — if the LED glows faintly, the leg under the red probe is the anode (+). Works even on LEDs with trimmed legs.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">সার্কিট মানে একটা বন্ধ গোল পথ</span><span class="en">A circuit is a closed loop</span></li>
+    <li><span class="bn">LED-এর + (লম্বা পা) ও − (খাটো পা) আছে</span><span class="en">An LED has a + (long leg) and − (short leg)</span></li>
+    <li><span class="bn">রেজিস্টর কারেন্ট সীমিত রেখে LED বাঁচায়</span><span class="en">A resistor limits current and protects the LED</span></li>
+    <li><span class="bn">সুইচ পথ খোলে/বন্ধ করে</span><span class="en">A switch opens/closes the path</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-series-parallel ========== -->
+<section class="page" id="p-series-parallel">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🔗 <span class="bn">সিরিজ-প্যারালাল LED খেলা</span><span class="en">Series vs parallel LEDs</span></h2>
+    <p class="lead"><span class="bn">দুইটা LED দুইভাবে জোড়া দিয়ে দেখি — এক লাইনে (সিরিজ) আর পাশাপাশি (প্যারালাল)। একটা খুলে ফেললে কী হয়?</span><span class="en">Let's connect two LEDs two ways — in one line (series) and side by side (parallel). What happens if we pull one out?</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ২০ মিনিট</span><span class="en">20 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১০০–১৮০ (আনুমানিক)</span><span class="en">~৳100–180</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৯+</span><span class="en">Age 9+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">সিরিজ আর প্যারালাল সার্কিটের পার্থক্য হাতে-কলমে বোঝা — যেটা বাসার ওয়্যারিং, মরিচবাতি (ফেয়ারি লাইট) আর ব্যাটারি প্যাক বুঝতে কাজে লাগে।</span><span class="en">Feel the difference between series and parallel — the same idea behind house wiring, fairy lights and battery packs.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ</span><span class="en">Battery + snap</span></td><td>9V</td><td>1</td><td>৳50–95</td></tr>
+    <tr><td>LED</td><td><span class="bn">লাল (একই রঙ), 5mm</span><span class="en">Red (same colour), 5mm</span></td><td>2–3</td><td>৳6–9</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (সিরিজের জন্য)</span><span class="en">Resistor (for series)</span></td><td>470Ω <span class="bn">(হলুদ-বেগুনি-বাদামি)</span><span class="en">(yellow-violet-brown)</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (প্যারালালের জন্য)</span><span class="en">Resistors (for parallel)</span></td><td>1kΩ</td><td>2</td><td>৳2–4</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার</span><span class="en">Breadboard + jumpers</span></td><td>—</td><td>1</td><td>৳80–150</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম</span><span class="en">Circuit diagrams</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 240" role="img" aria-label="Series: 9V, 470 ohm, two LEDs in one line">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="40,110 40,40 280,40 280,200 40,200 40,124"/>
+        </g>
+        <line x1="22" y1="110" x2="58" y2="110" stroke="#dc2626" stroke-width="4"/>
+        <line x1="30" y1="124" x2="50" y2="124" stroke="#111827" stroke-width="7"/>
+        <text x="62" y="122" font-size="14" fill="#0f172a">9V</text>
+        <rect x="100" y="30" width="60" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="105" y="22" font-size="13" fill="#0f172a">470Ω</text>
+        <polygon points="268,80 292,80 280,100" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="268" y1="100" x2="292" y2="100" stroke="#334155" stroke-width="3"/>
+        <polygon points="268,135 292,135 280,155" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="268" y1="155" x2="292" y2="155" stroke="#334155" stroke-width="3"/>
+        <text x="215" y="95" font-size="13" fill="#0f172a">LED1</text>
+        <text x="215" y="150" font-size="13" fill="#0f172a">LED2</text>
+        <text x="90" y="160" font-size="16" fill="#2563eb" font-weight="700">SERIES</text>
+        <text x="70" y="228" font-size="12" fill="#2563eb">I ≈ (9−2−2)/470 ≈ 10.6 mA</text>
+      </svg>
+      <div class="caption"><span class="bn">সিরিজ: একটাই পথ। একই কারেন্ট দুটো LED দিয়েই যায়।</span><span class="en">Series: only one path. The same current flows through both LEDs.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Parallel: 9V, two branches, each with 1k and an LED">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="40,110 40,40 270,40"/>
+          <polyline points="40,124 40,200 270,200"/>
+          <line x1="160" y1="40" x2="160" y2="200"/>
+          <line x1="270" y1="40" x2="270" y2="200"/>
+        </g>
+        <line x1="22" y1="110" x2="58" y2="110" stroke="#dc2626" stroke-width="4"/>
+        <line x1="30" y1="124" x2="50" y2="124" stroke="#111827" stroke-width="7"/>
+        <text x="62" y="122" font-size="14" fill="#0f172a">9V</text>
+        <circle cx="160" cy="40" r="5" fill="#334155"/><circle cx="160" cy="200" r="5" fill="#334155"/>
+        <rect x="150" y="58" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <rect x="260" y="58" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="118" y="85" font-size="13" fill="#0f172a">1k</text>
+        <text x="228" y="85" font-size="13" fill="#0f172a">1k</text>
+        <polygon points="148,125 172,125 160,145" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="148" y1="145" x2="172" y2="145" stroke="#334155" stroke-width="3"/>
+        <polygon points="258,125 282,125 270,145" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="258" y1="145" x2="282" y2="145" stroke="#334155" stroke-width="3"/>
+        <text x="110" y="140" font-size="13" fill="#0f172a">LED1</text>
+        <text x="220" y="140" font-size="13" fill="#0f172a">LED2</text>
+        <text x="70" y="175" font-size="15" fill="#7c3aed" font-weight="700">PARALLEL</text>
+        <text x="70" y="228" font-size="12" fill="#7c3aed">each ≈ 7 mA, total ≈ 14 mA</text>
+      </svg>
+      <div class="caption"><span class="bn">প্যারালাল: দুইটা আলাদা পথ। প্রতিটা LED-এর নিজের রেজিস্টর।</span><span class="en">Parallel: two separate paths. Each LED has its own resistor.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>সিরিজ:</b> 9V + → 470Ω → LED1-এর লম্বা পা। LED1-এর খাটো পা → LED2-এর লম্বা পা। LED2-এর খাটো পা → 9V −।</span><span class="en"><b>Series:</b> 9V + → 470Ω → LED1 long leg. LED1 short leg → LED2 long leg. LED2 short leg → 9V −.</span></li>
+    <li><span class="bn">দুটো জ্বলছে? এবার LED1 খুলে ফেলো। কী হলো? দুটোই নিভে গেল! কারণ পথ কেটে গেছে।</span><span class="en">Both lit? Now pull LED1 out. What happened? Both went dark! The only path is broken.</span></li>
+    <li><span class="bn"><b>প্যারালাল:</b> ব্রেডবোর্ডের + রেল আর − রেল ব্যবহার করো। প্রতিটা শাখা: + রেল → 1k → LED লম্বা পা → LED খাটো পা → − রেল।</span><span class="en"><b>Parallel:</b> Use the breadboard + rail and − rail. Each branch: + rail → 1k → LED long leg → LED short leg → − rail.</span></li>
+    <li><span class="bn">এবার একটা LED খুলে ফেলো — অন্যটা জ্বলতেই থাকবে! কারণ তার নিজের আলাদা পথ আছে।</span><span class="en">Now pull one LED out — the other keeps shining! It has its own separate path.</span></li>
+    <li><span class="bn">বোনাস: সিরিজে ৩টা লাল LED + 220Ω দাও (9V-এ চলবে: ২+২+২ = ৬V, বাকি ৩V রেজিস্টরে)। ৪টা দিলে? জ্বলবে না বা খুব মিটমিটে — ভোল্ট যথেষ্ট না!</span><span class="en">Bonus: 3 red LEDs in series + 220Ω (works on 9V: 2+2+2 = 6V, the other 3V across the resistor). Try 4? Dark or very dim — not enough volts!</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">সিরিজ = এক লাইনের রাস্তা</span><span class="en">Series = a single-lane road</span></h4>
+      <p><span class="bn">সব গাড়ি (কারেন্ট) একই রাস্তায় একটার পর একটা। ভোল্ট ভাগ হয়ে যায়: প্রতিটা LED ~২V নেয়। একটা নষ্ট হলে সবাই বন্ধ — পুরনো মরিচবাতির মতো।</span><span class="en">All cars (current) travel the same road one after another. The voltage is shared: each LED takes ~2V. One fails, all stop — like old fairy lights.</span></p></div>
+    <div class="card"><h4><span class="bn">প্যারালাল = অনেক লেনের রাস্তা</span><span class="en">Parallel = a multi-lane road</span></h4>
+      <p><span class="bn">প্রতিটা LED পুরো ৯V পায়, কিন্তু ব্যাটারি থেকে বেশি কারেন্ট যায় (সবার যোগফল)। একটা নষ্ট হলে বাকিরা চলে — বাসার সব বাতি-ফ্যান এভাবেই প্যারালালে লাগানো।</span><span class="en">Each LED sees the full 9V, but the battery supplies more current (the sum). One fails, the rest work — every light and fan in your house is wired in parallel.</span></p></div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">প্যারালালে কেন প্রতিটা LED-এর আলাদা রেজিস্টর?</span><span class="en">Why one resistor per LED in parallel?</span></b>
+    <span class="bn">দুইটা LED কখনো হুবহু এক রকম হয় না — একটার ভোল্ট ১.৮V, আরেকটার ২.০V হতে পারে। একটা রেজিস্টর শেয়ার করলে কম-ভোল্টের LED প্রায় সব কারেন্ট নিয়ে নেয়: সেটা বেশি উজ্জ্বল ও গরম হয়ে আগে পুড়ে যায়, তারপর অন্যটার উপর চাপ বাড়ে। আর লাল (২V) + নীল (৩V) একসাথে লাগালে নীলটা জ্বলবেই না। তাই — প্রতিটা LED, নিজের রেজিস্টর।</span><span class="en">No two LEDs are identical — one may need 1.8V, another 2.0V. Sharing one resistor, the lower-voltage LED grabs most of the current: it glows brighter, runs hot and dies first, then the other gets overloaded. Mix red (2V) and blue (3V) and the blue one won't light at all. So — every LED gets its own resistor.</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">সিরিজে কোনোটাই জ্বলে না</span><span class="en">Series: neither lights</span></td><td><span class="bn">যেকোনো একটা LED উল্টো</span><span class="en">Any one LED reversed</span></td><td><span class="bn">প্রতিটার লম্বা পা আগের অংশের দিকে (+ এর দিকে)</span><span class="en">Each long leg must face the + side</span></td></tr>
+    <tr><td><span class="bn">প্যারালালে একটা জ্বলে, একটা না</span><span class="en">Parallel: one lights, one doesn't</span></td><td><span class="bn">সেই শাখার LED উল্টো বা ঢিলা</span><span class="en">That branch's LED reversed or loose</span></td><td><span class="bn">শুধু ওই শাখাটা চেক করো</span><span class="en">Check only that branch</span></td></tr>
+    <tr><td><span class="bn">সব খুব মিটমিটে</span><span class="en">All very dim</span></td><td><span class="bn">দুর্বল ব্যাটারি / সিরিজে বেশি LED</span><span class="en">Weak battery / too many LEDs in series</span></td><td><span class="bn">নতুন ব্যাটারি; ৯V-এ সর্বোচ্চ ৩টা লাল LED সিরিজে</span><span class="en">Fresh battery; max 3 red LEDs in series on 9V</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">মাল্টিমিটারে প্রতিটা LED-এর দুই পায়ের ভোল্ট মাপো — সিরিজে যোগ করলে ব্যাটারির ভোল্টের সমান হয় কিনা দেখো।</span><span class="en">Measure the voltage across each LED with a multimeter — in series, do they add up to the battery voltage?</span></li>
+    <li><span class="bn">লাল আর সবুজ LED প্যারালালে একটাই রেজিস্টর দিয়ে লাগিয়ে দেখো — কোনটা বেশি জ্বলে? (এটা "কী করা উচিত না" এর পরীক্ষা!)</span><span class="en">Put a red and a green LED in parallel sharing one resistor — which one wins? (A "what-not-to-do" experiment!)</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">বাজারের ১২V LED স্ট্রিপে সাধারণত ৩টা LED সিরিজে + ১টা রেজিস্টর একটা গ্রুপ, আর এমন অনেক গ্রুপ প্যারালালে। তাই স্ট্রিপের এক অংশ (৩টা LED) একসাথে নিভে গেলে বুঝবেন ওই গ্রুপের একটা LED বা রেজিস্টর খারাপ — বাকিটা ঠিক।</span><span class="en">Common 12V LED strips use groups of 3 LEDs in series + 1 resistor, with many groups in parallel. So if one section of 3 LEDs goes dark together, one LED or resistor in that group failed — the rest is fine.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">সিরিজ: এক পথ, ভোল্ট ভাগ হয়, একটা খুললে সব বন্ধ</span><span class="en">Series: one path, voltage shared, one out = all out</span></li>
+    <li><span class="bn">প্যারালাল: আলাদা পথ, কারেন্ট যোগ হয়, একটা খুললেও বাকিরা চলে</span><span class="en">Parallel: separate paths, currents add, one out = others still work</span></li>
+    <li><span class="bn">প্যারালাল LED-এ প্রতিটার নিজের রেজিস্টর</span><span class="en">Parallel LEDs each need their own resistor</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-door-alarm ========== -->
+<section class="page" id="p-door-alarm">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🚪 <span class="bn">দরজা খোলার অ্যালার্ম</span><span class="en">Door-open alarm</span></h2>
+    <p class="lead"><span class="bn">কেউ তোমার ঘরের দরজা খুললেই "বিপ-বিপ"! দুইটা ভার্সন: (A) কাপড়ের ক্লিপ দিয়ে সুপার-সহজ, (B) চুম্বক + রিড সুইচ + ট্রানজিস্টর দিয়ে প্রো ভার্সন।</span><span class="en">Someone opens your door — "beep-beep"! Two versions: (A) super-easy with a clothes peg, (B) a pro version with a magnet, reed switch and transistor.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">A: সহজ</span><span class="en">A: Beginner</span></span>
+      <span class="tag lvl2"><span class="bn">B: মাঝারি</span><span class="en">B: Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ৩০–৪৫ মিনিট</span><span class="en">30–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১০০–২০০ (আনুমানিক)</span><span class="en">~৳100–200</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৯+</span><span class="en">Age 9+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">একটা "সেন্সর" (সুইচ) দিয়ে একটা ঘটনা (দরজা খোলা) ধরা, আর সেটা হলে আওয়াজ করা। এটা তোমার প্রথম "যদি-তাহলে" যন্ত্র: <b>যদি</b> দরজা খোলে, <b>তাহলে</b> বাজার বাজবে।</span><span class="en">Use a "sensor" (a switch) to detect an event (door opening) and make a sound. Your first "if-then" machine: <b>if</b> the door opens, <b>then</b> the buzzer sounds.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">কোন ভার্সন</span><span class="en">Version</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ</span><span class="en">Battery + snap</span></td><td>9V</td><td>A, B</td><td>৳50–95</td></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার</span><span class="en">Active buzzer</span></td><td>5–12V <span class="bn">(স্টিকারওয়ালা)</span><span class="en">(the one with a sticker)</span></td><td>A, B</td><td>৳15–25</td></tr>
+    <tr><td><span class="bn">কাঠের কাপড়ের ক্লিপ + অ্যালুমিনিয়াম ফয়েল + প্লাস্টিক কার্ড + সুতা</span><span class="en">Wooden clothes peg + aluminium foil + plastic card + string</span></td><td>—</td><td>A</td><td><span class="bn">ঘরেই আছে</span><span class="en">At home</span></td></tr>
+    <tr><td><span class="bn">রিড সুইচ (NO) + ছোট চুম্বক</span><span class="en">Reed switch (NO) + small magnet</span></td><td>—</td><td>B</td><td>৳40–70</td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC547 (NPN)</td><td>B</td><td>৳2–3</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>10kΩ <span class="bn">(বাদামি-কালো-কমলা)</span><span class="en">(brown-black-orange)</span></td><td>B</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড/তার</span><span class="en">Breadboard/wires</span></td><td>—</td><td>B</td><td>৳80–150</td></tr>
+  </table></div>
+  <div class="box note"><b>ℹ️ <span class="bn">অ্যাকটিভ বনাম প্যাসিভ বাজার</span><span class="en">Active vs passive buzzer</span></b>
+    <span class="bn">অ্যাকটিভ বাজারের ভেতরে নিজের "বাজানোর সার্কিট" আছে — শুধু ব্যাটারি দিলেই বাজে। সাধারণত উপরে স্টিকার থাকে আর নিচে কালো রেজিনে ঢাকা। লম্বা পা = +। প্যাসিভ বাজারে শুধু ব্যাটারি দিলে একটা "টিক" শব্দ হয়, বাজে না। বিস্তারিত: <a href="#c-buzzer" data-section="c-buzzer">বাজার পেজ</a>।</span><span class="en">An active buzzer has its own "beeping circuit" inside — just give it a battery and it sounds. It usually has a sticker on top and black resin underneath. Long leg = +. A passive buzzer only "ticks" on DC. More: <a href="#c-buzzer" data-section="c-buzzer">buzzer page</a>.</span>
+  </div>
+
+  <h3>📐 <span class="bn">ভার্সন A — কাপড়ের ক্লিপ সুইচ</span><span class="en">Version A — clothes-peg switch</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 440 210" role="img" aria-label="Clothes peg with foil contacts, plastic card between, string tied to door">
+      <rect x="40" y="70" width="220" height="18" rx="4" fill="#d6b37a" stroke="#a16207"/>
+      <rect x="40" y="112" width="220" height="18" rx="4" fill="#d6b37a" stroke="#a16207"/>
+      <circle cx="140" cy="100" r="14" fill="none" stroke="#94a3b8" stroke-width="4"/>
+      <rect x="215" y="88" width="45" height="5" fill="#cbd5e1" stroke="#64748b"/>
+      <rect x="215" y="107" width="45" height="5" fill="#cbd5e1" stroke="#64748b"/>
+      <rect x="205" y="94" width="95" height="12" rx="2" fill="#60a5fa"/>
+      <text x="212" y="104" font-size="10" fill="#fff">plastic card</text>
+      <line x1="300" y1="100" x2="380" y2="100" stroke="#78350f" stroke-width="2" stroke-dasharray="5 3"/>
+      <rect x="380" y="30" width="22" height="150" fill="#a16207"/>
+      <text x="376" y="22" font-size="13" fill="#0f172a">door</text>
+      <text x="318" y="92" font-size="12" fill="#78350f">string</text>
+      <polyline points="240,88 240,30 120,30" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <polyline points="240,112 240,180 120,180" fill="none" stroke="#111827" stroke-width="3"/>
+      <text x="40" y="34" font-size="12" fill="#dc2626">to battery +</text>
+      <text x="30" y="184" font-size="12" fill="#111827">to buzzer +</text>
+      <text x="150" y="60" font-size="12" fill="#0f172a">foil on both jaws</text>
+    </svg>
+    <div class="caption"><span class="bn">ক্লিপের দুই মুখে ফয়েল, মাঝে প্লাস্টিক কার্ড। দরজা খুললে সুতা টেনে কার্ড বের করে আনে → ফয়েল লেগে যায় → সার্কিট পূর্ণ → বাজার বাজে। সিরিজ লুপ: ব্যাটারি + → ক্লিপ → বাজার + → বাজার − → ব্যাটারি −।</span><span class="en">Foil on both jaws, plastic card between. Door opens → string pulls the card out → foils touch → circuit complete → buzzer sounds. Series loop: battery + → peg → buzzer + → buzzer − → battery −.</span></div>
+  </div>
+  <ol class="steps">
+    <li><span class="bn">ক্লিপের দুই মুখের ভেতরের দিকে ফয়েল মুড়িয়ে দাও; প্রতিটা ফয়েলে একটা তার পেঁচিয়ে টেপ দাও।</span><span class="en">Wrap foil around the inner tips of both jaws; twist a wire onto each foil and tape it.</span></li>
+    <li><span class="bn">এক তার → ব্যাটারি +। আরেক তার → বাজারের লম্বা পা (+)। বাজারের খাটো পা (−) → ব্যাটারি −।</span><span class="en">One wire → battery +. Other wire → buzzer long leg (+). Buzzer short leg (−) → battery −.</span></li>
+    <li><span class="bn">পরীক্ষা: ক্লিপ ছেড়ে দাও — বাজবে। এবার মুখে প্লাস্টিক কার্ড ঢোকাও — থেমে যাবে।</span><span class="en">Test: let the peg close — it beeps. Slide the plastic card in — silence.</span></li>
+    <li><span class="bn">কার্ডে ছিদ্র করে সুতা বাঁধো, সুতার অন্য মাথা দরজার হাতলে। ক্লিপটা দেয়াল/ফ্রেমে টেপ দিয়ে লাগাও। দরজা খুললেই — বিপ!</span><span class="en">Punch a hole in the card, tie the string, tie the other end to the door handle. Tape the peg to the wall/frame. Open the door — beep!</span></li>
+  </ol>
+
+  <h3>📐 <span class="bn">ভার্সন B — চুম্বক + রিড সুইচ + ট্রানজিস্টর</span><span class="en">Version B — magnet + reed switch + transistor</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 480 300" role="img" aria-label="Schematic: 10k pull-up to base of BC547, reed switch from base to ground, buzzer from +9V to collector">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="60,140 60,40 340,40 340,62"/>
+        <polyline points="60,154 60,260 340,260"/>
+        <line x1="200" y1="40" x2="200" y2="70"/>
+        <line x1="200" y1="120" x2="200" y2="180"/>
+        <line x1="200" y1="150" x2="300" y2="150"/>
+        <line x1="200" y1="240" x2="200" y2="260"/>
+        <polyline points="340,92 340,118 304,138"/>
+        <polyline points="304,162 340,182 340,260"/>
+      </g>
+      <line x1="42" y1="140" x2="78" y2="140" stroke="#dc2626" stroke-width="4"/>
+      <line x1="50" y1="154" x2="70" y2="154" stroke="#111827" stroke-width="7"/>
+      <text x="82" y="152" font-size="14" fill="#0f172a">9V</text>
+      <rect x="190" y="70" width="20" height="50" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="150" y="100" font-size="13" fill="#0f172a">10k</text>
+      <circle cx="200" cy="150" r="5" fill="#334155"/>
+      <ellipse cx="200" cy="210" rx="14" ry="32" fill="#e0f2fe" stroke="#64748b" stroke-width="2"/>
+      <line x1="200" y1="180" x2="200" y2="206" stroke="#334155" stroke-width="3"/>
+      <line x1="200" y1="240" x2="207" y2="212" stroke="#334155" stroke-width="3"/>
+      <text x="100" y="205" font-size="12" fill="#0f172a">Reed (NO)</text>
+      <text x="100" y="222" font-size="12" fill="#0f172a">+ magnet</text>
+      <circle cx="318" cy="150" r="28" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="302" y1="130" x2="302" y2="170" stroke="#334155" stroke-width="4"/>
+      <polygon points="340,182 326,180 333,170" fill="#334155"/>
+      <text x="356" y="155" font-size="13" fill="#0f172a">BC547</text>
+      <text x="350" y="130" font-size="11" fill="#64748b">C</text>
+      <text x="282" y="145" font-size="11" fill="#64748b">B</text>
+      <text x="350" y="182" font-size="11" fill="#64748b">E</text>
+      <rect x="322" y="62" width="36" height="30" rx="4" fill="#1f2937"/>
+      <text x="329" y="82" font-size="12" fill="#fff">BZ</text>
+      <text x="362" y="72" font-size="12" fill="#dc2626">+</text>
+      <text x="364" y="88" font-size="12" fill="#0f172a">active buzzer</text>
+      <text x="215" y="28" font-size="13" fill="#dc2626">+9V</text>
+      <text x="215" y="285" font-size="13" fill="#111827">GND (−)</text>
+    </svg>
+    <div class="caption"><span class="bn">দরজা বন্ধ: চুম্বক কাছে → রিড বন্ধ → বেস মাটিতে (০V) → ট্রানজিস্টর বন্ধ → চুপ। দরজা খোলা: চুম্বক দূরে → রিড খোলা → 10k দিয়ে বেসে কারেন্ট → ট্রানজিস্টর চালু → বাজার বাজে।</span><span class="en">Door closed: magnet near → reed closed → base pulled to ground (0V) → transistor off → silent. Door open: magnet away → reed open → current flows into base via 10k → transistor on → buzzer sounds.</span></div>
+  </div>
+  <ol class="steps">
+    <li><span class="bn">BC547 চেনো: চ্যাপ্টা দিক তোমার দিকে, পা নিচে — বাম থেকে <b>C B E</b> (কালেক্টর, বেস, ইমিটার)।</span><span class="en">Identify the BC547: flat face towards you, legs down — left to right <b>C B E</b> (collector, base, emitter).</span></li>
+    <li><span class="bn">E → − রেল (GND)। বাজারের + → + রেল, বাজারের − → C।</span><span class="en">E → − rail (GND). Buzzer + → + rail, buzzer − → C.</span></li>
+    <li><span class="bn">10k: + রেল থেকে B পর্যন্ত।</span><span class="en">10k: from + rail to B.</span></li>
+    <li><span class="bn">রিড সুইচের এক পা → B, আরেক পা → GND। (রিড সুইচ কাঁচের — পা বাঁকানোর সময় গোড়ায় না, একটু দূরে বাঁকাও, নইলে কাঁচ ভাঙে।)</span><span class="en">Reed switch: one leg → B, other leg → GND. (It's glass — bend the legs a little away from the body, never at the glass, or it cracks.)</span></li>
+    <li><span class="bn">ব্যাটারি লাগাও — বাজবে (কারণ চুম্বক নেই)। চুম্বক রিডের পাশে আনো — থেমে যাবে। ✅</span><span class="en">Connect the battery — it beeps (no magnet yet). Bring the magnet beside the reed — it stops. ✅</span></li>
+    <li><span class="bn">রিড সুইচ দরজার ফ্রেমে, চুম্বক দরজার পাল্লায় — দরজা বন্ধ থাকলে দুটো ১ সেমি-এর মধ্যে মুখোমুখি থাকবে।</span><span class="en">Fix the reed on the door frame and the magnet on the door — when shut they should face each other within ~1 cm.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">রিড সুইচের ভেতরে দুইটা পাতলা লোহার পাত — চুম্বক কাছে এলে একে অপরকে টেনে লেগে যায় (বন্ধ, NO = Normally Open, চুম্বক ছাড়া খোলা)। আমরা চাই উল্টোটা: সুইচ <b>খুললে</b> বাজুক। তাই ট্রানজিস্টরকে "উল্টানোর" কাজে লাগিয়েছি: রিড বন্ধ থাকলে সে বেসের কারেন্ট মাটিতে সরিয়ে দেয় (ট্রানজিস্টর অফ)। রিড খুললে 10k দিয়ে প্রায় ০.৮ mA বেসে যায় — BC547 এটাকে প্রায় ১০০ গুণ+ বাড়িয়ে বাজার চালানোর মতো কারেন্ট দেয়। ট্রানজিস্টর এখানে একটা ইলেকট্রনিক সুইচ — বিস্তারিত: <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর পেজ</a>।</span><span class="en">Inside a reed switch are two thin iron reeds — a nearby magnet pulls them together (closed; NO = Normally Open, open without a magnet). We want the opposite: sound when the switch <b>opens</b>. So the transistor acts as an "inverter": while the reed is closed it steals the base current to ground (transistor off). When the reed opens, about 0.8 mA flows into the base through 10k — the BC547 amplifies it 100×+ into enough current to drive the buzzer. The transistor is an electronic switch here — more on the <a href="#c-transistor" data-section="c-transistor">transistor page</a>.</span></p>
+  <div class="flow">
+    <div class="node in">🧲 <span class="bn">রিড সুইচ</span><span class="en">Reed switch</span><small><span class="bn">সেন্সর</span><span class="en">sensor</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">🔀 BC547<small><span class="bn">সিদ্ধান্ত (উল্টানো)</span><span class="en">decision (invert)</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">🔊 <span class="bn">বাজার</span><span class="en">Buzzer</span><small><span class="bn">অ্যাকশন</span><span class="en">action</span></small></div>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">কখনোই বাজে না</span><span class="en">Never sounds</span></td><td><span class="bn">বাজার উল্টো বা প্যাসিভ বাজার</span><span class="en">Buzzer reversed or it's a passive one</span></td><td><span class="bn">লম্বা পা +; সরাসরি ৯V-এ লাগিয়ে বাজার টেস্ট করো</span><span class="en">Long leg to +; test the buzzer directly on 9V</span></td></tr>
+    <tr><td><span class="bn">কখনোই বাজে না (B)</span><span class="en">Never sounds (B)</span></td><td><span class="bn">ট্রানজিস্টরের পা ভুল (C/E উল্টো)</span><span class="en">Transistor legs wrong (C/E swapped)</span></td><td><span class="bn">চ্যাপ্টা দিক সামনে: C B E</span><span class="en">Flat face forward: C B E</span></td></tr>
+    <tr><td><span class="bn">সবসময় বাজে, চুম্বকেও থামে না</span><span class="en">Always sounds, magnet doesn't stop it</span></td><td><span class="bn">চুম্বক দুর্বল/দূরে, বা রিড ভাঙা</span><span class="en">Magnet weak/too far, or reed broken</span></td><td><span class="bn">চুম্বক কাছে আনো; মাল্টিমিটারের কন্টিনিউটি দিয়ে রিড চেক করো (চুম্বক কাছে = বিপ)</span><span class="en">Bring magnet closer; check the reed with continuity (magnet near = beep)</span></td></tr>
+    <tr><td><span class="bn">A: মাঝে মাঝে বাজে</span><span class="en">A: beeps randomly</span></td><td><span class="bn">কার্ড পাতলা/ফয়েল ছিঁড়ে গেছে</span><span class="en">Card too thin / foil torn</span></td><td><span class="bn">শক্ত কার্ড, ফয়েল নতুন করে মুড়াও</span><span class="en">Use a stiffer card, re-wrap the foil</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">বাজারের সাথে প্যারালালে একটা LED + 1k দাও — শব্দের সাথে আলোও।</span><span class="en">Add an LED + 1k in parallel with the buzzer — light with the sound.</span></li>
+    <li><span class="bn">একটা লুকানো ON/OFF সুইচ ব্যাটারির সাথে সিরিজে দাও, যাতে তুমি নিজে ঢুকতে পারো।</span><span class="en">Add a hidden ON/OFF switch in series with the battery so you can get in yourself.</span></li>
+    <li><span class="bn">ফ্রিজের দরজায় লাগাও: "দরজা খোলা রেখে দিয়েছ!" অ্যালার্ম (এক মিনিট দেরিতে বাজাতে চাইলে <a href="#k-timer" data-section="k-timer">টাইমার পেজ</a>)।</span><span class="en">Fit it on a fridge door: "you left it open!" alarm (to add a one-minute delay see the <a href="#k-timer" data-section="k-timer">timer page</a>).</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">দরজা বন্ধ থাকা অবস্থায়ও 10k দিয়ে প্রায় ০.৯ mA খরচ হয় — ৯V ব্যাটারি ২–৩ সপ্তাহ চলবে। বেশিদিন চালাতে চাইলে 47k দিয়ে দেখো (খরচ ~০.২ mA), তবে বাজার জোরে বাজছে কিনা পরীক্ষা করে নাও। দোকানে "ডোর সেন্সর"/"MC-38" নামে ফ্রেমসহ রিড-চুম্বক সেট পাওয়া যায় — লাগানো সহজ।</span><span class="en">Even with the door shut, the 10k draws about 0.9 mA — a 9V battery lasts 2–3 weeks. For longer life try 47k (~0.2 mA), but check the buzzer is still loud. Shops sell ready reed + magnet sets in plastic cases as "door sensor"/"MC-38" — much easier to mount.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">সুইচও একটা সেন্সর হতে পারে</span><span class="en">A switch can be a sensor</span></li>
+    <li><span class="bn">NO (normally open) রিড সুইচ চুম্বকে বন্ধ হয়</span><span class="en">A NO reed switch closes near a magnet</span></li>
+    <li><span class="bn">ট্রানজিস্টর দিয়ে লজিক উল্টানো যায় (সুইচ খুললে চালু)</span><span class="en">A transistor can invert logic (on when the switch opens)</span></li>
+    <li><span class="bn">অ্যাকটিভ বাজার শুধু DC দিলেই বাজে</span><span class="en">An active buzzer beeps on plain DC</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-flasher ========== -->
+<section class="page" id="p-flasher">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>✨ <span class="bn">555 LED ব্লিংকার</span><span class="en">555 LED blinker</span></h2>
+    <p class="lead"><span class="bn">বিখ্যাত 555 টাইমার IC দিয়ে LED নিজে নিজে জ্বলবে-নিভবে — সেকেন্ডে প্রায় একবার। তারপর দুইটা LED পালা করে (পুলিশ লাইটের মতো)!</span><span class="en">Make an LED blink by itself with the famous 555 timer IC — about once a second. Then two LEDs taking turns (like police lights)!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ৪৫ মিনিট</span><span class="en">45 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১৫০–২৫০ (আনুমানিক)</span><span class="en">~৳150–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+</span><span class="en">Age 11+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">প্রথম IC ব্যবহার করা, পিন নম্বর চেনা, আর বুঝা যে রেজিস্টর + ক্যাপাসিটর মিলে "সময়" তৈরি করে।</span><span class="en">Use your first IC, learn pin numbering, and see how a resistor + capacitor together create "time".</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td>IC</td><td>NE555 (DIP-8)</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td>R1</td><td>1kΩ</td><td>1</td><td>৳1–2</td></tr>
+    <tr><td>R2</td><td>68kΩ <span class="bn">(নীল-ধূসর-কমলা) বা 47kΩ</span><span class="en">(blue-grey-orange) or 47kΩ</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td>C1</td><td><span class="bn">10µF ইলেকট্রোলাইটিক, ১৬V বা বেশি</span><span class="en">10µF electrolytic, 16V or more</span></td><td>1</td><td>৳2–4</td></tr>
+    <tr><td>C2 <span class="bn">(ঐচ্ছিক)</span><span class="en">(optional)</span></td><td>10nF <span class="bn">সিরামিক (কোড 103)</span><span class="en">ceramic (code 103)</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">LED + রেজিস্টর</span><span class="en">LED + resistor</span></td><td><span class="bn">লাল LED + 1kΩ (বা 470Ω)</span><span class="en">Red LED + 1kΩ (or 470Ω)</span></td><td><span class="bn">১–২ সেট</span><span class="en">1–2 sets</span></td><td>৳4–10</td></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ, ব্রেডবোর্ড, জাম্পার</span><span class="en">Battery + snap, breadboard, jumpers</span></td><td>9V</td><td>1</td><td>৳130–240</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">পিন চেনা ও সার্কিট ডায়াগ্রাম</span><span class="en">Pinout &amp; circuit diagram</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 220" role="img" aria-label="NE555 DIP-8 pinout, top view">
+        <rect x="110" y="25" width="80" height="170" rx="6" fill="#1f2937"/>
+        <path d="M138,25 a12,12 0 0 0 24,0" fill="#f5f7fb"/>
+        <circle cx="124" cy="45" r="4" fill="#94a3b8"/>
+        <text x="128" y="115" font-size="15" fill="#fff" transform="rotate(90 150 110)">NE555</text>
+        <g fill="#94a3b8"><rect x="96" y="48" width="14" height="10"/><rect x="96" y="88" width="14" height="10"/><rect x="96" y="128" width="14" height="10"/><rect x="96" y="168" width="14" height="10"/>
+        <rect x="190" y="48" width="14" height="10"/><rect x="190" y="88" width="14" height="10"/><rect x="190" y="128" width="14" height="10"/><rect x="190" y="168" width="14" height="10"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="20" y="58">1 GND</text><text x="20" y="98">2 TRIG</text><text x="20" y="138">3 OUT</text><text x="20" y="178">4 RESET</text>
+          <text x="210" y="58">8 VCC</text><text x="210" y="98">7 DIS</text><text x="210" y="138">6 THR</text><text x="210" y="178">5 CV</text>
+        </g>
+        <text x="80" y="212" font-size="11" fill="#64748b">notch / dot = pin 1 side (top view)</text>
+      </svg>
+      <div class="caption"><span class="bn">উপর থেকে দেখলে: খাঁজ (notch) উপরে, বিন্দুর পাশে পিন ১। বাম দিকে ১→৪ নিচে নামে, ডান দিকে ৫→৮ উপরে ওঠে (ঘড়ির কাঁটার উল্টো দিকে)।</span><span class="en">Top view: notch at the top, pin 1 beside the dot. Left side goes 1→4 downwards, right side 5→8 upwards (anticlockwise).</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 600 350" role="img" aria-label="555 astable schematic with R1 1k, R2 68k, C1 10uF, LED on pin 3 and optional alternate LED">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="60,168 60,40 580,40"/>
+          <polyline points="60,182 60,320 500,320"/>
+          <line x1="280" y1="40" x2="280" y2="90"/>
+          <line x1="340" y1="40" x2="340" y2="90"/>
+          <polyline points="160,40 160,55"/><polyline points="160,100 160,140"/>
+          <line x1="160" y1="130" x2="240" y2="130"/>
+          <polyline points="160,180 160,250"/>
+          <line x1="160" y1="200" x2="210" y2="200"/>
+          <polyline points="240,180 210,180 210,220 240,220"/>
+          <line x1="160" y1="262" x2="160" y2="320"/>
+          <line x1="310" y1="270" x2="310" y2="320"/>
+          <polyline points="380,230 430,230 430,265"/><line x1="430" y1="275" x2="430" y2="320"/>
+          <line x1="380" y1="150" x2="420" y2="150"/>
+          <polyline points="470,150 500,150 500,200"/><line x1="500" y1="222" x2="500" y2="320"/>
+        </g>
+        <!-- battery -->
+        <line x1="42" y1="168" x2="78" y2="168" stroke="#dc2626" stroke-width="4"/>
+        <line x1="50" y1="182" x2="70" y2="182" stroke="#111827" stroke-width="7"/>
+        <text x="20" y="200" font-size="14" fill="#0f172a">9V</text>
+        <!-- 555 -->
+        <rect x="240" y="90" width="140" height="180" fill="#f1f5f9" stroke="#1f2937" stroke-width="3"/>
+        <text x="285" y="185" font-size="16" font-weight="700" fill="#1f2937">555</text>
+        <g font-size="11" fill="#334155">
+          <text x="245" y="134">7 DIS</text><text x="245" y="184">6 THR</text><text x="245" y="224">2 TRIG</text>
+          <text x="262" y="106">8</text><text x="345" y="106">4</text>
+          <text x="340" y="154">3 OUT</text><text x="345" y="234">5</text><text x="304" y="264">1</text>
+        </g>
+        <!-- R1 R2 C1 -->
+        <rect x="150" y="55" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="100" y="82" font-size="13" fill="#0f172a">R1 1k</text>
+        <rect x="150" y="140" width="20" height="40" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="92" y="165" font-size="13" fill="#0f172a">R2 68k</text>
+        <circle cx="160" cy="130" r="5" fill="#334155"/><circle cx="160" cy="200" r="5" fill="#334155"/><circle cx="210" cy="200" r="5" fill="#334155"/>
+        <line x1="144" y1="250" x2="176" y2="250" stroke="#334155" stroke-width="4"/>
+        <path d="M144,264 Q160,256 176,264" fill="none" stroke="#334155" stroke-width="4"/>
+        <text x="132" y="248" font-size="13" fill="#dc2626">+</text>
+        <text x="82" y="268" font-size="13" fill="#0f172a">C1 10µF</text>
+        <!-- C2 -->
+        <line x1="418" y1="265" x2="442" y2="265" stroke="#334155" stroke-width="4"/>
+        <line x1="418" y1="275" x2="442" y2="275" stroke="#334155" stroke-width="4"/>
+        <text x="448" y="275" font-size="12" fill="#0f172a">C2 10nF</text>
+        <!-- R3 + LED1 -->
+        <rect x="420" y="140" width="50" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="428" y="133" font-size="12" fill="#0f172a">R3 1k</text>
+        <polygon points="488,200 512,200 500,222" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+        <line x1="488" y1="222" x2="512" y2="222" stroke="#334155" stroke-width="3"/>
+        <text x="518" y="216" font-size="12" fill="#0f172a">LED1</text>
+        <!-- alternate LED2 (dashed) -->
+        <g stroke="#7c3aed" stroke-width="2.5" fill="none" stroke-dasharray="6 4">
+          <line x1="560" y1="40" x2="560" y2="50"/>
+          <line x1="560" y1="86" x2="560" y2="92"/>
+          <polyline points="560,112 560,120 400,120 400,150"/>
+        </g>
+        <rect x="550" y="50" width="20" height="36" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <polygon points="548,92 572,92 560,112" fill="#22c55e" stroke="#7c3aed" stroke-width="2"/>
+        <line x1="548" y1="112" x2="572" y2="112" stroke="#7c3aed" stroke-width="3"/>
+        <circle cx="400" cy="150" r="5" fill="#7c3aed"/>
+        <text x="470" y="78" font-size="11" fill="#7c3aed">R4 1k</text>
+        <text x="455" y="105" font-size="11" fill="#7c3aed">LED2 (alt.)</text>
+        <text x="190" y="30" font-size="13" fill="#dc2626">+9V</text>
+        <text x="190" y="342" font-size="13" fill="#111827">GND</text>
+      </svg>
+      <div class="caption"><span class="bn">পিন ৪ ও ৮ → +9V, পিন ১ → GND, পিন ২ ও ৬ একসাথে জোড়া, পিন ৭ যায় R1 আর R2-এর মাঝখানে, C1 পিন ২/৬ থেকে GND-এ, পিন ৩ → R3 → LED1 → GND। বেগুনি ড্যাশ = পালা করে জ্বলার জন্য LED2 (ঐচ্ছিক)।</span><span class="en">Pins 4 &amp; 8 → +9V, pin 1 → GND, pins 2 &amp; 6 tied together, pin 7 goes between R1 and R2, C1 from pins 2/6 to GND, pin 3 → R3 → LED1 → GND. Purple dashed = optional LED2 for alternate blinking.</span></div>
+    </div>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">কত দ্রুত ব্লিংক করবে? হিসাব</span><span class="en">How fast will it blink? Calculation</span></h4>
+    <p><span class="bn">সূত্র: f ≈ 1.44 ÷ ((R1 + 2×R2) × C)। জ্বলে থাকার সময় t<sub>on</sub> ≈ 0.693 × (R1+R2) × C, নিভে থাকার সময় t<sub>off</sub> ≈ 0.693 × R2 × C।</span><span class="en">Formula: f ≈ 1.44 ÷ ((R1 + 2×R2) × C). On-time t<sub>on</sub> ≈ 0.693 × (R1+R2) × C, off-time t<sub>off</sub> ≈ 0.693 × R2 × C.</span></p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>R1</th><th>R2</th><th>C</th><th><span class="bn">হিসাব</span><span class="en">Working</span></th><th><span class="bn">ফল</span><span class="en">Result</span></th></tr>
+      <tr><td>1k</td><td>68k</td><td>10µF</td><td>1.44 ÷ (137,000 × 0.00001) = 1.44 ÷ 1.37</td><td>≈ 1.05 Hz <span class="bn">(সেকেন্ডে ~১ বার; অন ≈ ০.৪৮ সে, অফ ≈ ০.৪৭ সে)</span><span class="en">(~1 per second; on ≈ 0.48 s, off ≈ 0.47 s)</span></td></tr>
+      <tr><td>1k</td><td>47k</td><td>10µF</td><td>1.44 ÷ (95,000 × 0.00001) = 1.44 ÷ 0.95</td><td>≈ 1.5 Hz</td></tr>
+      <tr><td>1k</td><td>68k</td><td>100µF</td><td><span class="bn">C ১০ গুণ</span><span class="en">C ×10</span></td><td>≈ 0.1 Hz <span class="bn">(১০ সেকেন্ডে একবার)</span><span class="en">(once per 10 s)</span></td></tr>
+    </table></div>
+    <div class="row">
+      <label>R1 (kΩ)<input id="p-flasher-r1" type="number" value="1" min="0.1" step="0.1"></label>
+      <label>R2 (kΩ)<input id="p-flasher-r2" type="number" value="68" min="0.1" step="1"></label>
+      <label>C (µF)<input id="p-flasher-c" type="number" value="10" min="0.001" step="1"></label>
+    </div>
+    <div class="result" id="p-flasher-out"></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">IC-টা ব্রেডবোর্ডের মাঝের খাঁজের উপর বসাও (এক সারির পা এক পাশে, আরেক সারি অন্য পাশে)। খাঁজ (notch) বাম দিকে রাখলে পিন ১ নিচের-বামে।</span><span class="en">Seat the IC across the breadboard's centre gap (one row of legs on each side). With the notch to the left, pin 1 is bottom-left.</span></li>
+    <li><span class="bn">পাওয়ার: পিন ৮ → + রেল, পিন ১ → − রেল, পিন ৪ (RESET) → + রেল। পিন ৪ ঝুলিয়ে রাখলে 555 অদ্ভুত আচরণ করে!</span><span class="en">Power: pin 8 → + rail, pin 1 → − rail, pin 4 (RESET) → + rail. Leaving pin 4 floating makes the 555 act weird!</span></li>
+    <li><span class="bn">পিন ২ আর ৬ একটা ছোট তার দিয়ে জোড়া দাও।</span><span class="en">Join pin 2 and pin 6 with a short wire.</span></li>
+    <li><span class="bn">R1 (1k): + রেল থেকে পিন ৭। R2 (68k): পিন ৭ থেকে পিন ৬।</span><span class="en">R1 (1k): + rail to pin 7. R2 (68k): pin 7 to pin 6.</span></li>
+    <li><span class="bn">C1 (10µF): লম্বা পা (+) পিন ২/৬-এ, খাটো পা (গায়ে − দাগ) − রেলে। উল্টো দিলে ক্যাপাসিটর ফুলে যেতে পারে!</span><span class="en">C1 (10µF): long leg (+) to pin 2/6, short leg (stripe marked −) to − rail. Reversed, the capacitor can swell!</span></li>
+    <li><span class="bn">(ঐচ্ছিক) C2 10nF: পিন ৫ থেকে − রেল — নয়েজ কমায়, ব্লিংক স্থির রাখে।</span><span class="en">(Optional) C2 10nF: pin 5 to − rail — reduces noise and keeps the timing steady.</span></li>
+    <li><span class="bn">আউটপুট: পিন ৩ → R3 (1k) → LED-এর লম্বা পা; LED-এর খাটো পা → − রেল।</span><span class="en">Output: pin 3 → R3 (1k) → LED long leg; LED short leg → − rail.</span></li>
+    <li><span class="bn">সব আরেকবার মিলিয়ে নাও, তারপর ব্যাটারি লাগাও। 🎉 ব্লিংক!</span><span class="en">Double-check everything, then connect the battery. 🎉 Blink!</span></li>
+    <li><span class="bn"><b>পালা করে জ্বলা (পুলিশ লাইট):</b> আরেকটা LED (সবুজ/নীল) লাগাও উল্টো করে: + রেল → R4 (1k) → LED2 লম্বা পা → LED2 খাটো পা → পিন ৩। পিন ৩ নিচু (০V) হলে LED2 জ্বলে, উঁচু হলে LED1 — তাই পালা করে!</span><span class="en"><b>Alternating (police lights):</b> Add a second LED (green/blue) the "other way": + rail → R4 (1k) → LED2 long leg → LED2 short leg → pin 3. When pin 3 is low (0V) LED2 lights; when high, LED1 — so they take turns!</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ক্যাপাসিটর একটা ছোট পানির বালতির মতো। R1+R2 দিয়ে ধীরে ধীরে ভরে (চার্জ হয়)। ভোল্ট যখন ব্যাটারির ⅔ (৯V-এ ৬V) ছোঁয়, 555 পিন ৩ নিচু করে দেয় আর পিন ৭ খুলে R2 দিয়ে বালতি খালি করে। ভোল্ট ⅓ (৩V)-এ নামলে আবার উল্টে যায় — ভরো, খালি করো, ভরো… এই "দোল"-কেই বলে অ্যাস্টেবল (astable) মোড। বড় R বা বড় C = বেশি সময় = ধীর ব্লিংক।</span><span class="en">The capacitor is like a small bucket. It fills (charges) slowly through R1+R2. When its voltage reaches ⅔ of the supply (6V on 9V), the 555 switches pin 3 low and opens pin 7 to empty the bucket through R2. When it drops to ⅓ (3V), it flips back — fill, empty, fill… This endless swing is called astable mode. Bigger R or bigger C = more time = slower blink.</span></p>
+  <p><span class="bn">555 সম্পর্কে আরও: <a href="#c-ic555" data-section="c-ic555">IC ও 555 টাইমার পেজ</a>।</span><span class="en">More on the 555: <a href="#c-ic555" data-section="c-ic555">ICs &amp; 555 timer page</a>.</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">LED একদম জ্বলে না</span><span class="en">LED never lights</span></td><td><span class="bn">IC উল্টো বসানো / পিন ৪ লাগানো নেই</span><span class="en">IC upside down / pin 4 not connected</span></td><td><span class="bn">খাঁজ ও পিন ১ মিলাও; পিন ৪ → +9V</span><span class="en">Match notch &amp; pin 1; pin 4 → +9V</span></td></tr>
+    <tr><td><span class="bn">LED সারাক্ষণ জ্বলে থাকে</span><span class="en">LED stays on</span></td><td><span class="bn">C1 লাগানো নেই / উল্টো / পিন ২-৬ জোড়া নেই</span><span class="en">C1 missing / reversed / pins 2-6 not joined</span></td><td><span class="bn">C1 ও পিন ২-৬ এর তার চেক করো</span><span class="en">Check C1 and the pin 2-6 link</span></td></tr>
+    <tr><td><span class="bn">এত দ্রুত যে মনে হয় সারাক্ষণ জ্বলছে</span><span class="en">So fast it looks always on</span></td><td><span class="bn">C ভুল (যেমন 10nF দিয়েছ 10µF-এর বদলে)</span><span class="en">Wrong C (e.g. 10nF instead of 10µF)</span></td><td><span class="bn">C1 এর গায়ে "10µF" লেখা আছে কিনা দেখো</span><span class="en">Check C1 is printed "10µF"</span></td></tr>
+    <tr><td><span class="bn">IC গরম হয়</span><span class="en">IC gets hot</span></td><td><span class="bn">পিন ১ আর ৮ উল্টো (পাওয়ার উল্টো)</span><span class="en">Pins 1 and 8 swapped (power reversed)</span></td><td><span class="bn">সাথে সাথে ব্যাটারি খোলো; নতুন IC লাগতে পারে</span><span class="en">Disconnect at once; you may need a new IC</span></td></tr>
+    <tr><td><span class="bn">LED2 পুরো নেভে না, হালকা জ্বলে</span><span class="en">LED2 never fully off, glows faintly</span></td><td><span class="bn">NE555-এর আউটপুট "উঁচু" অবস্থায় পুরো ৯V হয় না (~৭.৫V)</span><span class="en">The NE555's "high" output is only ~7.5V, not the full 9V</span></td><td><span class="bn">LED2-এর সাথে সিরিজে একটা 1N4148 ডায়োড দাও, বা CMOS 555 (TLC555/ICM7555) ব্যবহার করো</span><span class="en">Add a 1N4148 diode in series with LED2, or use a CMOS 555 (TLC555/ICM7555)</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">R2-এর জায়গায় 100k পটেনশিওমিটার (সাথে সিরিজে 4.7k) দাও — নব ঘুরিয়ে গতি বদলাও।</span><span class="en">Replace R2 with a 100k potentiometer (plus 4.7k in series) — turn the knob to change speed.</span></li>
+    <li><span class="bn">C ছোট করে (যেমন 10nF) LED-এর বদলে স্পিকার/প্যাসিভ বাজার দাও (100Ω সিরিজে) — বিপ টোন! অর্থাৎ একই সার্কিট "সাউন্ড জেনারেটর"।</span><span class="en">Make C small (e.g. 10nF) and replace the LED with a speaker/passive buzzer (100Ω in series) — a beep tone! The same circuit becomes a sound generator.</span></li>
+    <li><span class="bn">সাইকেলের পেছনের লাল লাইট বানাও।</span><span class="en">Build a rear red light for a bicycle.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">IC সরাসরি সোল্ডার না করে "IC বেস/সকেট" (৳৩–৫) সোল্ডার করো, তারপর IC বসাও। IC নষ্ট হলে টেনে খুলে নতুন বসানো যায়, আর সোল্ডারের গরমে IC নষ্ট হওয়ার ভয়ও নেই। আর 555 সার্কিটে +/− এর মাঝে 100µF ক্যাপাসিটর দিলে ব্যাটারি দুর্বল হলেও ব্লিংক স্থির থাকে।</span><span class="en">Don't solder the IC directly — solder an "IC base/socket" (৳3–5) and plug the IC in. A dead IC just pulls out, and soldering heat never touches the chip. Also, a 100µF capacitor across +/− keeps a 555 circuit steady even as the battery weakens.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">IC-এর পিন ১ চেনা (খাঁজ/বিন্দু)</span><span class="en">Finding pin 1 on an IC (notch/dot)</span></li>
+    <li><span class="bn">R × C = সময়</span><span class="en">R × C = time</span></li>
+    <li><span class="bn">555 অ্যাস্টেবল: নিজে নিজে দোলে</span><span class="en">555 astable: it oscillates by itself</span></li>
+    <li><span class="bn">ইলেকট্রোলাইটিক ক্যাপাসিটরের + / − আছে</span><span class="en">Electrolytic capacitors have + and −</span></li>
+  </ul>
+  <script>
+  (function () {
+    var r1 = document.getElementById('p-flasher-r1'), r2 = document.getElementById('p-flasher-r2'),
+        c = document.getElementById('p-flasher-c'), out = document.getElementById('p-flasher-out');
+    function calc() {
+      var R1 = parseFloat(r1.value) * 1e3, R2 = parseFloat(r2.value) * 1e3, C = parseFloat(c.value) * 1e-6;
+      if (!(R1 > 0 && R2 > 0 && C > 0)) { out.textContent = '—'; return; }
+      var f = 1.44 / ((R1 + 2 * R2) * C), ton = 0.693 * (R1 + R2) * C, toff = 0.693 * R2 * C;
+      var fs = f >= 1000 ? (f / 1000).toFixed(2) + ' kHz' : f.toFixed(2) + ' Hz';
+      out.innerHTML = 'f ≈ ' + fs + ' &nbsp;|&nbsp; ON ≈ ' + ton.toFixed(3) + ' s &nbsp;|&nbsp; OFF ≈ ' + toff.toFixed(3) + ' s' +
+        (f > 25 ? ' <span class="bn">— চোখে মনে হবে সারাক্ষণ জ্বলছে</span><span class="en"> — too fast, looks always on</span>' : '');
+    }
+    [r1, r2, c].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ========== p-touch ========== -->
+<section class="page" id="p-touch">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>👆 <span class="bn">টাচ সুইচ</span><span class="en">Touch switch</span></h2>
+    <p class="lead"><span class="bn">কোনো বোতাম নেই — শুধু আঙুল ছোঁয়ালেই LED জ্বলবে! দুইটা ট্রানজিস্টর মিলে তোমার ত্বকের ক্ষুদ্র কারেন্টকে হাজার গুণ বাড়িয়ে দেয়।</span><span class="en">No button — just touch with a finger and the LED lights! Two transistors together amplify the tiny current through your skin thousands of times.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ৩০ মিনিট</span><span class="en">30 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১২০–২০০ (আনুমানিক)</span><span class="en">~৳120–200</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">ট্রানজিস্টর যে "অ্যামপ্লিফায়ার" (কারেন্ট বাড়ায়) সেটা নিজ চোখে দেখা, আর দুইটা ট্রানজিস্টর জোড়া দিয়ে "ডার্লিংটন" জোড়া বানানো।</span><span class="en">See with your own eyes that a transistor is an "amplifier" (it multiplies current), and build a two-transistor "Darlington pair".</span></p>
+  <div class="box danger"><b>⛔ <span class="bn">শুধু ব্যাটারি!</span><span class="en">Battery only!</span></b>
+    <span class="bn">৯V ব্যাটারি ছোঁয়া সম্পূর্ণ নিরাপদ — তুমি কিছুই টের পাবে না। কিন্তু এই ধরনের "টাচ" সার্কিট কখনোই বাসার ২২০V লাইনের সাথে লাগাবে না — তাতে মৃত্যু পর্যন্ত হতে পারে।</span><span class="en">Touching a 9V battery circuit is completely safe — you won't feel a thing. But NEVER connect this kind of "touch" circuit to 220V mains — that can kill.</span>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC547 (NPN)</td><td>2</td><td>৳4–6</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (বেস সুরক্ষা)</span><span class="en">Resistor (base protection)</span></td><td>10kΩ</td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">রেজিস্টর (পুল-ডাউন)</span><span class="en">Resistor (pull-down)</span></td><td>1MΩ <span class="bn">(বাদামি-কালো-সবুজ)</span><span class="en">(brown-black-green)</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">LED + রেজিস্টর</span><span class="en">LED + resistor</span></td><td><span class="bn">লাল LED + 1kΩ</span><span class="en">Red LED + 1kΩ</span></td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">টাচ প্লেট</span><span class="en">Touch plates</span></td><td><span class="bn">দুইটা ড্রয়িং পিন / ফয়েলের ফালি / খোলা তারের মাথা</span><span class="en">Two drawing pins / foil strips / bare wire ends</span></td><td>2</td><td><span class="bn">ঘরেই আছে</span><span class="en">At home</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ, ব্রেডবোর্ড, জাম্পার</span><span class="en">Battery + snap, breadboard, jumpers</span></td><td>9V</td><td>1</td><td>৳130–240</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম</span><span class="en">Circuit diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 480 310" role="img" aria-label="Darlington touch switch: plate A to +9V, plate B through 10k to Q1 base, 1M pull-down, Q1 emitter to Q2 base, LED and 1k from +9V to the joined collectors">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="60,150 60,30 376,30 376,38"/>
+        <polyline points="60,164 60,290 376,290"/>
+        <line x1="150" y1="30" x2="150" y2="108"/>
+        <polyline points="150,136 150,170 170,170"/>
+        <line x1="215" y1="170" x2="270" y2="170"/>
+        <line x1="240" y1="170" x2="240" y2="200"/>
+        <line x1="240" y1="245" x2="240" y2="290"/>
+        <polyline points="270,162 296,146 296,125 376,125"/>
+        <polyline points="270,178 296,194 296,220 350,220"/>
+        <polyline points="350,212 376,196 376,125"/>
+        <polyline points="350,228 376,244 376,290"/>
+        <line x1="376" y1="68" x2="376" y2="78"/>
+        <line x1="376" y1="98" x2="376" y2="125"/>
+      </g>
+      <line x1="42" y1="150" x2="78" y2="150" stroke="#dc2626" stroke-width="4"/>
+      <line x1="50" y1="164" x2="70" y2="164" stroke="#111827" stroke-width="7"/>
+      <text x="20" y="190" font-size="14" fill="#0f172a">9V</text>
+      <rect x="128" y="108" width="44" height="8" fill="#94a3b8"/>
+      <rect x="128" y="128" width="44" height="8" fill="#94a3b8"/>
+      <ellipse cx="185" cy="122" rx="30" ry="11" fill="#f5c6a5" opacity="0.85"/>
+      <text x="218" y="118" font-size="12" fill="#9a3412">finger</text>
+      <text x="80" y="104" font-size="12" fill="#0f172a">plate A</text>
+      <text x="80" y="146" font-size="12" fill="#0f172a">plate B</text>
+      <rect x="170" y="160" width="45" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="176" y="196" font-size="12" fill="#0f172a">10k</text>
+      <circle cx="240" cy="170" r="5" fill="#334155"/>
+      <rect x="230" y="200" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="200" y="228" font-size="12" fill="#0f172a">1M</text>
+      <circle cx="284" cy="170" r="24" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="270" y1="152" x2="270" y2="188" stroke="#334155" stroke-width="4"/>
+      <polygon points="296,194 283,193 289,183" fill="#334155"/>
+      <text x="300" y="168" font-size="12" fill="#0f172a">Q1</text>
+      <circle cx="364" cy="220" r="24" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="350" y1="202" x2="350" y2="238" stroke="#334155" stroke-width="4"/>
+      <polygon points="376,244 363,243 369,233" fill="#334155"/>
+      <text x="394" y="224" font-size="12" fill="#0f172a">Q2</text>
+      <text x="394" y="240" font-size="11" fill="#64748b">2× BC547</text>
+      <circle cx="376" cy="125" r="5" fill="#334155"/>
+      <rect x="366" y="38" width="20" height="30" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="392" y="58" font-size="12" fill="#0f172a">1k</text>
+      <polygon points="364,78 388,78 376,98" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="364" y1="98" x2="388" y2="98" stroke="#334155" stroke-width="3"/>
+      <text x="392" y="94" font-size="12" fill="#0f172a">LED</text>
+      <text x="200" y="22" font-size="13" fill="#dc2626">+9V</text>
+      <text x="200" y="305" font-size="13" fill="#111827">GND</text>
+    </svg>
+    <div class="caption"><span class="bn">প্লেট A → +9V। প্লেট B → 10k → Q1-এর বেস। Q1-এর বেস থেকে 1M → GND। Q1-এর ইমিটার → Q2-এর বেস। Q2-এর ইমিটার → GND। দুই কালেক্টর একসাথে → LED → 1k → +9V।</span><span class="en">Plate A → +9V. Plate B → 10k → Q1 base. 1M from Q1 base → GND. Q1 emitter → Q2 base. Q2 emitter → GND. Both collectors together → LED → 1k → +9V.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">দুইটা BC547 পাশাপাশি বসাও, চ্যাপ্টা দিক সামনে — পা বাম থেকে <b>C B E</b>।</span><span class="en">Place two BC547s side by side, flat faces forward — legs left to right <b>C B E</b>.</span></li>
+    <li><span class="bn">Q1-এর E → Q2-এর B (একটা ছোট জাম্পার)। Q2-এর E → − রেল।</span><span class="en">Q1's E → Q2's B (a short jumper). Q2's E → − rail.</span></li>
+    <li><span class="bn">Q1-এর C আর Q2-এর C জোড়া দাও। সেই বিন্দু → LED-এর খাটো পা। LED-এর লম্বা পা → 1k → + রেল।</span><span class="en">Join Q1's C and Q2's C. That point → LED short leg. LED long leg → 1k → + rail.</span></li>
+    <li><span class="bn">Q1-এর B → 1M → − রেল। Q1-এর B → 10k → প্লেট B।</span><span class="en">Q1's B → 1M → − rail. Q1's B → 10k → plate B.</span></li>
+    <li><span class="bn">প্লেট A → + রেল। দুই প্লেট পাশাপাশি রাখো, ২–৫ মিমি ফাঁক রেখে (একে অপরকে ছোঁবে না)।</span><span class="en">Plate A → + rail. Lay the two plates side by side with a 2–5 mm gap (not touching).</span></li>
+    <li><span class="bn">ব্যাটারি লাগাও। এক আঙুল দিয়ে দুই প্লেট একসাথে ছোঁও — LED জ্বলবে! আঙুল সরালে নিভে যাবে। ভেজা আঙুলে আরও উজ্জ্বল!</span><span class="en">Connect the battery. Touch both plates at once with one finger — the LED lights! Lift the finger — it goes off. A slightly damp finger makes it brighter!</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">তোমার ত্বক একটা বড় রেজিস্টরের মতো — শুকনো ত্বক প্রায় ১ মেগাওহম (1MΩ), ভেজা হলে অনেক কম। ৯V-এ তাই আঙুল দিয়ে যায় মাত্র কয়েক মাইক্রো-অ্যাম্পিয়ার (µA) — টের পাওয়ার মতো না, LED জ্বালানোর মতোও না। কিন্তু Q1 এই কারেন্ট ~২০০ গুণ বাড়ায়, তারপর Q2 আবার ~২০০ গুণ — মোট প্রায় ১০,০০০–৪০,০০০ গুণ! ৭ µA × ১০,০০০ = ৭০ mA পর্যন্ত দিতে পারে — LED-এর লাগে মাত্র ~৭ mA। এই দুই-ধাপের জোড়ার নাম <b>ডার্লিংটন পেয়ার</b>।</span><span class="en">Your skin acts like a big resistor — dry skin is roughly 1 megohm (1MΩ), much less when damp. So at 9V only a few micro-amps (µA) flow through your finger — far too little to feel, or to light an LED. But Q1 multiplies it ~200×, then Q2 multiplies again ~200× — about 10,000–40,000× in total! 7 µA × 10,000 = up to 70 mA available — the LED needs only ~7 mA. This two-stage pair is called a <b>Darlington pair</b>.</span></p>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">10k কেন?</span><span class="en">Why the 10k?</span></h4><p><span class="bn">কেউ যদি ধাতব কিছু দিয়ে দুই প্লেট শর্ট করে দেয়, তখন 10k বেসের কারেন্ট সীমিত রাখে (~০.৮ mA) — ট্রানজিস্টর বাঁচে।</span><span class="en">If someone shorts the plates with metal, the 10k limits base current (~0.8 mA) — saving the transistor.</span></p></div>
+    <div class="card"><h4><span class="bn">1M কেন?</span><span class="en">Why the 1M?</span></h4><p><span class="bn">এত বেশি গেইনে বাতাসের "হাম" বা বৈদ্যুতিক নয়েজেই LED হালকা জ্বলে উঠতে পারে। 1M বেসকে নিচে টেনে রাখে, তাই না ছুঁলে LED পুরো নিভে থাকে।</span><span class="en">With so much gain, stray electrical "hum" alone can make the LED glow. The 1M pulls the base down, so the LED stays fully off when nobody touches.</span></p></div>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">ছুঁলেও জ্বলে না</span><span class="en">No light when touched</span></td><td><span class="bn">ট্রানজিস্টরের পা ভুল / Q1 E → Q2 B জোড়া নেই</span><span class="en">Transistor legs wrong / Q1 E → Q2 B missing</span></td><td><span class="bn">C B E আবার মিলাও</span><span class="en">Re-check C B E</span></td></tr>
+    <tr><td><span class="bn">ছুঁলেও জ্বলে না</span><span class="en">No light when touched</span></td><td><span class="bn">আঙুল খুব শুকনো</span><span class="en">Finger very dry</span></td><td><span class="bn">আঙুল সামান্য ভেজাও, বা দুই প্লেটের ফাঁক কমাও</span><span class="en">Dampen the finger slightly, or narrow the gap</span></td></tr>
+    <tr><td><span class="bn">না ছুঁলেও হালকা জ্বলে</span><span class="en">Glows faintly untouched</span></td><td><span class="bn">1M লাগানো নেই / প্লেট ভেজা বা ময়লা</span><span class="en">1M missing / plates damp or dirty</span></td><td><span class="bn">1M দাও (দরকারে 470k), প্লেট মুছে শুকাও</span><span class="en">Fit the 1M (or 470k), wipe the plates dry</span></td></tr>
+    <tr><td><span class="bn">সবসময় পুরো জ্বলে</span><span class="en">Always fully on</span></td><td><span class="bn">দুই প্লেট লেগে আছে / ট্রানজিস্টর C-E শর্ট</span><span class="en">Plates touching / transistor C-E shorted</span></td><td><span class="bn">প্লেট আলাদা করো; মাল্টিমিটারে ট্রানজিস্টর টেস্ট করো</span><span class="en">Separate the plates; test transistors with a multimeter</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">LED-এর জায়গায় অ্যাকটিভ বাজার দাও — "টাচ বেল"।</span><span class="en">Swap the LED for an active buzzer — a "touch bell".</span></li>
+    <li><span class="bn">বন্ধুরা হাত ধরে চেইন বানাও, প্রথম জন প্লেট A আর শেষ জন প্লেট B ছোঁও — জ্বলে কি? (কারেন্ট সবার মধ্য দিয়ে যাচ্ছে, তবু নিরাপদ, কারণ মাত্র ৯V।)</span><span class="en">Friends hold hands in a chain; the first touches plate A, the last touches plate B — does it light? (Current goes through everyone, still safe at only 9V.)</span></li>
+    <li><span class="bn">ছুঁয়ে ছেড়ে দিলেও ১০ সেকেন্ড জ্বলে থাকুক চাইলে 555 মনোস্টেবল ব্যবহার করো — দেখো <a href="#k-timer" data-section="k-timer">টাইমার পেজ</a> ও <a href="#c-ic555" data-section="c-ic555">555 পেজ</a>।</span><span class="en">Want it to stay on 10 seconds after a tap? Use a 555 monostable — see the <a href="#k-timer" data-section="k-timer">timer page</a> and <a href="#c-ic555" data-section="c-ic555">555 page</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">বাজারে TIP122 / BC517 নামে একটা প্যাকেজেই ডার্লিংটন ট্রানজিস্টর পাওয়া যায়। আর আধুনিক টাচ ল্যাম্পে TTP223 টাচ মডিউল (৳৩০–৫০) ব্যবহার হয় — সেটা প্লাস্টিক/কাঁচের ওপার থেকেও ছোঁয়া বুঝতে পারে (ক্যাপাসিটিভ সেন্সিং)।</span><span class="en">You can buy a Darlington in one package (TIP122 / BC517). Modern touch lamps use a TTP223 touch module (৳30–50) — it senses touch even through plastic or glass (capacitive sensing).</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">ট্রানজিস্টর ছোট কারেন্ট দিয়ে বড় কারেন্ট নিয়ন্ত্রণ করে</span><span class="en">A transistor controls a big current with a small one</span></li>
+    <li><span class="bn">দুইটা ট্রানজিস্টর = ডার্লিংটন = বিশাল গেইন</span><span class="en">Two transistors = Darlington = huge gain</span></li>
+    <li><span class="bn">মানুষের ত্বকও (বড়) রেজিস্টর</span><span class="en">Human skin is a (big) resistor too</span></li>
+    <li><span class="bn">পুল-ডাউন রেজিস্টর ভুয়া ট্রিগার আটকায়</span><span class="en">A pull-down resistor stops false triggering</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-continuity ========== -->
+<section class="page" id="p-continuity">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🔔 <span class="bn">নিজে বানাই কন্টিনিউটি টেস্টার</span><span class="en">DIY continuity tester</span></h2>
+    <p class="lead"><span class="bn">দুইটা প্রোব ছোঁয়ালে "বিপ" + আলো — মানে পথ আছে (কন্টিনিউটি)। এটা দিয়ে ফিউজ, তার, সুইচ চেক করবে, আর খুঁজে বের করবে কোন জিনিস বিদ্যুৎ চলতে দেয়!</span><span class="en">Touch the two probes — "beep" + light means there's a path (continuity). Use it to check fuses, wires and switches, and discover which materials conduct electricity!</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ৩০ মিনিট</span><span class="en">30 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১২০–২৫০ (আনুমানিক)</span><span class="en">~৳120–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৯+</span><span class="en">Age 9+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">টেকনিশিয়ানের সবচেয়ে বেশি ব্যবহৃত টেস্ট — "কন্টিনিউটি" — নিজের বানানো যন্ত্রে করা। কন্ডাক্টর (পরিবাহী) আর ইনসুলেটর (অপরিবাহী) চেনা।</span><span class="en">Do a technician's most-used test — "continuity" — with a tool you built. Learn conductors vs insulators.</span></p>
+  <div class="box danger"><b>⛔ <span class="bn">সোনালী নিয়ম</span><span class="en">Golden rule</span></b>
+    <span class="bn">কন্টিনিউটি টেস্ট শুধু <b>প্লাগ খোলা, বিদ্যুৎহীন</b> জিনিসে। প্লাগে লাগানো কোনো যন্ত্রে বা সকেটের ভেতরে কখনোই প্রোব ঢোকাবে না।</span><span class="en">Continuity tests are ONLY for things that are <b>unplugged and dead</b>. Never put the probes on anything plugged in, or into a wall socket.</span>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ</span><span class="en">Battery + snap</span></td><td>9V</td><td>1</td><td>৳50–95</td></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার</span><span class="en">Active buzzer</span></td><td>5–12V</td><td>1</td><td>৳15–25</td></tr>
+    <tr><td><span class="bn">LED + রেজিস্টর</span><span class="en">LED + resistor</span></td><td><span class="bn">সবুজ LED + 1kΩ</span><span class="en">Green LED + 1kΩ</span></td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">প্রোব তার</span><span class="en">Probe leads</span></td><td><span class="bn">লাল ও কালো তার + কুমিরমুখো ক্লিপ, বা পুরনো মিটারের প্রোব</span><span class="en">Red &amp; black wire + crocodile clips, or spare meter probes</span></td><td>2</td><td>৳30–150</td></tr>
+    <tr><td><span class="bn">বাক্স</span><span class="en">Box</span></td><td><span class="bn">পুরনো সাবানের/মিষ্টির প্লাস্টিক বাক্স</span><span class="en">Old soap / sweet plastic box</span></td><td>1</td><td><span class="bn">ঘরেই আছে</span><span class="en">At home</span></td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম</span><span class="en">Circuit diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 520 260" role="img" aria-label="Continuity tester: 9V to red probe, black probe to buzzer and to 1k plus LED in parallel, back to battery minus">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="300,40 460,40 460,70"/>
+        <polyline points="460,110 460,130"/>
+        <polyline points="460,152 460,220 60,220 60,134"/>
+        <line x1="360" y1="40" x2="360" y2="100"/>
+        <line x1="360" y1="130" x2="360" y2="220"/>
+      </g>
+      <polyline points="60,120 60,40 170,40" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <line x1="42" y1="120" x2="78" y2="120" stroke="#dc2626" stroke-width="4"/>
+      <line x1="50" y1="134" x2="70" y2="134" stroke="#111827" stroke-width="7"/>
+      <text x="84" y="132" font-size="14" fill="#0f172a">9V</text>
+      <rect x="170" y="32" width="24" height="16" rx="3" fill="#dc2626"/>
+      <polygon points="194,34 194,46 208,40" fill="#94a3b8"/>
+      <rect x="212" y="20" width="48" height="40" rx="4" fill="#fef9c3" stroke="#a16207" stroke-dasharray="5 3"/>
+      <text x="216" y="44" font-size="11" fill="#713f12">item?</text>
+      <polygon points="278,34 278,46 264,40" fill="#94a3b8"/>
+      <rect x="278" y="32" width="24" height="16" rx="3" fill="#111827"/>
+      <text x="150" y="76" font-size="12" fill="#dc2626">red probe</text>
+      <text x="262" y="76" font-size="12" fill="#111827">black probe</text>
+      <circle cx="360" cy="40" r="5" fill="#334155"/><circle cx="360" cy="220" r="5" fill="#334155"/>
+      <rect x="342" y="100" width="36" height="30" rx="4" fill="#1f2937"/>
+      <text x="349" y="120" font-size="12" fill="#fff">BZ</text>
+      <text x="384" y="98" font-size="12" fill="#dc2626">+</text>
+      <rect x="450" y="70" width="20" height="40" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="476" y="95" font-size="12" fill="#0f172a">1k</text>
+      <polygon points="448,130 472,130 460,152" fill="#22c55e" stroke="#334155" stroke-width="2"/>
+      <line x1="448" y1="152" x2="472" y2="152" stroke="#334155" stroke-width="3"/>
+      <text x="476" y="148" font-size="12" fill="#0f172a">LED</text>
+    </svg>
+    <div class="caption"><span class="bn">লাল প্রোব → ব্যাটারি +। কালো প্রোব → বাজার (+) এবং 1k → LED (প্যারালালে) → ব্যাটারি −। পরীক্ষার জিনিসটা দুই প্রোবের মাঝে বসে সুইচের কাজ করে।</span><span class="en">Red probe → battery +. Black probe → buzzer (+) and 1k → LED (in parallel) → battery −. The item under test sits between the probes and acts as the switch.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">ব্যাটারি স্ন্যাপের লাল তার → লাল প্রোব তার (পেঁচিয়ে বা সোল্ডার করে, টেপ/হিট-শ্রিঙ্ক দাও)।</span><span class="en">Snap's red wire → red probe lead (twist or solder, then tape/heat-shrink).</span></li>
+    <li><span class="bn">কালো প্রোব তার → বাজারের লম্বা পা (+), আর একই বিন্দু → 1k → LED-এর লম্বা পা।</span><span class="en">Black probe lead → buzzer long leg (+), and the same point → 1k → LED long leg.</span></li>
+    <li><span class="bn">বাজারের খাটো পা আর LED-এর খাটো পা → ব্যাটারি স্ন্যাপের কালো তার।</span><span class="en">Buzzer short leg and LED short leg → snap's black wire.</span></li>
+    <li><span class="bn">বাক্সে ছিদ্র করে LED আর বাজার বসাও, প্রোব তার বাইরে বের করো। গরম আঠা (হট গ্লু) দিয়ে আটকাও।</span><span class="en">Drill holes in the box for the LED and buzzer, bring the probe leads out, fix with hot glue.</span></li>
+    <li><span class="bn">টেস্ট: দুই প্রোব একসাথে ছোঁয়াও → বিপ + আলো ✅। আলাদা করো → চুপ।</span><span class="en">Test: touch the probes together → beep + light ✅. Apart → silence.</span></li>
+  </ol>
+
+  <h3>🔍 <span class="bn">কী কী টেস্ট করা যায়</span><span class="en">What you can test</span></h3>
+  <div class="grid3">
+    <div class="card"><h4>🧯 <span class="bn">ফিউজ</span><span class="en">Fuse</span></h4><p><span class="bn">কাঁচের ফিউজের দুই মাথায় প্রোব। বিপ = ভালো। চুপ = পুড়ে গেছে (ভেতরের তার ছেঁড়া)।</span><span class="en">Probes on both caps. Beep = good. Silent = blown (wire inside broken).</span></p></div>
+    <div class="card"><h4>🧵 <span class="bn">তার / ক্যাবল</span><span class="en">Wire / cable</span></h4><p><span class="bn">তারের এক মাথা থেকে আরেক মাথা। চুপ = ভেতরে ভাঙা (চার্জার ক্যাবলে খুব সাধারণ)। তার বাঁকিয়ে দেখো বিপ কাটে কিনা।</span><span class="en">One end to the other. Silent = broken inside (very common in charger cables). Wiggle it and listen for the beep cutting out.</span></p></div>
+    <div class="card"><h4>🔘 <span class="bn">সুইচ</span><span class="en">Switch</span></h4><p><span class="bn">সুইচের দুই টার্মিনাল। অন = বিপ, অফ = চুপ। দুটো অবস্থাতেই বিপ বা চুপ = সুইচ নষ্ট।</span><span class="en">Both terminals. ON = beep, OFF = silent. Beep (or silence) in both positions = faulty switch.</span></p></div>
+  </div>
+
+  <h3>🧪 <span class="bn">কিডস পরীক্ষা: কে বিদ্যুৎ চলতে দেয়?</span><span class="en">Kids experiment: who lets electricity through?</span></h3>
+  <p><span class="bn">প্রতিটা জিনিসে প্রোব ছুঁইয়ে আগে অনুমান করো, তারপর মিলিয়ে দেখো!</span><span class="en">Guess first, then touch the probes on each item and check!</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th>LED</th><th><span class="bn">বাজার</span><span class="en">Buzzer</span></th><th><span class="bn">ফলাফল</span><span class="en">Verdict</span></th></tr>
+    <tr><td><span class="bn">তামার তার, কয়েন, চাবি, স্টিলের চামচ</span><span class="en">Copper wire, coin, key, steel spoon</span></td><td>✅</td><td>✅</td><td><span class="bn">কন্ডাক্টর (ধাতু)</span><span class="en">Conductor (metal)</span></td></tr>
+    <tr><td><span class="bn">অ্যালুমিনিয়াম ফয়েল</span><span class="en">Aluminium foil</span></td><td>✅</td><td>✅</td><td><span class="bn">কন্ডাক্টর</span><span class="en">Conductor</span></td></tr>
+    <tr><td><span class="bn">পেন্সিলের শিস (গ্রাফাইট, ২B ভালো)</span><span class="en">Pencil lead (graphite, 2B works best)</span></td><td><span class="bn">হালকা/হ্যাঁ</span><span class="en">Dim/yes</span></td><td><span class="bn">হয়তো</span><span class="en">Maybe</span></td><td><span class="bn">কিছুটা কন্ডাক্টর (ধাতু না হয়েও!)</span><span class="en">Partly conducts (not even a metal!)</span></td></tr>
+    <tr><td><span class="bn">লবণ পানি (প্রোব কাছাকাছি ডুবিয়ে)</span><span class="en">Salt water (probes dipped close together)</span></td><td><span class="bn">হালকা</span><span class="en">Dim</span></td><td>❌</td><td><span class="bn">দুর্বল কন্ডাক্টর</span><span class="en">Weak conductor</span></td></tr>
+    <tr><td><span class="bn">প্লাস্টিক, কাঠ, কাগজ, রাবার ইরেজার, কাঁচ</span><span class="en">Plastic, wood, paper, rubber eraser, glass</span></td><td>❌</td><td>❌</td><td><span class="bn">ইনসুলেটর</span><span class="en">Insulator</span></td></tr>
+    <tr><td><span class="bn">তোমার দুই হাত (দুই প্রোব দুই হাতে)</span><span class="en">Your two hands (one probe in each)</span></td><td>❌</td><td>❌</td><td><span class="bn">কারেন্ট খুবই কম — তাই ৯V নিরাপদ</span><span class="en">Current far too tiny — that's why 9V is safe</span></td></tr>
+  </table></div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">লক্ষ্য করেছ? বাজার বাজতে বেশি কারেন্ট লাগে, LED অল্পতেই জ্বলে। তাই <b>উজ্জ্বল আলো + বিপ</b> = খুব ভালো সংযোগ; <b>শুধু হালকা আলো</b> = কিছুটা বাধা আছে; <b>কিছুই না</b> = পথ নেই।</span><span class="en">Notice? The buzzer needs more current; the LED lights with very little. So <b>bright light + beep</b> = great connection; <b>dim light only</b> = some resistance; <b>nothing</b> = no path.</span>
+  </div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">সার্কিটটা আসলে প্রথম LED প্রজেক্টের মতোই, শুধু মাঝে একটা "ফাঁক" (দুই প্রোব)। যে জিনিস ফাঁকটা জুড়ে দেয় সেটাই সুইচের কাজ করে। ধাতুর ভেতরে মুক্ত ইলেকট্রন আছে, তাই সহজে কারেন্ট চলে; প্লাস্টিক-কাঠে নেই, তাই চলে না।</span><span class="en">It's really the first-LED circuit with a "gap" (the two probes). Whatever bridges the gap acts as the switch. Metals have free electrons, so current flows easily; plastic and wood don't, so it doesn't.</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">প্রোব জোড়া দিলেও কিছু হয় না</span><span class="en">Nothing when probes touch</span></td><td><span class="bn">ব্যাটারি/স্ন্যাপ ঢিলা, বা প্রোবের ভেতরের তার ছেঁড়া</span><span class="en">Battery/snap loose, or a probe lead broken inside</span></td><td><span class="bn">স্ন্যাপ চেপে লাগাও; প্রোব তার বদলাও</span><span class="en">Press the snap on firmly; replace the lead</span></td></tr>
+    <tr><td><span class="bn">LED জ্বলে, বাজার চুপ</span><span class="en">LED lights, buzzer silent</span></td><td><span class="bn">বাজার উল্টো বা প্যাসিভ</span><span class="en">Buzzer reversed or passive</span></td><td><span class="bn">লম্বা পা কালো প্রোবের দিকে (+)</span><span class="en">Long leg towards the black probe side (+)</span></td></tr>
+    <tr><td><span class="bn">বাজার বাজে, LED না</span><span class="en">Buzzer beeps, LED dark</span></td><td><span class="bn">LED উল্টো</span><span class="en">LED reversed</span></td><td><span class="bn">LED ঘুরিয়ে দাও</span><span class="en">Flip the LED</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">একটা ON/OFF সুইচ দাও যাতে প্রোব কোথাও লেগে থাকলে ব্যাটারি শেষ না হয়।</span><span class="en">Add an ON/OFF switch so the battery doesn't drain if the probes rest against something.</span></li>
+    <li><span class="bn">একদিন মাল্টিমিটার কিনলে তার "কন্টিনিউটি মোড" (🔊 চিহ্ন) একই কাজ করে — দেখো <a href="#e-multimeter" data-section="e-multimeter">মাল্টিমিটার পেজ</a>।</span><span class="en">When you get a multimeter, its "continuity mode" (🔊 symbol) does the same job — see the <a href="#e-multimeter" data-section="e-multimeter">multimeter page</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">বাসার ওয়্যারিং-এ কোন তার কোন সুইচের — খুঁজতে মেইন সুইচ বন্ধ করে, তারের এক প্রান্ত দুটো একসাথে পেঁচিয়ে রাখো, অন্য প্রান্তে কন্টিনিউটি টেস্ট করো। বিপ দিলে সেই জোড়াটাই! ইলেকট্রিশিয়ানরা এটাকে "রিং আউট" বলে। মনে রাখবে: এই টেস্টার LED/ডায়োডের মধ্য দিয়ে একদিকে বিপ দেবে, উল্টো দিকে দেবে না — ডায়োড চেনার মজার উপায়!</span><span class="en">To find which wire goes to which switch in house wiring: switch off the mains, twist two wires together at one end, and test continuity at the other end. Beep = that's the pair! Electricians call it "ringing out". Also: this tester beeps through a diode/LED one way but not the other — a fun way to identify diodes!</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">কন্টিনিউটি = পথ আছে কিনা</span><span class="en">Continuity = is there a path?</span></li>
+    <li><span class="bn">কন্ডাক্টর বনাম ইনসুলেটর</span><span class="en">Conductors vs insulators</span></li>
+    <li><span class="bn">ফিউজ, তার, সুইচ টেস্ট করা</span><span class="en">Testing fuses, wires and switches</span></li>
+    <li><span class="bn">শুধু বিদ্যুৎহীন জিনিসে টেস্ট</span><span class="en">Only test dead (unplugged) things</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-rain ========== -->
+<section class="page" id="p-rain">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🌧️ <span class="bn">বৃষ্টি অ্যালার্ম</span><span class="en">Rain alarm</span></h2>
+    <p class="lead"><span class="bn">ছাদে কাপড় শুকাচ্ছে? বৃষ্টির প্রথম ফোঁটা পড়লেই অ্যালার্ম বাজবে! পানি দুইটা খোলা তারের মাঝে ব্রিজ বানিয়ে ট্রানজিস্টর চালু করে।</span><span class="en">Clothes drying on the roof? The alarm sounds at the first raindrop! Water bridges two bare tracks and switches on a transistor.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ৪০ মিনিট</span><span class="en">40 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১২০–২৫০ (আনুমানিক)</span><span class="en">~৳120–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+</span><span class="en">Age 10+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">নিজের হাতে একটা সেন্সর বানানো, আর একটা রেজিস্টর বদলে "সেন্সিটিভিটি" (কতটা সংবেদনশীল) ঠিক করা শেখা।</span><span class="en">Build a sensor with your own hands, and learn to set its "sensitivity" by changing one resistor.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC547</td><td><span class="bn">১ (বেশি সেন্সিটিভ চাইলে ২)</span><span class="en">1 (2 for more sensitivity)</span></td><td>৳2–6</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>1kΩ</td><td>2</td><td>৳2–4</td></tr>
+    <tr><td><span class="bn">সেন্সিটিভিটি রেজিস্টর / প্রিসেট</span><span class="en">Sensitivity resistor / preset</span></td><td><span class="bn">470kΩ ফিক্সড, বা 1MΩ প্রিসেট</span><span class="en">470kΩ fixed, or 1MΩ preset</span></td><td>1</td><td>৳2–10</td></tr>
+    <tr><td><span class="bn">অ্যাকটিভ বাজার + LED</span><span class="en">Active buzzer + LED</span></td><td>5–12V</td><td><span class="bn">১+১</span><span class="en">1+1</span></td><td>৳18–30</td></tr>
+    <tr><td><span class="bn">সেন্সর প্লেট</span><span class="en">Sensor plate</span></td><td><span class="bn">পুরনো PCB/ভেরোবোর্ড, বা প্লাস্টিক বোর্ডে দুইটা খোলা তামার তার আঁকাবাঁকা করে</span><span class="en">Old PCB/veroboard, or two bare copper wires zig-zagged on a plastic sheet</span></td><td>1</td><td>৳0–40</td></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ, ব্রেডবোর্ড, লম্বা তার</span><span class="en">Battery + snap, breadboard, long wires</span></td><td>9V</td><td>1</td><td>৳130–240</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সেন্সর ও সার্কিট ডায়াগ্রাম</span><span class="en">Sensor &amp; circuit diagram</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Rain sensor plate with two interleaved comb tracks and water drops">
+        <rect x="20" y="20" width="260" height="140" rx="8" fill="#15803d"/>
+        <g stroke="#b45309" stroke-width="6" stroke-linecap="round">
+          <line x1="40" y1="35" x2="260" y2="35"/>
+          <line x1="50" y1="35" x2="50" y2="128"/><line x1="90" y1="35" x2="90" y2="128"/><line x1="130" y1="35" x2="130" y2="128"/><line x1="170" y1="35" x2="170" y2="128"/><line x1="210" y1="35" x2="210" y2="128"/><line x1="250" y1="35" x2="250" y2="128"/>
+          <line x1="40" y1="145" x2="260" y2="145"/>
+          <line x1="70" y1="145" x2="70" y2="52"/><line x1="110" y1="145" x2="110" y2="52"/><line x1="150" y1="145" x2="150" y2="52"/><line x1="190" y1="145" x2="190" y2="52"/><line x1="230" y1="145" x2="230" y2="52"/>
+        </g>
+        <g fill="#38bdf8" opacity="0.85"><ellipse cx="100" cy="90" rx="13" ry="9"/><ellipse cx="180" cy="70" rx="11" ry="8"/><ellipse cx="140" cy="115" rx="9" ry="7"/></g>
+        <text x="25" y="14" font-size="12" fill="#0f172a">track A → +9V</text>
+        <text x="150" y="178" font-size="12" fill="#0f172a">track B → 1k → base</text>
+      </svg>
+      <div class="caption"><span class="bn">দুইটা চিরুনির মতো ট্র্যাক, আঙুলগুলো একটার ফাঁকে আরেকটা (২–৩ মিমি ফাঁক)। পানির ফোঁটা পড়লে দুই ট্র্যাক জুড়ে যায়।</span><span class="en">Two comb-shaped tracks with fingers interleaved (2–3 mm gap). A water drop bridges the two tracks.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Rain alarm schematic: sensor from +9V through 1k to BC547 base, sensitivity resistor base to ground, buzzer and LED in the collector">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="60,140 60,40 380,40 380,50"/>
+          <polyline points="60,154 60,270 296,270"/>
+          <line x1="150" y1="40" x2="150" y2="80"/>
+          <polyline points="150,116 150,150 165,150"/>
+          <line x1="210" y1="150" x2="270" y2="150"/>
+          <line x1="240" y1="150" x2="240" y2="180"/>
+          <line x1="240" y1="225" x2="240" y2="270"/>
+          <line x1="296" y1="40" x2="296" y2="62"/>
+          <polyline points="270,142 296,126 296,92"/>
+          <polyline points="270,158 296,174 296,270"/>
+          <line x1="380" y1="80" x2="380" y2="88"/>
+          <polyline points="380,108 380,112 296,112"/>
+        </g>
+        <line x1="42" y1="140" x2="78" y2="140" stroke="#dc2626" stroke-width="4"/>
+        <line x1="50" y1="154" x2="70" y2="154" stroke="#111827" stroke-width="7"/>
+        <text x="20" y="180" font-size="14" fill="#0f172a">9V</text>
+        <g stroke="#b45309" stroke-width="3">
+          <line x1="128" y1="80" x2="172" y2="80"/>
+          <line x1="132" y1="80" x2="132" y2="104"/><line x1="150" y1="80" x2="150" y2="104"/><line x1="168" y1="80" x2="168" y2="104"/>
+          <line x1="128" y1="116" x2="172" y2="116"/>
+          <line x1="141" y1="116" x2="141" y2="92"/><line x1="159" y1="116" x2="159" y2="92"/>
+        </g>
+        <text x="80" y="76" font-size="12" fill="#0f172a">rain</text>
+        <text x="80" y="90" font-size="12" fill="#0f172a">sensor</text>
+        <rect x="165" y="140" width="45" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="174" y="134" font-size="12" fill="#0f172a">1k</text>
+        <circle cx="240" cy="150" r="5" fill="#334155"/>
+        <rect x="230" y="180" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <line x1="222" y1="222" x2="258" y2="184" stroke="#7c3aed" stroke-width="2"/>
+        <polygon points="258,184 250,186 255,192" fill="#7c3aed"/>
+        <text x="130" y="200" font-size="11" fill="#7c3aed">470k–1M</text>
+        <text x="130" y="214" font-size="11" fill="#7c3aed">sensitivity</text>
+        <circle cx="284" cy="150" r="24" fill="none" stroke="#334155" stroke-width="2"/>
+        <line x1="270" y1="132" x2="270" y2="168" stroke="#334155" stroke-width="4"/>
+        <polygon points="296,174 283,173 289,163" fill="#334155"/>
+        <text x="314" y="160" font-size="12" fill="#0f172a">BC547</text>
+        <rect x="278" y="62" width="36" height="30" rx="4" fill="#1f2937"/>
+        <text x="285" y="82" font-size="12" fill="#fff">BZ</text>
+        <circle cx="296" cy="112" r="5" fill="#334155"/>
+        <rect x="370" y="50" width="20" height="30" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <text x="396" y="70" font-size="12" fill="#0f172a">1k</text>
+        <polygon points="368,88 392,88 380,108" fill="#3b82f6" stroke="#334155" stroke-width="2"/>
+        <line x1="368" y1="108" x2="392" y2="108" stroke="#334155" stroke-width="3"/>
+        <text x="396" y="104" font-size="12" fill="#0f172a">LED</text>
+        <text x="200" y="30" font-size="13" fill="#dc2626">+9V</text>
+        <text x="200" y="290" font-size="13" fill="#111827">GND</text>
+      </svg>
+      <div class="caption"><span class="bn">+9V → সেন্সর → 1k → BC547 বেস। বেস থেকে 470k–1M → GND (সেন্সিটিভিটি)। কালেক্টরে বাজার (আর প্যারালালে 1k + LED) +9V পর্যন্ত। ইমিটার → GND।</span><span class="en">+9V → sensor → 1k → BC547 base. 470k–1M from base → GND (sensitivity). Buzzer (and 1k + LED in parallel) from the collector to +9V. Emitter → GND.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>সেন্সর বানাও:</b> পুরনো PCB-তে মার্কার দিয়ে চিরুনি আঁকো, অথবা প্লাস্টিকের পাতে দুইটা খোলা তামার তার আঁকাবাঁকা করে পাশাপাশি সেলাই/আঠা দাও — ফাঁক ২–৩ মিমি, কোথাও যেন লেগে না যায়। মাল্টিমিটার/কন্টিনিউটি টেস্টারে চেক করো: শুকনো অবস্থায় বিপ দেবে না।</span><span class="en"><b>Make the sensor:</b> Draw combs on an old PCB, or stitch/glue two bare copper wires zig-zag side by side on a plastic sheet — 2–3 mm apart, never touching. Check with a multimeter/continuity tester: no beep when dry.</span></li>
+    <li><span class="bn">সেন্সরের একটা ট্র্যাক → লম্বা তার → + রেল। আরেকটা ট্র্যাক → লম্বা তার → 1k → BC547-এর B।</span><span class="en">One sensor track → long wire → + rail. The other track → long wire → 1k → BC547's B.</span></li>
+    <li><span class="bn">B থেকে 470k (বা 1M প্রিসেট) → − রেল। E → − রেল।</span><span class="en">470k (or 1M preset) from B → − rail. E → − rail.</span></li>
+    <li><span class="bn">বাজারের + → + রেল, বাজারের − → C। LED: + রেল → 1k → LED লম্বা পা, খাটো পা → C।</span><span class="en">Buzzer + → + rail, buzzer − → C. LED: + rail → 1k → LED long leg, short leg → C.</span></li>
+    <li><span class="bn">ব্যাটারি লাগাও (চুপ থাকবে)। ভেজা আঙুল বা কয়েক ফোঁটা পানি সেন্সরে দাও — বিপ! 🌧️</span><span class="en">Connect the battery (silent). Put a wet finger or a few drops of water on the sensor — beep! 🌧️</span></li>
+    <li><span class="bn">সেন্সর ছাদে/জানালার বাইরে একটু হেলিয়ে রাখো (যাতে পানি গড়িয়ে যায়), আর সার্কিট-ব্যাটারি ঘরের ভেতরে শুকনো জায়গায়।</span><span class="en">Place the sensor outside on the roof/window, tilted (so water runs off), and keep the circuit and battery indoors, dry.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">শুকনো অবস্থায় দুই ট্র্যাকের মাঝে বাতাস — ইনসুলেটর, তাই বেসে কারেন্ট নেই, ট্রানজিস্টর অফ। বৃষ্টির পানিতে অল্প দ্রবীভূত লবণ-ধুলা থাকে, তাই সামান্য কারেন্ট চলে (কয়েক দশ কিলোওহম রেজিস্ট্যান্স)। সেই ছোট বেস কারেন্ট BC547 প্রায় ২০০ গুণ বাড়িয়ে বাজার চালায়। বেস থেকে GND-এর রেজিস্টর একটা "দাঁড়িপাল্লা": এটা যত <b>ছোট</b>, তত বেশি পানি লাগবে বাজাতে (কম সেন্সিটিভ); যত <b>বড়</b>, তত অল্প পানিতেই বাজবে (কিন্তু কুয়াশা/আর্দ্রতাতেও ভুল করে বাজতে পারে)।</span><span class="en">When dry, the gap between the tracks is air — an insulator — so no base current and the transistor is off. Rainwater carries a little dissolved salt and dust, so a small current flows (tens of kilohms). The BC547 amplifies that small base current ~200× to drive the buzzer. The base-to-GND resistor is a "balance": the <b>smaller</b> it is, the more water is needed to trigger (less sensitive); the <b>bigger</b> it is, the less water is needed (but fog/humidity may give false alarms).</span></p>
+  <div class="flow">
+    <div class="node in">💧 <span class="bn">সেন্সর ভিজল</span><span class="en">Sensor wet</span><small><span class="bn">যদি</span><span class="en">if</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">🔀 BC547 ON<small><span class="bn">সিদ্ধান্ত</span><span class="en">decision</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">🔊 <span class="bn">বাজার + LED</span><span class="en">Buzzer + LED</span><small><span class="bn">তাহলে</span><span class="en">then</span></small></div>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">শুকনো অবস্থায়ও বাজে</span><span class="en">Sounds even when dry</span></td><td><span class="bn">দুই ট্র্যাক কোথাও লেগে আছে</span><span class="en">Tracks touching somewhere</span></td><td><span class="bn">কন্টিনিউটি টেস্ট করে শর্ট খুঁজে আলাদা করো</span><span class="en">Find the short with a continuity test and separate</span></td></tr>
+    <tr><td><span class="bn">পানি দিলেও খুব দুর্বল শব্দ</span><span class="en">Very weak sound with water</span></td><td><span class="bn">বৃষ্টির পানি বেশি বিশুদ্ধ (রেজিস্ট্যান্স বেশি)</span><span class="en">Rainwater is quite pure (high resistance)</span></td><td><span class="bn">সেন্সিটিভিটি রেজিস্টর বড় করো, বা আরেকটা BC547 দিয়ে ডার্লিংটন বানাও (<a href="#p-touch" data-section="p-touch">টাচ সুইচ</a>-এর মতো)</span><span class="en">Use a bigger sensitivity resistor, or add a second BC547 as a Darlington (like the <a href="#p-touch" data-section="p-touch">touch switch</a>)</span></td></tr>
+    <tr><td><span class="bn">বৃষ্টি থামার পরও বাজতে থাকে</span><span class="en">Keeps sounding after rain stops</span></td><td><span class="bn">সেন্সরে পানি জমে আছে</span><span class="en">Water sitting on the sensor</span></td><td><span class="bn">সেন্সর আরও হেলাও; কাপড়ে মুছে নাও</span><span class="en">Tilt the sensor more; wipe it dry</span></td></tr>
+    <tr><td><span class="bn">কয়েক সপ্তাহ পর কম কাজ করে</span><span class="en">Works worse after a few weeks</span></td><td><span class="bn">তামা ক্ষয়ে গেছে (DC-তে ইলেকট্রোলাইসিস)</span><span class="en">Copper corroded (DC electrolysis)</span></td><td><span class="bn">ঘষে পরিষ্কার করো বা সোল্ডার দিয়ে টিন করো; ব্যবহার না হলে সুইচ অফ রাখো</span><span class="en">Scrub clean or tin with solder; switch off when not in use</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">একই সার্কিট দিয়ে "পানির ট্যাংক ভরে গেছে" অ্যালার্ম: সেন্সরের দুই তার ট্যাংকের উপরের দিকে ঝুলিয়ে দাও। আরও বড় ভার্সন: <a href="#k-water-level" data-section="k-water-level">পানির ট্যাংক লেভেল</a>।</span><span class="en">Same circuit as a "tank full" alarm: hang the two sensor wires near the top of the tank. Bigger version: <a href="#k-water-level" data-section="k-water-level">water tank level</a>.</span></li>
+    <li><span class="bn">গাছের টবের মাটিতে সেন্সর গেঁথে দাও — মাটি ভেজা থাকলে LED জ্বলবে (শুকিয়ে গেলে নিভে যাবে = পানি দেওয়ার সময়)।</span><span class="en">Push the sensor into a plant pot — LED on while the soil is wet (off = time to water).</span></li>
+    <li><span class="bn">রেডিমেড রেইন সেন্সর মডিউল (FC-37/YL-83 + LM393 বোর্ড, ৳৮০–১৫০): এতে সেন্সিটিভিটি নব আর ডিজিটাল আউটপুট (DO — ভিজলে LOW) আছে, সরাসরি <a href="#k-arduino-if" data-section="k-arduino-if">আরডুইনোতে</a> লাগানো যায়।</span><span class="en">Ready-made rain sensor module (FC-37/YL-83 + LM393 board, ৳80–150): it has a sensitivity knob and a digital output (DO — goes LOW when wet), ready for <a href="#k-arduino-if" data-section="k-arduino-if">Arduino</a>.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">সেন্সরে সারাক্ষণ DC থাকলে পানিতে ইলেকট্রোলাইসিস হয়ে + দিকের তামা দ্রুত খেয়ে যায়। পেশাদার ডিজাইনে সেন্সরে শুধু মাপার মুহূর্তে বিদ্যুৎ দেওয়া হয় (যেমন আরডুইনো দিয়ে প্রতি ১০ সেকেন্ডে একবার), বা স্টেইনলেস স্টিল/নিকেল-প্লেটেড ট্র্যাক ব্যবহার হয়। টবের মাটির সেন্সরেও একই কথা।</span><span class="en">Constant DC on the sensor causes electrolysis — the + track's copper eats away quickly. Professional designs power the sensor only while measuring (e.g. once every 10 s from an Arduino), or use stainless-steel/nickel-plated tracks. Same for soil sensors.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">অশুদ্ধ পানি বিদ্যুৎ চলতে দেয়</span><span class="en">Impure water conducts electricity</span></li>
+    <li><span class="bn">নিজের হাতে সেন্সর বানানো</span><span class="en">Building a sensor by hand</span></li>
+    <li><span class="bn">পুল-ডাউন রেজিস্টর দিয়ে সেন্সিটিভিটি ঠিক করা</span><span class="en">Setting sensitivity with a pull-down resistor</span></li>
+    <li><span class="bn">DC-তে ক্ষয় (ইলেকট্রোলাইসিস)</span><span class="en">Corrosion under DC (electrolysis)</span></li>
+  </ul>
+</section>
+
+<!-- ========== p-mini-fan ========== -->
+<section class="page" id="p-mini-fan">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মিনি প্রজেক্ট (কিডস)</span><span class="en">Mini projects (kids)</span></div>
+    <h2>🌀 <span class="bn">মিনি হ্যান্ড ফ্যান</span><span class="en">Mini hand fan</span></h2>
+    <p class="lead"><span class="bn">গরমের দিনে নিজের বানানো পকেট ফ্যান! একটা ছোট DC মোটর, প্রপেলার, ব্যাটারি আর সুইচ — আর জানবে তার উল্টালে মোটর কেন উল্টো ঘোরে।</span><span class="en">Your own pocket fan for hot days! A small DC motor, a propeller, batteries and a switch — and you'll learn why swapping the wires makes the motor spin backwards.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">⏱ ৩০–৪০ মিনিট</span><span class="en">30–40 min</span></span>
+      <span class="tag cost"><span class="bn">৳ ১৫০–৩০০ (আনুমানিক)</span><span class="en">~৳150–300</span></span>
+      <span class="tag kids"><span class="bn">বয়স ৮+</span><span class="en">Age 8+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">বিদ্যুৎকে গতিতে (মোশন) রূপান্তর করা, DC মোটরের পোলারিটি বুঝা, আর মোটরের "নয়েজ" কমানোর পেশাদার কৌশল শেখা।</span><span class="en">Turn electricity into motion, understand DC motor polarity, and learn the pro trick for reducing motor "noise".</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">DC মোটর</span><span class="en">DC motor</span></td><td><span class="bn">"130" টয় মোটর, 3–6V</span><span class="en">"130" toy motor, 3–6V</span></td><td>1</td><td>৳40–70</td></tr>
+    <tr><td><span class="bn">প্রপেলার (নরম প্লাস্টিক)</span><span class="en">Propeller (soft plastic)</span></td><td><span class="bn">২ মিমি শ্যাফটের জন্য</span><span class="en">For 2 mm shaft</span></td><td>1</td><td>৳20–40</td></tr>
+    <tr><td><span class="bn">ব্যাটারি হোল্ডার + সেল</span><span class="en">Battery holder + cells</span></td><td><span class="bn">2×AA (3V)</span><span class="en">2×AA (3V)</span></td><td>1</td><td>৳70–110</td></tr>
+    <tr><td><span class="bn">স্লাইড সুইচ</span><span class="en">Slide switch</span></td><td>SPST/SPDT</td><td>1</td><td>৳5–10</td></tr>
+    <tr><td><span class="bn">সিরামিক ক্যাপাসিটর</span><span class="en">Ceramic capacitor</span></td><td><span class="bn">0.1µF (কোড 104)</span><span class="en">0.1µF (code 104)</span></td><td>1</td><td>৳1–2</td></tr>
+    <tr><td><span class="bn">তার, হট গ্লু, টেপ</span><span class="en">Wire, hot glue, tape</span></td><td>—</td><td>—</td><td>৳20–50</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 460 240" role="img" aria-label="Two AA cells, switch, DC motor with 0.1uF capacitor across it">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="60,90 60,40 140,40"/>
+          <line x1="140" y1="40" x2="193" y2="20"/>
+          <polyline points="200,40 390,40 390,122"/>
+          <line x1="60" y1="102" x2="60" y2="128"/>
+          <polyline points="60,140 60,220 390,220 390,134"/>
+          <line x1="300" y1="40" x2="300" y2="102"/>
+          <line x1="300" y1="158" x2="300" y2="220"/>
+        </g>
+        <line x1="42" y1="90" x2="78" y2="90" stroke="#dc2626" stroke-width="4"/>
+        <line x1="50" y1="102" x2="70" y2="102" stroke="#111827" stroke-width="7"/>
+        <line x1="42" y1="128" x2="78" y2="128" stroke="#dc2626" stroke-width="4"/>
+        <line x1="50" y1="140" x2="70" y2="140" stroke="#111827" stroke-width="7"/>
+        <text x="84" y="120" font-size="13" fill="#0f172a">2×AA = 3V</text>
+        <circle cx="140" cy="40" r="4" fill="#334155"/><circle cx="200" cy="40" r="4" fill="#334155"/>
+        <text x="150" y="66" font-size="13" fill="#0f172a">S1</text>
+        <circle cx="300" cy="40" r="5" fill="#334155"/><circle cx="300" cy="220" r="5" fill="#334155"/>
+        <circle cx="300" cy="130" r="28" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+        <text x="291" y="137" font-size="20" font-weight="700" fill="#0f172a">M</text>
+        <line x1="378" y1="122" x2="402" y2="122" stroke="#334155" stroke-width="4"/>
+        <line x1="378" y1="134" x2="402" y2="134" stroke="#334155" stroke-width="4"/>
+        <text x="408" y="125" font-size="12" fill="#0f172a">0.1µF</text>
+        <text x="408" y="140" font-size="12" fill="#0f172a">(104)</text>
+      </svg>
+      <div class="caption"><span class="bn">ব্যাটারি → সুইচ → মোটর → ব্যাটারি। 0.1µF ক্যাপাসিটর সরাসরি মোটরের দুই টার্মিনালে।</span><span class="en">Battery → switch → motor → battery. The 0.1µF capacitor goes right across the motor's two terminals.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 260 270" role="img" aria-label="Hand fan: battery holder as handle, motor on top, propeller">
+        <g stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="4 4">
+          <path d="M60,30 q-15,-12 -30,0"/><path d="M200,30 q15,-12 30,0"/><path d="M130,22 v-16"/>
+        </g>
+        <ellipse cx="92" cy="58" rx="40" ry="10" fill="#38bdf8"/>
+        <ellipse cx="168" cy="58" rx="40" ry="10" fill="#38bdf8"/>
+        <circle cx="130" cy="58" r="8" fill="#0369a1"/>
+        <line x1="130" y1="66" x2="130" y2="80" stroke="#64748b" stroke-width="3"/>
+        <rect x="108" y="80" width="44" height="50" rx="8" fill="#94a3b8"/>
+        <rect x="112" y="122" width="6" height="10" fill="#b45309"/><rect x="142" y="122" width="6" height="10" fill="#b45309"/>
+        <rect x="100" y="132" width="60" height="120" rx="10" fill="#1f2937"/>
+        <rect x="120" y="150" width="20" height="12" rx="3" fill="#f59e0b"/>
+        <text x="112" y="205" font-size="13" fill="#fff">2×AA</text>
+        <text x="168" y="110" font-size="12" fill="#0f172a">motor</text>
+        <text x="168" y="160" font-size="12" fill="#0f172a">switch</text>
+        <text x="20" y="90" font-size="12" fill="#0f172a">soft prop</text>
+      </svg>
+      <div class="caption"><span class="bn">ব্যাটারি হোল্ডারটাই হাতল। উপরে মোটর হট গ্লু দিয়ে আটকানো, সুইচ হাতলের গায়ে।</span><span class="en">The battery holder is the handle. Motor hot-glued on top, switch on the side of the handle.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">প্রপেলার মোটরের শ্যাফটে চেপে বসাও (ঢিলা হলে এক ফোঁটা আঠা)।</span><span class="en">Press the propeller onto the motor shaft (a drop of glue if loose).</span></li>
+    <li><span class="bn">মোটরের দুই টার্মিনালে দুইটা তার সোল্ডার করো বা ছিদ্রে ঢুকিয়ে পেঁচাও।</span><span class="en">Solder two wires to the motor terminals, or thread and twist them through the holes.</span></li>
+    <li><span class="bn">0.1µF (104) ক্যাপাসিটর মোটরের দুই টার্মিনালে সরাসরি সোল্ডার করো (সিরামিক — কোনো + / − নেই)।</span><span class="en">Solder the 0.1µF (104) capacitor straight across the two motor terminals (ceramic — no + / −).</span></li>
+    <li><span class="bn">ব্যাটারি হোল্ডারের লাল তার → সুইচ → মোটরের এক তার। মোটরের অন্য তার → হোল্ডারের কালো তার।</span><span class="en">Holder's red wire → switch → one motor wire. Other motor wire → holder's black wire.</span></li>
+    <li><span class="bn">সুইচ অন করো — বাতাস কোন দিকে আসছে? মুখের দিকে না এলে মোটরের দুই তার অদলবদল করো।</span><span class="en">Switch on — which way does the air blow? If not towards your face, swap the two motor wires.</span></li>
+    <li><span class="bn">মোটর হোল্ডারের মাথায় আর সুইচ পাশে হট গ্লু দিয়ে আটকাও। খোলা জোড়ায় টেপ/হিট-শ্রিঙ্ক দাও। 🎉</span><span class="en">Hot-glue the motor to the top of the holder and the switch on its side. Tape/heat-shrink all bare joints. 🎉</span></li>
+  </ol>
+  <div class="box warn"><b>⚠️ <span class="bn">সাবধান</span><span class="en">Careful</span></b>
+    <span class="bn">শুধু নরম প্লাস্টিকের প্রপেলার — ধাতব বা শক্ত ব্লেড না। চুল, আঙুল আর চোখ থেকে দূরে রাখো। ১৮৬৫০ লিথিয়াম সেল ব্যবহার করলে শুধু "প্রোটেক্টেড" সেল ও ভালো হোল্ডার, বড়দের সামনে — শর্ট হলে তার গলে যায়, আগুন লাগতে পারে।</span><span class="en">Soft plastic propellers only — never metal or hard blades. Keep away from hair, fingers and eyes. If using an 18650 lithium cell, use only a "protected" cell and a proper holder, with an adult — a short can melt wires and start a fire.</span>
+  </div>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">মোটরের ভেতরে চুম্বক আর তারের কয়েল। কয়েলে কারেন্ট গেলে সেটাও চুম্বক হয়ে যায় — আর চুম্বকেরা একে অপরকে ঠেলে/টানে, তাই কয়েল ঘোরে। ব্রাশ ও কমিউটেটর নামের ছোট সুইচ প্রতি আধা পাক পর কারেন্টের দিক বদলে ঘোরানো চালু রাখে। তার উল্টালে কয়েলের চুম্বকের উত্তর-দক্ষিণ উল্টে যায় — তাই মোটর উল্টো ঘোরে। বিস্তারিত: <a href="#c-motor" data-section="c-motor">মোটর পেজ</a>।</span><span class="en">Inside the motor are magnets and a wire coil. Current makes the coil a magnet too — magnets push and pull each other, so the coil spins. Tiny brushes and a commutator flip the current every half-turn to keep it spinning. Swap the wires and the coil's north-south flips — so the motor runs backwards. More: <a href="#c-motor" data-section="c-motor">motor page</a>.</span></p>
+  <div class="grid2">
+    <div class="card"><h4>🔌 <span class="bn">0.1µF ক্যাপাসিটর কেন?</span><span class="en">Why the 0.1µF capacitor?</span></h4><p><span class="bn">ব্রাশে ছোট ছোট স্পার্ক হয়, যা বৈদ্যুতিক "নয়েজ" তৈরি করে — পাশের রেডিওতে খড়খড় শব্দ বা আরডুইনো রিসেট হতে পারে। ক্যাপাসিটর এই নয়েজ শুষে নেয়।</span><span class="en">The brushes make tiny sparks that create electrical "noise" — crackle on a nearby radio, or an Arduino resetting. The capacitor soaks it up.</span></p></div>
+    <div class="card"><h4>🛡️ <span class="bn">ডায়োড কখন লাগে?</span><span class="en">When is a diode needed?</span></h4><p><span class="bn">সাধারণ সুইচে লাগে না। কিন্তু ট্রানজিস্টর/MOSFET দিয়ে মোটর চালালে মোটরের দুই প্রান্তে উল্টো করে একটা ডায়োড (1N4007 বা 1N5819, দাগ + দিকে) দিতে হয় — বন্ধের মুহূর্তে কয়েল যে ভোল্টেজ-ঝাঁকুনি দেয়, তা থেকে ট্রানজিস্টর বাঁচায়।</span><span class="en">Not with a plain switch. But when a transistor/MOSFET drives the motor, put a diode (1N4007 or 1N5819, stripe to +) reverse-biased across the motor — it protects the transistor from the voltage kick the coil gives at switch-off.</span></p></div>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">একদম ঘোরে না</span><span class="en">Doesn't spin at all</span></td><td><span class="bn">ব্যাটারি উল্টো/শেষ, ঢিলা জোড়া</span><span class="en">Cells reversed/flat, loose joint</span></td><td><span class="bn">হোল্ডারের +/− দাগ মিলাও; সুইচ বাদ দিয়ে সরাসরি টেস্ট</span><span class="en">Match the holder's +/− marks; test directly without the switch</span></td></tr>
+    <tr><td><span class="bn">গুনগুন করে কিন্তু ঘোরে না</span><span class="en">Hums but won't turn</span></td><td><span class="bn">প্রপেলার কোথাও ঘষা খাচ্ছে / মোটর আটকে গেছে</span><span class="en">Prop rubbing / motor stuck</span></td><td><span class="bn">হাত দিয়ে একটু ঘুরিয়ে দাও; প্রপেলার সরাও</span><span class="en">Give it a flick; reposition the prop</span></td></tr>
+    <tr><td><span class="bn">বাতাস উল্টো দিকে</span><span class="en">Air blows the wrong way</span></td><td><span class="bn">মোটর উল্টো ঘুরছে বা প্রপেলার উল্টো বসানো</span><span class="en">Motor reversed or prop fitted upside down</span></td><td><span class="bn">মোটরের তার অদলবদল করো</span><span class="en">Swap the motor wires</span></td></tr>
+    <tr><td><span class="bn">খুব দ্রুত ব্যাটারি শেষ</span><span class="en">Batteries die fast</span></td><td><span class="bn">মোটর ৩০০–৫০০ mA টানে</span><span class="en">Motor draws 300–500 mA</span></td><td><span class="bn">রিচার্জেবল NiMH AA বা ১৮৬৫০ (বড়দের সাথে)</span><span class="en">Rechargeable NiMH AA or an 18650 (with an adult)</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">DPDT সুইচ দিয়ে "উল্টো ঘোরানোর" সুইচ বানাও — এভাবেই খেলনা গাড়ি সামনে-পেছনে যায়।</span><span class="en">Use a DPDT switch as a "reverse" switch — this is how toy cars go forward and back.</span></li>
+    <li><span class="bn">স্পিড কমাতে মোটরের সাথে সিরিজে পট লাগানো খারাপ বুদ্ধি: বাকি শক্তি পটে গরম হয়ে নষ্ট হয়, আর ছোট পট (০.১–০.২৫W) ৩০০ mA-তে পুড়ে যায়। ঠিক উপায় হলো PWM — দ্রুত অন-অফ করা — 555 + MOSFET দিয়ে। দেখো <a href="#c-ic555" data-section="c-ic555">555</a> ও <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a> পেজ।</span><span class="en">A pot in series to slow the motor is a bad idea: the extra energy is wasted as heat in the pot, and a small pot (0.1–0.25W) burns out at 300 mA. The right way is PWM — fast on-off switching — with a 555 + MOSFET. See the <a href="#c-ic555" data-section="c-ic555">555</a> and <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a> pages.</span></li>
+    <li><span class="bn">মোটরকে জেনারেটর বানাও: মাল্টিমিটার DC mV-এ রেখে মোটরের দুই তারে লাগাও, তারপর প্রপেলারে জোরে ফুঁ দাও — ভোল্টেজ দেখা যাবে! উইন্ড টারবাইন এভাবেই বিদ্যুৎ বানায়।</span><span class="en">Make the motor a generator: set a multimeter to DC mV across the motor wires, then blow hard on the propeller — you'll see voltage! Wind turbines make power the same way.</span></li>
+  </ul>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">নষ্ট খেলনা, পুরনো সিডি/ডিভিডি প্লেয়ার আর প্রিন্টার থেকে ভালো DC মোটর বিনা পয়সায় পাওয়া যায়। মোটরের গায়ে লেখা না থাকলে ৩V দিয়ে শুরু করো — গরম হলে বা পোড়া গন্ধ এলে ভোল্ট বেশি। মোটর চলার সময় মাল্টিমিটারে কারেন্ট মাপলে বুঝবে ব্যাটারি কত সময় চলবে: যেমন ২০০০ mAh ÷ ৪০০ mA ≈ ৫ ঘণ্টা।</span><span class="en">Broken toys, old CD/DVD players and printers give you good DC motors for free. If a motor isn't labelled, start with 3V — if it gets hot or smells burnt, that's too much. Measure the running current with a multimeter to estimate battery life: e.g. 2000 mAh ÷ 400 mA ≈ 5 hours.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">মোটর বিদ্যুৎকে ঘূর্ণনে রূপান্তর করে</span><span class="en">A motor turns electricity into rotation</span></li>
+    <li><span class="bn">DC মোটরের তার উল্টালে উল্টো ঘোরে</span><span class="en">Swapping a DC motor's wires reverses it</span></li>
+    <li><span class="bn">0.1µF ক্যাপাসিটর মোটরের নয়েজ কমায়</span><span class="en">A 0.1µF capacitor suppresses motor noise</span></li>
+    <li><span class="bn">সিরিজ পট দিয়ে স্পিড কন্ট্রোল অপচয়ী — PWM ভালো</span><span class="en">Series-pot speed control is wasteful — PWM is better</span></li>
+  </ul>
+</section>

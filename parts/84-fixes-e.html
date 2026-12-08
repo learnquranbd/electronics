@@ -1,0 +1,545 @@
+
+<!-- 84 · Home appliance fixes (e): 12V SMPS power supply, LED driver / 12V LED plate / 20W LED light -->
+
+<!-- ================= f-smps ================= -->
+<section class="page" id="f-smps">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔋 <span class="bn">১২V SMPS পাওয়ার সাপ্লাই মেরামত</span><span class="en">12V SMPS power supply repair</span></h2>
+    <p class="lead"><span class="bn">CCTV, LED স্ট্রিপ, রাউটার, মিনি UPS — সবখানে ১২V SMPS। ধাতব বক্সের "১২V ৫A/১০A" সাপ্লাই আর প্লাস্টিকের অ্যাডাপ্টার — ভেতরে একই নকশা। বেশিরভাগ নষ্ট হয় কয়েকটা চেনা পার্টসে: ফিউজ, MOSFET, স্টার্টআপ রেজিস্টর আর শুকিয়ে যাওয়া ক্যাপাসিটর।</span><span class="en">CCTV, LED strips, routers, mini UPS — 12V SMPS everywhere. The metal-case "12V 5A/10A" supply and the plastic adapter share the same design inside. Most die from a few familiar parts: fuse, MOSFET, startup resistor and dried-out capacitors.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ৩১০V DC ভেতরে — বড়দের কাজ</span><span class="en">310V DC inside — adults only</span></span>
+      <span class="tag lvl3"><span class="bn">কঠিন</span><span class="en">Advanced</span></span>
+      <span class="tag time"><span class="bn">৩০ মিনিট–২ ঘণ্টা</span><span class="en">30 min–2 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳২০–৩০০</span><span class="en">approx ৳20–300</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">বড় ক্যাপাসিটরে ৩১০V — প্লাগ খোলার পরেও</span><span class="en">310V on the big capacitor — even after unplugging</span></b>
+    <ul>
+      <li><span class="bn">২২০V AC রেক্টিফাই হয়ে বড় ক্যাপাসিটরে (বাল্ক ক্যাপ) প্রায় ৩১০V DC জমা থাকে। প্লাগ খোলার পরেও কয়েক মিনিট, এমনকি ঘণ্টা থাকতে পারে — শক মারাত্মক।</span><span class="en">220V AC is rectified to about 310V DC on the big (bulk) capacitor. It can stay for minutes, even hours, after unplugging — the shock is serious.</span></li>
+      <li><span class="bn">ডিসচার্জ নিয়ম: প্লাগ খুলুন → ১ মিনিট অপেক্ষা → মিটার DC ৬০০/১০০০V রেঞ্জে বাল্ক ক্যাপের দুই পায়ে মাপুন → ৫V-এর বেশি হলে ইনসুলেটেড ক্লিপ দিয়ে ২.২k–১০kΩ, ৫W রেজিস্টর ১০–২০ সেকেন্ড লাগান → আবার মাপুন, &lt;৫V নিশ্চিত হলে তবেই হাত দিন।</span><span class="en">Discharge rule: unplug → wait 1 minute → measure the bulk cap's legs on DC 600/1000V → if above 5V, clip a 2.2k–10kΩ 5W resistor across it with insulated leads for 10–20 s → measure again; touch only after confirming &lt;5V.</span></li>
+      <li><span class="bn">স্ক্রুড্রাইভার দিয়ে শর্ট করে ডিসচার্জ করবেন না — স্পার্কে পায়ের ট্র্যাক উড়ে যায়, চোখে ধাতু ছিটকে আসে।</span><span class="en">Never short it with a screwdriver — the spark blows tracks off and can spit metal at your eyes.</span></li>
+      <li><span class="bn">মেরামতের পর প্রথম চালু সবসময় <a href="#e-tester" data-section="e-tester">সিরিজ বাতি</a> (৬০–১০০W) দিয়ে। বাচ্চারা এই কাজ করবে না।</span><span class="en">Always do the first power-up after repair through a <a href="#e-tester" data-section="e-tester">series lamp</a> (60–100W). Children must not do this work.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">একদম মরা, সবুজ LED জ্বলে না • LED মিটমিট/টিক টিক শব্দ • আউটপুট ১২V-এর বদলে ৫–৯V • লোড দিলেই বন্ধ হয়ে যায় • চিঁ চিঁ/গুনগুন শব্দ • প্লাগ লাগাতেই MCB পড়ে বা "ঠাস" শব্দ।</span><span class="en">Totally dead, green LED off • LED blinks / ticking sound • output 5–9V instead of 12V • shuts off under load • whining/buzzing • MCB trips or a "bang" when plugged in.</span></p>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">মরা, ফিউজ কালো হয়ে উড়েছে</span><span class="en">Dead, fuse blown black</span></td><td><span class="bn">MOSFET শর্ট, ব্রিজ ডায়োড শর্ট, বাল্ক ক্যাপ শর্ট</span><span class="en">Shorted MOSFET, bridge diode or bulk cap</span></td><td><span class="bn">MOSFET-এর D-S ডায়োড মোডে; ব্রিজের ৪টা ডায়োড</span><span class="en">MOSFET D-S in diode mode; all 4 bridge diodes</span></td></tr>
+    <tr><td><span class="bn">মরা, ফিউজ ঠিক আছে</span><span class="en">Dead, fuse is fine</span></td><td><span class="bn">স্টার্টআপ রেজিস্টর খোলা, IC-এর VCC ক্যাপ শুকনা, IC নষ্ট</span><span class="en">Open startup resistor, dried IC VCC cap, dead IC</span></td><td><span class="bn">বাল্ক ক্যাপে ৩১০V আছে কিনা; IC-এর VCC পিনে ভোল্ট</span><span class="en">Is 310V on the bulk cap? Voltage on IC VCC pin</span></td></tr>
+    <tr><td><span class="bn">LED মিটমিট, টিক টিক শব্দ</span><span class="en">LED blinks, ticking</span></td><td><span class="bn">আউটপুট ক্যাপ ফোলা, আউটপুট শর্ট (Schottky/লোড), VCC ক্যাপ দুর্বল ("হিকআপ")</span><span class="en">Bulged output caps, output short (Schottky/load), weak VCC cap ("hiccup")</span></td><td><span class="bn">লোড খুলে দেখুন; Schottky ডায়োড মোডে; ক্যাপ দেখে/ESR</span><span class="en">Disconnect the load; Schottky in diode mode; inspect caps / ESR</span></td></tr>
+    <tr><td><span class="bn">আউটপুট কম (৫–৯V), লোডে পড়ে যায়</span><span class="en">Low output (5–9V), drops on load</span></td><td><span class="bn">আউটপুট ক্যাপ শুকনা, ওভারলোড, V.ADJ পট ঘোরানো</span><span class="en">Dried output caps, overload, V.ADJ pot turned</span></td><td><span class="bn">লোড ছাড়া ও লোডসহ ভোল্ট মাপুন; লোডের অ্যাম্প হিসাব</span><span class="en">Measure volts with and without load; add up load amps</span></td></tr>
+    <tr><td><span class="bn">আউটপুট বেশি (১৪V+) বা ওঠানামা</span><span class="en">Output too high (14V+) or unstable</span></td><td><span class="bn">অপটোকাপলার/TL431 নষ্ট — ফিডব্যাক কাজ করছে না</span><span class="en">Optocoupler/TL431 failed — feedback not working</span></td><td><span class="bn">সাথে সাথে লোড খুলুন! নিচের "প্রো" কার্ড দেখুন</span><span class="en">Remove the load at once! See the "pro" card below</span></td></tr>
+    <tr><td><span class="bn">প্লাগ লাগাতেই ঠাস/MCB পড়ে (ধাতব বক্স)</span><span class="en">Bang / MCB trips at plug-in (metal case)</span></td><td><span class="bn">১১০/২২০V সিলেক্টর ১১০-এ ছিল; ব্রিজ/বাল্ক ক্যাপ শর্ট</span><span class="en">110/220V selector was on 110; bridge/bulk cap shorted</span></td><td><span class="bn">পাশের ছোট স্লাইড সুইচ দেখুন; ক্যাপ/ব্রিজ চেক</span><span class="en">Look for the small side slide switch; check caps/bridge</span></td></tr>
+  </table></div>
+
+  <h3>📦 <span class="bn">ভেতরের নকশা (ব্লক ডায়াগ্রাম)</span><span class="en">Inside view (block diagram)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 310" role="img" aria-label="SMPS block diagram: fuse, NTC, bridge, bulk capacitor, MOSFET and controller, ferrite transformer, Schottky diode, output capacitors, TL431 and optocoupler feedback across the isolation barrier">
+      <polygon points="10,22 670,22 670,292 460,292 460,118 10,118" fill="#fee2e2"/>
+      <polygon points="10,118 460,118 460,292 10,292" fill="#e0f2fe"/>
+      <line x1="460" y1="118" x2="460" y2="300" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+      <g fill="#fff" stroke="#334155" stroke-width="2">
+        <rect x="20" y="40" width="100" height="56" rx="6"/><rect x="150" y="40" width="100" height="56" rx="6"/>
+        <rect x="280" y="40" width="100" height="56" rx="6"/><rect x="410" y="40" width="110" height="56" rx="6"/>
+        <rect x="550" y="40" width="110" height="56" rx="6" stroke="#dc2626" stroke-width="3"/>
+        <rect x="550" y="140" width="110" height="56" rx="6"/><rect x="405" y="140" width="110" height="56" rx="6" fill="#f1f5f9"/>
+        <rect x="280" y="140" width="100" height="56" rx="6"/><rect x="150" y="140" width="100" height="56" rx="6"/>
+        <rect x="20" y="140" width="100" height="56" rx="6" stroke="#16a34a" stroke-width="3"/>
+        <rect x="405" y="225" width="110" height="50" rx="6" fill="#f1f5f9"/>
+      </g>
+      <g stroke="#334155" stroke-width="2.5" fill="none">
+        <path d="M120 68 H150 M250 68 H280 M380 68 H410 M520 68 H550 M605 96 V140 M550 168 H515 M405 168 H380 M280 168 H250 M150 168 H120"/>
+        <path d="M200 196 V250 H405 M515 250 H605 V196" stroke-dasharray="5 4"/>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">
+        <text x="70" y="66">AC IN</text><text x="200" y="66">FUSE</text><text x="330" y="66">NTC</text>
+        <text x="465" y="66">BRIDGE</text><text x="605" y="66" fill="#dc2626">BULK CAP</text>
+        <text x="605" y="166">MOSFET+IC</text><text x="460" y="166">FERRITE TX</text>
+        <text x="330" y="166">SCHOTTKY</text><text x="200" y="166">OUT CAPS</text><text x="70" y="166" fill="#16a34a">12V OUT</text>
+        <text x="460" y="248">TL431+PC817</text>
+      </g>
+      <g font-size="11" fill="#334155" text-anchor="middle">
+        <text x="70" y="84">220V AC</text><text x="200" y="84">T2A-T4A</text><text x="330" y="84">5D-9</text>
+        <text x="465" y="84">4 diodes / KBP</text><text x="605" y="84" fill="#dc2626">~310V DC!</text>
+        <text x="605" y="184">switch ~65kHz</text><text x="460" y="184">isolation</text>
+        <text x="330" y="184">SR560 / MBR</text><text x="200" y="184">low-ESR 105C</text><text x="70" y="184">+ V.ADJ pot</text>
+        <text x="460" y="266">feedback</text>
+        <text x="230" y="285" font-size="12" font-weight="700" fill="#0369a1">COLD side (safe 12V)</text>
+        <text x="565" y="285" font-size="12" font-weight="700" fill="#dc2626">HOT side (live)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">লাল এলাকা = "হট" সাইড, মেইনের সাথে যুক্ত (৩১০V পর্যন্ত)। নীল এলাকা = "কোল্ড" সাইড, ট্রান্সফরমার আর অপটোকাপলার দিয়ে আলাদা। TL431 আউটপুট মাপে, অপটোকাপলার আলো দিয়ে খবর পাঠায় IC-কে — "ভোল্ট বেশি হচ্ছে, কমাও"।</span><span class="en">Red area = "hot" side, tied to mains (up to 310V). Blue area = "cold" side, isolated by the transformer and optocoupler. The TL431 watches the output; the optocoupler sends the message to the IC with light — "voltage too high, ease off".</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক (প্রত্যাশিত রিডিং সহ)</span><span class="en">Step-by-step checks (with expected readings)</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>বাইরে থেকে:</b> লোড খুলে দিন। ধাতব বক্সে ১১০/২২০V সিলেক্টর ২২০-এ আছে কিনা দেখুন। আউটপুট টার্মিনালে মিটার DC ২০V — ১২V (১১.৫–১২.৬V) এলে সাপ্লাই ভালো, সমস্যা লোডে।</span><span class="en"><b>Outside first:</b> disconnect the load. On metal cases, check the 110/220V selector is on 220. Meter on DC 20V across the output — 12V (11.5–12.6V) means the supply is fine and the problem is the load.</span></li>
+    <li><span class="bn"><b>খুলে চোখে দেখা:</b> প্লাগ খুলে, বাল্ক ক্যাপ ডিসচার্জ করে (উপরের নিয়ম) কভার খুলুন। ফোলা/লিক করা ক্যাপ, কালো ফিউজ, ফাটা MOSFET, পোড়া রেজিস্টর, ফাটা সোল্ডার খুঁজুন।</span><span class="en"><b>Open and look:</b> unplug, discharge the bulk cap (rule above), remove the cover. Look for bulged/leaking caps, a black fuse, a cracked MOSFET, burnt resistors, cracked solder.</span></li>
+    <li><span class="bn"><b>ফিউজ ও NTC:</b> ফিউজ ≈ ০Ω (OL = উড়েছে)। NTC ঠান্ডা অবস্থায় গায়ের লেখার কাছাকাছি (5D-9 ≈ ৫Ω)।</span><span class="en"><b>Fuse and NTC:</b> fuse ≈ 0Ω (OL = blown). NTC cold reads near its marking (5D-9 ≈ 5Ω).</span></li>
+    <li><span class="bn"><b>ব্রিজ ডায়োড (ডায়োড মোড):</b> প্রতিটা এক দিকে ০.৪৫–০.৬V, উল্টো দিকে OL। দুই দিকেই ০ = শর্ট।</span><span class="en"><b>Bridge diodes (diode mode):</b> each 0.45–0.6V one way, OL the other. 0 both ways = shorted.</span></li>
+    <li><span class="bn"><b>MOSFET (বোর্ড থেকে খুলে ভালো):</b> D-S এক দিকে ০.৪–০.৬V (ভেতরের বডি ডায়োড), অন্য দিকে OL। D-S বা G-S এ ০Ω = নষ্ট। MOSFET শর্ট হলে সোর্সের ছোট সেন্স রেজিস্টর (০.৩৩–২Ω) আর গেট রেজিস্টরও চেক করুন।</span><span class="en"><b>MOSFET (best desoldered):</b> D-S 0.4–0.6V one way (internal body diode), OL the other. 0Ω on D-S or G-S = dead. If the MOSFET is shorted, also check the small source sense resistor (0.33–2Ω) and the gate resistor.</span></li>
+    <li><span class="bn"><b>স্টার্টআপ রেজিস্টর:</b> বাল্ক ক্যাপের + থেকে IC-এর VCC পর্যন্ত উচ্চমানের রেজিস্টর (প্রায়ই ২টা ১০০k–৪৭০k সিরিজে)। গায়ের মানের কাছাকাছি না হলে বা OL হলে বদলান।</span><span class="en"><b>Startup resistor:</b> high-value resistors from bulk cap + to IC VCC (often two 100k–470k in series). Replace if far from the marked value or OL.</span></li>
+    <li><span class="bn"><b>আউটপুট সাইড:</b> Schottky ডায়োড মোডে ০.১৫–০.৩৫V এক দিকে, উল্টো OL। আউটপুট টার্মিনালে Ω মাপুন — কয়েক kΩ বা বেশি স্বাভাবিক (ক্যাপ চার্জ হতে হতে বাড়ে), ০–৫Ω = শর্ট।</span><span class="en"><b>Output side:</b> Schottky in diode mode 0.15–0.35V one way, OL reverse. Measure Ω across the output — a few kΩ or more is normal (rises as caps charge), 0–5Ω = short.</span></li>
+    <li><span class="bn"><b>লাইভ টেস্ট (সিরিজ বাতি দিয়ে, হাত দূরে):</b> বাল্ক ক্যাপে ৩০০–৩৩০V DC (২৩০V AC-এ; সিরিজ বাতিতে একটু কম হতে পারে)। IC-এর VCC পিনে ১২–২০V স্থির থাকা উচিত; ১০–১৬V-এর মধ্যে ওঠানামা = হিকআপ (VCC ক্যাপ/আউটপুট শর্ট/ফিডব্যাক)। আউটপুট ১২V।</span><span class="en"><b>Live test (through a series lamp, hands away):</b> bulk cap 300–330V DC (on 230V AC; may be a bit lower through the lamp). IC VCC pin should sit steady at 12–20V; swinging up and down between 10–16V = hiccup (VCC cap / output short / feedback). Output 12V.</span></li>
+    <li><span class="bn"><b>লোড টেস্ট:</b> সিরিজ বাতি সরিয়ে আসল লোড দিন (১২V গাড়ির বাল্ব বা LED স্ট্রিপ), ১৫–৩০ মিনিট চালিয়ে গরম আর ভোল্ট দেখুন।</span><span class="en"><b>Load test:</b> remove the series lamp, connect a real load (a 12V car bulb or LED strip) and run 15–30 minutes, watching heat and voltage.</span></li>
+  </ol>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems — in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Blown glass fuse with blackened inside next to a cracked MOSFET">
+          <rect x="30" y="70" width="120" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+          <rect x="18" y="66" width="20" height="52" rx="4" fill="#94a3b8"/><rect x="142" y="66" width="20" height="52" rx="4" fill="#94a3b8"/>
+          <ellipse cx="90" cy="92" rx="48" ry="16" fill="#1f2937" opacity="0.85"/>
+          <rect x="200" y="50" width="60" height="70" rx="4" fill="#1f2937"/>
+          <rect x="196" y="30" width="68" height="24" rx="3" fill="#94a3b8"/>
+          <path d="M215 60 L232 85 L222 100 L240 118" stroke="#f8fafc" stroke-width="3" fill="none"/>
+          <g stroke="#94a3b8" stroke-width="5"><line x1="212" y1="120" x2="212" y2="160"/><line x1="230" y1="120" x2="230" y2="160"/><line x1="248" y1="120" x2="248" y2="160"/></g>
+          <g font-size="13" fill="#0f172a" text-anchor="middle"><text x="90" y="140">fuse: black inside</text><text x="230" y="180">MOSFET cracked</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">ফিউজ কালো — একদম মরা</span><span class="en">Fuse black — totally dead</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কোনো আলো নেই; হয়তো "ঠাস" শব্দ হয়েছিল।</span><span class="en">No light; maybe there was a "bang".</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কালো ফিউজ মানে বড় শর্ট — সাধারণত MOSFET, তারপর ব্রিজ বা বাল্ক ক্যাপ। ভোল্টেজ স্পাইক/বজ্রপাতে বেশি হয়।</span><span class="en">A black fuse means a big short — usually the MOSFET, then the bridge or bulk cap. Common after voltage spikes/lightning.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MOSFET D-S, ব্রিজ, সেন্স রেজিস্টর, গেট রেজিস্টর, NTC।</span><span class="en">MOSFET D-S, bridge, sense resistor, gate resistor, NTC.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">MOSFET + সেন্স রেজিস্টর + গেট রেজিস্টর একসাথে বদলান (প্রায়ই IC-ও), ফিউজ একই মানের (বড় নয়!)। প্রথম চালু সিরিজ বাতিতে।</span><span class="en">Replace MOSFET + sense resistor + gate resistor together (often the IC too), and the fuse with the same rating (not bigger!). First power-up via series lamp.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Two bulged output capacitors with domed tops beside a good flat one">
+          <g stroke="#334155" stroke-width="2">
+            <rect x="40" y="60" width="60" height="100" rx="6" fill="#1d4ed8"/><rect x="120" y="60" width="60" height="100" rx="6" fill="#1d4ed8"/><rect x="200" y="60" width="60" height="100" rx="6" fill="#1d4ed8"/>
+            <path d="M40 62 Q70 30 100 62" fill="#94a3b8"/><path d="M120 62 Q150 34 180 62" fill="#94a3b8"/>
+            <ellipse cx="230" cy="62" rx="30" ry="6" fill="#94a3b8"/>
+          </g>
+          <path d="M140 160 q6 12 0 20" stroke="#b45309" stroke-width="4" fill="none"/>
+          <g font-size="13" fill="#0f172a" text-anchor="middle"><text x="110" y="24">bulged tops</text><text x="230" y="46">good: flat</text><text x="110" y="185" fill="#b45309">brown leak</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন (ডিসচার্জের পর)</span><span class="en">DIY (after discharge)</span></span>
+        <h4><span class="bn">LED মিটমিট, টিক টিক, ভোল্ট কম</span><span class="en">LED blinks, ticking, low volts</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সবুজ LED জ্বলে-নেভে, ভেতরে টিক টিক; আউটপুট ৫–৯V; ক্যামেরা বারবার রিস্টার্ট।</span><span class="en">Green LED blinks, ticking inside; output 5–9V; cameras keep rebooting.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">আউটপুট ক্যাপ গরমে শুকিয়ে ফুলে গেছে (ESR বেড়েছে) — SMPS-এর সবচেয়ে বেশি দেখা সমস্যা।</span><span class="en">Output caps dried and bulged from heat (ESR went up) — the most common SMPS fault.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">উপর গম্বুজের মতো ফোলা বা তলায় বাদামি তরল; ESR মিটারে বেশি।</span><span class="en">Domed tops or brown liquid at the base; high reading on an ESR meter.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF, সমান বা বেশি ভোল্ট (১২V আউটপুটে ২৫V), <b>লো-ESR ১০৫°C</b> ক্যাপ। পোলারিটি মিলিয়ে। সাধারণ ৮৫°C ক্যাপ শিগগিরই আবার মরবে।</span><span class="en">Same µF, equal or higher voltage (25V on a 12V output), <b>low-ESR 105°C</b> type. Match polarity. Ordinary 85°C caps will die again soon.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Controller IC with small VCC capacitor and two startup resistors, one burnt">
+          <rect x="120" y="60" width="70" height="60" rx="4" fill="#1f2937"/>
+          <g stroke="#94a3b8" stroke-width="4"><line x1="130" y1="60" x2="130" y2="45"/><line x1="148" y1="60" x2="148" y2="45"/><line x1="166" y1="60" x2="166" y2="45"/><line x1="184" y1="60" x2="184" y2="45"/><line x1="130" y1="120" x2="130" y2="135"/><line x1="148" y1="120" x2="148" y2="135"/><line x1="166" y1="120" x2="166" y2="135"/><line x1="184" y1="120" x2="184" y2="135"/></g>
+          <rect x="220" y="70" width="30" height="50" rx="4" fill="#1d4ed8" stroke="#334155" stroke-width="2"/>
+          <rect x="20" y="60" width="70" height="20" rx="8" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+          <rect x="20" y="100" width="70" height="20" rx="8" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+          <ellipse cx="55" cy="110" rx="16" ry="8" fill="#1f2937" opacity="0.8"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="155" y="95" fill="#f8fafc">IC</text><text x="235" y="140">VCC cap</text><text x="55" y="150">startup R</text><text x="55" y="165">(one burnt)</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">মরা, কিন্তু ফিউজ ভালো</span><span class="en">Dead, but the fuse is good</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাল্ক ক্যাপে ৩১০V আছে, কিন্তু আউটপুট শূন্য, কোনো শব্দ নেই।</span><span class="en">310V is on the bulk cap, but zero output and no sound.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">IC চালু হওয়ার "প্রথম ধাক্কা" পাচ্ছে না: স্টার্টআপ রেজিস্টর খোলা, বা IC-এর পাশের ছোট VCC ক্যাপ (১০–৪৭µF) শুকনা; তারপর IC নিজে।</span><span class="en">The IC isn't getting its "first kick": startup resistor open, or the small VCC cap next to the IC (10–47µF) dried out; then the IC itself.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">লাইভে VCC পিনে ভোল্ট (০V = রেজিস্টর খোলা)। বন্ধ অবস্থায় রেজিস্টরের মান।</span><span class="en">Live: voltage on VCC pin (0V = resistor open). Off: resistor values.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">রেজিস্টর একই মানের (১/২W বা বেশি), VCC ক্যাপ ১০৫°C, ৫০V। তাতেও না হলে একই নম্বরের IC।</span><span class="en">Resistor of the same value (½W or more), VCC cap 105°C, 50V. If still dead, an IC with the same number.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Optocoupler and TL431 with a meter showing too-high output voltage">
+          <rect x="30" y="60" width="70" height="50" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+          <g stroke="#94a3b8" stroke-width="4"><line x1="45" y1="110" x2="45" y2="125"/><line x1="85" y1="110" x2="85" y2="125"/><line x1="45" y1="45" x2="45" y2="60"/><line x1="85" y1="45" x2="85" y2="60"/></g>
+          <path d="M120 70 h40 a20 20 0 0 1 0 40 h-40 z" fill="#1f2937"/>
+          <rect x="190" y="40" width="90" height="110" rx="10" fill="#fde047" stroke="#334155" stroke-width="3"/>
+          <rect x="202" y="55" width="66" height="34" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="235" y="79" font-size="17" font-weight="700" fill="#dc2626" text-anchor="middle">17.8V</text>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="65" y="145">PC817</text><text x="145" y="135">TL431</text><text x="235" y="170">too high!</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">আউটপুট বেশি বা ওঠানামা</span><span class="en">Output too high or unstable</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">১২V-এর জায়গায় ১৪–২০V; লাগানো LED স্ট্রিপ/ক্যামেরা পুড়ছে।</span><span class="en">14–20V instead of 12V; connected LED strips/cameras are burning out.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ফিডব্যাক ভাঙা: অপটোকাপলার (PC817) দুর্বল, TL431 নষ্ট, বা তার চারপাশের রেজিস্টর বদলে গেছে।</span><span class="en">Broken feedback: weak optocoupler (PC817), dead TL431, or the resistors around it have drifted.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">লোড ছাড়া মাপুন। V.ADJ পট ঘোরালে ভোল্ট বদলায় কিনা।</span><span class="en">Measure without load. Does turning V.ADJ change the voltage at all?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">PC817 + TL431 একসাথে বদলান, তারপর ডামি লোডে ১২.০V সেট করুন। নিশ্চিত না হলে নতুন সাপ্লাই — দামি ক্যামেরা/রাউটার ঝুঁকিতে ফেলবেন না।</span><span class="en">Replace PC817 + TL431 together, then set 12.0V on a dummy load. If unsure, buy a new supply — don't risk expensive cameras/routers.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Ferrite transformer with sound waves and a dusty fan">
+          <rect x="60" y="60" width="90" height="80" rx="4" fill="#fde68a" stroke="#334155" stroke-width="3"/>
+          <rect x="50" y="52" width="110" height="18" fill="#1f2937"/><rect x="50" y="130" width="110" height="18" fill="#1f2937"/>
+          <g stroke="#7c3aed" stroke-width="3" fill="none"><path d="M175 80 q12 20 0 40"/><path d="M190 70 q18 30 0 60"/></g>
+          <circle cx="245" cy="100" r="35" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+          <g fill="#94a3b8"><ellipse cx="245" cy="82" rx="8" ry="16"/><ellipse cx="245" cy="118" rx="8" ry="16"/><ellipse cx="227" cy="100" rx="16" ry="8"/><ellipse cx="263" cy="100" rx="16" ry="8"/></g>
+          <g fill="#a16207"><circle cx="232" cy="80" r="3"/><circle cx="258" cy="120" r="3"/><circle cx="262" cy="86" r="3"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="105" y="170">ferrite TX: whine</text><text x="245" y="160">dusty fan</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">চিঁ চিঁ শব্দ, গরম হয়ে বন্ধ</span><span class="en">Whining, shuts off when hot</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">উঁচু সুরে চিঁ চিঁ, বিশেষ করে লোড কম/বেশি হলে; কিছুক্ষণ চলে বন্ধ।</span><span class="en">High-pitched whine, especially at very light or heavy load; runs a while then stops.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ওভারলোড, ফ্যান বন্ধ/ধুলো, শুকনো ক্যাপ; ট্রান্সফরমার কোর একটু ঢিলা হলেও শব্দ হয়।</span><span class="en">Overload, stopped/dusty fan, dried caps; a slightly loose transformer core also sings.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">লোডের মোট অ্যাম্প যোগ করুন — রেটিং-এর ৮০% এর কম রাখুন। ফ্যান ঘোরে কিনা।</span><span class="en">Add up the load amps — keep under 80% of the rating. Does the fan spin?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ব্লোয়ার দিয়ে ধুলা পরিষ্কার, ফ্যান বদল (১২V), বায়ু চলাচলের জায়গা। বড় সাপ্লাই নিন (যেমন ৫A-এর জায়গায় ১০A)।</span><span class="en">Blow out dust, replace the fan (12V), give it airflow. Use a bigger supply (e.g. 10A instead of 5A).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">গ্লাস ফিউজ T2A–T4A / NTC 5D-9</span><span class="en">Glass fuse T2A–T4A / NTC 5D-9</span></td><td>৳ 5–20</td></tr>
+    <tr><td><span class="bn">সুইচিং MOSFET (যেমন 4N60, 8N60, 13N50)</span><span class="en">Switching MOSFET (e.g. 4N60, 8N60, 13N50)</span></td><td>৳ 40–120</td></tr>
+    <tr><td><span class="bn">কন্ট্রোলার IC (যেমন UC3842/3843, OB2263)</span><span class="en">Controller IC (e.g. UC3842/3843, OB2263)</span></td><td>৳ 30–100</td></tr>
+    <tr><td><span class="bn">লো-ESR ১০৫°C ক্যাপ (১০০০–২২০০µF ২৫V)</span><span class="en">Low-ESR 105°C cap (1000–2200µF 25V)</span></td><td>৳ 20–60</td></tr>
+    <tr><td><span class="bn">Schottky ডায়োড / PC817 / TL431</span><span class="en">Schottky diode / PC817 / TL431</span></td><td>৳ 10–80</td></tr>
+    <tr><td><span class="bn">নতুন ১২V ২A অ্যাডাপ্টার (তুলনার জন্য)</span><span class="en">New 12V 2A adapter (for comparison)</span></td><td>৳ 250–450</td></tr>
+    <tr><td><span class="bn">নতুন ১২V ৫A / ১০A ধাতব বক্স SMPS</span><span class="en">New 12V 5A / 10A metal-case SMPS</span></td><td>৳ 500–900 / 900–1500</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">শুধু MOSFET বদলালে নতুনটাও প্রায়ই উড়ে যায় — কারণ সেন্স রেজিস্টর/গেট রেজিস্টর/IC আগেই নষ্ট ছিল। "পুরো দল" একসাথে বদলান।</span><span class="en">Replacing only the MOSFET often blows the new one too — the sense resistor/gate resistor/IC was already damaged. Replace the "whole team" together.</span></li>
+      <li><span class="bn">খোলার আগে মোবাইলে বোর্ডের ছবি তুলুন — পার্টসের দিক ও পোলারিটি মনে থাকবে।</span><span class="en">Photograph the board before desoldering — you'll remember part orientation and polarity.</span></li>
+      <li><span class="bn">SMPS পুরো খালি (লোড ছাড়া) টেস্ট করলে কিছু মডেল টিক টিক করে বা ভুল ভোল্ট দেখায় — ছোট ডামি লোড (১২V ৫W বাল্ব) দিয়ে মাপুন।</span><span class="en">Some SMPS tick or show wrong volts with no load at all — measure with a small dummy load (12V 5W bulb).</span></li>
+      <li><span class="bn">CCTV-র সাপ্লাই সারাদিন চলে — ২০–৩০% বেশি রেটিং-এর সাপ্লাই নিন, বাতাস চলাচলের জায়গায় রাখুন; আয়ু দ্বিগুণ হয়।</span><span class="en">CCTV supplies run 24/7 — buy 20–30% more rating than needed and give them airflow; life doubles.</span></li>
+      <li><span class="bn">বড় ফিউজ বা তার দিয়ে ফিউজ ব্রিজ করা — কখনো না। ফিউজ আগুন ঠেকায়।</span><span class="en">Never fit a bigger fuse or bridge it with wire. The fuse prevents fires.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি/প্রফেশনাল ডাকবেন</span><span class="en">When to call a technician/professional</span></b>
+    <ul>
+      <li><span class="bn">বোর্ড পুড়ে কালো/কার্বন হয়ে গেছে, ট্র্যাক উঠে গেছে, বা ট্রান্সফরমার পুড়েছে।</span><span class="en">The board is burnt/carbonised, tracks lifted, or the transformer burnt.</span></li>
+      <li><span class="bn">আউটপুট বেশি ভোল্ট দিচ্ছে আর আপনি ফিডব্যাক অংশ চেনেন না।</span><span class="en">Output is over-voltage and you don't know the feedback section.</span></li>
+      <li><span class="bn">মেরামত খরচ নতুন সাপ্লাইয়ের অর্ধেকের বেশি — নতুনটাই ভালো।</span><span class="en">Repair cost is more than half a new supply — the new one is better.</span></li>
+      <li><span class="bn">মেডিকেল যন্ত্র, অ্যালার্ম বা গুরুত্বপূর্ণ সিস্টেমের সাপ্লাই — সার্টিফায়েড বদলি নিন।</span><span class="en">Supplies for medical gear, alarms or critical systems — use a certified replacement.</span></li>
+    </ul>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#e-power" data-section="e-power">পাওয়ার সাপ্লাই ও অ্যাডাপ্টার</a> · <a href="#f-charger" data-section="f-charger">মোবাইল চার্জার</a> · <a href="#f-led-driver" data-section="f-led-driver">LED ড্রাইভার</a></span><span class="en">See also: <a href="#e-power" data-section="e-power">Power supply &amp; adapter</a> · <a href="#f-charger" data-section="f-charger">Phone charger</a> · <a href="#f-led-driver" data-section="f-led-driver">LED driver</a></span></p>
+</section>
+
+<!-- ================= f-led-driver ================= -->
+<section class="page" id="f-led-driver">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💡 <span class="bn">LED ড্রাইভার, ১২V LED প্লেট ও ২০W LED লাইট মেরামত</span><span class="en">LED driver, 12V LED plate &amp; 20W LED light repair</span></h2>
+    <p class="lead"><span class="bn">ফ্লাডলাইট, প্যানেল লাইট, সিলিং লাইট — সবগুলোতে দুইটা অংশ: LED প্লেট আর আলাদা ড্রাইভার। কোনটা মরেছে, শুধু সেটা খুঁজে বের করলেই কম খরচে আবার আলো।</span><span class="en">Floodlights, panel lights, ceiling lights — all have two parts: the LED plate and a separate driver. Find which one died and you get light back for little money.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৬০ মিনিট</span><span class="en">20–60 min</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳০–৪০০</span><span class="en">approx ৳0–400</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">সস্তা ড্রাইভারের সব জায়গা লাইভ</span><span class="en">Cheap drivers are live everywhere</span></b>
+    <ul>
+      <li><span class="bn">"ক্যাপাসিটর ড্রপার" ড্রাইভারে কোনো আইসোলেশন নেই — চালু অবস্থায় ড্রাইভার, তার, এমনকি LED প্লেটও ২২০V-এর সাথে যুক্ত। খোলা লাইট চালু করে কখনো ছোঁবেন না।</span><span class="en">"Capacitor dropper" drivers have no isolation — when on, the driver, the wires, even the LED plate are tied to 220V. Never touch an opened light while powered.</span></li>
+      <li><span class="bn">বন্ধ করার পর বড় ক্যাপাসিটর ১০k–১০০kΩ রেজিস্টর দিয়ে ডিসচার্জ করুন, মিটারে &lt;৫V দেখুন।</span><span class="en">After switching off, discharge the big capacitor with a 10k–100kΩ resistor and confirm &lt;5V on the meter.</span></li>
+      <li><span class="bn">টেস্টের সময় <a href="#e-tester" data-section="e-tester">সিরিজ বাতি</a> দিয়ে চালান, ছাদে/মইয়ে উঠে লাইভ লাইটে কাজ নয় — নামিয়ে টেবিলে।</span><span class="en">Test through a <a href="#e-tester" data-section="e-tester">series lamp</a>; don't work on a live light up a ladder — take it down to the bench.</span></li>
+    </ul>
+  </div>
+
+  <h3>🏷️ <span class="bn">ড্রাইভারের লেবেল পড়া: CC বনাম CV</span><span class="en">Reading the driver label: CC vs CV</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🎯 <span class="bn">কনস্ট্যান্ট কারেন্ট (CC)</span><span class="en">Constant current (CC)</span></h4>
+      <p><span class="bn">লেবেল: "২০W, Output: ৩০০mA, DC ৩৬–৬৮V"। কারেন্ট স্থির রাখে, ভোল্ট রেঞ্জের মধ্যে LED যা চায় তা দেয়। ফ্লাডলাইট, প্যানেল, COB লাইটে এটাই থাকে। মিলাতে হবে <b>mA</b> আর ভোল্ট <b>রেঞ্জ</b>।</span><span class="en">Label: "20W, Output: 300mA, DC 36–68V". Holds the current fixed and gives whatever voltage (within the range) the LEDs need. Used in floodlights, panels, COB lights. Match the <b>mA</b> and the voltage <b>range</b>.</span></p></div>
+    <div class="card"><h4>🔋 <span class="bn">কনস্ট্যান্ট ভোল্টেজ (CV)</span><span class="en">Constant voltage (CV)</span></h4>
+      <p><span class="bn">লেবেল: "১২V ২A"। ভোল্ট স্থির, লোড যত কারেন্ট চায় (সর্বোচ্চ ২A) দেয়। ১২V LED স্ট্রিপ আর ১২V LED প্লেট এটায় চলে, কারণ ওগুলোর ভেতরে নিজের রেজিস্টর আছে। মিলাতে হবে <b>ভোল্ট</b>, আর অ্যাম্প সমান বা বেশি।</span><span class="en">Label: "12V 2A". Voltage fixed, gives whatever current the load asks for (up to 2A). 12V LED strips and 12V LED plates run on this because they have their own resistors. Match the <b>volts</b>, with equal or more amps.</span></p></div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">উল্টাপাল্টা করলে</span><span class="en">If you mix them up</span></b>
+    <span class="bn">CC ড্রাইভারের আউটপুট খোলা (LED ছাড়া) থাকলে ভোল্ট সর্বোচ্চে উঠে যায় (যেমন ৭০–৮০V) — স্বাভাবিক, কিন্তু ছোঁবেন না। CV ১২V অ্যাডাপ্টারে সরাসরি রেজিস্টর ছাড়া পাওয়ার LED (COB) লাগালে মুহূর্তে পুড়বে।</span>
+    <span class="en">A CC driver with its output open (no LEDs) rises to its maximum voltage (e.g. 70–80V) — normal, but don't touch it. A bare power LED (COB) connected straight to a 12V CV adapter without a resistor/driver burns instantly.</span>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">একদম জ্বলে না • স্ট্রোব/মিটমিট • কিছু LED নিভে আছে বা আলো কম • ড্রাইভার থেকে পোড়া গন্ধ • বৃষ্টির পর বাইরের লাইট নষ্ট • ১২V প্লেট টিমটিম করে বা খুব গরম।</span><span class="en">Completely dark • strobing/flicker • some LEDs dark or dim • burnt smell from the driver • outdoor light dead after rain • 12V plate weak or very hot.</span></p>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">একদম অন্ধকার</span><span class="en">Completely dark</span></td><td><span class="bn">সিরিজ মালার একটা LED খোলা (সবচেয়ে বেশি), নয়তো ড্রাইভার মরা</span><span class="en">One LED open in the series string (most common), else a dead driver</span></td><td><span class="bn">ড্রাইভারের আউটপুটে DC ভোল্ট আছে কিনা (নিচে ধাপ ৩)</span><span class="en">Is there DC voltage at the driver output (step 3 below)?</span></td></tr>
+    <tr><td><span class="bn">স্ট্রোব / দ্রুত মিটমিট</span><span class="en">Strobe / fast flicker</span></td><td><span class="bn">ড্রাইভারের ফিল্টার ক্যাপ শুকনা; একটা LED মাঝে মাঝে খুলছে</span><span class="en">Dried driver filter cap; one LED opening intermittently</span></td><td><span class="bn">ক্যাপ ফোলা কিনা; প্লেটে টোকা দিলে বদলায় কিনা</span><span class="en">Bulged cap? Does tapping the plate change it?</span></td></tr>
+    <tr><td><span class="bn">আলো কম, কিছু LED অন্ধকার</span><span class="en">Dim, some LEDs dark</span></td><td><span class="bn">কিছু LED শর্ট হয়ে গেছে; ড্রপার ক্যাপের µF কমে গেছে</span><span class="en">Some LEDs shorted; dropper cap has lost µF</span></td><td><span class="bn">LED টেস্টারে প্রতিটি; ক্যাপাসিটেন্স মাপুন</span><span class="en">Test each LED; measure the capacitance</span></td></tr>
+    <tr><td><span class="bn">পোড়া গন্ধ, ড্রাইভার কালো</span><span class="en">Burnt smell, driver blackened</span></td><td><span class="bn">ড্রাইভার ওভারহিট বা ভোল্টেজ স্পাইক</span><span class="en">Driver overheated or voltage spike</span></td><td><span class="bn">চোখে দেখুন — সাধারণত পুরো ড্রাইভার বদল</span><span class="en">Look — usually replace the whole driver</span></td></tr>
+    <tr><td><span class="bn">বৃষ্টির পর মরা (বাইরের লাইট)</span><span class="en">Dead after rain (outdoor light)</span></td><td><span class="bn">সিল নষ্ট, পানি ঢুকে ক্ষয়</span><span class="en">Seal failed, water got in and corroded it</span></td><td><span class="bn">ভেতরে পানির দাগ/সবুজ ক্ষয়</span><span class="en">Water marks / green corrosion inside</span></td></tr>
+    <tr><td><span class="bn">১২V প্লেট টিমটিম বা খুব গরম</span><span class="en">12V plate weak or very hot</span></td><td><span class="bn">অ্যাডাপ্টার দুর্বল/ছোট; চার্জিং ব্যাটারিতে ১৪V+; পোলারিটি উল্টো (জ্বলবেই না)</span><span class="en">Weak/undersized adapter; 14V+ on a charging battery; reversed polarity (won't light at all)</span></td><td><span class="bn">প্লেটের + − এ লোডসহ ভোল্ট মাপুন</span><span class="en">Measure volts at the plate's + − with it running</span></td></tr>
+  </table></div>
+
+  <h3>📦 <span class="bn">২০W ফ্লাডলাইটের ভেতরে</span><span class="en">Inside a 20W floodlight</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 245" role="img" aria-label="20W floodlight: 220V into a constant-current driver, 300mA output to an LED plate with LEDs in series strings">
+      <rect x="20" y="70" width="80" height="80" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <rect x="160" y="55" width="170" height="110" rx="8" fill="#e5e7eb" stroke="#334155" stroke-width="3"/>
+      <rect x="400" y="30" width="260" height="170" rx="10" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <path d="M100 95 H160 M100 125 H160" />
+        <path d="M330 90 H380 V60 H420" stroke="#dc2626"/><path d="M330 130 H380 V212 H650 V170 H640" stroke="#111827"/>
+        <path d="M420 60 H640 V115 H420 V170 H640" stroke="#475569" stroke-width="2"/>
+      </g>
+      <g fill="#fde047" stroke="#b45309" stroke-width="2">
+        <rect x="440" y="52" width="16" height="16"/><rect x="480" y="52" width="16" height="16"/><rect x="520" y="52" width="16" height="16"/><rect x="560" y="52" width="16" height="16"/><rect x="600" y="52" width="16" height="16"/>
+        <rect x="440" y="107" width="16" height="16"/><rect x="480" y="107" width="16" height="16"/><rect x="520" y="107" width="16" height="16"/><rect x="560" y="107" width="16" height="16"/><rect x="600" y="107" width="16" height="16"/>
+        <rect x="440" y="162" width="16" height="16"/><rect x="480" y="162" width="16" height="16"/><rect x="520" y="162" width="16" height="16"/><rect x="560" y="162" width="16" height="16"/><rect x="600" y="162" width="16" height="16"/>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="60" y="105" fill="#dc2626" font-weight="700">220V</text><text x="60" y="125">AC</text>
+        <text x="245" y="95" font-weight="700">CC DRIVER</text><text x="245" y="117">20W, 300mA</text><text x="245" y="137">DC 36-68V</text>
+        <text x="365" y="52" fill="#dc2626">+</text><text x="370" y="226" font-size="16">-</text>
+        <text x="530" y="22" font-weight="700">LED plate (all in one series path)</text>
+        <text x="530" y="236">e.g. 15-20 LEDs x ~3V = 45-60V</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ড্রাইভার কারেন্ট (৩০০mA) ঠিক রাখে; প্লেটের সব LED একটা লম্বা সিরিজ পথে — একটা খুললেই পুরো লাইট অন্ধকার। কিছু প্লেটে ২–৩টা মালা প্যারালালে থাকে, তখন একটা মালা অন্ধকার হয়, বাকিগুলো বেশি কারেন্টে চলে।</span><span class="en">The driver holds the current (300mA); all LEDs on the plate sit in one long series path — one open LED darkens the whole light. Some plates have 2–3 strings in parallel; then one string goes dark and the others run on extra current.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">LED ড্রাইভার সার্কিটের তিন রকম</span><span class="en">Three kinds of LED driver circuit</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">কোথায়</span><span class="en">Where</span></th><th><span class="bn">ভালো/খারাপ</span><span class="en">Good / bad</span></th></tr>
+    <tr><td><span class="bn">ক্যাপাসিটর ড্রপার (নন-আইসোলেটেড)</span><span class="en">Capacitor dropper (non-isolated)</span></td><td><span class="bn">সস্তা বাল্ব, ছোট সিলিং লাইট</span><span class="en">Cheap bulbs, small ceiling lights</span></td><td><span class="bn">খুব সস্তা; কিন্তু সব লাইভ, ভোল্টেজ ওঠানামায় আলো বদলায়, ফ্লিকার</span><span class="en">Very cheap; but everything live, brightness follows mains, flicker</span></td></tr>
+    <tr><td><span class="bn">IC বাক ড্রাইভার (নন-আইসোলেটেড)</span><span class="en">IC buck driver (non-isolated)</span></td><td><span class="bn">ভালো বাল্ব, টিউব, প্যানেল</span><span class="en">Better bulbs, tubes, panels</span></td><td><span class="bn">কারেন্ট স্থির, কম ফ্লিকার; তবু LED প্লেট লাইভ</span><span class="en">Steady current, little flicker; plate is still live</span></td></tr>
+    <tr><td><span class="bn">আইসোলেটেড ফ্লাইব্যাক (ট্রান্সফরমারসহ)</span><span class="en">Isolated flyback (with transformer)</span></td><td><span class="bn">ভালো ফ্লাডলাইট, বাক্স-ড্রাইভার</span><span class="en">Good floodlights, boxed drivers</span></td><td><span class="bn">আউটপুট মেইন থেকে আলাদা, নিরাপদ; দাম বেশি — ভেতরটা <a href="#f-smps" data-section="f-smps">SMPS</a>-এর মতো</span><span class="en">Output isolated from mains, safer; costs more — inside it's like an <a href="#f-smps" data-section="f-smps">SMPS</a></span></td></tr>
+  </table></div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 340 230" role="img" aria-label="Capacitor dropper LED driver schematic: X2 capacitor with bleeder resistor, fuse resistor, bridge, filter capacitor, LED string">
+        <g fill="none" stroke-width="3">
+          <path d="M15 50 H45 M75 50 H100 M108 50 H140" stroke="#dc2626"/>
+          <path d="M100 32 V68 M108 32 V68" stroke="#334155"/>
+          <path d="M85 50 V20 H120 M160 20 H120" stroke="#334155" stroke-width="2"/>
+          <rect x="45" y="42" width="30" height="16" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+          <rect x="122" y="12" width="30" height="16" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+          <path d="M152 20 H160 V50" stroke="#334155" stroke-width="2"/>
+          <path d="M15 190 H160" stroke="#111827"/>
+          <rect x="140" y="80" width="60" height="70" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <path d="M140 50 H170 V80 M160 190 H170 V150" stroke="#334155"/>
+          <path d="M200 100 H250 M200 135 H250 M250 100 V108 M250 127 V135" stroke="#334155"/>
+          <path d="M240 108 H260 M240 120 H260" stroke="#1d4ed8" stroke-width="4"/>
+          <path d="M250 100 H300 V115 M300 185 V200 H220 V135" stroke="#334155"/>
+        </g>
+        <g fill="#ef4444" stroke="#334155" stroke-width="1.5">
+          <polygon points="290,115 310,115 300,130"/><polygon points="290,140 310,140 300,155"/><polygon points="290,165 310,165 300,180"/>
+        </g>
+        <g stroke="#334155" stroke-width="2"><line x1="290" y1="131" x2="310" y2="131"/><line x1="290" y1="156" x2="310" y2="156"/><line x1="290" y1="181" x2="310" y2="181"/><line x1="300" y1="131" x2="300" y2="140"/><line x1="300" y1="156" x2="300" y2="165"/></g>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <text x="20" y="42" fill="#dc2626">L</text><text x="20" y="182">N</text>
+          <text x="60" y="36">10-47R</text><text x="104" y="84">X2 1-2.2uF</text><text x="137" y="10">470k-1M</text>
+          <text x="170" y="120">BRIDGE</text><text x="190" y="220" fill="#1d4ed8">C = 4.7-10uF 400V</text>
+          <text x="322" y="150" text-anchor="start" font-size="10" transform="rotate(90 322 150)">LED string</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">ড্রপার: X2 ক্যাপাসিটর রেজিস্টরের মতো কারেন্ট সীমিত করে (৫০Hz-এ প্রতি ১µF-এ মোটামুটি ৫০–৭০mA)। পাশের ৪৭০k–১M "ব্লিডার" বন্ধের পর ক্যাপ খালি করে। µF কমলে আলোও কমে।</span><span class="en">Dropper: the X2 capacitor limits current like a resistor (roughly 50–70mA per 1µF at 50Hz). The 470k–1M "bleeder" empties it after switch-off. When the µF drops, the light dims.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 340 230" role="img" aria-label="Constant-current driver block: rectifier, IC, inductor and sense resistor measuring LED current">
+        <g fill="#fff" stroke="#334155" stroke-width="2">
+          <rect x="10" y="40" width="80" height="50" rx="6"/><rect x="120" y="40" width="90" height="50" rx="6" fill="#1f2937"/>
+          <rect x="240" y="40" width="90" height="50" rx="6"/><rect x="240" y="140" width="90" height="50" rx="6" fill="#fef9c3"/>
+          <rect x="120" y="140" width="90" height="50" rx="6" fill="#e7d3a8"/>
+        </g>
+        <g stroke="#334155" stroke-width="2.5" fill="none">
+          <path d="M90 65 H120 M210 65 H240 M285 90 V140 M240 165 H210"/>
+          <path d="M165 140 V90" stroke="#16a34a" stroke-dasharray="5 4"/>
+        </g>
+        <g font-size="12" fill="#0f172a" text-anchor="middle">
+          <text x="50" y="62" font-weight="700">BRIDGE</text><text x="50" y="78" font-size="10">+ filter cap</text>
+          <text x="165" y="62" fill="#fff" font-weight="700">CC IC</text><text x="165" y="78" fill="#fff" font-size="10">switch</text>
+          <text x="285" y="62" font-weight="700">COIL</text><text x="285" y="78" font-size="10">+ diode</text>
+          <text x="285" y="170" font-weight="700">LEDs</text>
+          <text x="165" y="162" font-weight="700">Rs</text><text x="165" y="178" font-size="10">sense resistor</text>
+          <text x="210" y="118" fill="#16a34a">"how many mA?"</text>
+          <text x="170" y="215" font-size="11">I(LED) set by Rs</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">CC ড্রাইভার: ছোট "সেন্স রেজিস্টর" Rs দিয়ে IC সারাক্ষণ LED-এর কারেন্ট মাপে আর স্থির রাখে। মেইন ১৮০V বা ২৪০V — আলো একই।</span><span class="en">CC driver: the IC keeps measuring LED current through the small sense resistor Rs and holds it steady. Mains at 180V or 240V — same brightness.</span></div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step checks</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>লাইট নামান, খুলুন:</b> ফ্লাডলাইটের পেছনের স্ক্রু খুলে ড্রাইভার আর প্লেট আলাদা করুন। প্লেটের + − তার কোন রং, মনে রাখুন/ছবি তুলুন।</span><span class="en"><b>Take it down, open it:</b> undo the floodlight's back screws and separate driver and plate. Note/photograph which wire colour goes to plate + and −.</span></li>
+    <li><span class="bn"><b>চোখে দেখা:</b> প্লেটে কোনো LED-এর হলুদ মুখে কালো বিন্দু, ড্রাইভারে ফোলা ক্যাপ, পোড়া দাগ, পানির দাগ।</span><span class="en"><b>Look:</b> a black dot on any LED's yellow face, bulged caps on the driver, burn marks, water marks.</span></li>
+    <li><span class="bn"><b>ড্রাইভার আউটপুট (সিরিজ বাতি দিয়ে, প্লেট লাগানো অবস্থায়):</b> প্লেটের + − এ মিটার DC ২০০V। লেবেলের রেঞ্জের মধ্যে ভোল্ট (যেমন ৩৬–৬৮V) আর প্লেট অন্ধকার → প্লেটে খোলা LED। রেঞ্জের সর্বোচ্চে (৬৮–৮০V) → প্লেট পুরো খোলা। ০V → ড্রাইভার মরা।</span><span class="en"><b>Driver output (via series lamp, plate connected):</b> meter on DC 200V across plate + −. Voltage within the label range (e.g. 36–68V) but plate dark → an open LED on the plate. At the top of the range (68–80V) → plate fully open. 0V → dead driver.</span></li>
+    <li><span class="bn"><b>প্লেটের খোলা LED খোঁজা:</b> <a href="#f-ledbulb" data-section="f-ledbulb">LED বাল্ব মেরামত</a> পাতার মতো — মিটারের ডায়োড মোড (৩V চিপ হালকা জ্বলে), বা ৯V + ১kΩ প্রোব, বা LED ব্যাকলাইট টেস্টার। COB প্লেট (একটা বড় হলুদ চৌকো) ভেতরে মেরামত হয় না — পুরো COB বদলান।</span><span class="en"><b>Find the open LED:</b> same as the <a href="#f-ledbulb" data-section="f-ledbulb">LED bulb repair</a> page — meter diode mode (3V chips glow faintly), or a 9V + 1kΩ probe, or an LED backlight tester. A COB plate (one big yellow square) can't be repaired inside — replace the whole COB.</span></li>
+    <li><span class="bn"><b>শুধু ডায়াগনসিস:</b> সন্দেহের LED-এর দুই প্যাড সরু তারে জুড়ে (বন্ধ অবস্থায়) চালান — জ্বললে নিশ্চিত। তারপর একই সাইজ/ভোল্টের LED (2835/5730) সোল্ডার করুন; অনেকগুলো জুড়ে চালানো ঠিক না, বাকিগুলোতে চাপ বাড়ে।</span><span class="en"><b>Diagnosis only:</b> with power off, bridge the suspect LED's pads with a thin wire and power up — if it lights, confirmed. Then solder in an LED of the same size/voltage (2835/5730); don't run with several bridged, it stresses the rest.</span></li>
+    <li><span class="bn"><b>ড্রাইভার মরা হলে:</b> একই mA, ভোল্ট রেঞ্জে প্লেটের ভোল্ট পড়ে এমন, সমান বা বেশি W-এর নতুন ড্রাইভার লাগান। কম mA = কম আলো (নিরাপদ); বেশি mA = LED পুড়বে।</span><span class="en"><b>If the driver is dead:</b> fit a new driver with the same mA, a voltage range that covers the plate voltage, and equal or higher W. Lower mA = dimmer (safe); higher mA = LEDs burn.</span></li>
+    <li><span class="bn"><b>বাইরের লাইট:</b> জোড়া লাগানোর সময় রাবার গ্যাসকেট ঠিক জায়গায়, কেবল গ্ল্যান্ড টাইট, প্রয়োজনে সিলিকন। ভেজা ড্রাইভার আগে পুরো শুকান।</span><span class="en"><b>Outdoor lights:</b> on reassembly seat the rubber gasket, tighten the cable gland, add silicone if needed. Dry a wet driver completely first.</span></li>
+  </ol>
+
+  <h3>🔌 <span class="bn">১২V LED প্লেট</span><span class="en">12V LED plate</span></h3>
+  <p><span class="bn">গায়ে "DC12V" লেখা প্লেটে ৩টা করে LED আর একটা ছোট রেজিস্টরের দল প্যারালালে থাকে — তাই এগুলো সরাসরি ১২V অ্যাডাপ্টার, <a href="#m-12v-supply" data-section="m-12v-supply">১২V SMPS</a> বা ১২V ব্যাটারিতে চলে, আলাদা CC ড্রাইভার লাগে না। কারেন্ট = ওয়াট ÷ ১২ (৬W প্লেট ≈ ০.৫A) — অ্যাডাপ্টার তার চেয়ে ২০–৩০% বেশি নিন।</span><span class="en">A plate marked "DC12V" has groups of 3 LEDs plus a small resistor, all in parallel — so it runs straight from a 12V adapter, <a href="#m-12v-supply" data-section="m-12v-supply">12V SMPS</a> or 12V battery, no separate CC driver. Current = watts ÷ 12 (6W plate ≈ 0.5A) — pick an adapter 20–30% bigger.</span></p>
+  <ul class="check">
+    <li><span class="bn">লাল = +, কালো = −। উল্টো লাগালে জ্বলবে না (১২V-এ সাধারণত ক্ষতি হয় না) — ঘুরিয়ে দিন।</span><span class="en">Red = +, black = −. Reversed it won't light (usually no harm at 12V) — just swap.</span></li>
+    <li><span class="bn">চার্জ হতে থাকা ব্যাটারিতে ১৪–১৪.৪V ওঠে — প্লেট গরম হয়, আয়ু কমে। সোলার/ব্যাটারি সিস্টেমে বাক কনভার্টারে ১২V সেট করে দিন।</span><span class="en">A charging battery reaches 14–14.4V — the plate runs hot and wears out. In solar/battery systems, feed it through a buck converter set to 12V.</span></li>
+    <li><span class="bn">"২২০V LED প্লেট" আর "১২V LED প্লেট" দেখতে একই রকম — লেখা দেখে নিন। ১২V প্লেট ২২০V ড্রাইভারে লাগালে পুড়বে।</span><span class="en">"220V LED plates" and "12V LED plates" look alike — read the marking. A 12V plate on a 220V driver will burn.</span></li>
+    <li><span class="bn">অ্যালুমিনিয়াম প্লেট ধাতব বডিতে থার্মাল পেস্ট দিয়ে স্ক্রু করুন — গরমই LED-এর প্রধান শত্রু।</span><span class="en">Screw the aluminium plate to a metal body with thermal paste — heat is the LED's main enemy.</span></li>
+  </ul>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems — in pictures</span></h3>
+  <div class="issue-grid">
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="LED plate with one LED showing a black burn dot">
+          <rect x="20" y="30" width="260" height="130" rx="10" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+          <g fill="#fde047" stroke="#b45309" stroke-width="2">
+            <rect x="45" y="60" width="26" height="26"/><rect x="95" y="60" width="26" height="26"/><rect x="145" y="60" width="26" height="26"/><rect x="195" y="60" width="26" height="26"/>
+            <rect x="45" y="105" width="26" height="26"/><rect x="95" y="105" width="26" height="26"/><rect x="145" y="105" width="26" height="26"/><rect x="195" y="105" width="26" height="26"/>
+          </g>
+          <circle cx="158" cy="118" r="5" fill="#1f2937"/>
+          <circle cx="158" cy="118" r="20" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <text x="150" y="182" font-size="13" fill="#0f172a" text-anchor="middle">one black dot = whole plate dark</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">লাইট পুরো অন্ধকার</span><span class="en">Light completely dark</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ দিলে কিছুই হয় না; ড্রাইভারের আউটপুটে ভোল্ট আছে।</span><span class="en">Nothing at switch-on; the driver output has voltage.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সিরিজ মালার একটা LED খুলে গেছে (গরমে)।</span><span class="en">One LED in the series string has gone open (from heat).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ম্যাগনিফায়ারে কালো বিন্দু; ডায়োড মোড/LED টেস্টারে প্রতিটি।</span><span class="en">Black dot under a magnifier; diode mode / LED tester on each.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই LED বদলান (হট এয়ার বা গরম লোহার উপর প্লেট রেখে)। থার্মাল পেস্ট নতুন করে দিন।</span><span class="en">Replace with the same LED (hot air, or rest the plate on a hot iron). Renew the thermal paste.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Flicker waveform from a dried filter capacitor in the driver">
+          <rect x="20" y="20" width="260" height="120" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <path d="M30 60 H270" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/>
+          <path d="M30 120 Q45 40 60 120 Q75 40 90 120 Q105 40 120 120 Q135 40 150 120 Q165 40 180 120 Q195 40 210 120 Q225 40 240 120 Q255 40 270 120" stroke="#dc2626" stroke-width="3" fill="none"/>
+          <g font-size="12" text-anchor="middle"><text x="150" y="52" fill="#16a34a">good: steady light</text><text x="150" y="160" fill="#dc2626">bad: 100 Hz flicker (dry cap)</text></g>
+          <rect x="125" y="165" width="50" height="20" rx="4" fill="#1d4ed8"/>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন (ডিসচার্জের পর)</span><span class="en">DIY (after discharge)</span></span>
+        <h4><span class="bn">স্ট্রোব / মিটমিট</span><span class="en">Strobe / flicker</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মোবাইল ক্যামেরায় দেখলে কালো দাগ দৌড়ায়; চোখে ক্লান্তি।</span><span class="en">Dark bands roll across a phone camera view; tired eyes.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ড্রাইভারের ফিল্টার ক্যাপ (৪.৭–২২µF ৪০০V) শুকনা।</span><span class="en">The driver's filter cap (4.7–22µF 400V) has dried out.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ক্যাপ ফোলা/বাদামি; ক্যাপাসিটেন্স মিটারে মান অনেক কম।</span><span class="en">Cap bulged/brown; capacitance meter reads far below.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই বা একটু বেশি µF, ৪০০V, ১০৫°C ক্যাপ। পোলারিটি ঠিক রাখুন।</span><span class="en">Same or slightly more µF, 400V, 105°C cap. Keep polarity right.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="X2 dropper capacitor with low capacitance reading">
+          <rect x="40" y="50" width="120" height="70" rx="8" fill="#fde047" stroke="#334155" stroke-width="3"/>
+          <g stroke="#94a3b8" stroke-width="4"><line x1="70" y1="120" x2="70" y2="150"/><line x1="130" y1="120" x2="130" y2="150"/></g>
+          <text x="100" y="80" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">X2 1.5uF</text>
+          <text x="100" y="100" font-size="12" text-anchor="middle" fill="#0f172a">275V AC</text>
+          <rect x="190" y="40" width="90" height="110" rx="10" fill="#fde047" stroke="#334155" stroke-width="3"/>
+          <rect x="200" y="55" width="70" height="34" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="235" y="78" font-size="15" font-weight="700" fill="#dc2626" text-anchor="middle">0.62uF</text>
+          <text x="150" y="178" font-size="13" text-anchor="middle" fill="#0f172a">lost capacitance = dim light</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">আলো দিনে দিনে কম</span><span class="en">Getting dimmer over time</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সব LED জ্বলে, কিন্তু আগের চেয়ে অনেক কম আলো (ড্রপার টাইপ)।</span><span class="en">All LEDs light, but much dimmer than before (dropper type).</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">X2 ড্রপার ক্যাপের µF কমে গেছে (ভোল্টেজ স্পাইকে ভেতরের ফিল্ম পুড়ে)।</span><span class="en">The X2 dropper cap has lost µF (spikes burn away its internal film).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বোর্ড থেকে খুলে ক্যাপাসিটেন্স মাপুন; লেখার চেয়ে ২০%+ কম = বদলান।</span><span class="en">Desolder and measure capacitance; 20%+ below marking = replace.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF-এর <b>X2 রেটেড</b> (২৭৫/৩১০V AC) ক্যাপ — সাধারণ ক্যাপ নয়। বেশি µF দিলে LED পুড়বে।</span><span class="en">Same-µF <b>X2-rated</b> (275/310V AC) cap — not an ordinary one. More µF will burn the LEDs.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Outdoor floodlight with water drops inside and a failed gasket">
+          <rect x="50" y="30" width="200" height="120" rx="12" fill="#334155"/>
+          <rect x="65" y="45" width="170" height="90" rx="6" fill="#cbd5e1"/>
+          <g fill="#38bdf8"><path d="M100 70 q6 10 0 14 q-6 -4 0 -14z"/><path d="M150 90 q6 10 0 14 q-6 -4 0 -14z"/><path d="M200 65 q6 10 0 14 q-6 -4 0 -14z"/><path d="M125 110 q6 10 0 14 q-6 -4 0 -14z"/></g>
+          <g fill="#16a34a" opacity="0.7"><circle cx="180" cy="118" r="6"/><circle cx="190" cy="112" r="4"/></g>
+          <path d="M150 150 V175" stroke="#111827" stroke-width="6"/>
+          <text x="230" y="180" font-size="12" fill="#0f172a" text-anchor="middle">loose cable gland</text>
+          <text x="150" y="20" font-size="12" fill="#0f172a" text-anchor="middle">water + green corrosion</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">বৃষ্টির পর নষ্ট</span><span class="en">Dead after rain</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাইরের ফ্লাডলাইট বৃষ্টির পর জ্বলে না বা MCB/RCCB পড়ে।</span><span class="en">Outdoor floodlight dead after rain, or trips the MCB/RCCB.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গ্যাসকেট শক্ত/ফাটা, কেবল গ্ল্যান্ড ঢিলা — পানি ঢুকে শর্ট ও ক্ষয়।</span><span class="en">Gasket hardened/cracked, cable gland loose — water got in, shorted and corroded.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কাচের ভেতরে কুয়াশা/পানি, সবুজ দাগ; বডি ↔ ফেজ লিকেজ।</span><span class="en">Fog/water inside the glass, green marks; body ↔ phase leakage.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শুকিয়ে, ক্ষয় IPA দিয়ে পরিষ্কার, নতুন গ্যাসকেট/সিলিকন। ড্রাইভার পানিতে ভিজলে বদলান। বডি আর্থ নিশ্চিত করুন।</span><span class="en">Dry it, clean corrosion with IPA, new gasket/silicone. Replace a soaked driver. Make sure the body is earthed.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">২০W CC LED ড্রাইভার</span><span class="en">20W CC LED driver</span></td><td>৳ 150–400</td></tr>
+    <tr><td><span class="bn">৫০W CC LED ড্রাইভার</span><span class="en">50W CC LED driver</span></td><td>৳ 300–700</td></tr>
+    <tr><td><span class="bn">LED প্লেট / COB (২০–৫০W)</span><span class="en">LED plate / COB (20–50W)</span></td><td>৳ 60–250</td></tr>
+    <tr><td><span class="bn">১২V LED প্লেট (৫–১২W)</span><span class="en">12V LED plate (5–12W)</span></td><td>৳ 80–250</td></tr>
+    <tr><td><span class="bn">SMD LED 2835 / 5730 (১০০ পিসের প্যাক)</span><span class="en">SMD LED 2835 / 5730 (pack of 100)</span></td><td>৳ 150–300</td></tr>
+    <tr><td><span class="bn">X2 ক্যাপ ১–২.২µF / ফিল্টার ক্যাপ ১০µF ৪০০V</span><span class="en">X2 cap 1–2.2µF / filter cap 10µF 400V</span></td><td>৳ 15–40</td></tr>
+    <tr><td><span class="bn">নতুন ২০W ফ্লাডলাইট (তুলনার জন্য)</span><span class="en">New 20W floodlight (for comparison)</span></td><td>৳ 400–900</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">বাজারের "২০W" লাইট অনেক সময় আসলে ১০–১২W। ড্রাইভারের লেবেলে mA × মাঝের ভোল্ট দিয়ে আসল ওয়াট হিসাব করুন।</span><span class="en">Market "20W" lights are often really 10–12W. Work out real watts from the driver label: mA × mid-range voltage.</span></li>
+      <li><span class="bn">ড্রাইভার বদলানোর সময় একটু কম mA-এর ড্রাইভার (যেমন ৩০০-র জায়গায় ২৪০mA) নিলে আলো সামান্য কম, কিন্তু LED অনেক ঠান্ডা আর দীর্ঘজীবী।</span><span class="en">When replacing a driver, a slightly lower mA (e.g. 240 instead of 300mA) gives a little less light but much cooler, longer-lived LEDs.</span></li>
+      <li><span class="bn">নষ্ট লাইট থেকে ভালো ড্রাইভার/প্লেট খুলে রাখুন — পরের মেরামতে ডোনার।</span><span class="en">Keep good drivers/plates from dead lights — donors for the next repair.</span></li>
+      <li><span class="bn">ভালো আইসোলেটেড ড্রাইভারে আউটপুট মেইন থেকে আলাদা; তবু নিশ্চিত না হলে প্লেটকে লাইভ ধরে নিন।</span><span class="en">Good isolated drivers keep the output separate from mains; still, if unsure, treat the plate as live.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি/প্রফেশনাল ডাকবেন</span><span class="en">When to call a technician/professional</span></b>
+    <ul>
+      <li><span class="bn">উঁচু খুঁটি/দেয়ালে লাগানো লাইট নামানো — মই ও উচ্চতার ঝুঁকি।</span><span class="en">Taking down lights on tall poles/walls — ladder and height risk.</span></li>
+      <li><span class="bn">লাইট লাগালেই RCCB/MCB পড়ে — তারে বা বডিতে লিকেজ।</span><span class="en">RCCB/MCB trips when the light is connected — leakage in wiring or body.</span></li>
+      <li><span class="bn">বড় (১০০W+) ফ্লাডলাইট বা স্ট্রিট লাইটের দামি ড্রাইভার।</span><span class="en">Expensive drivers in large (100W+) floodlights or street lights.</span></li>
+    </ul>
+  </div>
+</section>

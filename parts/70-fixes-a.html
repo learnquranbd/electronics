@@ -1,0 +1,1059 @@
+<!-- ================================================================
+     70-fixes-a.html — Home appliance fixes (part A)
+     Pages: f-method, f-fan, f-iron, f-kettle, f-ledbulb
+     ================================================================ -->
+
+<!-- ========================= F-METHOD ========================= -->
+<section class="page" id="f-method">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🧭 <span class="bn">ফল্ট খোঁজার পদ্ধতি</span><span class="en">Fault-finding method</span></h2>
+    <p class="lead"><span class="bn">যেকোনো নষ্ট যন্ত্র — ফ্যান, ইস্ত্রি, কেটলি, চার্জার — একই নিয়মে খুঁজলে ৮০% সমস্যা ১০ মিনিটে ধরা পড়ে। অনুমান নয়, ধাপে ধাপে মাপুন।</span><span class="en">Any dead appliance — fan, iron, kettle, charger — follows the same logic. Work step by step and measure instead of guessing; most faults show up within 10 minutes.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">১০–৩০ মিনিট</span><span class="en">10–30 min</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">খোলার আগে প্লাগ সকেট থেকে খুলুন — শুধু সুইচ অফ যথেষ্ট নয়।</span><span class="en">Pull the plug out of the socket before opening — switching off is not enough.</span></li>
+      <li><span class="bn">বড় ক্যাপাসিটর থাকলে (ফ্যান, চার্জার, LED ড্রাইভার) ১০k–১০০kΩ রেজিস্টর দিয়ে দুই পা ছুঁইয়ে ডিসচার্জ করুন।</span><span class="en">If there is a big capacitor (fan, charger, LED driver), discharge it by touching a 10k–100kΩ resistor across its legs.</span></li>
+      <li><span class="bn">রেজিস্ট্যান্স/কন্টিনিউটি মাপুন শুধু পাওয়ার বন্ধ অবস্থায়। ভোল্টেজ মাপতে হলে এক হাতে কাজ করুন, শুকনো স্যান্ডেল পরে।</span><span class="en">Measure resistance/continuity only with power OFF. When you must measure live voltage, use one hand and wear dry rubber sandals.</span></li>
+      <li><span class="bn">শিশুরা ২২০V যন্ত্র খুলবে না — শুধু বড়দের পাশে থেকে দেখবে ও শিখবে।</span><span class="en">Kids must not open 220V appliances — watch and learn next to an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧠 <span class="bn">১০ ধাপের সোনালী নিয়ম</span><span class="en">The golden 10-step method</span></h3>
+  <ol class="steps">
+    <li><b><span class="bn">জিজ্ঞেস করুন</span><span class="en">Ask</span></b><span class="bn"> — কী হয়েছিল? কখন? হঠাৎ বন্ধ, নাকি আস্তে আস্তে খারাপ? পড়ে গিয়েছিল? ভোল্টেজ ওঠানামা/বজ্রপাত হয়েছিল? মালিকের কথাতেই অর্ধেক উত্তর থাকে।</span><span class="en"> — What happened, and when? Sudden death or slow decline? Was it dropped? Was there a voltage surge or lightning? The owner's story often holds half the answer.</span></li>
+    <li><b><span class="bn">দেখুন</span><span class="en">Look</span></b><span class="bn"> — পোড়া কালো দাগ, গলে যাওয়া প্লাস্টিক, ফুলে যাওয়া ক্যাপাসিটর (মাথা উঁচু), ঢিলা/ছেঁড়া তার, ভাঙা সোল্ডার জয়েন্ট (চারপাশে গোল ফাটল)।</span><span class="en"> — Burn marks, melted plastic, bulged capacitors (domed tops), loose or broken wires, cracked solder joints (ring-shaped crack).</span></li>
+    <li><b><span class="bn">গন্ধ নিন</span><span class="en">Smell</span></b><span class="bn"> — পোড়া বার্নিশের গন্ধ = মোটর ওয়াইন্ডিং গরম/পুড়েছে। মাছের মতো গন্ধ = প্লাস্টিক/বেকেলাইট গরম হচ্ছে।</span><span class="en"> — Burnt varnish smell = motor winding overheated or burnt. "Fishy" smell = overheating plastic or bakelite.</span></li>
+    <li><b><span class="bn">শুনুন</span><span class="en">Listen</span></b><span class="bn"> — গুনগুন শব্দ কিন্তু ঘোরে না = মোটর বিদ্যুৎ পাচ্ছে কিন্তু স্টার্ট হচ্ছে না (ক্যাপাসিটর/বিয়ারিং)। চটচট শব্দ = স্পার্কিং — সাথে সাথে বন্ধ করুন।</span><span class="en"> — Humming but not turning = motor gets power but can't start (capacitor/bearing). Crackling = sparking — switch off immediately.</span></li>
+    <li><b><span class="bn">বিদ্যুতের পথ অনুসরণ করুন</span><span class="en">Trace the power path</span></b><span class="bn"> — সকেট → প্লাগ → কর্ড → ফিউজ/সুইচ → বোর্ড → লোড। বিদ্যুৎ কোথায় গিয়ে থেমে যাচ্ছে সেটাই খুঁজবেন (নিচের ছবি)।</span><span class="en"> — Socket → plug → cord → fuse/switch → board → load. Your job is to find where the power stops (see the diagram below).</span></li>
+    <li><b><span class="bn">পাওয়ার বন্ধ করে মাপুন</span><span class="en">Measure with power OFF</span></b><span class="bn"> — মাল্টিমিটারে কন্টিনিউটি (বিপ) ও Ω দিয়ে কর্ড, ফিউজ, সুইচ, হিটার, ওয়াইন্ডিং চেক করুন। এটাই সবচেয়ে নিরাপদ ও বেশিরভাগ সমস্যা ধরে ফেলে।</span><span class="en"> — Use continuity (beep) and Ω on the multimeter to check cord, fuse, switch, heater and winding. This is the safest test and catches most faults.</span></li>
+    <li><b><span class="bn">দরকার হলে সাবধানে পাওয়ার দিয়ে মাপুন</span><span class="en">Measure live — only if needed</span></b><span class="bn"> — মিটার AC V (৬০০V/৭৫০V রেঞ্জ)-এ রাখুন, প্রোব আগে লাগিয়ে তারপর সুইচ অন করুন, এক হাতে কাজ করুন।</span><span class="en"> — Set the meter to AC V (600V/750V range), attach the probes first and then switch on. Work with one hand.</span></li>
+    <li><b><span class="bn">অর্ধেক-ভাগ পদ্ধতি</span><span class="en">Half-split</span></b><span class="bn"> — লম্বা চেইনে মাঝখানে মাপুন। মাঝ পর্যন্ত ঠিক থাকলে সমস্যা পরের অর্ধেকে; না হলে আগের অর্ধেকে। প্রতিবার অর্ধেক বাদ যায়।</span><span class="en"> — On a long chain, measure in the middle. If it's good up to the middle, the fault is in the second half; otherwise it's in the first half. Each test rules out half.</span></li>
+    <li><b><span class="bn">একই রকম পার্টস দিয়ে বদলান</span><span class="en">Replace like-for-like</span></b><span class="bn"> — একই মান, একই ভোল্টেজ রেটিং, একই অ্যাম্পিয়ার/তাপমাত্রা রেটিং। "কাছাকাছি" চলবে না — বিশেষ করে ফিউজ ও থার্মাল ফিউজে।</span><span class="en"> — Same value, same voltage rating, same amp/temperature rating. "Close enough" is not OK, especially for fuses and thermal fuses.</span></li>
+    <li><b><span class="bn">টেস্ট করুন ও লিখে রাখুন</span><span class="en">Test and note it down</span></b><span class="bn"> — জোড়া লাগিয়ে প্রথমে সিরিজ বাতি দিয়ে চালান, তারপর সরাসরি। কী নষ্ট ছিল, কী রিডিং পেলেন, কত খরচ — খাতায় লিখুন। পরেরবার কাজে লাগবে।</span><span class="en"> — Reassemble, run it first through a series lamp, then directly. Write down what failed, the readings and the cost. You'll use these notes next time.</span></li>
+  </ol>
+
+  <div class="figure">
+    <svg viewBox="0 0 720 190" role="img" aria-label="Power path from socket to load with test points">
+      <defs><marker id="fm-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+      <g font-size="14" text-anchor="middle" fill="#0f172a">
+        <rect x="10" y="60" width="100" height="56" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="60" y="86" font-weight="700">SOCKET</text><text x="60" y="104" font-size="12">220V AC</text>
+        <rect x="130" y="60" width="100" height="56" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+        <text x="180" y="86" font-weight="700">PLUG</text><text x="180" y="104" font-size="12">pins, screws</text>
+        <rect x="250" y="60" width="100" height="56" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <text x="300" y="86" font-weight="700">CORD</text><text x="300" y="104" font-size="12">bends = breaks</text>
+        <rect x="370" y="60" width="100" height="56" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="420" y="86" font-weight="700">FUSE / SW</text><text x="420" y="104" font-size="12">thermal fuse</text>
+        <rect x="490" y="60" width="100" height="56" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="540" y="86" font-weight="700">BOARD</text><text x="540" y="104" font-size="12">PCB / thermostat</text>
+        <rect x="610" y="60" width="100" height="56" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="660" y="86" font-weight="700">LOAD</text><text x="660" y="104" font-size="12">motor / heater</text>
+      </g>
+      <g stroke="#334155" stroke-width="3" marker-end="url(#fm-ar)">
+        <line x1="110" y1="88" x2="126" y2="88"/><line x1="230" y1="88" x2="246" y2="88"/>
+        <line x1="350" y1="88" x2="366" y2="88"/><line x1="470" y1="88" x2="486" y2="88"/>
+        <line x1="590" y1="88" x2="606" y2="88"/>
+      </g>
+      <g font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">
+        <circle cx="60" cy="30" r="13" fill="#ede9fe"/><text x="60" y="35">1</text>
+        <circle cx="180" cy="30" r="13" fill="#ede9fe"/><text x="180" y="35">2</text>
+        <circle cx="300" cy="30" r="13" fill="#ede9fe"/><text x="300" y="35">3</text>
+        <circle cx="420" cy="30" r="13" fill="#ede9fe"/><text x="420" y="35">4</text>
+        <circle cx="540" cy="30" r="13" fill="#ede9fe"/><text x="540" y="35">5</text>
+        <circle cx="660" cy="30" r="13" fill="#ede9fe"/><text x="660" y="35">6</text>
+      </g>
+      <text x="360" y="150" font-size="14" text-anchor="middle" fill="#0f172a">Power OFF: beep/Ω across each block  •  Power ON: AC V at each test point</text>
+      <text x="360" y="174" font-size="13" text-anchor="middle" fill="#64748b">Half-split: test point 4 first → good? fault is in 5–6. Bad? fault is in 1–3.</text>
+    </svg>
+    <div class="caption"><span class="bn">বিদ্যুতের পথ: প্রতিটি ব্লক একটা "দরজা"। কোন দরজা বন্ধ, সেটাই খুঁজবেন।</span><span class="en">The power path: every block is a "door". Your job is to find the closed door.</span></div>
+  </div>
+
+  <h3>🚦 <span class="bn">"একদম মরা" যন্ত্রের সিদ্ধান্ত-পথ</span><span class="en">"Totally dead" decision path</span></h3>
+  <div class="flow">
+    <div class="node in"><span class="bn">সকেটে কারেন্ট আছে?</span><span class="en">Socket live?</span><small><span class="bn">টেস্টার/অন্য যন্ত্র দিয়ে</span><span class="en">tester or another appliance</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">প্লাগ পিনে Ω মাপুন</span><span class="en">Ω across plug pins</span><small><span class="bn">যন্ত্রের সুইচ ON রেখে</span><span class="en">appliance switch ON</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">OL? → কর্ড/ফিউজ/সুইচ</span><span class="en">OL? → cord/fuse/switch</span><small><span class="bn">অর্ধেক-ভাগ করুন</span><span class="en">half-split</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">০Ω? → শর্ট! চালু করবেন না</span><span class="en">0Ω? → short! don't power</span><small><span class="bn">স্বাভাবিক মান? → বোর্ড/মোটর</span><span class="en">normal? → board/motor</span></small></div>
+  </div>
+
+  <h3>📏 <span class="bn">হিটার রেজিস্ট্যান্স চিট-শিট</span><span class="en">Heater resistance cheat-sheet</span></h3>
+  <p><span class="bn">ইস্ত্রি, কেটলি, রাইস কুকার, ওয়াটার হিটার — সবার ভেতরে নাইক্রোম হিটার। সূত্র: <b>R ≈ V² ÷ W</b> (V = 220)। ঠান্ডা অবস্থায় রিডিং এর চেয়ে ৫–১০% কম আসতে পারে — এটা স্বাভাবিক।</span><span class="en">Irons, kettles, rice cookers and water heaters all contain a nichrome heater. Formula: <b>R ≈ V² ÷ W</b> (V = 220). A cold reading may be 5–10% lower — that's normal.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ওয়াট</span><span class="en">Watts</span></th><th><span class="bn">প্রত্যাশিত Ω</span><span class="en">Expected Ω</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+    <tr><td>500 W</td><td>≈ 97 Ω</td><td>2.3 A</td><td><span class="bn">ছোট রাইস কুকার</span><span class="en">Small rice cooker</span></td></tr>
+    <tr><td>750 W</td><td>≈ 65 Ω</td><td>3.4 A</td><td><span class="bn">শুকনো ইস্ত্রি</span><span class="en">Dry iron</span></td></tr>
+    <tr><td>1000 W</td><td>≈ 48 Ω</td><td>4.5 A</td><td><span class="bn">ইস্ত্রি</span><span class="en">Iron</span></td></tr>
+    <tr><td>1500 W</td><td>≈ 32 Ω</td><td>6.8 A</td><td><span class="bn">কেটলি/রুম হিটার</span><span class="en">Kettle / room heater</span></td></tr>
+    <tr><td>2000 W</td><td>≈ 24 Ω</td><td>9.1 A</td><td><span class="bn">বড় কেটলি / গিজার</span><span class="en">Big kettle / geyser</span></td></tr>
+  </table></div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">ওয়াট → প্রত্যাশিত রেজিস্ট্যান্স</span><span class="en">Watts → expected resistance</span></h4>
+    <div class="row">
+      <label><span class="bn">লেবেলের ওয়াট (W)</span><span class="en">Rated watts (W)</span><input id="f-method-w" type="number" min="1" value="1000"></label>
+      <label><span class="bn">লাইন ভোল্টেজ (V)</span><span class="en">Line voltage (V)</span>
+        <select id="f-method-v"><option value="220" selected>220 V</option><option value="230">230 V</option><option value="240">240 V</option></select></label>
+      <label><span class="bn">আপনার মাপা Ω (ঐচ্ছিক)</span><span class="en">Your measured Ω (optional)</span><input id="f-method-m" type="number" min="0" step="0.1" placeholder="e.g. 46"></label>
+    </div>
+    <div class="result" id="f-method-out"></div>
+  </div>
+
+  <h3>📋 <span class="bn">প্রিন্ট করে রাখার চেকলিস্ট</span><span class="en">Printable checklist</span></h3>
+  <div class="card">
+    <ul class="check">
+      <li><span class="bn">প্লাগ খুলেছি, ক্যাপাসিটর ডিসচার্জ করেছি</span><span class="en">Unplugged, capacitors discharged</span></li>
+      <li><span class="bn">মালিকের কাছে ঘটনা শুনেছি</span><span class="en">Heard the owner's story</span></li>
+      <li><span class="bn">পোড়া দাগ / ফোলা ক্যাপাসিটর / ঢিলা তার দেখেছি</span><span class="en">Checked for burns, bulged caps, loose wires</span></li>
+      <li><span class="bn">সকেটে ২২০V আছে নিশ্চিত হয়েছি</span><span class="en">Confirmed 220V at the socket</span></li>
+      <li><span class="bn">প্লাগ পিন থেকে Ω মেপেছি (সুইচ ON)</span><span class="en">Measured Ω across plug pins (switch ON)</span></li>
+      <li><span class="bn">কর্ডের প্রতিটি তার আলাদা করে বিপ দিয়ে চেক করেছি — বাঁকিয়ে বাঁকিয়ে</span><span class="en">Beeped each cord core separately while flexing it</span></li>
+      <li><span class="bn">ফিউজ / থার্মাল ফিউজ / থার্মোস্ট্যাট চেক করেছি</span><span class="en">Checked fuse / thermal fuse / thermostat</span></li>
+      <li><span class="bn">লোড (হিটার/মোটর) এর Ω প্রত্যাশিত মানের সাথে মিলিয়েছি</span><span class="en">Matched load (heater/motor) Ω with the expected value</span></li>
+      <li><span class="bn">বডি থেকে পিনে Ω = OL (লিক নেই) নিশ্চিত করেছি</span><span class="en">Confirmed pin-to-body Ω = OL (no leakage)</span></li>
+      <li><span class="bn">একই রেটিংয়ের পার্টস লাগিয়েছি, সিরিজ বাতি দিয়ে টেস্ট করেছি</span><span class="en">Fitted same-rating parts, tested through a series lamp</span></li>
+      <li><span class="bn">খাতায় লিখে রেখেছি</span><span class="en">Noted it in my logbook</span></li>
+    </ul>
+  </div>
+
+  <h3>🛒 <span class="bn">যা লাগবে ও আনুমানিক খরচ</span><span class="en">What you need &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">কেন</span><span class="en">Why</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">ডিজিটাল মাল্টিমিটার</span><span class="en">Digital multimeter</span></td><td><span class="bn">সব মাপজোক</span><span class="en">All measurements</span></td><td>৳ 450–1500</td></tr>
+    <tr><td><span class="bn">টেস্টার স্ক্রুড্রাইভার</span><span class="en">Tester screwdriver</span></td><td><span class="bn">ফেজ আছে কিনা</span><span class="en">Is phase present?</span></td><td>৳ 50–150</td></tr>
+    <tr><td><span class="bn">সিরিজ বাতি বোর্ড</span><span class="en">Series lamp board</span></td><td><span class="bn">মেরামতের পর নিরাপদ প্রথম চালু</span><span class="en">Safe first power-up after repair</span></td><td>৳ 150–300</td></tr>
+    <tr><td><span class="bn">স্ক্রুড্রাইভার সেট, প্লায়ার্স</span><span class="en">Screwdriver set, pliers</span></td><td><span class="bn">খোলা ও লাগানো</span><span class="en">Opening and assembling</span></td><td>৳ 300–800</td></tr>
+  </table></div>
+  <p><span class="bn">টুল সম্পর্কে বিস্তারিত: <a href="#e-multimeter" data-section="e-multimeter">মাল্টিমিটার</a>, <a href="#e-tester" data-section="e-tester">টেস্টার ও সিরিজ বাতি</a>।</span><span class="en">Tool details: <a href="#e-multimeter" data-section="e-multimeter">Multimeter</a>, <a href="#e-tester" data-section="e-tester">Tester &amp; series lamp</a>.</span></p>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">খোলার আগে মোবাইলে ছবি তুলুন — কোন তার কোথায় ছিল। জোড়া লাগাতে এই ছবিই আপনার "ম্যানুয়াল"।</span><span class="en">Take phone photos before you disassemble — which wire went where. That photo becomes your "manual" for reassembly.</span></li>
+      <li><span class="bn">"সবচেয়ে সহজ জিনিস আগে" — প্লাগের স্ক্রু ঢিলা, কর্ড ভাঙা আর ফিউজ — এই তিনটাই অর্ধেকের বেশি কেসের উত্তর।</span><span class="en">"Simplest thing first" — loose plug screws, broken cords and blown fuses explain over half of all cases.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ বা ফিউজ উড়ে গেলে শুধু বদলে চালু করবেন না — কেন উড়েছে সেটা আগে খুঁজুন (শর্ট, থার্মোস্ট্যাট আটকে যাওয়া)।</span><span class="en">If a fuse or thermal fuse blew, don't just replace it and power up — first find why it blew (a short, a stuck thermostat).</span></li>
+      <li><span class="bn">ছোট স্ক্রুগুলো একটা ম্যাগনেট বা ডিমের ট্রেতে ধাপ অনুযায়ী রাখুন।</span><span class="en">Keep small screws on a magnet or in an egg tray, in step order.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></b>
+    <p><span class="bn">ঘরের ওয়্যারিং পুড়ে গেলে, MCB বারবার কাটলে, বডিতে শক লাগলে যার কারণ খুঁজে পাচ্ছেন না, বা মাইক্রোওয়েভ/AC/ফ্রিজের কম্প্রেসর — এগুলো লাইসেন্সধারী ইলেকট্রিশিয়ান/সার্ভিস সেন্টারের কাজ।</span><span class="en">Burnt house wiring, an MCB that keeps tripping, an unexplained shock from a body, or microwave/AC/fridge compressor work — these need a licensed electrician or a service centre.</span></p>
+  </div>
+
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">গোয়েন্দা খেলা! একটা টর্চ লাইট (ব্যাটারির) নষ্ট করে বড়দের দিয়ে লুকিয়ে একটা সমস্যা রাখুন — ব্যাটারি উল্টো, স্প্রিং ময়লা বা বাল্ব ঢিলা। তারপর ১০ ধাপ মেনে খুঁজে বের করুন!</span><span class="en">Detective game! Ask an adult to hide one fault in a battery torch — a reversed battery, a dirty spring or a loose bulb. Then find it using the 10 steps!</span></p>
+  </div>
+
+<script>
+(function () {
+  var w = document.getElementById('f-method-w');
+  var v = document.getElementById('f-method-v');
+  var m = document.getElementById('f-method-m');
+  var out = document.getElementById('f-method-out');
+  function calc() {
+    var W = parseFloat(w.value), V = parseFloat(v.value), M = parseFloat(m.value);
+    if (!(W > 0)) { out.innerHTML = '<span class="bn">ওয়াট লিখুন</span><span class="en">Enter watts</span>'; return; }
+    var R = V * V / W, I = W / V;
+    var html = 'R ≈ ' + R.toFixed(1) + ' Ω &nbsp;(' + (R * 0.9).toFixed(0) + '–' + (R * 1.05).toFixed(0) + ' Ω cold) &nbsp;•&nbsp; I ≈ ' + I.toFixed(2) + ' A';
+    if (m.value !== '' && M >= 0) {
+      var ratio = M / R, verdict;
+      if (M < 1) verdict = '<span class="bn">❌ প্রায় ০Ω — শর্ট! চালু করবেন না।</span><span class="en">❌ Near 0Ω — short circuit! Do not power it.</span>';
+      else if (ratio >= 0.8 && ratio <= 1.15) verdict = '<span class="bn">✅ ঠিক আছে — হিটার ভালো।</span><span class="en">✅ Within range — heater is good.</span>';
+      else if (ratio > 1.15 && ratio < 3) verdict = '<span class="bn">⚠️ বেশি — লেবেলের ওয়াট ভুল, ঢিলা সংযোগ, বা হিটার দুর্বল।</span><span class="en">⚠️ Too high — wrong rating on label, loose connection or a weak heater.</span>';
+      else if (ratio >= 3) verdict = '<span class="bn">❌ অনেক বেশি — হিটার প্রায় খোলা/ভাঙা বা সিরিজে অন্য কিছু।</span><span class="en">❌ Far too high — heater nearly open, or something else is in series.</span>';
+      else verdict = '<span class="bn">⚠️ কম — আংশিক শর্ট, অথবা বেশি ওয়াটের হিটার।</span><span class="en">⚠️ Too low — partial short, or a higher-watt heater.</span>';
+      html += '<br>' + verdict;
+    }
+    out.innerHTML = html;
+  }
+  [w, v, m].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</section>
+
+<!-- ========================= F-FAN ========================= -->
+<section class="page" id="f-fan">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🌀 <span class="bn">সিলিং ও টেবিল ফ্যান</span><span class="en">Ceiling &amp; table fan</span></h2>
+    <p class="lead"><span class="bn">বাংলাদেশে সবচেয়ে বেশি নষ্ট হওয়া যন্ত্র ফ্যান — আর ১০টার মধ্যে প্রায় ৬টাই ঠিক হয় শুধু একটা ৳৫০–১০০-এর ক্যাপাসিটর বদলে।</span><span class="en">The fan is the most-repaired appliance in Bangladesh — and roughly 6 out of 10 "slow fan" cases are fixed with a ৳50–100 capacitor.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳৫০–৯০০</span><span class="en">৳50–900</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">শুধু সুইচ নয় — MCB/মেইন সুইচ বন্ধ করুন। অনেক বাড়িতে সুইচ নিউট্রালে লাগানো, তাই সুইচ অফেও ফ্যানের তারে ফেজ থাকতে পারে। টেস্টার দিয়ে নিশ্চিত হোন।</span><span class="en">Turn off the MCB/main switch, not just the wall switch. In many homes the switch is wrongly on neutral, so the fan wires can still carry phase. Confirm with a tester.</span></li>
+      <li><span class="bn">ফ্যান ক্যাপাসিটর চার্জ ধরে রাখে — ছোঁয়ার আগে ১০k–১০০kΩ রেজিস্টর দিয়ে দুই তার ছুঁইয়ে ডিসচার্জ করুন।</span><span class="en">A fan capacitor holds charge — discharge it with a 10k–100kΩ resistor across its two wires before touching.</span></li>
+      <li><span class="bn">মই শক্ত করে ধরে রাখার জন্য একজন রাখুন। ঘুরন্ত ব্লেডে কখনো হাত দেবেন না।</span><span class="en">Have someone hold the ladder. Never put a hand near moving blades.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">ধীরে ঘোরে • গুনগুন করে কিন্তু ঘোরে না • হাত দিয়ে ঘুরিয়ে দিলে চলে • একদম সাড়া নেই • রেগুলেটর কাজ করে না • শব্দ/দোলা • বডিতে শক • পোড়া গন্ধ।</span><span class="en">Slow speed • hums but won't turn • runs only when pushed • totally dead • regulator doesn't work • noise/wobble • shock from body • burning smell.</span></p>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → কী চেক করবেন</span><span class="en">Symptom → cause → what to check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">গুনগুন করে, ঘোরে না; ধাক্কা দিলে চলে</span><span class="en">Hums, won't start; runs if pushed</span></td><td><span class="bn">ক্যাপাসিটর মৃত, অথবা স্টার্ট ওয়াইন্ডিং খোলা</span><span class="en">Dead capacitor, or open start winding</span></td><td><span class="bn">ক্যাপাসিটরের µF; C–S ওয়াইন্ডিং Ω</span><span class="en">Capacitor µF; C–S winding Ω</span></td></tr>
+    <tr><td><span class="bn">ফুল স্পিডেও ধীরে ঘোরে</span><span class="en">Slow even at full speed</span></td><td><span class="bn">দুর্বল ক্যাপাসিটর (সবচেয়ে বেশি), শুকনো/ক্ষয়ে যাওয়া বিয়ারিং, লো ভোল্টেজ</span><span class="en">Weak capacitor (most common), dry/worn bearing, low voltage</span></td><td><span class="bn">µF মাপুন; বন্ধ অবস্থায় হাতে ঘোরালে কয়েক পাক ঘোরা উচিত; সকেটে ভোল্টেজ</span><span class="en">Measure µF; when off it should coast several turns by hand; socket voltage</span></td></tr>
+    <tr><td><span class="bn">একদম সাড়া নেই, গুনগুনও না</span><span class="en">Totally dead, no hum</span></td><td><span class="bn">সাপ্লাই নেই, সুইচ/রেগুলেটর খোলা, ডাউনরডের তার ছেঁড়া, ওয়াইন্ডিং খোলা</span><span class="en">No supply, open switch/regulator, broken wire in down-rod, open winding</span></td><td><span class="bn">সিলিং রোজে টেস্টার; রেগুলেটর বাইপাস; ওয়াইন্ডিং Ω</span><span class="en">Tester at ceiling rose; bypass regulator; winding Ω</span></td></tr>
+    <tr><td><span class="bn">সবসময় ফুল স্পিড, রেগুলেটর কাজ করে না</span><span class="en">Always full speed, regulator does nothing</span></td><td><span class="bn">রেগুলেটরের ট্রায়াক শর্ট</span><span class="en">Regulator triac shorted</span></td><td><span class="bn">রেগুলেটর বদলে দেখুন</span><span class="en">Swap the regulator</span></td></tr>
+    <tr><td><span class="bn">কটকট / ঘড়ঘড় শব্দ</span><span class="en">Clicking / grinding noise</span></td><td><span class="bn">বিয়ারিং নষ্ট, ক্যানোপি/ব্লেড স্ক্রু ঢিলা, কিছু ঘষা খাচ্ছে</span><span class="en">Worn bearing, loose canopy/blade screws, something rubbing</span></td><td><span class="bn">হাতে ঘুরিয়ে শুনুন; সব স্ক্রু টাইট করুন</span><span class="en">Spin by hand and listen; tighten all screws</span></td></tr>
+    <tr><td><span class="bn">দোলে / কাঁপে</span><span class="en">Wobbles</span></td><td><span class="bn">ব্লেড বাঁকা/ওজন অসমান, ডাউনরড পিন ঢিলা</span><span class="en">Bent/unbalanced blade, loose down-rod pin</span></td><td><span class="bn">ব্লেডের উচ্চতা মাপুন, ব্যালান্স টেস্ট</span><span class="en">Measure blade tip heights, balance test</span></td></tr>
+    <tr><td><span class="bn">বডিতে শক লাগে</span><span class="en">Shock from body</span></td><td><span class="bn">ওয়াইন্ডিং থেকে বডিতে লিক, তারের ইনসুলেশন চিপকে গেছে</span><span class="en">Winding leaking to body, pinched wire insulation</span></td><td><span class="bn">যেকোনো তার থেকে বডি Ω = OL হওয়া উচিত</span><span class="en">Any wire to body should read OL</span></td></tr>
+    <tr><td><span class="bn">গরম হয়ে পোড়া গন্ধ</span><span class="en">Overheats, burning smell</span></td><td><span class="bn">বিয়ারিং জ্যাম, ভুল (বড়) ক্যাপাসিটর, ওয়াইন্ডিং টার্ন শর্ট</span><span class="en">Jammed bearing, wrong (oversized) capacitor, shorted winding turns</span></td><td><span class="bn">ওয়াইন্ডিং Ω তুলনা; ক্ল্যাম্প মিটারে কারেন্ট (সাধারণ ~0.25–0.4A)</span><span class="en">Compare winding Ω; clamp-meter current (normal ~0.25–0.4A)</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ভেতরের ওয়্যারিং</span><span class="en">Inside wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 620 270" role="img" aria-label="Ceiling fan PSC motor wiring with capacitor">
+      <g fill="none" stroke-width="3">
+        <path d="M20,40 H80" stroke="#dc2626"/>
+        <rect x="80" y="26" width="60" height="28" rx="5" fill="#fff" stroke="#334155"/>
+        <path d="M140,40 H180" stroke="#dc2626"/>
+        <rect x="180" y="26" width="90" height="28" rx="5" fill="#fff" stroke="#334155"/>
+        <path d="M270,40 H330 V75" stroke="#dc2626"/>
+        <path d="M330,75 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20" stroke="#b45309"/>
+        <path d="M330,155 V210 H470 V155" stroke="#111827"/>
+        <path d="M470,75 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20 a10,10 0 0,1 0,20" stroke="#b45309"/>
+        <path d="M330,40 H392 M408,40 H470 V75" stroke="#334155"/>
+        <path d="M392,22 V58 M408,22 V58" stroke="#1d4ed8" stroke-width="4"/>
+        <path d="M330,210 V245 H20" stroke="#111827"/>
+      </g>
+      <g fill="#334155"><circle cx="330" cy="40" r="5"/><circle cx="470" cy="40" r="5"/><circle cx="330" cy="210" r="5"/></g>
+      <g font-size="14" fill="#0f172a">
+        <text x="20" y="30">L 220V</text><text x="20" y="238">N</text>
+        <text x="110" y="45" text-anchor="middle" font-size="12">SWITCH</text>
+        <text x="225" y="45" text-anchor="middle" font-size="12">REGULATOR</text>
+        <text x="345" y="120">Run</text><text x="345" y="136" font-size="12">(main)</text>
+        <text x="485" y="120">Start</text><text x="485" y="136" font-size="12">(aux)</text>
+        <text x="300" y="34" font-weight="700">R</text><text x="480" y="34" font-weight="700">S</text>
+        <text x="342" y="228" font-weight="700">C (common)</text>
+        <text x="400" y="78" text-anchor="middle" font-size="12" fill="#1d4ed8">2.25–3.5µF</text>
+        <text x="400" y="94" text-anchor="middle" font-size="12" fill="#1d4ed8">440V AC</text>
+      </g>
+      <text x="545" y="60" font-size="12" fill="#64748b">Swap R↔S on</text>
+      <text x="545" y="76" font-size="12" fill="#64748b">capacitor =</text>
+      <text x="545" y="92" font-size="12" fill="#64748b">reverse turn</text>
+    </svg>
+    <div class="caption"><span class="bn">PSC মোটর: মেইন যায় Common ও Run-এ; ক্যাপাসিটর থাকে Run ও Start-এর মাঝে। ক্যাপাসিটর Start ওয়াইন্ডিং-এ কারেন্টকে একটু "আগে" নিয়ে যায় — তাতেই ঘোরার ধাক্কা তৈরি হয়।</span><span class="en">PSC motor: mains goes to Common and Run; the capacitor sits between Run and Start. It shifts the current in the Start winding "ahead" in time — that's what creates the turning push.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <p><span class="bn">প্রতিটি কার্ডে ছবি, লক্ষণ, কারণ, চেক ও সমাধান। রং দেখে বুঝুন: 🟢 নিজে পারবেন, 🟡 সাবধানে/বড়দের সাথে, 🔴 মিস্ত্রি ডাকুন।</span><span class="en">Each card shows the picture, symptom, cause, check and fix. Colour code: 🟢 DIY, 🟡 with care / with an adult, 🔴 call a pro.</span></p>
+  <div class="issue-grid">
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Weak or dead capacitor"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="45" y="55" width="90" height="70" rx="8" fill="#1f2937"/><text font-family="Inter,sans-serif" x="90" y="95" font-size="15" fill="#f8fafc" text-anchor="middle" font-weight="700">2.5µF</text><text font-family="Inter,sans-serif" x="90" y="113" font-size="11" fill="#cbd5e1" text-anchor="middle" font-weight="400">440V AC</text><path d="M70,125 V160 M110,125 V160" stroke="#dc2626" stroke-width="3"/><circle cx="90" cy="35" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><path d="M84,35 L89,40 L97,29" stroke="#16a34a" stroke-width="3" fill="none"/><path d="M170,60 Q165,40 210,40 Q255,40 250,60 L255,125 H165 Z" fill="#1f2937"/><path d="M175,62 Q210,48 245,62" stroke="#f59e0b" stroke-width="3" fill="none"/><path d="M190,125 V160 M230,125 V160" stroke="#dc2626" stroke-width="3"/><circle cx="210" cy="28" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M204,22 L216,34 M216,22 L204,34" stroke="#dc2626" stroke-width="3"/><text font-family="Inter,sans-serif" x="210" y="100" font-size="15" fill="#fca5a5" text-anchor="middle" font-weight="700">1.1µF</text><text font-family="Inter,sans-serif" x="90" y="180" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">good</text><text font-family="Inter,sans-serif" x="210" y="180" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">bulged / weak</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">দুর্বল / নষ্ট ক্যাপাসিটর</span><span class="en">Weak or dead capacitor</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ধীরে ঘোরে, বা গুনগুন করে কিন্তু ঘোরে না; ধাক্কা দিলে চলে।</span><span class="en">Slow, or hums but won't start; runs if pushed.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ক্যাপাসিটরের µF কমে গেছে — বাংলাদেশে ফ্যান সমস্যার সবচেয়ে বড় কারণ।</span><span class="en">The capacitor has lost µF — the most common fan fault in Bangladesh.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডিসচার্জ করে খুলে µF মোডে মাপুন: লেবেলের ৮০%-এর নিচে = বদলান। ফোলা/তেল বের হলে মাপার দরকার নেই।</span><span class="en">Discharge, disconnect and measure in µF mode: below 80% of label = replace. Bulged/leaking = replace without measuring.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF (যেমন 2.5µF) ও ≥440V AC রেটিংয়ের ক্যাপাসিটর বসান (৳৫০–১০০)। বড় µF দিলে মোটর গরম হয়।</span><span class="en">Fit the same µF (e.g. 2.5µF) rated ≥440V AC (৳50–100). A bigger µF makes the motor run hot.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-fan-bearing-4.jpg" alt="Ball bearing parts (numbered)" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Ball-bearing-numbered.png" target="_blank" rel="noopener">Niabot</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+      <h4><span class="bn">বিয়ারিং নষ্ট — খড়খড় শব্দ</span><span class="en">Worn bearing — grinding noise</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ঘড়ঘড়/কটকট শব্দ; বন্ধ অবস্থায় হাতে ঘোরালে শক্ত লাগে বা তাড়াতাড়ি থামে।</span><span class="en">Grinding/clicking; with power off it feels stiff or stops quickly when spun.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বিয়ারিংয়ের গ্রিজ শুকিয়ে বা বল ক্ষয় হয়ে গেছে; ধুলা ঢুকেছে।</span><span class="en">Bearing grease has dried out or the balls are worn; dust got in.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পাওয়ার বন্ধে ব্লেড ঘুরিয়ে ছেড়ে দিন — ভালো ফ্যান কয়েক পাক মসৃণ ঘোরে।</span><span class="en">Power off, spin a blade and let go — a healthy fan coasts smoothly for several turns.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ফ্যান নামিয়ে দুই বিয়ারিং একই নম্বরের (যেমন 6201/6202) দিয়ে বদলান — মিস্ত্রির কাজ, ৳২০০–৪০০।</span><span class="en">Take the fan down and replace both bearings with the same number (e.g. 6201/6202) — a mechanic job, ৳200–400.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/n-regulator-4.jpg" alt="Old-style big fan regulator" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Usha_Ceiling_fan_regulator_(1).jpg" target="_blank" rel="noopener">Bindydad123</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">পুরোনো রেগুলেটর গরম / কাজ করে না</span><span class="en">Old regulator hot or not working</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কম স্পিডে বেশি গরম, শুধু ফুল স্পিডে চলে, বা একটা ধাপে বন্ধ হয়ে যায়।</span><span class="en">Very hot at low speed, works only at full speed, or one step is dead.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পুরোনো কয়েল রেগুলেটরে তার পুড়ে গেছে, বা ইলেকট্রনিক রেগুলেটরের ট্রায়াক শর্ট।</span><span class="en">Burnt coil in an old resistive regulator, or a shorted triac in an electronic one.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB বন্ধ করে রেগুলেটরের দুই তার জুড়ে দিন (বাইপাস) — ফ্যান ফুল স্পিডে চললে দোষ রেগুলেটরের।</span><span class="en">MCB off, join the regulator's two wires (bypass) — if the fan runs at full speed, the regulator is the fault.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নিঃশব্দ ও ঠান্ডা থাকা ক্যাপাসিটর স্টেপ-টাইপ রেগুলেটর লাগান (৳২৫০–৬০০)। বিস্তারিত: ফ্যান রেগুলেটর পাতা।</span><span class="en">Fit a silent, cool step-type capacitor regulator (৳250–600). Details on the fan regulator page.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Fan wobbles"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="140" y="10" width="20" height="50" fill="#94a3b8" stroke="#334155"/><ellipse cx="150" cy="75" rx="40" ry="16" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><path d="M110,80 L20,92 L22,104 L112,90 Z" fill="#cbd5e1" stroke="#334155"/><path d="M190,80 L280,110 L276,122 L188,90 Z" fill="#cbd5e1" stroke="#334155"/><path d="M20,140 H280" stroke="#64748b" stroke-dasharray="5 4"/><path d="M22,104 V140 M278,122 V140" stroke="#dc2626" stroke-width="2"/><text font-family="Inter,sans-serif" x="55" y="126" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">h1</text><text font-family="Inter,sans-serif" x="255" y="135" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">h2</text><text font-family="Inter,sans-serif" x="150" y="172" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="400">blade tips at different heights</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">ফ্যান দোলে / কাঁপে</span><span class="en">Fan wobbles</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ঘোরার সময় পুরো ফ্যান দোলে, রড কাঁপে।</span><span class="en">The whole fan sways and the rod shakes while running.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্লেড বাঁকা বা ওজন অসমান, ব্লেডের স্ক্রু ঢিলা, ডাউনরড পিন ঢিলা।</span><span class="en">Bent or unbalanced blade, loose blade screws, loose down-rod pin.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্রতিটি ব্লেডের ডগা থেকে ছাদ পর্যন্ত উচ্চতা মাপুন — ৩–৪ মিমির বেশি পার্থক্য = সমস্যা।</span><span class="en">Measure each blade tip to the ceiling — more than 3–4 mm difference = problem.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">স্ক্রু টাইট করুন, বাঁকা ব্লেড আলতো সোজা করুন বা ব্যালান্স ক্লিপ/ছোট ওজন টেপ দিয়ে লাগান।</span><span class="en">Tighten screws, gently straighten the bent blade, or add a balance clip / small weight with tape.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Loose canopy or screws — rattling"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="140" y="10" width="20" height="40" fill="#94a3b8" stroke="#334155"/><path d="M110,50 H190 L200,80 H100 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><ellipse cx="150" cy="105" rx="60" ry="22" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><circle cx="110" cy="66" r="5" fill="#f59e0b"/><circle cx="190" cy="66" r="5" fill="#f59e0b"/><path d="M222,60 q8,-6 0,-12 M232,66 q12,-12 0,-24" stroke="#f59e0b" stroke-width="3" fill="none"/><text font-family="Inter,sans-serif" x="150" y="150" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">loose canopy / blade screws</text><text font-family="Inter,sans-serif" x="150" y="172" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">tighten all screws, add rubber</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">ক্যানোপি/স্ক্রু ঢিলা — খটখট শব্দ</span><span class="en">Loose canopy or screws — rattling</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">প্রতি ঘূর্ণনে খটখট বা টুংটাং শব্দ।</span><span class="en">A tick or rattle every revolution.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">উপরের ক্যানোপি বা ব্লেডের স্ক্রু ঢিলা, কিছু ঘষা খাচ্ছে।</span><span class="en">The top canopy or blade screws are loose, or something is rubbing.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB বন্ধ করে মই থেকে সব স্ক্রু হাতে নেড়ে দেখুন।</span><span class="en">MCB off, check every screw by hand from a ladder.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সব স্ক্রু টাইট করুন; ক্যানোপির নিচে পাতলা রাবার লাগান।</span><span class="en">Tighten every screw; add a thin rubber strip under the canopy.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Spins backwards after capacitor change"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><circle cx="150" cy="90" r="20" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><path d="M150,90 L80,60 M150,90 L220,60 M150,90 L150,165" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/><path d="M90,30 A75,75 0 0,1 215,30" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#f-fan-arr-rev)"/><defs><marker id="f-fan-arr-rev" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/></marker></defs><text font-family="Inter,sans-serif" x="150" y="186" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">swap capacitor between R and S to reverse</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">ক্যাপাসিটর বদলের পর উল্টো ঘোরে</span><span class="en">Spins backwards after capacitor change</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাতাস নিচে না এসে উপরে যায়।</span><span class="en">Air goes up instead of down.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ক্যাপাসিটরের তার ভুল ওয়াইন্ডিং-এ লেগেছে (R ও S অদলবদল)।</span><span class="en">Capacitor wires landed on the wrong windings (R and S swapped).</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্লেডের ঘোরার দিক দেখুন — নিচ থেকে দেখলে সাধারণত ঘড়ির কাঁটার উল্টো দিকে।</span><span class="en">Check rotation — seen from below, normally anticlockwise.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">MCB বন্ধ করে ক্যাপাসিটরের দুই প্রান্ত R ও S-এর মধ্যে অদলবদল করুন।</span><span class="en">MCB off, swap the capacitor's two ends between R and S.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Burnt winding — smell and heat"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><circle cx="150" cy="95" r="62" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><circle cx="150" cy="95" r="36" fill="#b45309" stroke="#78350f" stroke-width="3"/><path d="M130,80 q10,10 0,20 M150,75 q10,12 0,26 M170,80 q10,10 0,20" stroke="#1f2937" stroke-width="5" fill="none" opacity=".75"/><path d="M120,25 q6,-10 0,-18 M150,25 q6,-10 0,-18 M180,25 q6,-10 0,-18" stroke="#64748b" stroke-width="3" fill="none"/><text font-family="Inter,sans-serif" x="150" y="182" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="400">dark, smelly winding = rewind / replace</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+      <h4><span class="bn">ওয়াইন্ডিং পোড়া — গন্ধ ও গরম</span><span class="en">Burnt winding — smell and heat</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পোড়া বার্নিশের গন্ধ, বডি খুব গরম, MCB কাটে বা একদম মরা।</span><span class="en">Burnt-varnish smell, very hot body, trips MCB or totally dead.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বিয়ারিং জ্যাম, ভুল বড় ক্যাপাসিটর বা লো ভোল্টেজে দীর্ঘক্ষণ চলায় ওয়াইন্ডিং পুড়েছে।</span><span class="en">Jammed bearing, an oversized capacitor or long running at low voltage burnt the winding.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ওয়াইন্ডিং Ω তুলনা (C–R, C–S, R–S); যেকোনো তার → বডি = OL হওয়া উচিত।</span><span class="en">Compare winding Ω (C–R, C–S, R–S); any wire → body must be OL.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">রিওয়াইন্ডিং (৳৪০০–৮০০) বা নতুন ফ্যান। কারণটাও (বিয়ারিং/ক্যাপাসিটর) ঠিক করুন।</span><span class="en">Rewind (৳400–800) or a new fan. Fix the cause too (bearing/capacitor).</span></dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>ধাক্কা টেস্ট (শুধু সিদ্ধান্ত নিতে):</b> ফ্যান অন করুন, গুনগুন করলে একটা লম্বা শুকনো কাঠি দিয়ে ব্লেডে আলতো ধাক্কা দিন (হাত দিয়ে নয়)। যেদিকে ধাক্কা দিলেন সেদিকেই ঘুরতে থাকলে → ক্যাপাসিটর বা স্টার্ট ওয়াইন্ডিং সমস্যা (প্রায় সবসময় ক্যাপাসিটর)। তারপর সাথে সাথে বন্ধ করুন।</span><span class="en"><b>Push test (diagnosis only):</b> switch on; if it hums, gently push a blade with a long dry stick (not your hand). If it keeps spinning in whichever direction you pushed → capacitor or start winding fault (almost always the capacitor). Switch off right away.</span></li>
+    <li><span class="bn"><b>বিয়ারিং টেস্ট:</b> পাওয়ার বন্ধে ব্লেড হাতে ঘুরিয়ে ছেড়ে দিন। ভালো ফ্যান মসৃণভাবে কয়েক পাক ঘোরে। শক্ত লাগলে/খড়খড় করলে → বিয়ারিং।</span><span class="en"><b>Bearing test:</b> with power off, spin a blade and let go. A healthy fan coasts smoothly for several turns. Stiff or gritty → bearing.</span></li>
+    <li><span class="bn"><b>ক্যাপাসিটর মাপুন:</b> ক্যানোপি খুলে ক্যাপাসিটর ডিসচার্জ করে তার খুলুন। মিটারের ক্যাপাসিট্যান্স (F / µF) মোডে মাপুন। লেবেল 2.5µF হলে 2.3–2.6µF ভালো। ৮০%-এর নিচে → বদলান। ফোলা, তেল বের হওয়া বা ফাটা হলে মাপার দরকার নেই — বদলান।</span><span class="en"><b>Measure the capacitor:</b> open the canopy, discharge and disconnect the capacitor. Measure in capacitance (F / µF) mode. For a 2.5µF label, 2.3–2.6µF is good. Below 80% → replace. Bulged, leaking or cracked → replace without measuring.</span></li>
+    <li><span class="bn"><b>রেগুলেটর বাইপাস:</b> মেইন বন্ধ করে রেগুলেটরের দুই তার একসাথে জুড়ে দিন (টেপ দিন)। ফ্যান এখন ফুল স্পিডে ঠিকমতো চললে → রেগুলেটর নষ্ট।</span><span class="en"><b>Bypass the regulator:</b> mains off, join the regulator's two wires together (tape them). If the fan now runs properly at full speed → the regulator is faulty.</span></li>
+    <li><span class="bn"><b>৩টা তার চিনুন ও ওয়াইন্ডিং মাপুন</b> (নিচের টেবিল)। কোনো জোড়ায় OL → ওয়াইন্ডিং/তার খোলা। যেকোনো তার থেকে মোটরের বডিতে OL হতে হবে।</span><span class="en"><b>Identify the 3 wires and measure the windings</b> (table below). OL on any pair → open winding or wire. Every wire to motor body must read OL.</span></li>
+    <li><span class="bn"><b>ব্লেড ব্যালান্স:</b> সব ব্লেডের ডগা থেকে ছাদ পর্যন্ত দূরত্ব মাপুন — সমান হওয়া উচিত। দোলা থাকলে হালকা ব্লেডের মাঝখানে একটা কয়েন টেপ দিয়ে লাগিয়ে দেখুন কোথায় কমে।</span><span class="en"><b>Blade balance:</b> measure each blade tip to the ceiling — they should match. For wobble, tape a coin mid-blade on one blade at a time and see where the wobble reduces.</span></li>
+  </ol>
+
+  <h4>🔎 <span class="bn">৩টা তার চেনার কৌশল (Common / Run / Start)</span><span class="en">Identifying 3 wires (Common / Run / Start)</span></h4>
+  <p><span class="bn">তারগুলোকে A, B, C নাম দিন। তিন জোড়া মাপুন। <b>সবচেয়ে বেশি Ω</b> যে জোড়ায় = Run + Start সিরিজে; বাকি তারটাই <b>Common</b>। Common থেকে যেটায় কম Ω = <b>Run</b>, বেশি Ω = <b>Start</b>।</span><span class="en">Name the wires A, B, C and measure all three pairs. The pair with the <b>highest Ω</b> = Run + Start in series; the remaining wire is <b>Common</b>. From Common, the lower reading is <b>Run</b>, the higher is <b>Start</b>.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জোড়া</span><span class="en">Pair</span></th><th><span class="bn">উদাহরণ রিডিং</span><span class="en">Example reading</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th></tr>
+    <tr><td>A – C</td><td>250 Ω</td><td><span class="bn">সবচেয়ে বেশি → A ও C হলো Run/Start-এর মাথা, B = Common</span><span class="en">Highest → A and C are Run/Start ends, B = Common</span></td></tr>
+    <tr><td>B – C</td><td>90 Ω</td><td><span class="bn">কম → C = Run (main)</span><span class="en">Lower → C = Run (main)</span></td></tr>
+    <tr><td>B – A</td><td>160 Ω</td><td><span class="bn">বেশি → A = Start (aux)। চেক: 90 + 160 = 250 ✔</span><span class="en">Higher → A = Start (aux). Check: 90 + 160 = 250 ✔</span></td></tr>
+  </table></div>
+  <p><span class="bn">ফ্যানের মডেলভেদে প্রতিটি ওয়াইন্ডিং সাধারণত কয়েক দশ থেকে কয়েকশো Ω। আসল সংখ্যার চেয়ে গুরুত্বপূর্ণ হলো: OL নয়, ০ নয়, আর যোগফল মেলে।</span><span class="en">Depending on the model, each winding is usually tens to a few hundred Ω. The exact number matters less than this: not OL, not 0, and the sum adds up.</span></p>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">ক্যাপাসিটর ভালো না দুর্বল?</span><span class="en">Is the capacitor good or weak?</span></h4>
+    <div class="row">
+      <label><span class="bn">লেবেলের মান (µF)</span><span class="en">Label value (µF)</span><input id="f-fan-label" type="number" step="0.05" min="0" value="2.5"></label>
+      <label><span class="bn">মাপা মান (µF)</span><span class="en">Measured (µF)</span><input id="f-fan-meas" type="number" step="0.01" min="0" value="1.9"></label>
+    </div>
+    <div class="result" id="f-fan-out"></div>
+  </div>
+
+  <h3>🎛️ <span class="bn">রেগুলেটর: পুরনো বনাম ইলেকট্রনিক</span><span class="en">Regulator: old vs electronic</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h4><span class="bn">পুরনো রেজিস্টিভ (বড় বাক্স)</span><span class="en">Old resistive (big box)</span></h4>
+      <p><span class="bn">ভেতরে তারের কয়েল রেজিস্টর। স্পিড কমালে বাড়তি বিদ্যুৎ তাপ হয়ে নষ্ট হয় — গরম হয়, বিল কমে না। কয়েল ছিঁড়ে গেলে নির্দিষ্ট স্টেপে ফ্যান বন্ধ থাকে।</span><span class="en">Wire-wound resistors inside. At low speed the extra energy becomes heat — it gets warm and doesn't save on the bill. A broken coil makes the fan stop at certain steps.</span></p>
+    </div>
+    <div class="card">
+      <h4><span class="bn">ইলেকট্রনিক (ট্রায়াক / স্টেপ-ক্যাপাসিটর)</span><span class="en">Electronic (triac / step-capacitor)</span></h4>
+      <p><span class="bn">ছোট, ঠান্ডা থাকে, বিদ্যুৎ বাঁচায়। ট্রায়াক শর্ট হলে সবসময় ফুল স্পিড; খোলা হলে একদম বন্ধ। কম স্পিডে মোটর গুনগুন করা ট্রায়াক টাইপে স্বাভাবিক।</span><span class="en">Small, runs cool, saves energy. A shorted triac gives permanent full speed; an open one gives no speed at all. Some hum at low speed is normal with triac types.</span></p>
+    </div>
+  </div>
+
+  <h3>🪭 <span class="bn">টেবিল / স্ট্যান্ড ফ্যান ও রিচার্জেবল ফ্যান</span><span class="en">Table / pedestal fan &amp; rechargeable fan</span></h3>
+  <ul class="check">
+    <li><span class="bn">একই PSC মোটর — ক্যাপাসিটর সাধারণত 1–2.5µF; সবসময় পুরনোটার লেবেল দেখে কিনুন।</span><span class="en">Same PSC motor — the capacitor is usually 1–2.5µF; always buy by the old one's label.</span></li>
+    <li><span class="bn">স্পিড সুইচ (১-২-৩) ওয়াইন্ডিংয়ের আলাদা ট্যাপে যায়, তাই ৪–৫টা তার থাকে। সুইচের কন্টাক্ট পুড়ে গেলে নির্দিষ্ট স্পিডে চলে না।</span><span class="en">The speed switch (1-2-3) feeds different winding taps, so there are 4–5 wires. Burnt switch contacts kill one speed.</span></li>
+    <li><span class="bn">অনেক টেবিল ফ্যানের ওয়াইন্ডিংয়ের ভেতরে লুকানো থার্মাল ফিউজ থাকে। একদম মরা অথচ ক্যাপাসিটর ভালো হলে — এটা চেক করুন।</span><span class="en">Many table fans hide a thermal fuse inside the winding. Totally dead with a good capacitor? Check this.</span></li>
+    <li><span class="bn">ঘোরা (oscillation) বন্ধ হলে: পেছনের গিয়ারবক্সের প্লাস্টিক গিয়ার ক্ষয়ে গেছে, বা নবটা উঠে আছে।</span><span class="en">Stopped oscillating: the plastic gear in the rear gearbox is worn, or the knob is pulled up.</span></li>
+    <li><span class="bn">রিচার্জেবল ফ্যান: সাধারণত 6V লেড-অ্যাসিড বা 18650 লিথিয়াম ব্যাটারি + DC মোটর। ব্যাটারি ভোল্টেজ মাপুন (6V ব্যাটারি চার্জ শেষে ~6.3–6.5V, 18650 ~4.1–4.2V)। ব্যাটারি ফুলে গেলে সাথে সাথে বদলান।</span><span class="en">Rechargeable fan: usually a 6V lead-acid or 18650 lithium battery + DC motor. Measure battery voltage (6V battery ~6.3–6.5V after full charge, 18650 ~4.1–4.2V). Replace a swollen battery immediately.</span></li>
+  </ul>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">ফ্যান ক্যাপাসিটর (2.25–3.5µF 440V)</span><span class="en">Fan capacitor (2.25–3.5µF 440V)</span></td><td>৳ 50–120</td></tr>
+    <tr><td><span class="bn">ইলেকট্রনিক রেগুলেটর</span><span class="en">Electronic regulator</span></td><td>৳ 150–400</td></tr>
+    <tr><td><span class="bn">বিয়ারিং (প্রতিটি)</span><span class="en">Bearing (each)</span></td><td>৳ 80–200</td></tr>
+    <tr><td><span class="bn">রিওয়াইন্ডিং (দোকানে)</span><span class="en">Rewinding (shop)</span></td><td>৳ 400–900</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ক্যাপাসিটর কেনার সময় µF একই রাখুন। বড় µF দিলে প্রথমে জোরে ঘোরে মনে হয়, কিন্তু ওয়াইন্ডিং গরম হয়ে পুড়ে যায়।</span><span class="en">Keep the same µF. A larger capacitor seems faster at first but overheats and burns the winding.</span></li>
+      <li><span class="bn">ভোল্টেজ রেটিং 400–450V AC-এর কম নেবেন না। "DC" লেখা ইলেকট্রোলাইটিক কখনো নয়।</span><span class="en">Never go below 400–450V AC rating. Never use an electrolytic marked "DC".</span></li>
+      <li><span class="bn">ব্র্যান্ডের ভালো ক্যাপাসিটর (৳১০০+) ২–৩ বছর চলে; সস্তাটা কয়েক মাসেই দুর্বল হয়।</span><span class="en">A good branded capacitor (৳100+) lasts 2–3 years; the cheapest one weakens in months.</span></li>
+      <li><span class="bn">ঘুরানোর দিক উল্টো? ক্যাপাসিটরের যে তার Run-এ ছিল সেটা Start-এ, Start-এর টা Run-এ বদলে দিন।</span><span class="en">Running backwards? Swap the capacitor ends between Run and Start.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a mechanic</span></b>
+    <p><span class="bn">ওয়াইন্ডিং পুড়ে গেলে (কালো, পোড়া গন্ধ, Ω অনেক কম), বিয়ারিং বের করতে পুলার লাগলে, বা সিলিং হুক নড়বড়ে হলে — রিওয়াইন্ডিং দোকান/ইলেকট্রিশিয়ান ডাকুন।</span><span class="en">If the winding is burnt (black, smells, Ω far too low), bearings need a puller, or the ceiling hook is loose — call a rewinding shop or electrician.</span></p>
+  </div>
+
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">মজার তথ্য: ফ্যানের ক্যাপাসিটর না থাকলে মোটর জানেই না কোন দিকে ঘুরবে! তাই হাত দিয়ে যেদিকে ধাক্কা দেবেন, সেদিকেই ঘোরে। (নিজে ধাক্কা দেবে না — শুধু বড়দের দেখাতে বলো।)</span><span class="en">Fun fact: without its capacitor, a fan motor doesn't know which way to turn! So it spins whichever way it's pushed. (Don't push it yourself — ask an adult to show you.)</span></p>
+  </div>
+
+<script>
+(function () {
+  var l = document.getElementById('f-fan-label');
+  var m = document.getElementById('f-fan-meas');
+  var out = document.getElementById('f-fan-out');
+  function calc() {
+    var L = parseFloat(l.value), M = parseFloat(m.value);
+    if (!(L > 0) || !(M >= 0)) { out.innerHTML = '<span class="bn">দুটো মানই লিখুন</span><span class="en">Enter both values</span>'; return; }
+    var pct = M * 100 / L, v;
+    if (pct > 110) v = '<span class="bn">⚠️ লেবেলের চেয়ে বেশি — মিটার/লেবেল আবার দেখুন।</span><span class="en">⚠️ Higher than label — recheck meter and label.</span>';
+    else if (pct >= 90) v = '<span class="bn">✅ ভালো — ক্যাপাসিটর ঠিক আছে।</span><span class="en">✅ Good — capacitor is fine.</span>';
+    else if (pct >= 80) v = '<span class="bn">⚠️ দুর্বল হচ্ছে — শীঘ্রই বদলান।</span><span class="en">⚠️ Getting weak — replace soon.</span>';
+    else v = '<span class="bn">❌ বদলান — ফ্যান ধীরে চলবে।</span><span class="en">❌ Replace — the fan will run slow.</span>';
+    out.innerHTML = pct.toFixed(0) + '% <br>' + v;
+  }
+  [l, m].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</section>
+
+<!-- ========================= F-IRON ========================= -->
+<section class="page" id="f-iron">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>👕 <span class="bn">ইলেকট্রিক ইস্ত্রি</span><span class="en">Electric iron</span></h2>
+    <p class="lead"><span class="bn">ইস্ত্রি খুব সাধারণ যন্ত্র: একটা হিটার, একটা তাপ-নিয়ন্ত্রক (থার্মোস্ট্যাট), একটা নিরাপত্তা ফিউজ আর একটা ছোট বাতি। তাই ঠিক করাও সহজ।</span><span class="en">An iron is simple: a heater, a heat controller (thermostat), a safety fuse and a small lamp. That makes it easy to fix.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">২০–৪০ মিনিট</span><span class="en">20–40 min</span></span>
+      <span class="tag cost"><span class="bn">৳২০–২৫০</span><span class="en">৳20–250</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">প্লাগ খুলুন এবং ইস্ত্রি পুরো ঠান্ডা হতে দিন (অন্তত ৩০ মিনিট)। সোলপ্লেট ২০০°C পর্যন্ত গরম হয়।</span><span class="en">Unplug and let it cool fully (at least 30 minutes). The soleplate reaches 200°C.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ কখনো তার দিয়ে বাইপাস করবেন না — থার্মোস্ট্যাট আটকে গেলে আগুন লাগতে পারে।</span><span class="en">Never bypass the thermal fuse with a wire — a stuck thermostat could then start a fire.</span></li>
+      <li><span class="bn">ইস্ত্রিতে ৩-পিন প্লাগ ও আর্থ তার থাকতে হবে। আর্থ ছাড়া ধাতব বডির ইস্ত্রি বিপজ্জনক।</span><span class="en">An iron needs a 3-pin plug and an earth wire. A metal-bodied iron without earth is dangerous.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">গরম হয় না • বাতি জ্বলে কিন্তু গরম হয় না • অতিরিক্ত গরম, কাপড় পোড়ে • মাঝে মাঝে কাজ করে • শক লাগে • স্টিম আসে না/পানি পড়ে।</span><span class="en">Doesn't heat • lamp on but no heat • overheats and scorches • works on and off • gives a shock • no steam / leaks water.</span></p>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">গরম হয় না, বাতিও জ্বলে না</span><span class="en">No heat, no lamp</span></td><td><span class="bn">কর্ড ছেঁড়া, প্লাগ, থার্মাল ফিউজ উড়ে গেছে, থার্মোস্ট্যাট কন্টাক্ট ময়লা</span><span class="en">Broken cord, plug, blown thermal fuse, dirty thermostat contacts</span></td><td><span class="bn">প্লাগ পিনে Ω (ডায়াল MAX); তারপর অর্ধেক-ভাগ</span><span class="en">Ω across plug pins (dial MAX); then half-split</span></td></tr>
+    <tr><td><span class="bn">বাতি জ্বলে কিন্তু গরম হয় না</span><span class="en">Lamp on, no heat</span></td><td><span class="bn">হিটার এলিমেন্ট খোলা (বাতি এলিমেন্টের সমান্তরালে, তাই বাতি জ্বলা মানে কারেন্ট এলিমেন্ট পর্যন্ত পৌঁছেছে)</span><span class="en">Element open (the lamp is in parallel with the element, so a lit lamp means power reaches the element)</span></td><td><span class="bn">এলিমেন্টের দুই টার্মিনালে Ω</span><span class="en">Ω across element terminals</span></td></tr>
+    <tr><td><span class="bn">খুব গরম, কাপড় পুড়ে যায়</span><span class="en">Too hot, scorches clothes</span></td><td><span class="bn">থার্মোস্ট্যাট কন্টাক্ট গলে জোড়া লেগে গেছে</span><span class="en">Thermostat contacts welded shut</span></td><td><span class="bn">ডায়াল OFF-এ থার্মোস্ট্যাট OL হওয়া উচিত; ০Ω মানে আটকে আছে</span><span class="en">At dial OFF the thermostat should be OL; 0Ω means stuck</span></td></tr>
+    <tr><td><span class="bn">মাঝে মাঝে কাজ করে</span><span class="en">Works on and off</span></td><td><span class="bn">ইস্ত্রির পেছনে কর্ড ভাঙা (সবচেয়ে বেশি বাঁকে), ঢিলা টার্মিনাল স্ক্রু</span><span class="en">Cord broken near the iron (where it bends most), loose terminal screws</span></td><td><span class="bn">কন্টিনিউটি চালু রেখে কর্ড বাঁকান — বিপ কেটে গেলে ধরা পড়ল</span><span class="en">Flex the cord while on continuity — if the beep drops, found it</span></td></tr>
+    <tr><td><span class="bn">শক লাগে</span><span class="en">Gives a shock</span></td><td><span class="bn">আর্থ নেই/খোলা, এলিমেন্ট থেকে বডিতে লিক, তার বডিতে লেগেছে</span><span class="en">No/open earth, element leaking to body, wire touching body</span></td><td><span class="bn">যেকোনো পিন → সোলপ্লেট: OL (সর্বোচ্চ Ω রেঞ্জে); আর্থ পিন → সোলপ্লেট: ~০Ω</span><span class="en">Either live pin → soleplate: OL (highest Ω range); earth pin → soleplate: ~0Ω</span></td></tr>
+    <tr><td><span class="bn">স্টিম আসে না / পানি পড়ে</span><span class="en">No steam / drips water</span></td><td><span class="bn">চুন জমে ছিদ্র বন্ধ; তাপ কম সেটিংয়ে</span><span class="en">Scale blocking holes; temperature set too low</span></td><td><span class="bn">ডিস্কেল করুন; স্টিমের জন্য ডায়াল উঁচুতে</span><span class="en">Descale; set dial high for steam</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ভেতরের ওয়্যারিং</span><span class="en">Inside wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 240" role="img" aria-label="Iron internal circuit: plug, thermostat, thermal fuse, element, neon lamp, earth">
+      <rect x="10" y="70" width="60" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <text x="40" y="62" font-size="13" text-anchor="middle" fill="#0f172a">PLUG</text>
+      <g font-size="12" fill="#0f172a"><text x="22" y="94">L</text><text x="22" y="124">E</text><text x="22" y="154">N</text></g>
+      <g fill="none" stroke-width="3">
+        <path d="M70,90 H130" stroke="#dc2626"/>
+        <path d="M130,90 L175,72" stroke="#334155"/><path d="M180,90 H250" stroke="#334155"/>
+        <rect x="250" y="76" width="80" height="28" rx="5" fill="#fefce8" stroke="#ca8a04"/>
+        <path d="M330,90 H420" stroke="#334155"/>
+        <path d="M420,90 l10,-14 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l6,14" stroke="#b45309"/>
+        <path d="M528,90 H600 V150" stroke="#334155"/>
+        <path d="M600,150 V180 H70" stroke="#111827"/>
+        <path d="M70,120 H110 V215 H560 V200" stroke="#16a34a" stroke-dasharray="6 4"/>
+        <path d="M400,90 V40 H430 M470,40 H560 V90" stroke="#334155" stroke-width="2"/>
+        <rect x="430" y="31" width="40" height="18" fill="#fff" stroke="#334155" stroke-width="2"/>
+      </g>
+      <rect x="395" y="60" width="210" height="140" rx="10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="560" cy="120" r="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+      <path d="M560,90 V106 M560,134 V150" stroke="#334155" stroke-width="2"/>
+      <circle cx="130" cy="90" r="4" fill="#334155"/><circle cx="180" cy="90" r="4" fill="#334155"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="155" y="60">THERMOSTAT</text><text x="155" y="112" fill="#64748b">dial / bimetal</text>
+        <text x="290" y="95">THERMAL</text><text x="290" y="125">fuse ~240°C</text>
+        <text x="474" y="128">ELEMENT</text><text x="474" y="144" fill="#64748b">1000W ≈ 48Ω</text>
+        <text x="450" y="26">100k</text><text x="595" y="124">NEON</text>
+        <text x="500" y="196" fill="#64748b">soleplate (metal)</text>
+        <text x="300" y="232" fill="#16a34a">EARTH → soleplate</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">প্লাগ → থার্মোস্ট্যাট → থার্মাল ফিউজ → এলিমেন্ট → ফেরত। নিয়ন বাতি (১০০k রেজিস্টরসহ) এলিমেন্টের সমান্তরালে; আর্থ সরাসরি সোলপ্লেটে।</span><span class="en">Plug → thermostat → thermal fuse → element → back. The neon lamp (with a 100k resistor) sits across the element; earth goes straight to the soleplate.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <p><span class="bn">প্রতিটি কার্ডে ছবি, লক্ষণ, কারণ, চেক ও সমাধান। রং দেখে বুঝুন: 🟢 নিজে পারবেন, 🟡 সাবধানে/বড়দের সাথে, 🔴 মিস্ত্রি ডাকুন।</span><span class="en">Each card shows the picture, symptom, cause, check and fix. Colour code: 🟢 DIY, 🟡 with care / with an adult, 🔴 call a pro.</span></p>
+  <div class="issue-grid">
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-iron-sole-0.jpg" alt="Iron soleplate" loading="lazy">
+      <small class="credit">📷 <a href="https://www.flickr.com/photos/23408922@N07/10966655615" target="_blank" rel="noopener">comedy_nose</a> · Public domain · Flickr</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">সোলপ্লেটে আঠালো ময়লা / পোড়া দাগ</span><span class="en">Sticky or scorched soleplate</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কাপড়ে টেনে ধরে, বাদামি দাগ লাগে।</span><span class="en">Drags on cloth, leaves brown marks.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গলা সিনথেটিক কাপড়, স্টার্চ ও চুন সোলপ্লেটে জমেছে।</span><span class="en">Melted synthetic fabric, starch and scale stuck to the soleplate.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ঠান্ডা অবস্থায় আলোয় দেখুন — চকচকে না খসখসে?</span><span class="en">Look under light when cold — smooth or rough?</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ঠান্ডা অবস্থায় বেকিং সোডা + পানির পেস্ট নরম কাপড়ে ঘষুন, ভেজা কাপড়ে মুছুন। স্টিল উল/ছুরি নয় — কোটিং নষ্ট হয়।</span><span class="en">On a cold iron, rub with a baking-soda paste on a soft cloth, wipe with a damp cloth. No steel wool or knives — they ruin the coating.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-iron-thermostat-0.jpg" alt="Bimetal disc thermostat" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_fuser_assembly_-_Bimetallic_Thermostat_CS-7-9180.jpg" target="_blank" rel="noopener">Raimond Spekking</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">থার্মোস্ট্যাট কন্টাক্ট কালো / আটকে গেছে</span><span class="en">Thermostat contacts pitted or stuck</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গরম হয় না, বা উল্টো খুব গরম হয়ে কাপড় পোড়ে।</span><span class="en">No heat — or the opposite, too hot and scorching.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বাইমেটাল থার্মোস্ট্যাটের কন্টাক্টে স্পার্কে কালো আস্তর (খোলা) বা গলে জোড়া লাগা (আটকে বন্ধ)।</span><span class="en">Sparking blackens bimetal thermostat contacts (stuck open) or welds them (stuck closed).</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডায়াল MAX-এ থার্মোস্ট্যাটে ~০Ω, OFF-এ OL হওয়া উচিত।</span><span class="en">Thermostat should read ~0Ω at dial MAX and OL at OFF.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">খুব মিহি শিরীষ (৪০০+) দিয়ে কন্টাক্ট আলতো পরিষ্কার; জোড়া লাগলে বা বাঁকা হলে থার্মোস্ট্যাট বদলান (৳১০০–২৫০)।</span><span class="en">Gently clean contacts with very fine (400+) sandpaper; if welded or bent, replace the thermostat (৳100–250).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-iron-thermostat-3.jpg" alt="Resettable thermal switch (red reset button)" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:ELTH_Resettable_thermal_switch_2.jpg" target="_blank" rel="noopener">Alex P. Kok</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">অতিরিক্ত গরমে সেফটি কাটআউট</span><span class="en">Overheat safety cut-out</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কিছুক্ষণ চলে বন্ধ হয়ে যায়; ঠান্ডা হলে আবার চলে — অথবা আর চলে না।</span><span class="en">Runs a while then stops; works again when cool — or never again.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">থার্মোস্ট্যাট ঠিকমতো না কাটায় সেফটি ডিভাইস কাজ করেছে: রিসেটেবল থার্মাল সুইচ (লাল বোতাম) বা একবারের থার্মাল ফিউজ।</span><span class="en">Because the thermostat isn't cutting properly, a safety device acted: a resettable thermal switch (red button) or a one-time thermal fuse.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ভেতরে লাল রিসেট বোতাম আছে কি না দেখুন; থার্মাল ফিউজে বিপ (OL = উড়ে গেছে)।</span><span class="en">Look for a red reset button inside; beep the thermal fuse (OL = blown).</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">আগে থার্মোস্ট্যাটের সমস্যা ঠিক করুন, তারপর রিসেট/একই রেটিংয়ের ফিউজ। শুধু ফিউজ বদলালে আবার উড়বে।</span><span class="en">Fix the thermostat first, then reset / fit a same-rating fuse. Replacing only the fuse means it blows again.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-cord-damage-5.jpg" alt="Frayed, damaged power cord" loading="lazy">
+      <small class="credit">📷 <a href="https://www.flickr.com/photos/8344964@N04/9138433395" target="_blank" rel="noopener">Adam the Alien</a> · CC BY 2.0 · Flickr</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">কর্ড ভাঙা — বাঁকের কাছে</span><span class="en">Cord broken at the bend</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কর্ড নড়ালে বাতি জ্বলে-নেভে; মাঝে মাঝে কাজ করে।</span><span class="en">Lamp flickers when the cord moves; works on and off.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ইস্ত্রির পেছনে যেখানে কর্ড সবচেয়ে বেশি বাঁকে সেখানে তামার তার ভেঙে যায়।</span><span class="en">Copper strands break where the cord flexes most, at the back of the iron.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কন্টিনিউটি মোডে প্রতিটি তার মাপতে মাপতে কর্ড বাঁকান — বিপ কেটে গেলে ধরা পড়ল।</span><span class="en">On continuity, flex the cord while testing each core — if the beep drops, you found it.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভাঙা অংশসহ ১০–১৫ সেমি কেটে আবার লাগান, বা নতুন ৩-কোর হিট-রেজিস্ট্যান্ট কর্ড (৳৮০–১৫০)। স্ট্রেইন রিলিফ ঠিক করে বসান।</span><span class="en">Cut off 10–15 cm including the break and refit, or fit a new 3-core heat-resistant cord (৳80–150). Refit the strain relief properly.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-plug-burn-1.jpg" alt="Burnt wire end (ferrule) from a loose connection" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Burnt_wire_ferrule.jpg" target="_blank" rel="noopener">Phiarc</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">ভেতরের টার্মিনাল পোড়া</span><span class="en">Burnt terminal inside</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পেছনের কভারের কাছে পোড়া গন্ধ; প্লাস্টিক বাদামি।</span><span class="en">Burning smell near the rear cover; plastic turning brown.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ঢিলা স্ক্রু/কানেক্টরে বেশি রেজিস্ট্যান্স → তাপ → তার ও কানেক্টর পোড়ে।</span><span class="en">A loose screw/connector has high resistance → heat → wire and connector burn.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কভার খুলে প্রতিটি টার্মিনাল দেখুন: কালো, গলা, ভঙ্গুর তার?</span><span class="en">Open the cover and inspect each terminal: black, melted or brittle wire?</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পোড়া অংশ কেটে বাদ দিন, নতুন হাই-টেম্প কানেক্টর ক্রিম্প করে শক্ত টাইট করুন।</span><span class="en">Cut back past the burnt part, crimp a new high-temperature connector and tighten firmly.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Steam iron drips water / white flakes"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M40,120 Q60,60 150,55 L250,55 Q270,55 268,75 L260,120 Z" fill="#e0e7ff" stroke="#334155" stroke-width="2"/><rect x="36" y="120" width="230" height="16" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/><g fill="#60a5fa"><path d="M80,140 q-4,10 0,14 q4,-4 0,-14"/><path d="M130,140 q-4,10 0,14 q4,-4 0,-14"/><path d="M180,140 q-4,10 0,14 q4,-4 0,-14"/></g><g fill="#f8fafc" stroke="#cbd5e1"><circle cx="100" cy="128" r="3"/><circle cx="150" cy="128" r="3"/><circle cx="200" cy="128" r="3"/></g><text font-family="Inter,sans-serif" x="150" y="178" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="400">drips water / spits white flakes</text><text font-family="Inter,sans-serif" x="160" y="92" font-size="13" fill="#334155" text-anchor="middle" font-weight="700">STEAM</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">স্টিম আয়রন পানি ফেলে / সাদা কণা</span><span class="en">Steam iron drips water / white flakes</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">স্টিমের বদলে পানির ফোঁটা, কাপড়ে সাদা দাগ।</span><span class="en">Drips water instead of steam; white marks on clothes.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ডায়াল কম তাপে (পানি বাষ্প হয় না) বা ছিদ্রে চুন জমেছে।</span><span class="en">Dial too low (water doesn't turn to steam) or holes blocked with scale.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডায়াল স্টিম/কটন-এ দিয়ে ২ মিনিট গরম হতে দিন; ছিদ্রগুলো দেখুন।</span><span class="en">Set the dial to steam/cotton and heat for 2 minutes; check the holes.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">"Self-clean" ফাংশন চালান বা হালকা ভিনেগার-পানি দিয়ে ডিস্কেল; এরপর ফিল্টার/ডিস্টিল্ড পানি ব্যবহার করুন।</span><span class="en">Run the "self-clean" function or descale with mild vinegar water; then use filtered/distilled water.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Iron gives a shock"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M40,130 Q60,70 150,65 L250,65 Q270,65 268,85 L260,130 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="36" y="130" width="230" height="14" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M150,20 L135,50 L150,50 L138,80" stroke="#f59e0b" stroke-width="4" fill="none"/><text font-family="Inter,sans-serif" x="150" y="112" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">earth pin → soleplate ≈ 0Ω</text><text font-family="Inter,sans-serif" x="150" y="172" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">L / N → soleplate = OL</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+      <h4><span class="bn">ইস্ত্রিতে শক লাগে</span><span class="en">Iron gives a shock</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সোলপ্লেট বা ধাতব অংশ ছুঁলে ঝিনঝিন বা শক।</span><span class="en">Tingling or a shock when touching the soleplate or metal parts.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">আর্থ তার খোলা/নেই, এলিমেন্ট থেকে বডিতে লিক, বা ভেতরের তার বডিতে লেগেছে।</span><span class="en">Earth wire open/missing, element leaking to body, or an inside wire touching the body.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে: L/N → সোলপ্লেট = OL (20MΩ); আর্থ পিন → সোলপ্লেট ≈ ০Ω।</span><span class="en">Unplugged: L/N → soleplate = OL (20MΩ); earth pin → soleplate ≈ 0Ω.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সঙ্গে সঙ্গে ব্যবহার বন্ধ। এলিমেন্ট লিক হলে ইস্ত্রি বদলান; আর্থ খোলা হলে ঠিক করে আবার টেস্ট করুন।</span><span class="en">Stop using it at once. If the element leaks, replace the iron; if earth is open, repair it and test again.</span></dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক (পাওয়ার বন্ধ)</span><span class="en">Step-by-step check (power off)</span></h3>
+  <ol class="steps">
+    <li><span class="bn">ডায়াল MAX-এ রাখুন। মিটার 200Ω রেঞ্জে, প্লাগের L ও N পিনে মাপুন। <b>প্রত্যাশিত:</b> ~R = 220²÷W (1000W ≈ 48Ω, 1200W ≈ 40Ω, 750W ≈ 65Ω)। মিললে ইস্ত্রির বিদ্যুৎ-পথ ঠিক।</span><span class="en">Set the dial to MAX. Meter on 200Ω, measure across plug L and N pins. <b>Expected:</b> ~R = 220²÷W (1000W ≈ 48Ω, 1200W ≈ 40Ω, 750W ≈ 65Ω). If it matches, the iron's power path is fine.</span></li>
+    <li><span class="bn">ডায়াল OFF-এ ঘুরান — রিডিং OL হওয়া উচিত (থার্মোস্ট্যাট খুলেছে)। ০Ω/~48Ω থাকলে থার্মোস্ট্যাট আটকে আছে।</span><span class="en">Turn the dial to OFF — it should read OL (thermostat open). If it still reads ~48Ω, the thermostat is stuck.</span></li>
+    <li><span class="bn">প্রথম ধাপে OL পেলে: পেছনের কভার খুলুন, কর্ডের প্রতিটি তার আলাদা করে বিপ টেস্ট করুন (বাঁকিয়ে বাঁকিয়ে)।</span><span class="en">If step 1 gave OL: open the rear cover and beep each cord core separately (while flexing).</span></li>
+    <li><span class="bn">থার্মাল ফিউজের দুই পায়ে বিপ: ভালো = ~০Ω; উড়ে গেলে = OL।</span><span class="en">Beep across the thermal fuse: good = ~0Ω; blown = OL.</span></li>
+    <li><span class="bn">থার্মোস্ট্যাট (ডায়াল MAX): ~০Ω হওয়া উচিত। OL হলে কন্টাক্ট কালো — খুব মিহি শিরীষ কাগজ (৪০০+) দিয়ে আলতো পরিষ্কার করুন, অথবা বদলান।</span><span class="en">Thermostat (dial MAX): should be ~0Ω. OL means blackened contacts — clean very gently with fine sandpaper (400+), or replace.</span></li>
+    <li><span class="bn">এলিমেন্টের দুই টার্মিনালে Ω — প্রত্যাশিত মান না এলে (OL) এলিমেন্ট ভাঙা। সোলপ্লেটের ভেতরে ঢালাই থাকে, তাই আলাদা বদলানো যায় না — ইস্ত্রি বদলান।</span><span class="en">Ω across element terminals — OL means a broken element. It's cast into the soleplate and can't be replaced separately — replace the iron.</span></li>
+    <li><span class="bn"><b>লিক টেস্ট:</b> মিটার সর্বোচ্চ Ω রেঞ্জে (20MΩ)। L পিন → সোলপ্লেট এবং N পিন → সোলপ্লেট: দুটোই OL। আর্থ পিন → সোলপ্লেট: ~০Ω।</span><span class="en"><b>Leakage test:</b> meter on the highest Ω range (20MΩ). L pin → soleplate and N pin → soleplate: both OL. Earth pin → soleplate: ~0Ω.</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ (একই °C ও A)</span><span class="en">Thermal fuse (same °C and A)</span></td><td>৳ 20–40</td></tr>
+    <tr><td><span class="bn">ইস্ত্রির কর্ড (৩-কোর, হিট-রেজিস্ট্যান্ট)</span><span class="en">Iron cord (3-core, heat-resistant)</span></td><td>৳ 80–150</td></tr>
+    <tr><td><span class="bn">থার্মোস্ট্যাট</span><span class="en">Thermostat</span></td><td>৳ 100–250</td></tr>
+    <tr><td><span class="bn">নতুন সাধারণ ইস্ত্রি (তুলনার জন্য)</span><span class="en">New basic iron (for comparison)</span></td><td>৳ 700–1500</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">থার্মাল ফিউজ সোল্ডার করলে তাপে নিজেই উড়ে যেতে পারে। ক্রিম্প কানেক্টর ব্যবহার করুন; সোল্ডার করতে হলে পা প্লায়ার্স দিয়ে চেপে ধরে (হিট-সিংক) দ্রুত করুন।</span><span class="en">Soldering a thermal fuse can blow it with heat. Use crimp connectors; if you must solder, grip the leg with pliers as a heat-sink and be quick.</span></li>
+      <li><span class="bn">ইস্ত্রির ভেতরে সাধারণ PVC তার নয় — সিলিকন বা ফাইবারগ্লাস হাই-টেম্প তার লাগে।</span><span class="en">Don't use normal PVC wire inside an iron — use silicone or fibreglass high-temperature wire.</span></li>
+      <li><span class="bn">সোলপ্লেটে ময়লা: ঠান্ডা অবস্থায় বেকিং সোডা + অল্প পানির পেস্ট দিয়ে নরম কাপড়ে ঘষুন। স্টিল উল বা ছুরি নয়।</span><span class="en">Dirty soleplate: on a cold iron, rub with a baking-soda paste on a soft cloth. No steel wool or knives.</span></li>
+      <li><span class="bn">স্টিম আয়রনে ট্যাপের পানির বদলে ফিল্টার/ডিস্টিল্ড পানি দিলে চুন জমে না।</span><span class="en">Use filtered/distilled water in a steam iron instead of tap water to prevent scale.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন বদলাবেন / প্রফেশনাল</span><span class="en">When to replace / call a pro</span></b>
+    <p><span class="bn">এলিমেন্ট খোলা বা বডিতে লিক থাকলে ইস্ত্রি বদলান — মেরামত নিরাপদ নয়। প্লাস্টিক গলে থাকলে বা আর্থ সংযোগ দেওয়ার জায়গা নষ্ট হলেও তাই।</span><span class="en">If the element is open or leaks to the body, replace the iron — repair isn't safe. Same if plastic has melted or the earth point is damaged.</span></p>
+  </div>
+
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">থার্মোস্ট্যাটের ভেতরে "বাইমেটাল" পাত থাকে — দুটো আলাদা ধাতু একসাথে জোড়া। গরম হলে একটা বেশি বাড়ে, তাই পাতটা বাঁকে গিয়ে সুইচ খুলে দেয়। ঠান্ডা হলে আবার সোজা! একটা চকলেটের কাগজ (একপাশে ফয়েল, একপাশে কাগজ) মোমবাতির উপরে দূরে ধরে দেখো — একইভাবে বাঁকে কিনা। (বড়দের সাথে।)</span><span class="en">Inside the thermostat is a "bimetal" strip — two metals bonded together. When hot, one grows more, so the strip bends and opens the switch. When it cools, it straightens! Hold a chocolate wrapper (foil on one side, paper on the other) high above a candle and see if it curls the same way. (With an adult.)</span></p>
+  </div>
+</section>
+
+<!-- ========================= F-KETTLE ========================= -->
+<section class="page" id="f-kettle">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>☕ <span class="bn">ইলেকট্রিক কেটলি</span><span class="en">Electric kettle</span></h2>
+    <p class="lead"><span class="bn">কেটলি মানে "হিটার + তাপে চলা সুইচ"। পানি ফুটলে বাষ্প একটা বাইমেটাল ডিস্ক গরম করে, আর "টক" করে সুইচ উঠে যায়। বেশিরভাগ সমস্যা — চুন, বেস কানেক্টর আর থার্মাল ফিউজ।</span><span class="en">A kettle is a "heater + heat-operated switch". When the water boils, steam heats a bimetal disc and the switch clicks off. Most faults are scale, the base connector and the thermal fuse.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৬০ মিনিট</span><span class="en">30–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳২০–৩৫০</span><span class="en">৳20–350</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">প্লাগ খুলুন, পানি ফেলে দিন, পুরো ঠান্ডা ও শুকনো হতে দিন। পানি + বিদ্যুৎ = সবচেয়ে বিপজ্জনক জুটি।</span><span class="en">Unplug, empty the water, let it cool and dry completely. Water + electricity is the most dangerous pair.</span></li>
+      <li><span class="bn">১৫০০–২০০০W যন্ত্র — ৭–৯A কারেন্ট টানে। সবসময় ভালো মানের ১৫A সকেট, সরাসরি দেওয়ালে; সস্তা মাল্টিপ্লাগে নয়।</span><span class="en">1500–2000W draws 7–9A. Always use a good 15A socket, directly on the wall — not a cheap multi-plug.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ/বয়েল-ড্রাই সুরক্ষা কখনো বাইপাস করবেন না।</span><span class="en">Never bypass the thermal fuse or boil-dry protection.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">বাতি জ্বলে না/গরম হয় না • সুইচ নিচে থাকে না • ফুটলেও বন্ধ হয় না • ফোটার আগেই বন্ধ হয় • বেসে স্পার্ক/পোড়া দাগ • বেসে পানি চুইয়ে পড়ে • MCB কেটে যায় • সাদা কণা/খারাপ স্বাদ।</span><span class="en">No light/no heat • switch won't stay down • doesn't switch off at boil • switches off before boiling • sparks/burns at base • water leaks at base • trips MCB • white flakes/bad taste.</span></p>
+
+  <div class="box note">
+    <b>🍚 <span class="bn">রাইস কুকার খুঁজছেন?</span><span class="en">Looking for the rice cooker?</span></b>
+    <p><span class="bn">রাইস কুকারের জন্য এখন আলাদা বিস্তারিত পাতা আছে: <a href="#f-ricecooker" data-section="f-ricecooker">রাইস কুকার মেরামত</a>।</span><span class="en">The rice cooker now has its own detailed page: <a href="#f-ricecooker" data-section="f-ricecooker">Rice cooker repair</a>.</span></p>
+  </div>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">কেটলি: একদম মরা</span><span class="en">Kettle: totally dead</span></td><td><span class="bn">বেস কানেক্টর পোড়া, কর্ড, বয়েল-ড্রাই কাটআউট ট্রিপ, এলিমেন্ট খোলা</span><span class="en">Burnt base connector, cord, boil-dry cut-out tripped, open element</span></td><td><span class="bn">কেটলির নিচের কানেক্টরে L–N Ω (সুইচ নিচে)</span><span class="en">Ω across L–N on the kettle's underside connector (switch down)</span></td></tr>
+    <tr><td><span class="bn">সুইচ নিচে থাকে না</span><span class="en">Switch won't stay down</span></td><td><span class="bn">থার্মোস্ট্যাট (বাইমেটাল ডিস্ক) ক্ষয়, এখনও গরম</span><span class="en">Worn thermostat (bimetal disc), still hot</span></td><td><span class="bn">ঠান্ডা হলে আবার চেষ্টা; না হলে থার্মোস্ট্যাট বদলান</span><span class="en">Retry when cold; otherwise replace thermostat</span></td></tr>
+    <tr><td><span class="bn">ফুটলেও বন্ধ হয় না</span><span class="en">Doesn't stop at boil</span></td><td><span class="bn">ঢাকনা খোলা/স্টিম টিউব বন্ধ, থার্মোস্ট্যাট নষ্ট</span><span class="en">Lid open / steam tube blocked, faulty thermostat</span></td><td><span class="bn">ঢাকনা বন্ধ করে দেখুন; স্টিম পথ পরিষ্কার করুন</span><span class="en">Test with lid closed; clean the steam path</span></td></tr>
+    <tr><td><span class="bn">বেসে স্পার্ক/কালো দাগ</span><span class="en">Sparks / black marks at base</span></td><td><span class="bn">ঢিলা বা জং ধরা কানেক্টর</span><span class="en">Loose or corroded connector</span></td><td><span class="bn">বেস + কেটলি কানেক্টর সেট একসাথে বদলান</span><span class="en">Replace base + kettle connector as a set</span></td></tr>
+    <tr><td><span class="bn">ফোটার আগেই বন্ধ হয়</span><span class="en">Switches off before boiling</span></td><td><span class="bn">তলায় চুন, স্টিম পথে চুন</span><span class="en">Scale on the base, scale in the steam path</span></td><td><span class="bn">ভেতরে আস্তর দেখুন; ডিস্কেল করে আবার দেখুন</span><span class="en">Look for scale; descale and retest</span></td></tr>
+    <tr><td><span class="bn">বেসে পানি চুইয়ে পড়ে</span><span class="en">Water leaks at the base</span></td><td><span class="bn">এলিমেন্ট সিলের রাবার গ্যাসকেট নষ্ট, বডি ফাটা</span><span class="en">Element seal gasket failed, cracked body</span></td><td><span class="bn">পানি ভরে টিস্যুর উপর রেখে দেখুন; বিদ্যুৎ অংশে পানি গেলে আর ব্যবহার নয়</span><span class="en">Fill and stand it on tissue; if water reaches the electrics, stop using it</span></td></tr>
+    <tr><td><span class="bn">MCB কাটে</span><span class="en">Trips the MCB</span></td><td><span class="bn">এলিমেন্ট থেকে বডিতে লিক, ভেতরে পানি ঢুকেছে</span><span class="en">Element leaking to body, water inside</span></td><td><span class="bn">L/N → ধাতব বডি: OL হওয়া উচিত</span><span class="en">L/N → metal body: must be OL</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ভেতরের ওয়্যারিং</span><span class="en">Inside wiring</span></h3>
+  <div class="fig-row" style="grid-template-columns:minmax(0,520px)">
+    <div class="figure">
+      <svg viewBox="0 0 320 230" role="img" aria-label="Kettle circuit">
+        <g fill="none" stroke-width="3">
+          <path d="M20,50 H70" stroke="#dc2626"/><path d="M20,190 H290 V140" stroke="#111827"/>
+          <path d="M70,50 L110,34" stroke="#334155"/><path d="M115,50 H160" stroke="#334155"/>
+          <rect x="160" y="38" width="60" height="24" rx="4" fill="#fefce8" stroke="#ca8a04"/>
+          <path d="M220,50 H290 V70" stroke="#334155"/>
+          <path d="M290,70 l-12,7 l24,8 l-24,8 l24,8 l-24,8 l24,8 l-24,8 l12,5" stroke="#b45309"/>
+        </g>
+        <circle cx="70" cy="50" r="4" fill="#334155"/><circle cx="115" cy="50" r="4" fill="#334155"/>
+        <rect x="6" y="30" width="20" height="180" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+        <g font-size="12" fill="#0f172a" text-anchor="middle">
+          <text x="16" y="24">BASE</text><text x="92" y="24">SWITCH +</text><text x="92" y="76" fill="#64748b">steam disc</text>
+          <text x="190" y="54" font-size="11">BOIL-DRY</text><text x="190" y="80" fill="#64748b">cut-out</text>
+          <text x="245" y="110">ELEMENT</text><text x="245" y="126" fill="#64748b">1800W ≈ 27Ω</text>
+          <text x="40" y="44" fill="#dc2626">L</text><text x="40" y="184" fill="#111827">N</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">কেটলি: বেস → সুইচ (স্টিম-চালিত বাইমেটাল ডিস্ক) → বয়েল-ড্রাই কাটআউট → এলিমেন্ট।</span><span class="en">Kettle: base → switch (steam-operated bimetal disc) → boil-dry cut-out → element.</span></div>
+    </div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <p><span class="bn">প্রতিটি কার্ডে ছবি, লক্ষণ, কারণ, চেক ও সমাধান। রং দেখে বুঝুন: 🟢 নিজে পারবেন, 🟡 সাবধানে/বড়দের সাথে, 🔴 মিস্ত্রি ডাকুন।</span><span class="en">Each card shows the picture, symptom, cause, check and fix. Colour code: 🟢 DIY, 🟡 with care / with an adult, 🔴 call a pro.</span></p>
+  <div class="issue-grid">
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-kettle-element-5.jpg" alt="Bottom of kettle: 360° connector and control (thermostat/boil-dry)" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Bottom-of-electric-kettle_Strix-control-360-degree-contact_heater-cable-defect_LWS5955.JPG" target="_blank" rel="noopener">L.Willms</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">একদম মরা — বেস কানেক্টর পোড়া</span><span class="en">Totally dead — burnt base connector</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাতি জ্বলে না, গরম হয় না; বেসে কালো দাগ বা গলা প্লাস্টিক।</span><span class="en">No light, no heat; black marks or melted plastic at the base.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ঢিলা/ভেজা কানেক্টরে স্পার্ক হয়ে পুড়ে যায়; অনেক সময় ভেতরের তার ছিঁড়ে যায়।</span><span class="en">A loose or wet connector sparks and burns; often an inner wire breaks too.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সুইচ নিচে চেপে কেটলির নিচের কানেক্টরে L–N Ω মাপুন; বেসের কর্ড আলাদা বিপ করুন।</span><span class="en">Switch pressed down, measure Ω across L–N on the kettle connector; beep the base cord separately.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বেস + কেটলি কানেক্টর একসাথে সেট হিসেবে বদলান (৳১৫০–৩৫০)। একটা বদলালে অন্যটা আবার পোড়ায়।</span><span class="en">Replace base + kettle connector together as a set (৳150–350). Replacing one burns the other again.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-kettle-scale-1.jpg" alt="Limescale (white scale) inside a kettle" loading="lazy">
+      <small class="credit">📷 <a href="https://www.flickr.com/photos/51035727117@N01/3641686732" target="_blank" rel="noopener">jens kuu</a> · CC BY-SA 2.0 · Flickr</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">চুন জমে — দেরিতে ফোটে, আগে বন্ধ হয়</span><span class="en">Scale — slow boil, switches off early</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পানি ফুটতে দেরি; ফোটার আগেই সুইচ উঠে যায়; চড়চড় শব্দ।</span><span class="en">Slow to boil; switches off before boiling; crackling noise.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এলিমেন্ট প্লেটের উপর সাদা চুনের আস্তর তাপ আটকে রাখে, থার্মোস্ট্যাট ভুল সিগন্যাল পায়।</span><span class="en">A white limescale layer on the element plate traps heat and fools the thermostat.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ভেতরে টর্চ ফেলে দেখুন — সাদা/বাদামি খসখসে আস্তর?</span><span class="en">Shine a torch inside — white/brown crusty layer?</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">অর্ধেক পানি + ২ চামচ ভিনেগার বা ১টা লেবু ফুটিয়ে ৩০ মিনিট রাখুন, ধুয়ে ২ বার সাধা পানি ফুটিয়ে ফেলুন। মাসে একবার করুন।</span><span class="en">Boil half a kettle with 2 tbsp vinegar or one lemon, leave 30 min, rinse, boil plain water twice and discard. Repeat monthly.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Doesn&#x27;t switch off at boil"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M95,170 L80,70 Q80,50 100,50 L180,50 Q200,50 200,70 L185,170 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><path d="M200,80 Q240,90 230,140 L215,150" fill="none" stroke="#334155" stroke-width="6"/><rect x="95" y="38" width="90" height="14" rx="5" fill="#94a3b8" stroke="#334155"/><path d="M140,60 V150" stroke="#60a5fa" stroke-width="6" stroke-dasharray="6 5"/><path d="M110,30 q5,-10 0,-20 M140,30 q5,-10 0,-20 M170,30 q5,-10 0,-20" stroke="#94a3b8" stroke-width="3" fill="none"/><circle cx="250" cy="40" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M244,34 L256,46 M256,34 L244,46" stroke="#dc2626" stroke-width="3"/><text font-family="Inter,sans-serif" x="140" y="185" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="400">lid open / steam tube blocked</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">ফুটলেও বন্ধ হয় না</span><span class="en">Doesn't switch off at boil</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পানি টগবগ করে ফুটছে, সুইচ উঠছে না।</span><span class="en">Water keeps boiling hard; the switch never clicks off.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ঢাকনা ঠিকমতো বন্ধ নয়, স্টিম টিউব চুনে বন্ধ, বা স্টিম-চালিত বাইমেটাল ডিস্ক নষ্ট।</span><span class="en">Lid not fully closed, steam tube blocked by scale, or the steam-operated bimetal disc is faulty.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ঢাকনা চেপে বন্ধ করে আবার চালান; হ্যান্ডেলের পেছনের স্টিম পথ দেখুন।</span><span class="en">Close the lid firmly and retry; check the steam path behind the handle.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ডিস্কেল করুন, স্টিম টিউব পরিষ্কার করুন। তবুও না হলে থার্মোস্ট্যাট (৳১০০–২৫০) বদলান। ঠিক না হওয়া পর্যন্ত ব্যবহার করবেন না।</span><span class="en">Descale and clear the steam tube. If still faulty, replace the thermostat (৳100–250). Don't use it until fixed.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-thermal-fuse-0.jpg" alt="Thermal fuse (229°C) on a heating element" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Ambiano_thermal_coffee_machine_-_Resistance_heating_element_-_Microtemp_G4A00-48116.jpg" target="_blank" rel="noopener">Raimond Spekking</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">বয়েল-ড্রাই কাটআউট / থার্মাল ফিউজ</span><span class="en">Boil-dry cut-out / thermal fuse</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">খালি কেটলি চালানোর পর আর চালু হয় না।</span><span class="en">After running empty it won't turn on any more.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বয়েল-ড্রাই সুরক্ষা ট্রিপ করেছে; একবার-ব্যবহারের থার্মাল ফিউজ (ছবির মতো) উড়ে গেছে।</span><span class="en">The boil-dry protection tripped; a one-time thermal fuse (like in the photo) has blown.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পুরো ঠান্ডা হলে আবার চেষ্টা (অনেকগুলো নিজে রিসেট হয়)। না হলে নিচের কভার খুলে থার্মাল ফিউজে বিপ: ভালো ~০Ω, উড়ে গেলে OL।</span><span class="en">Let it cool fully and retry (many reset). If not, open the bottom cover and beep the thermal fuse: good ~0Ω, blown OL.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই °C ও A-এর থার্মাল ফিউজ ক্রিম্প করে বসান (৳২০–৪০)। কখনো তার দিয়ে বাইপাস নয়।</span><span class="en">Crimp in a thermal fuse with the same °C and A (৳20–40). Never bypass with wire.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-kettle-element-3.jpg" alt="Kettle base underside: disc element, thermostat, wires" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Disc_heating_element_4.png" target="_blank" rel="noopener">P.Fisxo</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">এলিমেন্ট খোলা</span><span class="en">Open element</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ-বাতি জ্বলে কিন্তু পানি গরম হয় না।</span><span class="en">Switch light comes on but water never heats.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এলিমেন্ট (তলার ডিস্ক/কয়েল) পুড়ে ভেতরে ছিঁড়ে গেছে।</span><span class="en">The element (base disc or coil) has burnt open inside.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">এলিমেন্টের দুই টার্মিনালে Ω: প্রত্যাশিত ≈ ২২০²÷W (১৫০০W ≈ ৩২Ω, ১৮০০W ≈ ২৭Ω, ২০০০W ≈ ২৪Ω)। OL = ভাঙা।</span><span class="en">Ω across the element terminals: expect ≈ 220²÷W (1500W ≈ 32Ω, 1800W ≈ 27Ω, 2000W ≈ 24Ω). OL = broken.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ডিস্ক এলিমেন্ট আলাদা পাওয়া কঠিন ও খরচ বেশি — সাধারণত নতুন কেটলি কেনাই ভালো।</span><span class="en">Disc elements are hard to find and costly — usually a new kettle is the better buy.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-kettle-element-4.jpg" alt="Exposed coil element inside an old kettle" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Filament_in_an_electric_kettle.JPG" target="_blank" rel="noopener">Meganbeckett27</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">পুরোনো কয়েল এলিমেন্টে জং/আস্তর</span><span class="en">Old exposed coil: rust or crust</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পানিতে লালচে দাগ, ধাতব স্বাদ, কয়েলে মোটা আস্তর।</span><span class="en">Reddish water, metallic taste, thick crust on the coil.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">খোলা কয়েল এলিমেন্টের কোটিং উঠে গেছে বা চুন জমেছে।</span><span class="en">The coating on an exposed coil has worn off, or scale has built up.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কয়েলে ফাটল বা গর্ত আছে কি না দেখুন; লিক টেস্ট: L/N → বডি = OL।</span><span class="en">Look for cracks or pits on the coil; leakage test: L/N → body = OL.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ডিস্কেল করুন; ফাটা/গর্তওয়ালা কয়েল হলে কেটলি বাদ দিন — শকের ঝুঁকি।</span><span class="en">Descale; if the coil is cracked or pitted, retire the kettle — shock risk.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Trips the MCB / RCCB"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="70" y="40" width="160" height="90" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="60" y="130" width="180" height="22" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M150,152 q-6,12 0,18 q6,-6 0,-18" fill="#60a5fa"/><path d="M120,152 q-5,10 0,15 q5,-5 0,-15" fill="#60a5fa"/><path d="M40,60 L65,90 M260,60 L235,90" stroke="#dc2626" stroke-width="3"/><text font-family="Inter,sans-serif" x="150" y="95" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="700">L/N → body = OL ?</text><text font-family="Inter,sans-serif" x="150" y="182" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">water at base → MCB / RCCB trips</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+      <h4><span class="bn">MCB/RCCB কেটে যায়</span><span class="en">Trips the MCB / RCCB</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কেটলি অন করলেই বাসার লাইন কেটে যায়।</span><span class="en">The house supply trips as soon as the kettle is switched on.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বেসে/ভেতরে পানি ঢুকেছে, বা এলিমেন্ট থেকে বডিতে লিক।</span><span class="en">Water got into the base/inside, or the element leaks to the body.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">২৪ ঘণ্টা শুকান। তারপর মিটার সর্বোচ্চ Ω রেঞ্জে: L ও N → ধাতব বডি/প্লেট = OL হওয়া উচিত।</span><span class="en">Dry for 24 hours. Then on the highest Ω range: L and N → metal body/plate must read OL.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শুকানোর পরও লিক থাকলে কেটলি বাতিল। RCCB ট্রিপ মানে জীবন রক্ষা হয়েছে — উপেক্ষা করবেন না।</span><span class="en">If it still leaks after drying, scrap the kettle. An RCCB trip just saved a life — never ignore it.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-kettle-scale-0.jpg" alt="Glass kettle with scale build-up" loading="lazy">
+      <small class="credit">📷 <a href="https://www.flickr.com/photos/45034206@N06/4140317175" target="_blank" rel="noopener">☺ Lee J Haywood</a> · CC BY-SA 2.0 · Flickr</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">সাদা কণা ও খারাপ স্বাদ</span><span class="en">White flakes & bad taste</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চায়ে সাদা কণা ভাসে, স্বাদ পানসে বা প্লাস্টিকের মতো।</span><span class="en">White flakes float in tea; taste is flat or plasticky.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">শক্ত পানির চুন; নতুন কেটলির প্লাস্টিকের গন্ধ।</span><span class="en">Hard-water scale; new-kettle plastic smell.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ভেতরে আস্তর দেখুন; নতুন হলে কয়েকবার ফুটিয়ে ফেলে দিয়েছেন কি?</span><span class="en">Look for scale inside; if new, have you boiled and thrown away water a few times?</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ডিস্কেল করুন; ফিল্টার পানি ব্যবহার করুন; নতুন কেটলি ৩–৪ বার ফুটিয়ে পানি ফেলে দিন।</span><span class="en">Descale; use filtered water; boil and discard 3–4 times in a new kettle.</span></dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক (পাওয়ার বন্ধ)</span><span class="en">Step-by-step check (power off)</span></h3>
+  <ol class="steps">
+    <li><span class="bn">বেসের কর্ড: প্লাগ পিন থেকে বেসের L ও N কন্টাক্টে বিপ — দুটোই ~০Ω।</span><span class="en">Base cord: beep from plug pins to the base's L and N contacts — both ~0Ω.</span></li>
+    <li><span class="bn">কেটলি উল্টে নিচের কানেক্টরে, সুইচ নিচে চেপে: L–N = এলিমেন্টের Ω (১৫০০W ≈ ৩২Ω, ১৮০০W ≈ ২৭Ω, ২০০০W ≈ ২৪Ω)।</span><span class="en">Turn the kettle over; with the switch pressed down, measure its connector L–N = element Ω (1500W ≈ 32Ω, 1800W ≈ 27Ω, 2000W ≈ 24Ω).</span></li>
+    <li><span class="bn">OL হলে নিচের কভার খুলুন: থার্মোস্ট্যাট কন্টাক্ট, বয়েল-ড্রাই কাটআউট (অনেকগুলোতে রিসেট হয় ঠান্ডা হলে), থার্মাল ফিউজ — একটা একটা বিপ করুন।</span><span class="en">If OL, open the bottom cover: beep the thermostat contacts, boil-dry cut-out (many reset when cool) and thermal fuse one by one.</span></li>
+    <li><span class="bn">লিক টেস্ট: L ও N → ধাতব বডি/প্লেট = OL (20MΩ রেঞ্জে)।</span><span class="en">Leakage test: L and N → metal body/plate = OL (20MΩ range).</span></li>
+  </ol>
+  <div class="box tip">
+    <b>🍋 <span class="bn">ডিস্কেলিং (চুন পরিষ্কার)</span><span class="en">Descaling</span></b>
+    <p><span class="bn">কেটলির তলায় সাদা আস্তর হলে পানি ফুটতে দেরি হয় ও থার্মোস্ট্যাট ভুল করে। অর্ধেক পানি + ২ টেবিল চামচ ভিনেগার বা ১টা লেবুর রস দিয়ে ফুটিয়ে ৩০ মিনিট রেখে দিন, তারপর ভালোভাবে ধুয়ে ২ বার সাধা পানি ফুটিয়ে ফেলে দিন।</span><span class="en">White scale on the kettle bottom slows boiling and fools the thermostat. Boil half a kettle of water with 2 tablespoons of vinegar or one lemon's juice, leave 30 minutes, rinse well, then boil and discard plain water twice.</span></p>
+  </div>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">কেটলি বেস কানেক্টর সেট</span><span class="en">Kettle base connector set</span></td><td>৳ 150–350</td></tr>
+    <tr><td><span class="bn">কেটলি থার্মোস্ট্যাট</span><span class="en">Kettle thermostat</span></td><td>৳ 100–250</td></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ (একই °C ও A)</span><span class="en">Thermal fuse (same °C and A)</span></td><td>৳ 20–40</td></tr>
+    <tr><td><span class="bn">এলিমেন্ট সিল গ্যাসকেট</span><span class="en">Element seal gasket</span></td><td>৳ 50–120</td></tr>
+    <tr><td><span class="bn">নতুন সাধারণ কেটলি (তুলনার জন্য)</span><span class="en">New basic kettle (for comparison)</span></td><td>৳ 900–2000</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">থার্মাল ফিউজ কেনার সময় দুটো সংখ্যা মেলান: তাপমাত্রা (°C, যেমন 185°C) ও কারেন্ট (A, যেমন 10A)। বডিতে লেখা থাকে।</span><span class="en">Match two numbers on a thermal fuse: temperature (°C, e.g. 185°C) and current (A, e.g. 10A). They're printed on the body.</span></li>
+      <li><span class="bn">থার্মাল ফিউজ বারবার উড়লে → থার্মোস্ট্যাট ঠিকমতো কাটছে না বা কেউ খালি কেটলি চালাচ্ছে; শুধু ফিউজ বদলালে আবার উড়বে।</span><span class="en">If the thermal fuse keeps blowing → the thermostat isn't cutting off, or someone runs it empty; replacing only the fuse won't last.</span></li>
+      <li><span class="bn">"MIN" দাগের নিচে পানি দিয়ে চালাবেন না — এলিমেন্ট শুকনো গরম হয়ে বয়েল-ড্রাই কাটআউট বারবার ট্রিপ করে।</span><span class="en">Never run it below the "MIN" mark — the element overheats dry and the boil-dry cut-out trips again and again.</span></li>
+      <li><span class="bn">কেটলি দিয়ে দুধ/চা/নুডলস রান্না করবেন না — তলায় পুড়ে লেগে থার্মোস্ট্যাট ও এলিমেন্ট নষ্ট করে।</span><span class="en">Don't cook milk, tea or noodles in a kettle — it burns onto the base and ruins the thermostat and element.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন বদলাবেন / প্রফেশনাল</span><span class="en">When to replace / call a pro</span></b>
+    <p><span class="bn">এলিমেন্ট খোলা বা বডিতে লিক, কেটলির ভেতর ফুটো দিয়ে পানি চুইয়ে বিদ্যুতের অংশে যায়, বা প্লাস্টিক বডি ফাটা — নতুন কিনুন।</span><span class="en">Open element or body leakage, water seeping into the electrical part, or a cracked plastic body — buy a new one.</span></p>
+  </div>
+
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">কেটলি কীভাবে জানে পানি ফুটেছে? ফোটার সময় বাষ্প একটা ছোট নল দিয়ে নিচে নেমে একটা গোল বাইমেটাল ডিস্ককে গরম করে। ডিস্কটা হঠাৎ "টক" করে উল্টে যায় আর সুইচ ঠেলে তোলে। তাই ঢাকনা খোলা রাখলে বাষ্প অন্যদিকে চলে যায় — কেটলি বন্ধ হয় না!</span><span class="en">How does a kettle know the water is boiling? Steam travels down a little tube and heats a round bimetal disc. The disc suddenly flips with a "click" and pushes the switch up. That's why, with the lid open, the steam escapes elsewhere — and the kettle never switches off!</span></p>
+  </div>
+</section>
+
+<!-- ========================= F-LEDBULB ========================= -->
+<section class="page" id="f-ledbulb">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💡 <span class="bn">LED বাল্ব মেরামত</span><span class="en">LED bulb repair</span></h2>
+    <p class="lead"><span class="bn">বেশিরভাগ LED বাল্ব নষ্ট হয় একটা মাত্র LED চিপ মরে যাওয়ায় — কারণ চিপগুলো সিরিজে, একটা খুললেই পুরো মালা নিভে যায়। খুঁজে পেলে ৫ মিনিটের কাজ।</span><span class="en">Most LED bulbs die because a single LED chip fails — the chips are in series, so one open chip kills the whole string. Find it and it's a 5-minute job.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V — বড়দের সাথে</span><span class="en">220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১৫–৪৫ মিনিট</span><span class="en">15–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳০–১০০</span><span class="en">৳0–100</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা — খুব জরুরি</span><span class="en">Safety first — very important</span></b>
+    <ul>
+      <li><span class="bn">সস্তা LED বাল্বের ড্রাইভারে কোনো আইসোলেশন নেই — চালু অবস্থায় পুরো বোর্ড, এমনকি LED চিপের উপরের ধাতুও ২২০V-এ থাকে। খোলা বাল্ব হাতে ধরে কখনো মেইনে লাগাবেন না।</span><span class="en">Cheap LED bulb drivers have no isolation — when powered, the whole board, even the metal on the LED chips, sits at 220V. Never hold an opened bulb and plug it into the mains.</span></li>
+      <li><span class="bn">ড্রাইভারের ক্যাপাসিটর বন্ধ করার পরেও চার্জ ধরে রাখতে পারে — ১০k–১০০kΩ রেজিস্টর দিয়ে ডিসচার্জ করুন।</span><span class="en">The driver capacitor can stay charged after switch-off — discharge it with a 10k–100kΩ resistor.</span></li>
+      <li><span class="bn">টেস্ট করতে হলে হোল্ডারে লাগিয়ে, সিরিজ বাতি দিয়ে, দূর থেকে সুইচ অন করুন। <a href="#e-tester" data-section="e-tester">সিরিজ বাতি দেখুন</a>।</span><span class="en">To test, fit it in a holder, power through a series lamp and switch on from a distance. <a href="#e-tester" data-section="e-tester">See series lamp</a>.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <p><span class="bn">একদম জ্বলে না • মিটমিট/ফ্লিকার করে • বন্ধ করলেও হালকা আভা থাকে • আলো কমে গেছে • জ্বলে আবার কিছুক্ষণ পর নিভে যায়।</span><span class="en">Completely dead • flickers • faint glow when switched off • dimmer than before • turns on, then off after a while.</span></p>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 300" role="img" aria-label="LED bulb exploded view">
+        <path d="M70,90 A80,80 0 0,1 230,90 L230,100 H70 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="150" y="60" font-size="13" text-anchor="middle" fill="#0f172a">DIFFUSER</text>
+        <ellipse cx="150" cy="130" rx="75" ry="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <g fill="#fde047" stroke="#ca8a04"><rect x="95" y="124" width="12" height="10"/><rect x="120" y="120" width="12" height="10"/><rect x="168" y="120" width="12" height="10"/><rect x="193" y="124" width="12" height="10"/></g>
+        <rect x="144" y="132" width="12" height="10" fill="#111827" stroke="#111827"/>
+        <text x="150" y="162" font-size="12" text-anchor="middle" fill="#dc2626">dead chip = black dot</text>
+        <rect x="105" y="175" width="90" height="50" rx="4" fill="#15803d"/>
+        <rect x="115" y="183" width="16" height="30" rx="3" fill="#1d4ed8"/>
+        <rect x="140" y="190" width="22" height="14" fill="#1f2937"/>
+        <rect x="170" y="186" width="16" height="22" rx="2" fill="#f59e0b"/>
+        <text x="235" y="205" font-size="12" fill="#0f172a">DRIVER</text>
+        <rect x="118" y="238" width="64" height="30" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <g fill="#94a3b8" stroke="#64748b"><rect x="108" y="248" width="10" height="8"/><rect x="182" y="248" width="10" height="8"/></g>
+        <circle cx="138" cy="278" r="5" fill="#b45309"/><circle cx="162" cy="278" r="5" fill="#b45309"/>
+        <text x="235" y="258" font-size="12" fill="#0f172a">B22 BASE</text>
+        <text x="235" y="135" font-size="12" fill="#0f172a">LED BOARD</text>
+      </svg>
+      <div class="caption"><span class="bn">ডিফিউজার → LED বোর্ড (সিরিজে চিপ) → ড্রাইভার বোর্ড → বেস (বাংলাদেশে B22 পিন ও E27 প্যাঁচ দুটোই চলে)।</span><span class="en">Diffuser → LED board (chips in series) → driver board → base (Bangladesh uses both B22 pin and E27 screw).</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 300" role="img" aria-label="Capacitive dropper LED driver block diagram">
+        <g font-size="12" text-anchor="middle" fill="#0f172a">
+          <rect x="20" y="20" width="110" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="75" y="45">220V AC in</text>
+          <rect x="20" y="80" width="110" height="40" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/><text x="75" y="98">FUSE R</text><text x="75" y="113" fill="#64748b">~10Ω</text>
+          <rect x="20" y="140" width="110" height="46" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="75" y="158">DROPPER C</text><text x="75" y="174" fill="#64748b">474J 400V + 1M</text>
+          <rect x="190" y="140" width="110" height="46" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/><text x="245" y="160">BRIDGE</text><text x="245" y="176" fill="#64748b">4 diodes</text>
+          <rect x="190" y="80" width="110" height="40" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="245" y="98">FILTER C</text><text x="245" y="113" fill="#64748b">4.7µF 400V</text>
+          <rect x="190" y="20" width="110" height="40" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/><text x="245" y="45">LED STRING</text>
+        </g>
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <path d="M75,60 V80 M75,120 V140 M130,163 H190 M245,140 V120 M245,80 V60"/>
+        </g>
+        <text x="160" y="225" font-size="12" text-anchor="middle" fill="#0f172a">IC type: bridge → filter C → CC IC (e.g. BP/SM series)</text>
+        <text x="160" y="245" font-size="12" text-anchor="middle" fill="#0f172a">+ sense resistor Rs sets LED current</text>
+        <text x="160" y="275" font-size="12" text-anchor="middle" fill="#dc2626">NO isolation: whole board = mains!</text>
+      </svg>
+      <div class="caption"><span class="bn">সস্তা "ক্যাপাসিটিভ ড্রপার" ড্রাইভার। ভালো বাল্বে ক্যাপাসিটরের জায়গায় ছোট কনস্ট্যান্ট-কারেন্ট IC থাকে।</span><span class="en">A cheap "capacitive dropper" driver. Better bulbs use a small constant-current IC instead of the dropper capacitor.</span></div>
+    </div>
+  </div>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → চেক</span><span class="en">Symptom → cause → check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">Completely dead</span></td><td><span class="bn">একটা চিপ খোলা (কালো দাগ) — সবচেয়ে বেশি; ড্রাইভারের ফিউজ রেজিস্টর/IC নষ্ট</span><span class="en">One open chip (black dot) — most common; driver fuse resistor/IC dead</span></td><td><span class="bn">ম্যাগনিফায়ারে চিপ দেখুন; প্রতিটি চিপ টেস্ট</span><span class="en">Inspect chips with a magnifier; test each chip</span></td></tr>
+    <tr><td><span class="bn">মিটমিট করে</span><span class="en">Flickers</span></td><td><span class="bn">ফিল্টার ক্যাপাসিটর শুকিয়ে গেছে, একটা চিপ দুর্বল, বেস/সোল্ডার ঢিলা</span><span class="en">Dried-out filter capacitor, a weak chip, loose base/solder</span></td><td><span class="bn">ক্যাপাসিটর ফোলা কিনা; সোল্ডার রিফ্লো</span><span class="en">Is the capacitor bulged? Reflow solder</span></td></tr>
+    <tr><td><span class="bn">বন্ধ করলেও হালকা আভা</span><span class="en">Faint glow when off</span></td><td><span class="bn">বাল্ব নয় — সুইচ নিউট্রালে লাগানো বা তারে লিকেজ কারেন্ট</span><span class="en">Not the bulb — switch wired on neutral, or leakage current in wiring</span></td><td><span class="bn">টেস্টার দিয়ে দেখুন সুইচ অফে হোল্ডারে ফেজ আছে কিনা</span><span class="en">With a tester, check if phase is at the holder when switched off</span></td></tr>
+    <tr><td><span class="bn">আলো অনেক কমে গেছে</span><span class="en">Much dimmer</span></td><td><span class="bn">পুরনো চিপ, কিছু চিপ শর্ট, ড্রপার ক্যাপাসিটর দুর্বল</span><span class="en">Aged chips, some chips shorted, weak dropper capacitor</span></td><td><span class="bn">ড্রপার C-এর মান মাপুন</span><span class="en">Measure the dropper capacitor</span></td></tr>
+    <tr><td><span class="bn">জ্বলে, কিছুক্ষণ পর নিভে যায়</span><span class="en">Turns on, then off after a while</span></td><td><span class="bn">অতিরিক্ত গরম → IC-এর থার্মাল প্রোটেকশন; ফাটা সোল্ডার</span><span class="en">Overheating → IC thermal protection; cracked solder</span></td><td><span class="bn">LED বোর্ড ও অ্যালুমিনিয়াম বডির মাঝে তাপ-যোগাযোগ</span><span class="en">Heat contact between LED board and aluminium body</span></td></tr>
+  </table></div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে মেরামত</span><span class="en">Step-by-step repair</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>খুলুন:</b> ডিফিউজারের জোড়ায় হেয়ার ড্রায়ার দিয়ে ১ মিনিট গরম করুন, তারপর পাতলা প্লাস্টিক কার্ড/ছুরি দিয়ে চারপাশে আলতো চাপ দিয়ে ঘুরিয়ে খুলুন।</span><span class="en"><b>Open:</b> warm the diffuser joint with a hair dryer for a minute, then work around it with a thin plastic card or blade and twist it off.</span></li>
+    <li><span class="bn"><b>দেখুন:</b> ম্যাগনিফায়ার দিয়ে প্রতিটি চিপের হলুদ অংশে কালো বিন্দু/পোড়া দাগ খুঁজুন।</span><span class="en"><b>Look:</b> with a magnifier, check each chip's yellow face for a black dot or burn mark.</span></li>
+    <li><span class="bn"><b>চিপ টেস্ট — মিটার ডায়োড মোড (▶|):</b> লাল প্রোব চিপের + (অ্যানোড), কালো − তে। ৩V চিপ হালকা জ্বলে, রিডিং ~২.৫–২.৮V। কিন্তু অনেক বাল্বে ৬V/৯V/১৮V চিপ — মিটারে জ্বলবে না, তাই "না জ্বলা" মানেই নষ্ট নয়।</span><span class="en"><b>Chip test — meter diode mode (▶|):</b> red probe on chip + (anode), black on −. A 3V chip glows faintly, reading ~2.5–2.8V. But many bulbs use 6V/9V/18V chips — they won't light from a meter, so "no glow" doesn't always mean dead.</span></li>
+    <li><span class="bn"><b>৯V + ১kΩ প্রোব:</b> ৯V ব্যাটারির সাথে ১kΩ রেজিস্টর সিরিজে দিয়ে দুইটা তার বানান — ৩V ও ৬V চিপ জ্বলবে (~৩–৬mA, নিরাপদ)। বেশি ভোল্টের চিপের জন্য "LED ব্যাকলাইট টেস্টার" (০–৩০০V) সবচেয়ে ভালো।</span><span class="en"><b>9V + 1kΩ probe:</b> put a 1kΩ resistor in series with a 9V battery to make two test leads — 3V and 6V chips will light (~3–6mA, safe). For higher-voltage chips, an "LED backlight tester" (0–300V) is best.</span></li>
+    <li><span class="bn"><b>অস্থায়ী সমাধান:</b> মৃত চিপের দুই প্যাড সোল্ডার/সরু তার দিয়ে জুড়ে (ব্রিজ) দিন। বাল্ব আবার জ্বলবে — তবে বাকি চিপে কারেন্ট সামান্য বাড়ে (ড্রপার টাইপে), তাই আয়ু কিছুটা কমে। ভালো সমাধান: একই ভোল্টের নতুন চিপ লাগানো।</span><span class="en"><b>Temporary fix:</b> bridge the dead chip's two pads with solder or a thin wire. The bulb will work again — but current in the remaining chips rises slightly (dropper type), shortening their life a bit. Better fix: fit a new chip of the same voltage.</span></li>
+    <li><span class="bn"><b>ড্রাইভার চেক:</b> সব চিপ ভালো হলে ইনপুটের ফিউজ রেজিস্টর বিপ করুন (~১০Ω বা কম ভালো; OL = উড়ে গেছে, পেছনে নিশ্চয়ই কিছু শর্ট — ব্রিজ ডায়োড, ফিল্টার ক্যাপ)। ফোলা ক্যাপাসিটর বদলান। ড্রাইভার মরা হলে একই ওয়াটের ড্রাইভার বোর্ড বদলান।</span><span class="en"><b>Driver check:</b> if all chips are good, beep the input fuse resistor (~10Ω or less is good; OL = blown, and something behind it is likely shorted — bridge diodes, filter cap). Replace bulged capacitors. If the driver is dead, fit a same-watt driver board.</span></li>
+    <li><span class="bn"><b>জোড়া লাগিয়ে টেস্ট:</b> ডিফিউজার লাগানোর পর হোল্ডারে সিরিজ বাতি দিয়ে চালান।</span><span class="en"><b>Reassemble and test:</b> after refitting the diffuser, run it in a holder through a series lamp.</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">SMD LED চিপ 2835 (প্রতিটি, প্যাকে কিনলে)</span><span class="en">SMD LED chip 2835 (each, in packs)</span></td><td>৳ 3–10</td></tr>
+    <tr><td><span class="bn">LED ড্রাইভার বোর্ড</span><span class="en">LED driver board</span></td><td>৳ 40–100</td></tr>
+    <tr><td><span class="bn">LED ব্যাকলাইট টেস্টার (একবার কিনলে বহু বছর)</span><span class="en">LED backlight tester (lasts years)</span></td><td>৳ 500–900</td></tr>
+    <tr><td><span class="bn">নতুন LED বাল্ব (তুলনার জন্য)</span><span class="en">New LED bulb (for comparison)</span></td><td>৳ 120–300</td></tr>
+  </table></div>
+
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">IC ড্রাইভারে ছোট সেন্স রেজিস্টর (Rs, সাধারণত ২টা সমান্তরালে) থাকে। একটা খুলে ফেললে বা বড় মান দিলে কারেন্ট কমে — আলো একটু কম, কিন্তু বাল্ব ঠান্ডা থাকে ও অনেক বেশি দিন চলে। অভিজ্ঞ টেকনিশিয়ানের কৌশল — পরিমাপ ছাড়া করবেন না।</span><span class="en">IC drivers have small sense resistors (Rs, often two in parallel). Removing one or raising its value lowers the current — slightly dimmer, but the bulb runs cooler and lasts much longer. An experienced technician's trick — don't do it without measuring.</span></li>
+      <li><span class="bn">একটা চিপ মরার কারণ প্রায়ই অতিরিক্ত গরম। বোর্ড ও অ্যালুমিনিয়াম বডির মাঝে একটু থার্মাল পেস্ট দিলে আয়ু বাড়ে।</span><span class="en">A dead chip is usually caused by heat. A little thermal paste between the board and the aluminium body extends life.</span></li>
+      <li><span class="bn">"বন্ধ করলেও আভা" দেখলে বাল্ব নয়, সুইচ ফেজ লাইনে সরান — এটা নিরাপত্তার জন্যও জরুরি।</span><span class="en">"Glow when off"? Move the switch to the phase line, not the bulb — that's important for safety too.</span></li>
+      <li><span class="bn">নষ্ট বাল্ব জমিয়ে রাখুন — ভালো চিপ ও ড্রাইভার "ডোনার" হিসেবে কাজে লাগবে।</span><span class="en">Keep dead bulbs — their good chips and drivers make handy "donor" parts.</span></li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন নতুন কেনাই বুদ্ধিমানের</span><span class="en">When replacement is smarter</span></b>
+    <p><span class="bn">একাধিক চিপ মরা + ড্রাইভারও নষ্ট, বডি গলে গেছে বা হলুদ হয়ে গেছে, অথবা আপনার সময়ের দাম বাল্বের দামের বেশি — নতুন কিনুন। মেরামত শেখার জন্য দারুণ, আর ই-বর্জ্য কমায়, তবে নিরাপত্তার সাথে আপস নয়।</span><span class="en">Several dead chips plus a dead driver, a melted or yellowed body, or your time costs more than the bulb — buy a new one. Repair is great for learning and cuts e-waste, but never at the cost of safety.</span></p>
+  </div>
+
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">বাল্বের LED গুলো যেন হাতে হাত ধরা বন্ধুদের লাইন — একজন হাত ছেড়ে দিলে কারও কাছে বিদ্যুৎ পৌঁছায় না! খোলা নষ্ট বাল্বের বোর্ড (বিদ্যুৎ ছাড়া) নিয়ে ম্যাগনিফায়ার দিয়ে "কালো দাগওয়ালা দুষ্টু চিপ" খুঁজে বের করো।</span><span class="en">The LEDs in a bulb are like friends holding hands in a line — if one lets go, the electricity can't reach anyone! Take a dead bulb's board (no power!) and hunt for the "naughty chip with a black dot" using a magnifier.</span></p>
+  </div>
+</section>

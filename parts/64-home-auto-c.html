@@ -1,0 +1,340 @@
+<!-- 64 · Home automation (c): dusk-to-dawn & timer switch, gas leak alarm -->
+
+<!-- ================= ha-dusk-timer ================= -->
+<section class="page" id="ha-dusk-timer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">হোম অটোমেশন</span><span class="en">Home automation</span></div>
+    <h2>🌆 <span class="bn">সন্ধ্যায় জ্বলে, ভোরে নেভে — ফটোসেল ও ডিজিটাল টাইমার সুইচ</span><span class="en">On at dusk, off at dawn — photocell &amp; digital timer switch</span></h2>
+    <p class="lead"><span class="bn">গেটের বাতি, ছাদের বাতি, সাইনবোর্ড, দিনে দুবার পাম্প, অ্যাকুয়ারিয়ামের আলো — রেডিমেড ২২০V ফটোসেল আর সাপ্তাহিক টাইমার লাগিয়ে রোজকার সুইচ টেপার কাজ যন্ত্রকে দিয়ে দিন।</span><span class="en">Gate light, roof light, signboard, pump twice a day, aquarium light — fit a ready-made 220V photocell and a weekly timer and let them do the daily switching for you.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৩৫০–২১০০</span><span class="en">approx ৳350–2100</span></span>
+      <span class="tag mains"><span class="bn">⚠ ২২০V — শুধু বড়রা/ইলেকট্রিশিয়ান</span><span class="en">⚠ 220V — adults/electrician only</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚡ <span class="bn">পুরো কাজটাই ২২০V</span><span class="en">This whole job is 220V</span></b>
+    <ul>
+      <li><span class="bn">কাজের আগে ওই লাইনের MCB বন্ধ করুন, টেস্টার দিয়ে নিশ্চিত হন লাইনে কারেন্ট নেই।</span><span class="en">Switch off that circuit's MCB first and confirm with a tester that the line is dead.</span></li>
+      <li><span class="bn">বাচ্চারা একা এই কাজ করবে না — শুধু দেখবে আর শিখবে।</span><span class="en">Kids must NOT do this alone — watch and learn only.</span></li>
+      <li><span class="bn">সব জোড়া টার্মিনাল/কানেক্টরে শক্ত করে; খোলা টেপ-জোড়া নয়। বাইরে লাগালে বৃষ্টিরোধী (IP65) বক্স।</span><span class="en">Make every joint in a terminal/connector, tight — no bare taped twists. Outdoors, use a rainproof (IP65) box.</span></li>
+    </ul>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <div class="flow">
+    <div class="node in">🌇 <span class="bn">আলো কমেছে / ঘড়িতে সময় হয়েছে</span><span class="en">Light is fading / clock time reached</span><small><span class="bn">ফটোসেল বা টাইমার</span><span class="en">photocell or timer</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">🔁 <span class="bn">ভেতরের রিলে</span><span class="en">Built-in relay</span><small><span class="bn">বড় লোডে + কন্টাক্টর</span><span class="en">+ contactor for big loads</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">💡 <span class="bn">বাতি / পাম্প / হিটার</span><span class="en">Lamp / pump / heater</span><small><span class="bn">নিজে চালু-বন্ধ</span><span class="en">switches itself</span></small></div>
+  </div>
+  <p><span class="bn">নিজে LDR আর রিলে দিয়ে বানাতে চাইলে দেখুন <a href="#k-auto-light" data-section="k-auto-light">অটো নাইট লাইট</a>; ছোট টাইমার বোর্ড (XY-J02) ও KG316T-এর পরিচিতি আছে <a href="#m-timer" data-section="m-timer">টাইমার মডিউল</a> পাতায়। এই পাতায় শুধু বাজারের তৈরি জিনিস ঘরে <b>লাগানো ও তার জোড়া</b>।</span><span class="en">To build your own with an LDR and relay see <a href="#k-auto-light" data-section="k-auto-light">Auto night light</a>; small timer boards (XY-J02) and the KG316T are introduced on <a href="#m-timer" data-section="m-timer">Timer modules</a>. This page is only about <b>installing and wiring</b> the ready-made units at home.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">Parts needed</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">ফটোসেল সুইচ (ডে-নাইট সেন্সর)</span><span class="en">Photocell switch (day-night sensor)</span></td><td>220V AC, 10–20A</td><td>1</td><td>250–600</td></tr>
+    <tr><td><span class="bn">ডিজিটাল সাপ্তাহিক টাইমার (KG316T / TM-618 ধরনের)</span><span class="en">Digital weekly timer (KG316T / TM-618 style)</span></td><td><span class="bn">২২০V, ১৬টা ON/OFF প্রোগ্রাম</span><span class="en">220V, 16 ON/OFF programs</span></td><td>1</td><td>600–1500</td></tr>
+    <tr><td><span class="bn">কন্টাক্টর (পাম্প/হিটারের জন্য)</span><span class="en">Contactor (for pump/heater)</span></td><td><span class="bn">২২০V কয়েল, ১৬–২৫A, AC-3</span><span class="en">220V coil, 16–25A, AC-3</span></td><td><span class="bn">দরকার হলে ১</span><span class="en">1 if needed</span></td><td>600–1200</td></tr>
+    <tr><td><span class="bn">বৃষ্টিরোধী জাংশন বক্স</span><span class="en">Weatherproof junction box</span></td><td>IP65</td><td>1</td><td>150–300</td></tr>
+    <tr><td><span class="bn">তার, টার্মিনাল কানেক্টর</span><span class="en">Wire, terminal connectors</span></td><td>1.5 mm² (<span class="bn">পাম্পে ২.৫</span><span class="en">2.5 for pump</span>)</td><td>—</td><td>100–200</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">ফটোসেল সুইচের ওয়্যারিং</span><span class="en">Photocell switch wiring</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Photocell switch wiring: phase into the photocell, neutral to the photocell and lamp, switched load wire from photocell to lamp; sensor eye faces the sky away from the lamp">
+      <line x1="40" y1="80" x2="210" y2="80" stroke="#dc2626" stroke-width="3"/>
+      <line x1="40" y1="240" x2="560" y2="240" stroke="#111827" stroke-width="3"/>
+      <rect x="210" y="50" width="120" height="100" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+      <rect x="248" y="38" width="44" height="16" rx="6" fill="#fde047" stroke="#334155" stroke-width="2"/>
+      <path d="M270 150 V240" stroke="#111827" stroke-width="3"/>
+      <path d="M330 110 H480 V126" stroke="#ea580c" stroke-width="3" fill="none"/>
+      <circle cx="480" cy="150" r="24" fill="#fde047" stroke="#334155" stroke-width="3"/>
+      <path d="M468 150 Q474 138 480 150 Q486 162 492 150" fill="none" stroke="#334155" stroke-width="2"/>
+      <path d="M480 174 V240" stroke="#111827" stroke-width="3"/>
+      <g fill="#334155"><circle cx="270" cy="240" r="4"/></g>
+      <!-- light rays of lamp, blocked by shade -->
+      <line x1="440" y1="112" x2="520" y2="112" stroke="#334155" stroke-width="4"/>
+      <g stroke="#f59e0b" stroke-width="2"><line x1="460" y1="180" x2="448" y2="200"/><line x1="480" y1="182" x2="480" y2="204"/><line x1="500" y1="180" x2="512" y2="200"/></g>
+      <!-- sky arrow -->
+      <path d="M270 32 V10" stroke="#0891b2" stroke-width="2"/><polygon points="270,4 264,14 276,14" fill="#0891b2"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="40" y="70" fill="#dc2626" font-weight="700">L (220V)</text>
+        <text x="40" y="262" font-weight="700">N</text>
+        <text x="225" y="104" font-weight="700">PHOTO</text><text x="232" y="122" font-weight="700">CELL</text>
+        <text x="120" y="100" font-size="12">L in</text>
+        <text x="278" y="200" font-size="12">N</text>
+        <text x="360" y="102" font-size="12">Load out</text>
+        <text x="512" y="155">LAMP</text>
+        <text x="284" y="20" font-size="12" fill="#0891b2">eye faces sky (north)</text>
+        <text x="420" y="285" font-size="12">shade keeps lamp light off the eye</text>
+        <text x="40" y="285" font-size="12" fill="#475569">common colours: black=L in, white=N, red=load</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ফটোসেলে তিনটা তার: L in (ফেজ আসে), N, আর Load out (বাতিতে যায়)। অনেকটায় রং কালো-সাদা-লাল, কিন্তু গায়ের লেবেল দেখে মিলিয়ে নিন। চোখটা আকাশের দিকে (সম্ভব হলে উত্তর দিকে, যেন সরাসরি সূর্য বা বাতির আলো না পড়ে)।</span><span class="en">A photocell has three wires: L in (phase arrives), N, and Load out (to the lamp). Many use black-white-red, but check the label on yours. Point the eye at the sky (north if possible, so neither direct sun nor the lamp shines into it).</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ফটোসেল লাগানো — ধাপে ধাপে</span><span class="en">Installing the photocell — step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">MCB বন্ধ, টেস্টার দিয়ে চেক। বাতির পুরনো সুইচের লাইন খুঁজে বের করুন।</span><span class="en">MCB off, check with a tester. Find the existing switch line of the lamp.</span></li>
+    <li><span class="bn">ফেজ (L) → ফটোসেলের L in। ফটোসেলের Load out → বাতির ফেজ পাশে। নিউট্রাল → ফটোসেলের N আর বাতির N দুটোতেই।</span><span class="en">Phase (L) → photocell L in. Photocell Load out → lamp's phase side. Neutral → both the photocell N and the lamp N.</span></li>
+    <li><span class="bn">ফটোসেল এমন জায়গায় বসান যেখানে আকাশ দেখা যায়, কিন্তু নিজের বাতি, রাস্তার বাতি বা গাড়ির হেডলাইট সরাসরি পড়ে না।</span><span class="en">Mount it where it sees the sky but not its own lamp, a street light or car headlights directly.</span></li>
+    <li><span class="bn">টেস্ট দিনেই: MCB চালু করে চোখটা কালো টেপ/হাত দিয়ে ঢাকুন — কয়েক সেকেন্ড পর বাতি জ্বলবে (ভেতরে ইচ্ছে করে দেরি রাখা আছে)। ঢাকনা সরালে কিছুক্ষণ পর নিভবে।</span><span class="en">Test in daytime: MCB on, cover the eye with black tape/your hand — the lamp comes on after a few seconds (a deliberate built-in delay). Uncover it and the lamp goes off after a while.</span></li>
+    <li><span class="bn">কোনো কোনো ফটোসেলে ছোট ঢাকনা/স্লাইড থাকে — কতটা অন্ধকারে জ্বলবে সেটা বদলানো যায়।</span><span class="en">Some photocells have a small shutter/slider to set how dark it must get before switching on.</span></li>
+  </ol>
+
+  <h3>📅 <span class="bn">ডিজিটাল টাইমার + কন্টাক্টর দিয়ে পাম্প</span><span class="en">Digital timer + contactor for a pump</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 340" role="img" aria-label="Digital timer switch powered from L and N; its output drives a contactor coil; the contactor main contact switches the pump">
+      <line x1="30" y1="40" x2="610" y2="40" stroke="#dc2626" stroke-width="4"/>
+      <line x1="30" y1="300" x2="610" y2="300" stroke="#111827" stroke-width="4"/>
+      <rect x="60" y="80" width="150" height="120" rx="8" fill="#1f2937"/>
+      <rect x="78" y="96" width="114" height="40" rx="3" fill="#cbd5e1"/>
+      <text x="135" y="124" text-anchor="middle" font-size="20" font-family="monospace" fill="#0f172a">06:00</text>
+      <g fill="#94a3b8"><circle cx="85" cy="200" r="6"/><circle cx="115" cy="200" r="6"/><circle cx="145" cy="200" r="6"/><circle cx="175" cy="200" r="6"/></g>
+      <g font-size="11" fill="#f8fafc" text-anchor="middle"><text x="135" y="160">TIMER</text><text x="85" y="188">1</text><text x="115" y="188">2</text><text x="145" y="188">3</text><text x="175" y="188">4</text></g>
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M85 206 V250 H45 V40"/>
+        <path d="M115 206 V300"/>
+        <path d="M145 206 V240 H302"/>
+        <path d="M338 240 H360 V300"/>
+        <circle cx="320" cy="240" r="18" fill="#fed7aa"/>
+        <path d="M470 40 V110 M458 110 H482 M458 128 H482 M470 128 V174 M470 226 V300"/>
+        <circle cx="470" cy="200" r="26" fill="#bfdbfe"/>
+      </g>
+      <line x1="338" y1="228" x2="458" y2="120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+      <g fill="#334155"><circle cx="45" cy="40" r="4"/><circle cx="115" cy="300" r="4"/><circle cx="360" cy="300" r="4"/><circle cx="470" cy="40" r="4"/><circle cx="470" cy="300" r="4"/></g>
+      <g font-size="13" fill="#0f172a">
+        <text x="30" y="28" fill="#dc2626" font-weight="700">L 220V (via MCB)</text>
+        <text x="30" y="322" font-weight="700">N</text>
+        <text x="180" y="232" font-size="12">L out (3)</text>
+        <text x="320" y="245" text-anchor="middle" font-weight="700">KM</text>
+        <text x="296" y="275" font-size="12">A1</text><text x="334" y="275" font-size="12">A2</text>
+        <text x="492" y="124" font-size="12">KM main</text>
+        <text x="470" y="206" text-anchor="middle" font-weight="700">M</text>
+        <text x="506" y="206">PUMP</text>
+        <text x="230" y="110" font-size="12">1 = L in, 2 = N in</text>
+        <text x="230" y="128" font-size="12">3 = L out, 4 = N out</text>
+        <text x="230" y="146" font-size="12" fill="#475569">(check label on case)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">টাইমার সবসময় L আর N পায় (১, ২)। টাইমারের আউটপুট (৩) কন্টাক্টরের কয়েল (A1) চালায়, A2 যায় N-এ। কন্টাক্টরের মোটা মেইন কন্টাক্ট পাম্পের ভারী কারেন্ট বহন করে। বাতির মতো ছোট লোড হলে কন্টাক্টর ছাড়াই ৩ ও ৪ থেকে সরাসরি দেওয়া যায়।</span><span class="en">The timer always gets L and N (1, 2). Its output (3) drives the contactor coil (A1); A2 goes to N. The contactor's heavy main contact carries the pump current. For a small load like a lamp, feed it straight from 3 and 4 without a contactor.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>🔌 <span class="bn">কখন কন্টাক্টর লাগবেই?</span><span class="en">When is a contactor a must?</span></h4>
+      <p><span class="bn">টাইমারের গায়ে লেখা ১৬A বা ২৫A সাধারণত <b>রেজিস্টিভ</b> লোডের (বাতি, হিটার) জন্য। মোটর চালু হওয়ার মুহূর্তে ৩–৬ গুণ কারেন্ট টানে, তাই মোটরে টাইমারের রিলে অনেক কম সহ্য করে। পাম্প, গিজার (২–৩ kW) বা যেকোনো মোটর হলে কন্টাক্টর দিন।</span><span class="en">The 16A or 25A printed on a timer is usually for <b>resistive</b> loads (lamps, heaters). A motor draws 3–6× current at start, so the timer's relay can handle far less with motors. For a pump, a geyser (2–3 kW) or any motor, add a contactor.</span></p></div>
+    <div class="card"><h4>🔋 <span class="bn">ব্যাকআপ ব্যাটারি</span><span class="en">Backup battery</span></h4>
+      <p><span class="bn">ভেতরে ছোট রিচার্জেবল ব্যাটারি থাকে, যা লোডশেডিংয়ে ঘড়ি চালু রাখে। নতুন টাইমার প্রথমে কয়েক ঘণ্টা প্লাগে রেখে চার্জ হতে দিন, তারপর সময় সেট করুন।</span><span class="en">A small rechargeable cell inside keeps the clock running during load-shedding. Leave a new timer plugged in for a few hours to charge before setting the time.</span></p></div>
+  </div>
+
+  <h3>⌚ <span class="bn">টাইমার সেট করা (বেশিরভাগ মডেলে)</span><span class="en">Setting the timer (most models)</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>CLOCK</b> চেপে ধরে রেখে <b>WEEK / HOUR / MIN</b> বাটন দিয়ে আজকের বার ও সময় ঠিক করুন।</span><span class="en">Hold <b>CLOCK</b> and use <b>WEEK / HOUR / MIN</b> to set today's day and time.</span></li>
+    <li><span class="bn"><b>TIMER / PROG</b> চাপুন — দেখাবে <b>1 ON</b>। দিন (প্রতিদিন, সোম–শুক্র…), ঘণ্টা ও মিনিট দিন। আবার TIMER — <b>1 OFF</b>, বন্ধের সময় দিন।</span><span class="en">Press <b>TIMER / PROG</b> — shows <b>1 ON</b>. Set days (every day, Mon–Fri…), hour and minute. Press TIMER again — <b>1 OFF</b>, set the off time.</span></li>
+    <li><span class="bn">একইভাবে 2 ON / 2 OFF … দরকারমতো (১৬ জোড়া পর্যন্ত)। অব্যবহৃত প্রোগ্রাম "--:--" রাখুন।</span><span class="en">Repeat for 2 ON / 2 OFF … as needed (up to 16 pairs). Leave unused programs at "--:--".</span></li>
+    <li><span class="bn"><b>CLOCK</b> চেপে মূল পর্দায় ফিরুন।</span><span class="en">Press <b>CLOCK</b> to return to the main screen.</span></li>
+    <li><span class="bn"><b>MANUAL</b> বাটন চাপলে ঘোরে: ON → AUTO → OFF। পর্দায় <b>AUTO</b> থাকতে হবে, নইলে প্রোগ্রাম চলবে না।</span><span class="en">The <b>MANUAL</b> button cycles ON → AUTO → OFF. The screen must show <b>AUTO</b>, otherwise programs won't run.</span></li>
+  </ol>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">প্রোগ্রাম</span><span class="en">Program</span></th><th><span class="bn">মন্তব্য</span><span class="en">Note</span></th></tr>
+    <tr><td><span class="bn">ছাদের ট্যাংকে পাম্প</span><span class="en">Roof-tank pump</span></td><td>1: 06:00–06:20 · 2: 18:00–18:20</td><td><span class="bn">ট্যাংক ভরতে যত মিনিট লাগে মেপে নিন; সাথে লেভেল সুইচ রাখা ভালো</span><span class="en">Time how long the tank takes to fill; a level switch as well is better</span></td></tr>
+    <tr><td><span class="bn">অ্যাকুয়ারিয়ামের আলো</span><span class="en">Aquarium light</span></td><td>1: 09:00–17:00</td><td><span class="bn">প্রতিদিন ৮ ঘণ্টা — শ্যাওলা কম</span><span class="en">8 h daily — less algae</span></td></tr>
+    <tr><td><span class="bn">গিজার (শীতের সকাল)</span><span class="en">Geyser (winter mornings)</span></td><td>1: 05:30–06:15</td><td><span class="bn">কন্টাক্টর দিয়ে; বিল কমে</span><span class="en">via contactor; lower bill</span></td></tr>
+    <tr><td><span class="bn">দোকানের সাইনবোর্ড</span><span class="en">Shop signboard</span></td><td>1: 18:00–23:00</td><td><span class="bn">শীতে সূর্য ~৫:১৫-এ ডোবে, গরমে ~৬:৪৫-এ — মৌসুমে বদলান বা ফটোসেল যোগ করুন</span><span class="en">Sunset is ~5:15 pm in winter, ~6:45 pm in summer — adjust by season or add a photocell</span></td></tr>
+  </table></div>
+
+  <h3>🤝 <span class="bn">জুটি: "সন্ধ্যায় জ্বলবে, রাত ১১টায় নিভবে"</span><span class="en">Combo: "on at dusk, off at 11 pm"</span></h3>
+  <p><span class="bn">ফটোসেল আর টাইমারের কন্টাক্ট <b>সিরিজে</b> থাকলে দুটো শর্তই লাগবে (AND): অন্ধকার <b>এবং</b> ঘড়িতে ON-সময়। টাইমারে 1: 17:00–23:00 দিন। শীতে-গরমে কিছুই বদলাতে হবে না — কখন অন্ধকার হলো সেটা ফটোসেল বুঝবে, বন্ধের সময় টাইমার।</span><span class="en">Put the photocell and timer contacts in <b>series</b> and both must be true (AND): dark <b>and</b> inside the ON time. Set the timer to 1: 17:00–23:00. Nothing to change between seasons — the photocell knows when it gets dark, the timer knows when to stop.</span></p>
+  <div class="box note"><b>ℹ️ <span class="bn">কীভাবে সিরিজ করবেন</span><span class="en">How to wire the series</span></b>
+    <span class="bn">টাইমারের নিজের পাওয়ার (১, ২) সবসময় চালু রাখতে হবে — ফটোসেলের পরে দিলে দিনে ঘড়ি বন্ধ থাকবে। তাই: L → ফটোসেল → <b>টাইমার-চালিত কন্টাক্টর/রিলের NO</b> → বাতি। কিছু টাইমারে "ড্রাই কন্টাক্ট" (আলাদা ভোল্ট-মুক্ত) আউটপুট থাকে — তাহলে সেই কন্টাক্টটাই ফটোসেল আর বাতির মাঝে বসান।</span>
+    <span class="en">The timer's own supply (1, 2) must stay on all the time — feed it after the photocell and the clock is dead all day. So: L → photocell → <b>NO contact of a timer-driven contactor/relay</b> → lamp. Some timers offer a "dry contact" (potential-free) output — then place that contact between the photocell and the lamp.</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">সন্ধ্যায় বাতি জ্বলে-নেভে, জ্বলে-নেভে</span><span class="en">At dusk the lamp keeps going on-off</span></td><td><span class="bn">ফটোসেল নিজের বাতির আলো দেখছে</span><span class="en">Photocell sees its own lamp</span></td><td><span class="bn">ফটোসেল সরান বা ঢাল দিন; চোখ বাতির উল্টো দিকে</span><span class="en">Move or shield it; eye away from the lamp</span></td></tr>
+    <tr><td><span class="bn">দিনেও বাতি জ্বলে থাকে</span><span class="en">Lamp stays on in daytime</span></td><td><span class="bn">চোখ ময়লা/ছায়ায়; Load আর L in তার উল্টো; ফটোসেল নষ্ট</span><span class="en">Eye dirty/shaded; Load and L in swapped; photocell dead</span></td><td><span class="bn">চোখ মুছুন, তার মিলিয়ে দেখুন, প্রয়োজনে বদলান</span><span class="en">Clean the eye, recheck wires, replace if needed</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট গেলে টাইমারের সময় মুছে যায়</span><span class="en">Timer forgets the time after a power cut</span></td><td><span class="bn">ব্যাকআপ ব্যাটারি দুর্বল / নতুন, চার্জ হয়নি</span><span class="en">Backup battery weak / new and uncharged</span></td><td><span class="bn">কয়েক ঘণ্টা চার্জ হতে দিন; না সারলে ব্যাটারি বা টাইমার বদল</span><span class="en">Let it charge a few hours; if not fixed, replace battery or timer</span></td></tr>
+    <tr><td><span class="bn">সময় হলে টিক শব্দ হয়, কিন্তু লোড চলে না</span><span class="en">Relay clicks on time but load doesn't run</span></td><td><span class="bn">আউটপুট ভুল টার্মিনালে; লোডে N নেই; কন্টাক্টরের কয়েল ভোল্ট ভুল (২৪V কয়েল ইত্যাদি); ঢিলা স্ক্রু</span><span class="en">Output on wrong terminal; no N at load; wrong contactor coil voltage (24V coil etc.); loose screw</span></td><td><span class="bn">MCB বন্ধ করে তার মিলান; কয়েলে "220V AC" লেখা কিনা দেখুন</span><span class="en">MCB off, recheck wiring; confirm the coil says "220V AC"</span></td></tr>
+    <tr><td><span class="bn">প্রোগ্রাম আছে, কিছুই হয় না</span><span class="en">Programs set but nothing happens</span></td><td><span class="bn">মোড OFF/ON-এ আটকে, বা দিন ভুল</span><span class="en">Mode stuck on OFF/ON, or wrong days</span></td><td><span class="bn">MANUAL চেপে AUTO করুন; বার ঠিক আছে কিনা দেখুন</span><span class="en">Press MANUAL to get AUTO; check the day setting</span></td></tr>
+  </table></div>
+
+  <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
+  <ul class="check">
+    <li><span class="bn">পাম্প টাইমারে চালালেও ট্যাংকে ওভারফ্লো সুরক্ষা রাখুন — দেখুন <a href="#k-water-level" data-section="k-water-level">পানির ট্যাংক লেভেল</a>। সাপ্লাইয়ের পানি না এলে পাম্প শুকনো চলবে।</span><span class="en">Even with a pump on a timer, keep overflow protection on the tank — see <a href="#k-water-level" data-section="k-water-level">Water tank level</a>. If supply water doesn't come, the pump runs dry.</span></li>
+    <li><span class="bn">টাইমার প্যানেল/বক্সের ভেতরে বসান যেখানে বাচ্চার হাত পৌঁছায় না; পেছনের টার্মিনাল খোলা না থাকে।</span><span class="en">Mount the timer in a panel/box out of children's reach, with the rear terminals covered.</span></li>
+    <li><span class="bn">পাম্প ও গিজার লাইনে ৩০mA RCCB আর ভালো আর্থিং রাখুন।</span><span class="en">Keep a 30mA RCCB and good earthing on pump and geyser lines.</span></li>
+    <li><span class="bn">কন্টাক্টরের কয়েলের দুই প্রান্তে ছোট RC স্নাবার (বা কন্টাক্টরের জন্য বানানো সার্জ সাপ্রেসর) দিলে টাইমারের রিলে কন্টাক্ট বেশিদিন টেকে।</span><span class="en">A small RC snubber (or a contactor surge suppressor) across the coil makes the timer's relay contacts last longer.</span></li>
+  </ul>
+</section>
+
+<!-- ================= ha-gas-alarm ================= -->
+<section class="page" id="ha-gas-alarm">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">হোম অটোমেশন</span><span class="en">Home automation</span></div>
+    <h2>🔥 <span class="bn">গ্যাস লিক অ্যালার্ম + অটো এক্সজস্ট ফ্যান</span><span class="en">Gas leak alarm + auto exhaust fan</span></h2>
+    <p class="lead"><span class="bn">সিলিন্ডার বা তিতাস লাইনের গ্যাস লিক হলে বাজার বাজবে আর এক্সজস্ট ফ্যান চালু হয়ে গ্যাস বের করবে — বিস্ফোরণের আগেই সতর্কতা।</span><span class="en">If gas leaks from a cylinder or the Titas line, a buzzer sounds and the exhaust fan starts to push the gas out — a warning before it can build up.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ (৫V অংশ)</span><span class="en">Beginner (5V part)</span></span>
+      <span class="tag time"><span class="bn">১–২ ঘণ্টা</span><span class="en">1–2 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৪০০–৬০০</span><span class="en">approx ৳400–600</span></span>
+      <span class="tag kids"><span class="bn">৫V অংশ: ১২+ বছর</span><span class="en">5V part: age 12+</span></span>
+      <span class="tag mains"><span class="bn">ফ্যান অংশ: শুধু ইলেকট্রিশিয়ান</span><span class="en">Fan part: electrician only</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>🚨 <span class="bn">গ্যাসের গন্ধ পেলে — এখনই এটা করুন</span><span class="en">If you smell gas — do this now</span></b>
+    <ul>
+      <li><span class="bn">কোনো সুইচ <b>চালু বা বন্ধ করবেন না</b> — সুইচ, প্লাগ, মোবাইলের চার্জার খোলাতেও ছোট স্পার্ক হয়। আগুন, ম্যাচ, লাইটার, ধূপ নয়।</span><span class="en">Do <b>not switch anything ON or OFF</b> — switches, plugs, even pulling a charger make a small spark. No fire, matches, lighters or incense.</span></li>
+      <li><span class="bn">দরজা-জানালা খুলে দিন। সিলিন্ডারের ভাল্ভ/রেগুলেটর বা গ্যাস লাইনের চাবি বন্ধ করুন।</span><span class="en">Open doors and windows. Close the cylinder valve/regulator or the gas line tap.</span></li>
+      <li><span class="bn">সবাইকে নিয়ে বাইরে যান, বাইরে থেকে ফোন করুন — ফায়ার সার্ভিস/জরুরি ৯৯৯ বা গ্যাস কোম্পানির জরুরি নম্বর।</span><span class="en">Get everyone outside and phone from outside — fire service/emergency 999 or the gas company's emergency line.</span></li>
+      <li><span class="bn">ফ্যান যেন গ্যাস জমার <b>আগেই</b> চালু হয় — তাই অ্যালার্ম কম মাত্রায় সেট করুন। রিলে/কন্ট্রোল বক্স রান্নাঘরের বাইরে রাখুন (রিলে কন্টাক্টেও স্পার্ক হয়)।</span><span class="en">The fan must start <b>before</b> gas builds up — so set the alarm to a low level. Keep the relay/control box outside the kitchen (relay contacts spark too).</span></li>
+      <li><span class="bn">এই DIY অ্যালার্ম সার্টিফায়েড নিরাপত্তা যন্ত্র নয় — শেখার জন্য। বাড়ির আসল সুরক্ষায় মানসম্মত (সার্টিফায়েড) গ্যাস ডিটেক্টর কিনুন।</span><span class="en">This DIY alarm is not a certified safety device — it is for learning. For real protection at home, buy a certified gas detector.</span></li>
+    </ul>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <div class="flow">
+    <div class="node in">👃 MQ-6 / MQ-2<small><span class="bn">গ্যাস পেলে DO বদলায়</span><span class="en">DO changes when gas is sensed</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">BC557 + <span class="bn">রিলে মডিউল</span><span class="en">relay module</span><small><span class="bn">সংকেত বড় করে</span><span class="en">boosts the signal</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">🔔 + 🌀<small><span class="bn">বাজার, LED, এক্সজস্ট ফ্যান</span><span class="en">buzzer, LED, exhaust fan</span></small></div>
+  </div>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">Parts needed</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">গ্যাস সেন্সর মডিউল</span><span class="en">Gas sensor module</span></td><td><span class="bn">MQ-6 (LPG-তে সেরা) বা MQ-2 / MQ-5</span><span class="en">MQ-6 (best for LPG) or MQ-2 / MQ-5</span></td><td>1</td><td>150–250</td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর</span><span class="en">Transistor</span></td><td>BC557 (PNP)</td><td>1</td><td>5</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistors</span></td><td>2.2kΩ, 330Ω</td><td><span class="bn">১টা করে</span><span class="en">1 each</span></td><td>2</td></tr>
+    <tr><td><span class="bn">অ্যাক্টিভ বাজার + লাল LED</span><span class="en">Active buzzer + red LED</span></td><td>5V</td><td><span class="bn">১টা করে</span><span class="en">1 each</span></td><td>25</td></tr>
+    <tr><td><span class="bn">রিলে মডিউল</span><span class="en">Relay module</span></td><td><span class="bn">৫V, ১ চ্যানেল, লো-লেভেল ট্রিগার</span><span class="en">5V, 1 channel, low-level trigger</span></td><td>1</td><td>80–120</td></tr>
+    <tr><td><span class="bn">অ্যাডাপ্টার</span><span class="en">Adapter</span></td><td>5V 1A</td><td>1</td><td>150–250</td></tr>
+    <tr><td><span class="bn">এক্সজস্ট ফ্যান (আগে থেকে থাকলে সেটাই)</span><span class="en">Exhaust fan (use the existing one)</span></td><td>220V</td><td>1</td><td>—</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম</span><span class="en">Circuit diagram</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 320" role="img" aria-label="MQ gas sensor module DO output drives a BC557 PNP transistor with buzzer and LED, and the IN pin of a low-level trigger relay module">
+      <line x1="40" y1="40" x2="590" y2="40" stroke="#dc2626" stroke-width="3"/>
+      <rect x="60" y="100" width="180" height="110" rx="6" fill="#15803d"/>
+      <circle cx="100" cy="150" r="28" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <circle cx="100" cy="150" r="19" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="195" cy="135" r="9" fill="#1d4ed8"/><line x1="190" y1="135" x2="200" y2="135" stroke="#f8fafc" stroke-width="2"/>
+      <g font-size="9" fill="#f8fafc" text-anchor="middle"><text x="150" y="204">VCC</text><text x="175" y="204">GND</text><text x="200" y="204">DO</text><text x="225" y="204">AO</text><text x="195" y="160">pot</text></g>
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M150 210 V230 H40 V40"/>
+        <path d="M175 210 V240 M163 240 H187 M167 246 H183 M171 252 H179"/>
+        <path d="M200 210 V292 H470 V240 H500"/>
+        <path d="M225 210 V226"/>
+        <path d="M300 292 V150 H310 M350 150 H368"/>
+        <rect x="310" y="142" width="40" height="16" fill="#e7d3a8"/>
+        <path d="M368 138 L395 120 V40 M368 162 L395 180 V195 M395 195 V199 M395 231 V245 M383 245 H407 M387 251 H403 M391 257 H399"/>
+        <path d="M395 195 H450 V200 M450 226 V236 M450 254 V262 M438 262 H462 M442 268 H458 M446 274 H454"/>
+        <rect x="442" y="200" width="16" height="26" fill="#e7d3a8"/>
+        <path d="M550 260 V270 M538 270 H562 M542 276 H558 M546 282 H554 M590 40 V180"/>
+      </g>
+      <line x1="368" y1="128" x2="368" y2="172" stroke="#334155" stroke-width="4"/>
+      <polygon points="374,134 385,123 388,131" fill="#334155"/>
+      <circle cx="395" cy="215" r="16" fill="#111827"/>
+      <polygon points="440,236 460,236 450,252" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="440" y1="254" x2="460" y2="254" stroke="#334155" stroke-width="3"/>
+      <g fill="#334155"><circle cx="300" cy="292" r="4"/><circle cx="395" cy="195" r="4"/></g>
+      <rect x="500" y="180" width="115" height="80" rx="6" fill="#1d4ed8"/>
+      <rect x="512" y="192" width="50" height="30" rx="3" fill="#0ea5e9"/>
+      <g font-size="10" fill="#f8fafc"><text x="537" y="211" text-anchor="middle">RELAY</text><text x="506" y="244">IN</text><text x="566" y="203">VCC</text><text x="536" y="254">GND</text><text x="568" y="228">NO COM</text><text x="568" y="242">→ fan</text></g>
+      <g font-size="12" fill="#0f172a">
+        <text x="50" y="30" fill="#dc2626" font-weight="700">+5V (5V 1A adapter)</text>
+        <text x="80" y="92">MQ-6 / MQ-2 module</text>
+        <text x="231" y="230" font-size="10">AO</text>
+        <text x="312" y="136">2.2k</text><text x="400" y="160">BC557</text>
+        <text x="361" y="220" font-size="11" text-anchor="end">BZ</text>
+        <text x="464" y="216">330Ω</text><text x="474" y="244">LED</text>
+        <text x="250" y="310">DO (goes LOW on gas)</text>
+        <text x="482" y="305">5V relay, low-level trigger</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বেশিরভাগ MQ মডিউলে গ্যাস পেলে DO পিন LOW (০V) হয়, বোর্ডের D-LED জ্বলে। LOW হলে BC557 চালু হয়ে বাজার আর LED চালায়, আর লো-ট্রিগার রিলে মডিউল টেনে ফ্যান চালু করে। AO হলো অ্যানালগ আউটপুট — আরডুইনোতে লাগাতে চাইলে।</span><span class="en">On most MQ modules DO goes LOW (0V) when gas is sensed and the on-board D-LED lights. LOW turns on the BC557, which drives the buzzer and LED, and pulls in the low-trigger relay module, which starts the fan. AO is the analog output — for an Arduino if you want one.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">প্রথমবার: শুধু মডিউলটা ৫V-এ ২৪–৪৮ ঘণ্টা চালু রাখুন ("বার্ন-ইন")। ভেতরের হিটার সেন্সরকে স্থির করে — নতুন সেন্সর প্রথমে ভুল সংকেত দেয়, আর গরম হয়, এটা স্বাভাবিক।</span><span class="en">First time: leave just the module powered at 5V for 24–48 hours ("burn-in"). The internal heater settles the sensor — a new sensor gives false readings at first and gets warm; that's normal.</span></li>
+    <li><span class="bn">ব্রেডবোর্ডে BC557, ২.২k, বাজার, ৩৩০Ω ও LED লাগান। মডিউলের DO → ২.২k → BC557-এর বেস।</span><span class="en">On a breadboard fit the BC557, 2.2k, buzzer, 330Ω and LED. Module DO → 2.2k → BC557 base.</span></li>
+    <li><span class="bn">DO-কে রিলে মডিউলের IN-এও দিন। রিলে মডিউলের VCC → ৫V, GND → GND। জাম্পার থাকলে "L" (লো ট্রিগার) এ রাখুন।</span><span class="en">Also connect DO to the relay module's IN. Relay VCC → 5V, GND → GND. If it has a jumper, set it to "L" (low trigger).</span></li>
+    <li><span class="bn">প্রতিবার চালু করার পর ১–৩ মিনিট অপেক্ষা — হিটার গরম হওয়ার আগে অ্যালার্ম ভুল করে বাজতে পারে।</span><span class="en">After every power-on wait 1–3 minutes — the alarm may falsely sound until the heater warms up.</span></li>
+    <li><span class="bn">ক্যালিব্রেশন (বড়রা করবেন, খোলা জায়গায়, আশেপাশে কোনো আগুন নেই): একটা <b>না-জ্বালানো</b> লাইটারের বাটন এক সেকেন্ড চেপে সেন্সরের ১০–১৫ সেমি দূর থেকে সামান্য গ্যাস ছাড়ুন। পট ঘুরিয়ে এমনভাবে সেট করুন যেন অল্প গ্যাসেই বাজে, কিন্তু রান্নার সাধারণ বাতাসে বাজে না। কখনো আগুন দিয়ে টেস্ট নয়।</span><span class="en">Calibration (an adult, outdoors, nothing burning nearby): press an <b>unlit</b> lighter's button for one second 10–15 cm from the sensor to release a little gas. Turn the pot so it trips on a small amount but not on normal kitchen air. Never test with a flame.</span></li>
+    <li><span class="bn">গ্যাস সরে গেলে ৩০–৬০ সেকেন্ডে বাজার থামবে। সব ঠিক হলে ভেরোবোর্ডে সোল্ডার করে ছিদ্রওয়ালা প্লাস্টিক বক্সে রাখুন (গ্যাস যেন সেন্সরে পৌঁছায়)।</span><span class="en">Once the gas clears, the buzzer stops in 30–60 seconds. When all is good, solder on veroboard and put it in a plastic box with vent holes (so gas reaches the sensor).</span></li>
+    <li><span class="bn">ফ্যানের ২২০V অংশ ইলেকট্রিশিয়ান করবেন: ফ্যানের ফেজ তার রিলের COM আর NO দিয়ে যাবে (চাইলে পুরনো সুইচের সাথে প্যারালালে, যাতে হাতেও চালানো যায়)। রিলে মডিউলের ২২০V টার্মিনাল খোলা রাখবেন না।</span><span class="en">The fan's 220V part is for an electrician: the fan's phase wire goes through the relay's COM and NO (optionally in parallel with the old switch so it still works by hand). Never leave the relay module's 220V terminals exposed.</span></li>
+  </ol>
+
+  <h3>📍 <span class="bn">সেন্সর কোথায় বসাবেন</span><span class="en">Where to mount the sensor</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🛢️ <span class="bn">সিলিন্ডারের LPG — নিচে</span><span class="en">Cylinder LPG — low</span></h4>
+      <p><span class="bn">LPG (প্রোপেন-বিউটেন) বাতাসের চেয়ে ভারী, মেঝেতে জমে। সেন্সর মেঝে থেকে ~৩০ সেমি উপরে, চুলা/সিলিন্ডার থেকে ১–৩ মিটারের মধ্যে।</span><span class="en">LPG (propane-butane) is heavier than air and pools near the floor. Mount the sensor ~30 cm above the floor, within 1–3 m of the stove/cylinder.</span></p></div>
+    <div class="card"><h4>🏙️ <span class="bn">তিতাস লাইনের গ্যাস — উপরে</span><span class="en">Titas line gas — high</span></h4>
+      <p><span class="bn">লাইনের প্রাকৃতিক গ্যাস (মিথেন) বাতাসের চেয়ে হালকা, ছাদের কাছে জমে। সেন্সর সিলিং থেকে ~৩০ সেমি নিচে। মিথেনের জন্য MQ-4 বা MQ-5 ভালো।</span><span class="en">Piped natural gas (methane) is lighter than air and collects near the ceiling. Mount ~30 cm below the ceiling. MQ-4 or MQ-5 suits methane better.</span></p></div>
+  </div>
+  <ul class="check cross">
+    <li><span class="bn">চুলার ঠিক উপরে নয় — ধোঁয়া, ভাপ আর তাপে ভুল অ্যালার্ম ও ক্ষতি।</span><span class="en">Not right above the stove — smoke, steam and heat cause false alarms and damage.</span></li>
+    <li><span class="bn">জানালা/ফ্যানের বাতাসের সরাসরি পথে নয় — গ্যাস সেন্সরে পৌঁছানোর আগেই উড়ে যায়।</span><span class="en">Not in the direct draught of a window/fan — gas is blown away before reaching it.</span></li>
+  </ul>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">MQ সেন্সরের ভেতরে টিন-অক্সাইডের (SnO₂) একটা স্তর আর ছোট হিটার আছে। পরিষ্কার বাতাসে স্তরটার রেজিস্ট্যান্স বেশি; দাহ্য গ্যাস ছুঁলে রেজিস্ট্যান্স কমে যায়। মডিউলের LM393 কম্প্যারেটর এই মান পটের সেট-করা মানের সাথে তুলনা করে DO বদলায়। হিটার ~১৫০mA টানে — তাই ব্যাটারি নয়, ৫V অ্যাডাপ্টার।</span><span class="en">Inside an MQ sensor is a tin-oxide (SnO₂) layer and a small heater. In clean air the layer's resistance is high; when flammable gas touches it the resistance drops. The module's LM393 comparator compares this with the level set by the pot and flips DO. The heater draws ~150 mA — so use a 5V adapter, not a battery.</span></p>
+
+  <h3>💻 <span class="bn">আরডুইনো দিয়ে (ঐচ্ছিক) — হিস্টেরেসিসসহ</span><span class="en">With an Arduino (optional) — with hysteresis</span></h3>
+  <p><span class="bn">AO → A0। দুটো আলাদা মাত্রা রাখলে (চালু ৪০০, বন্ধ ৩০০) মাত্রার কাছাকাছি থাকলে বাজার কাঁপাকাঁপি করে বাজে না।</span><span class="en">AO → A0. Two separate levels (on at 400, off at 300) stop the buzzer chattering when the reading hovers near one level.</span></p>
+  <pre class="code"><code><span class="k">const int</span> GAS = A0, BUZ = <span class="n">8</span>, FAN = <span class="n">7</span>;      <span class="c">// FAN → relay IN (low trigger)</span>
+<span class="k">const int</span> ON_LVL = <span class="n">400</span>, OFF_LVL = <span class="n">300</span>;   <span class="c">// tune after burn-in</span>
+<span class="k">bool</span> alarm = <span class="k">false</span>;
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">digitalWrite</span>(FAN, HIGH);            <span class="c">// relay OFF before enabling the pin</span>
+  <span class="f">pinMode</span>(FAN, OUTPUT);
+  <span class="f">pinMode</span>(BUZ, OUTPUT);
+  <span class="f">delay</span>(<span class="n">120000</span>);                      <span class="c">// 2 min heater warm-up</span>
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> g = <span class="f">analogRead</span>(GAS);
+  <span class="k">if</span> (!alarm &amp;&amp; g &gt; ON_LVL)  alarm = <span class="k">true</span>;
+  <span class="k">if</span> (alarm &amp;&amp; g &lt; OFF_LVL)  alarm = <span class="k">false</span>;
+  <span class="f">digitalWrite</span>(BUZ, alarm ? HIGH : LOW);
+  <span class="f">digitalWrite</span>(FAN, alarm ? LOW : HIGH);   <span class="c">// LOW = relay ON</span>
+  <span class="f">delay</span>(<span class="n">200</span>);
+}</code></pre>
+  <p><span class="bn">আরডুইনো দিলে BC557 লাগবে না: পিন ৮ → ৫V অ্যাক্টিভ বাজার (~৩০mA পর্যন্ত ঠিক আছে)। আরডুইনোর বিস্তারিত: <a href="#c-arduino" data-section="c-arduino">আরডুইনো</a>।</span><span class="en">With an Arduino the BC557 isn't needed: pin 8 → 5V active buzzer (fine up to ~30 mA). More on the board: <a href="#c-arduino" data-section="c-arduino">Arduino</a>.</span></p>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">চালু করলেই বাজার বাজে</span><span class="en">Buzzer sounds right at power-on</span></td><td><span class="bn">হিটার এখনো গরম হয়নি; নতুন সেন্সর বার্ন-ইন হয়নি</span><span class="en">Heater not warm yet; new sensor not burnt in</span></td><td><span class="bn">২–৩ মিনিট অপেক্ষা; প্রথমবার ২৪ ঘণ্টা চালু রাখুন</span><span class="en">Wait 2–3 min; run 24 h the first time</span></td></tr>
+    <tr><td><span class="bn">সবসময় বাজে</span><span class="en">Always sounding</span></td><td><span class="bn">পট খুব সংবেদনশীল; DO উল্টো লজিকের মডিউল; হাই-ট্রিগার রিলে</span><span class="en">Pot too sensitive; module with opposite DO logic; high-trigger relay</span></td><td><span class="bn">পট ঘোরান; মাল্টিমিটারে DO মেপে দেখুন গ্যাসে HIGH না LOW</span><span class="en">Turn the pot; measure DO with a multimeter — HIGH or LOW on gas?</span></td></tr>
+    <tr><td><span class="bn">লাইটারের গ্যাসেও বাজে না</span><span class="en">No alarm even with lighter gas</span></td><td><span class="bn">পট খুব কম সংবেদনশীল; ৫V নেই; সেন্সর ঠান্ডা (হিটার নষ্ট)</span><span class="en">Pot not sensitive enough; no 5V; sensor cold (heater dead)</span></td><td><span class="bn">VCC-GND-এ ৫V মাপুন; সেন্সর আঙুলে হালকা গরম লাগার কথা</span><span class="en">Measure 5V at VCC-GND; sensor should feel slightly warm</span></td></tr>
+    <tr><td><span class="bn">LED জ্বলে, বাজার বাজে না</span><span class="en">LED lights, buzzer silent</span></td><td><span class="bn">বাজার উল্টো (+/−); প্যাসিভ বাজার কেনা হয়েছে</span><span class="en">Buzzer reversed (+/−); a passive buzzer was bought</span></td><td><span class="bn">লম্বা পা (+) উপরে; অ্যাক্টিভ বাজার নিন</span><span class="en">Long leg (+) towards the transistor; use an active buzzer</span></td></tr>
+    <tr><td><span class="bn">রিলে টিক করে, ফ্যান ঘোরে না</span><span class="en">Relay clicks, fan doesn't spin</span></td><td><span class="bn">ফ্যানের তার NC-তে; ঢিলা স্ক্রু; ফ্যানের ক্যাপাসিটর নষ্ট</span><span class="en">Fan wired to NC; loose screw; fan capacitor dead</span></td><td><span class="bn">ইলেকট্রিশিয়ান দিয়ে COM-NO চেক করান</span><span class="en">Have an electrician check COM-NO</span></td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করুন</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn">ESP8266/ESP32 দিয়ে মোবাইলে নোটিফিকেশন — বাসায় কেউ না থাকলেও জানবেন।</span><span class="en">Phone notification with ESP8266/ESP32 — know even when no one is home.</span></li>
+    <li><span class="bn">অ্যালার্মের পর ফ্যান অন্তত ১০ মিনিট চলুক (আরডুইনোতে টাইমার বা <a href="#m-timer" data-section="m-timer">টাইমার মডিউল</a>-এর P-4 মোড)।</span><span class="en">Keep the fan running at least 10 minutes after the alarm (Arduino timer or the P-4 mode of a <a href="#m-timer" data-section="m-timer">timer module</a>).</span></li>
+    <li><span class="bn">অটো গ্যাস বন্ধের সোলেনয়েড ভাল্ভ — গ্যাস লাইনের কাজ, শুধু লাইসেন্সধারী গ্যাস টেকনিশিয়ান করবেন, নিজে নয়।</span><span class="en">Automatic gas shut-off solenoid valve — this is gas-line work, only for a licensed gas technician, never DIY.</span></li>
+  </ul>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">MQ সেন্সর সময়ের সাথে "ঘুমিয়ে" পড়ে আর তেল-ধোঁয়ায় ঢেকে যায়। মাসে একবার লাইটার-টেস্ট করুন, আর ২–৩ বছর পর সেন্সর বদলে দিন। সেন্সর কাজ না করলেও বাতাসে গ্যাসের গন্ধ (গ্যাসে মেশানো গন্ধ) আপনার প্রথম সতর্কসংকেত — নাককে উপেক্ষা করবেন না।</span>
+    <span class="en">MQ sensors drift with age and get coated by cooking oil smoke. Do a lighter test once a month and replace the sensor after 2–3 years. Even if the sensor fails, the smell added to cooking gas is your first warning — never ignore your nose.</span>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">জানো? রান্নার গ্যাসের নিজের কোনো গন্ধই নেই! লিক হলে যেন আমরা টের পাই, তাই কোম্পানিগুলো এতে পচা ডিমের মতো গন্ধওয়ালা একটা জিনিস (মারক্যাপটান) মিশিয়ে দেয়। গন্ধ পেলে চিৎকার করে বড়দের ডাকো — কোনো সুইচে হাত দিও না।</span>
+    <span class="en">Did you know? Cooking gas has no smell of its own! So we can notice a leak, companies add a rotten-egg-smelling chemical (mercaptan). If you smell it, shout for an adult — and don't touch any switch.</span>
+  </div>
+</section>

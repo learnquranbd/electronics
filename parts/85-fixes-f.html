@@ -1,0 +1,941 @@
+
+<!-- 85 · Motors deep dive + fixes: drill machine, pressure washer, blower / centrifugal fan -->
+
+<!-- ================= c-motor-adv ================= -->
+<section class="page" id="c-motor-adv">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">শক্তি, মোটর ও সেন্সর</span><span class="en">Power, motors &amp; sensors</span></div>
+    <h2>🧲 <span class="bn">মোটরের ভেতর: রোটর, স্টেটর, কয়েল, ব্রাশ</span><span class="en">Inside motors: rotor, stator, coils, brushes</span></h2>
+    <p class="lead"><span class="bn">ফ্যান, পাম্প, ড্রিল, ব্লেন্ডার — সব মোটরের ভেতরে একই কয়েকটা অংশ ঘুরেফিরে আসে। অংশগুলো চিনলে আর মাল্টিমিটারে কয়েল মাপতে পারলে "মোটর নষ্ট নাকি শুধু ক্যাপাসিটর/ব্রাশ" — নিজেই বলতে পারবেন।</span><span class="en">Fans, pumps, drills, blenders — the same few parts appear inside every motor. Know the parts and measure the coils with a multimeter, and you can tell for yourself whether the motor is dead or it's just the capacitor/brushes.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag lvl3"><span class="bn">উইন্ডিং টেস্ট: কঠিন</span><span class="en">Winding tests: advanced</span></span>
+      <span class="tag mains"><span class="bn">⚡ ২২০V মোটর — বড়দের সাথে</span><span class="en">220V motors — adults only</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">মোটর খোলার বা মাপার আগে প্লাগ খুলুন / MCB বন্ধ করুন, টেস্টারে নিশ্চিত হোন।</span><span class="en">Unplug / switch off the MCB and confirm with a tester before opening or measuring a motor.</span></li>
+      <li><span class="bn">ফ্যান/পাম্পের ক্যাপাসিটর বন্ধ করার পরও চার্জ ধরে রাখে — ১০k–১০০kΩ রেজিস্টর দিয়ে দুই পায়ে ডিসচার্জ করুন।</span><span class="en">Fan/pump capacitors keep their charge after switch-off — discharge across both legs with a 10k–100kΩ resistor.</span></li>
+      <li><span class="bn">চালু অবস্থায় খোলা মোটরে হাত দেবেন না। শিশুরা শুধু ব্যাটারির খেলনা মোটর খুলবে।</span><span class="en">Never touch an opened motor while powered. Kids open only battery toy motors.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔩 <span class="bn">খুলে ফেললে যা পাবেন</span><span class="en">What you find when you open it</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 260" role="img" aria-label="Exploded view of a brushed motor: end bell with bearing, stator with field coils, rotor armature with commutator on a shaft, carbon brushes, second end bell">
+      <line x1="40" y1="130" x2="640" y2="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+      <!-- end bell 1 + bearing -->
+      <rect x="50" y="80" width="30" height="100" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <circle cx="65" cy="130" r="11" fill="#94a3b8" stroke="#334155" stroke-width="2"/><circle cx="65" cy="130" r="4" fill="#334155"/>
+      <!-- stator with field coils -->
+      <rect x="120" y="60" width="120" height="140" rx="10" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="140" y="80" width="80" height="100" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="148" y="84" width="64" height="20" rx="4" fill="#b45309"/><rect x="148" y="156" width="64" height="20" rx="4" fill="#b45309"/>
+      <!-- rotor / armature on shaft -->
+      <line x1="280" y1="130" x2="520" y2="130" stroke="#334155" stroke-width="6"/>
+      <rect x="300" y="95" width="100" height="70" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <g stroke="#b45309" stroke-width="5"><line x1="312" y1="98" x2="312" y2="162"/><line x1="330" y1="98" x2="330" y2="162"/><line x1="348" y1="98" x2="348" y2="162"/><line x1="366" y1="98" x2="366" y2="162"/><line x1="384" y1="98" x2="384" y2="162"/></g>
+      <rect x="420" y="112" width="40" height="36" fill="#d97706" stroke="#334155" stroke-width="2"/>
+      <g stroke="#334155" stroke-width="1.5"><line x1="430" y1="112" x2="430" y2="148"/><line x1="440" y1="112" x2="440" y2="148"/><line x1="450" y1="112" x2="450" y2="148"/></g>
+      <circle cx="292" cy="130" r="9" fill="#e5e7eb" stroke="#334155" stroke-width="2"/><circle cx="505" cy="130" r="9" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+      <!-- brushes -->
+      <rect x="432" y="62" width="16" height="26" fill="#1f2937"/><rect x="432" y="172" width="16" height="26" fill="#1f2937"/>
+      <path d="M440 50 v12 M440 198 v12" stroke="#334155" stroke-width="2"/>
+      <!-- end bell 2 -->
+      <rect x="560" y="80" width="30" height="100" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="65" y="70">end bell</text><text x="65" y="200">+ bearing</text>
+        <text x="180" y="48">STATOR</text><text x="180" y="222">field coils (copper)</text>
+        <text x="350" y="85">ROTOR / armature</text><text x="350" y="185">iron core + windings</text>
+        <text x="440" y="235">commutator</text>
+        <text x="490" y="62">carbon brush</text>
+        <text x="292" y="210" font-size="11">bearing</text><text x="505" y="210" font-size="11">bearing</text>
+        <text x="575" y="200">end bell</text><text x="620" y="122">shaft</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ব্রাশওয়ালা (ইউনিভার্সাল/DC) মোটর: বাইরের স্থির অংশ <b>স্টেটর</b> (ফিল্ড কয়েল বা চুম্বক), ভেতরের ঘোরা অংশ <b>রোটর/আর্মেচার</b>। আর্মেচারের কয়েলে কারেন্ট যায় <b>কার্বন ব্রাশ → কমিউটেটর</b> দিয়ে। দুই মাথায় বেয়ারিং শ্যাফট ধরে রাখে।</span><span class="en">Brushed (universal/DC) motor: the fixed outer part is the <b>stator</b> (field coils or magnets), the spinning inner part is the <b>rotor/armature</b>. Current reaches the armature coils through <b>carbon brushes → commutator</b>. Bearings at both ends hold the shaft.</span></div>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">অংশ</span><span class="en">Part</span></th><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">নষ্ট হলে লক্ষণ</span><span class="en">Symptom when bad</span></th></tr>
+    <tr><td><span class="bn">স্টেটর / ফিল্ড কয়েল</span><span class="en">Stator / field coil</span></td><td><span class="bn">স্থির চৌম্বক ক্ষেত্র বানায়</span><span class="en">Makes the fixed magnetic field</span></td><td><span class="bn">পোড়া গন্ধ, কালো তার, MCB পড়ে</span><span class="en">Burnt smell, dark wire, MCB trips</span></td></tr>
+    <tr><td><span class="bn">রোটর / আর্মেচার</span><span class="en">Rotor / armature</span></td><td><span class="bn">ঘোরে, শ্যাফটে টর্ক দেয়</span><span class="en">Spins, delivers torque to the shaft</span></td><td><span class="bn">কমিউটেটরে আগুনের রিং, দুর্বল</span><span class="en">Ring of fire on commutator, weak</span></td></tr>
+    <tr><td><span class="bn">কমিউটেটর</span><span class="en">Commutator</span></td><td><span class="bn">ঠিক সময়ে আর্মেচার কয়েলের কারেন্ট উল্টায়</span><span class="en">Flips armature-coil current at the right moment</span></td><td><span class="bn">কালো/খাঁজকাটা, বেশি স্পার্ক</span><span class="en">Black/grooved, heavy sparking</span></td></tr>
+    <tr><td><span class="bn">কার্বন ব্রাশ + স্প্রিং</span><span class="en">Carbon brush + spring</span></td><td><span class="bn">ঘোরা কমিউটেটরে কারেন্ট পৌঁছায়</span><span class="en">Feeds current to the spinning commutator</span></td><td><span class="bn">থেমে থেমে চলে, ঝাঁকি দিলে চলে</span><span class="en">Stops-starts, runs if shaken</span></td></tr>
+    <tr><td><span class="bn">বেয়ারিং / বুশ</span><span class="en">Bearing / bush</span></td><td><span class="bn">শ্যাফট মসৃণভাবে ঘোরায়</span><span class="en">Lets the shaft spin smoothly</span></td><td><span class="bn">ঘড়ঘড় শব্দ, শক্ত ঘোরে, গরম</span><span class="en">Grinding, stiff, hot</span></td></tr>
+    <tr><td><span class="bn">সেন্ট্রিফিউগাল সুইচ</span><span class="en">Centrifugal switch</span></td><td><span class="bn">ক্যাপাসিটর-স্টার্ট মোটরে গতি উঠলে স্টার্ট কয়েল কেটে দেয়</span><span class="en">In capacitor-start motors, cuts the start winding once up to speed</span></td><td><span class="bn">গুনগুন করে চালু হয় না, বা স্টার্ট কয়েল পুড়ে যায়</span><span class="en">Hums and won't start, or start winding burns</span></td></tr>
+    <tr><td><span class="bn">ক্যাপাসিটর</span><span class="en">Capacitor</span></td><td><span class="bn">সিঙ্গেল-ফেজে দ্বিতীয় "ফেজ" বানিয়ে ঘোরা শুরু করায়</span><span class="en">Makes a second "phase" in single-phase motors so they start turning</span></td><td><span class="bn">ধীরে ঘোরে, হাতে ঠেললে চলে</span><span class="en">Slow, starts only if pushed by hand</span></td></tr>
+  </table></div>
+
+  <h3>👪 <span class="bn">মোটরের পরিবার — কোনটা কোথায়</span><span class="en">The motor family — which one where</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">চেনার উপায়</span><span class="en">How to recognise</span></th><th><span class="bn">কোথায়</span><span class="en">Where</span></th><th><span class="bn">সাধারণ নষ্ট</span><span class="en">Usual fault</span></th></tr>
+    <tr><td><span class="bn">ব্রাশড DC (স্থায়ী চুম্বক)</span><span class="en">Brushed DC (permanent magnet)</span></td><td><span class="bn">২ তার, ভেতরে চুম্বক, ব্রাশ</span><span class="en">2 wires, magnets inside, brushes</span></td><td><span class="bn">খেলনা, কর্ডলেস ড্রিল, গাড়ির ওয়াইপার</span><span class="en">Toys, cordless drills, car wipers</span></td><td><span class="bn">ব্রাশ ক্ষয়</span><span class="en">Brush wear</span></td></tr>
+    <tr><td><span class="bn">ইউনিভার্সাল (AC/DC)</span><span class="en">Universal (AC/DC)</span></td><td><span class="bn">ফিল্ড কয়েল + ব্রাশ, খুব জোরে ঘোরে, শব্দ বেশি</span><span class="en">Field coils + brushes, very fast, noisy</span></td><td><span class="bn">ড্রিল, ব্লেন্ডার, ভ্যাকুয়াম, হ্যান্ড ব্লোয়ার, অনেক প্রেশার ওয়াশার</span><span class="en">Drills, blenders, vacuums, hand blowers, many pressure washers</span></td><td><span class="bn">ব্রাশ, আর্মেচার শর্ট</span><span class="en">Brushes, shorted armature</span></td></tr>
+    <tr><td><span class="bn">ইন্ডাকশন PSC (ক্যাপাসিটর-রান)</span><span class="en">Induction PSC (capacitor-run)</span></td><td><span class="bn">৩ তার (C-S-R), ব্রাশ নেই, পাশে ক্যাপাসিটর</span><span class="en">3 wires (C-S-R), no brushes, capacitor beside it</span></td><td><span class="bn">সিলিং ফ্যান, পাম্প, ব্লোয়ার, AC-এর ফ্যান</span><span class="en">Ceiling fans, pumps, blowers, AC fan motors</span></td><td><span class="bn">ক্যাপাসিটর, বেয়ারিং</span><span class="en">Capacitor, bearings</span></td></tr>
+    <tr><td><span class="bn">ক্যাপাসিটর-স্টার্ট</span><span class="en">Capacitor-start</span></td><td><span class="bn">বড় কালো স্টার্ট ক্যাপ + ভেতরে সেন্ট্রিফিউগাল সুইচ "ক্লিক"</span><span class="en">Big black start cap + centrifugal switch "click" inside</span></td><td><span class="bn">বড় পাম্প, কম্প্রেসর, লেদ মেশিন</span><span class="en">Big pumps, compressors, lathes</span></td><td><span class="bn">সুইচ আটকে যাওয়া, স্টার্ট ক্যাপ</span><span class="en">Stuck switch, start cap</span></td></tr>
+    <tr><td><span class="bn">শেডেড-পোল</span><span class="en">Shaded-pole</span></td><td><span class="bn">একপাশে কয়েল, পোলে মোটা তামার রিং, ২ তার, দুর্বল</span><span class="en">Coil on one side, thick copper ring on the pole, 2 wires, weak</span></td><td><span class="bn">ছোট এক্সস্ট ফ্যান, মাইক্রোওয়েভ/ফ্রিজের ফ্যান, ড্রেন পাম্প</span><span class="en">Small exhaust fans, microwave/fridge fans, drain pumps</span></td><td><span class="bn">শুকনো বুশ, থার্মাল ফিউজ</span><span class="en">Dry bush, thermal fuse</span></td></tr>
+    <tr><td><span class="bn">BLDC (ব্রাশলেস)</span><span class="en">BLDC (brushless)</span></td><td><span class="bn">৩ মোটা তার + সেন্সর তার, সাথে ড্রাইভার বোর্ড</span><span class="en">3 thick wires + sensor wires, with a driver board</span></td><td><span class="bn">ইনভার্টার ফ্যান, ড্রোন, ই-রিকশা, PC ফ্যান</span><span class="en">Inverter fans, drones, e-rickshaws, PC fans</span></td><td><span class="bn">ড্রাইভার বোর্ড, হল সেন্সর</span><span class="en">Driver board, hall sensor</span></td></tr>
+    <tr><td><span class="bn">স্টেপার</span><span class="en">Stepper</span></td><td><span class="bn">৪–৬ তার, হাতে ঘোরালে "খাঁজ খাঁজ" লাগে</span><span class="en">4–6 wires, feels "notchy" turned by hand</span></td><td><span class="bn">প্রিন্টার, 3D প্রিন্টার, CNC</span><span class="en">Printers, 3D printers, CNC</span></td><td><span class="bn">ড্রাইভার, তার</span><span class="en">Driver, wiring</span></td></tr>
+    <tr><td><span class="bn">থ্রি-ফেজ ইন্ডাকশন</span><span class="en">Three-phase induction</span></td><td><span class="bn">৩ (বা ৬) টার্মিনাল, ক্যাপাসিটর নেই, শক্তিশালী</span><span class="en">3 (or 6) terminals, no capacitor, strong</span></td><td><span class="bn">কারখানা, বড় পাম্প, লিফট</span><span class="en">Factories, big pumps, lifts</span></td><td><span class="bn">সিঙ্গেল-ফেজিং এ পুড়ে যাওয়া</span><span class="en">Burns out on single-phasing</span></td></tr>
+  </table></div>
+
+  <h3>🌀 <span class="bn">ইন্ডাকশন মোটর সহজে: ঘোরা চুম্বকের পেছনে দৌড়</span><span class="en">Induction motor made easy: chasing a spinning magnet</span></h3>
+  <p><span class="bn">স্টেটরের কয়েলগুলো মিলে একটা <b>ঘোরা চৌম্বক ক্ষেত্র</b> বানায় — যেন কেউ একটা অদৃশ্য চুম্বক বৃত্তাকারে ঘোরাচ্ছে। রোটরে কোনো তার যায় না; ঘোরা চুম্বক রোটরের অ্যালুমিনিয়াম বারে নিজেই কারেন্ট বানায় (ইন্ডাকশন), আর রোটর সেই চুম্বকের পেছনে দৌড়ায়। রোটর কখনো পুরো ধরতে পারে না — এই সামান্য পিছিয়ে থাকাকে বলে <b>স্লিপ</b> (৩–৫%)। পুরো ধরে ফেললে আর কারেন্ট তৈরি হতো না!</span><span class="en">The stator coils together make a <b>rotating magnetic field</b> — like an invisible magnet being swung in a circle. No wire goes to the rotor; the moving field induces current in the rotor's aluminium bars by itself, and the rotor chases the field. It can never quite catch up — that small lag is called <b>slip</b> (3–5%). If it caught up, no current would be induced at all!</span></p>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Squirrel-cage rotor: aluminium bars joined by end rings, no brushes">
+        <ellipse cx="80" cy="100" rx="22" ry="60" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+        <ellipse cx="240" cy="100" rx="22" ry="60" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+        <g stroke="#94a3b8" stroke-width="5"><line x1="80" y1="45" x2="240" y2="45"/><line x1="80" y1="70" x2="240" y2="70"/><line x1="80" y1="100" x2="240" y2="100"/><line x1="80" y1="130" x2="240" y2="130"/><line x1="80" y1="155" x2="240" y2="155"/></g>
+        <line x1="20" y1="100" x2="300" y2="100" stroke="#334155" stroke-width="5"/>
+        <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="160" y="25">aluminium bars</text><text x="80" y="185">end ring</text><text x="240" y="185">end ring</text></g>
+      </svg>
+      <div class="caption"><span class="bn">স্কুইরেল-কেজ রোটর (ইন্ডাকশন মোটর): ব্রাশ নেই, তার নেই — তাই প্রায় চিরস্থায়ী। নষ্ট হয় সাধারণত বেয়ারিং আর ক্যাপাসিটর।</span><span class="en">Squirrel-cage rotor (induction motor): no brushes, no wires — so it almost never wears out. Usually only the bearings and capacitor fail.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Speed versus load: universal motor slows a lot, induction motor stays almost constant">
+        <line x1="40" y1="20" x2="40" y2="170" stroke="#334155" stroke-width="2"/><line x1="40" y1="170" x2="300" y2="170" stroke="#334155" stroke-width="2"/>
+        <path d="M40 30 C110 60 180 110 290 150" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <path d="M40 80 L250 90 L270 110" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <g font-size="12" fill="#0f172a"><text x="48" y="18">speed</text><text x="230" y="190">load →</text>
+          <text x="150" y="70" fill="#1d4ed8">induction: ~constant</text><text x="170" y="145" fill="#dc2626">universal</text></g>
+      </svg>
+      <div class="caption"><span class="bn">ইউনিভার্সাল মোটর খালি অবস্থায় ২০,০০০+ rpm-এ চিৎকার করে, লোড পেলে অনেক ধীর হয়। ইন্ডাকশন মোটর প্রায় একই গতিতে চলে।</span><span class="en">A universal motor screams at 20,000+ rpm with no load and slows a lot under load. An induction motor runs at almost the same speed.</span></div>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পোল সংখ্যা (৫০Hz)</span><span class="en">Poles (50Hz)</span></th><th><span class="bn">চৌম্বক ক্ষেত্রের গতি</span><span class="en">Field speed</span></th><th><span class="bn">আসল গতি (স্লিপসহ)</span><span class="en">Actual speed (with slip)</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+    <tr><td>2</td><td>3000 rpm</td><td>≈ 2800–2900 rpm</td><td><span class="bn">মনোব্লক পাম্প, প্রেশার ওয়াশার (ইন্ডাকশন)</span><span class="en">Monoblock pump, pressure washer (induction)</span></td></tr>
+    <tr><td>4</td><td>1500 rpm</td><td>≈ 1400–1440 rpm</td><td><span class="bn">ব্লোয়ার, লেদ, বড় এক্সস্ট</span><span class="en">Blowers, lathes, big exhausts</span></td></tr>
+    <tr><td><span class="bn">অনেক (সিলিং ফ্যান)</span><span class="en">Many (ceiling fan)</span></td><td>—</td><td>≈ 250–380 rpm</td><td><span class="bn">সিলিং ফ্যান</span><span class="en">Ceiling fan</span></td></tr>
+  </table></div>
+  <p><span class="bn">সূত্র: ক্ষেত্রের গতি (rpm) = ১২০ × f ÷ পোল = ১২০ × ৫০ ÷ পোল।</span><span class="en">Formula: field speed (rpm) = 120 × f ÷ poles = 120 × 50 ÷ poles.</span></p>
+
+  <h3>🩺 <span class="bn">মাল্টিমিটারে কয়েল টেস্ট</span><span class="en">Testing the coils with a multimeter</span></h3>
+  <h4><span class="bn">১) সিঙ্গেল-ফেজ মোটরের ৩ তার: C, S, R খোঁজা</span><span class="en">1) Single-phase motor's 3 wires: finding C, S, R</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Single-phase motor windings: run winding C to R, start winding C to S, example readings 12, 30 and 42 ohms">
+      <g fill="none" stroke="#b45309" stroke-width="3">
+        <path d="M120 60 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0"/>
+        <path d="M120 160 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0"/>
+      </g>
+      <g fill="none" stroke="#334155" stroke-width="3"><path d="M60 110 H90 V60 H120 M90 110 V160 H120 M216 60 H330 M264 160 H330"/></g>
+      <g fill="#fff" stroke="#334155" stroke-width="3"><circle cx="55" cy="110" r="9"/><circle cx="338" cy="60" r="9"/><circle cx="338" cy="160" r="9"/></g>
+      <g font-size="14" fill="#0f172a" font-weight="700" text-anchor="middle"><text x="30" y="115">C</text><text x="365" y="65">R</text><text x="365" y="165">S</text></g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="168" y="38">RUN (main): thick wire, low Ω</text><text x="192" y="190">START (aux): thin wire, higher Ω</text></g>
+      <rect x="410" y="40" width="210" height="140" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <g font-size="13" fill="#0f172a"><text x="425" y="65">example readings</text>
+        <text x="425" y="95">C – R = 12 Ω (lowest)</text><text x="425" y="120">C – S = 30 Ω</text>
+        <text x="425" y="145" font-weight="700">S – R = 42 Ω (highest)</text><text x="425" y="168" font-size="12">12 + 30 = 42 ✔</text></g>
+    </svg>
+    <div class="caption"><span class="bn">তিন জোড়া মাপুন। সবচেয়ে বেশি রিডিং যে দুই তারে = S আর R, বাকি তারটা C (কমন)। C থেকে সবচেয়ে কম = R (রান), মাঝারি = S (স্টার্ট)। নিয়ম: C–S + C–R = S–R।</span><span class="en">Measure all three pairs. The highest reading is across S and R, so the remaining wire is C (common). From C, the lowest reading is R (run), the middle one is S (start). Rule: C–S + C–R = S–R.</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">রিডিং</span><span class="en">Reading</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th></tr>
+    <tr><td><span class="bn">যোগফল মিলে যায় (সামান্য এদিক-ওদিক)</span><span class="en">The sum matches (small tolerance)</span></td><td><span class="bn">কয়েল ঠিক আছে — সমস্যা সম্ভবত ক্যাপাসিটর/বেয়ারিং</span><span class="en">Coils OK — problem is probably capacitor/bearing</span></td></tr>
+    <tr><td><span class="bn">কোনো জোড়ায় OL (অসীম)</span><span class="en">OL (infinite) on a pair</span></td><td><span class="bn">কয়েল ছেঁড়া, বা ভেতরের থার্মাল ফিউজ/ওভারলোড খোলা</span><span class="en">Winding open, or the internal thermal fuse/overload is open</span></td></tr>
+    <tr><td><span class="bn">স্বাভাবিকের চেয়ে অনেক কম, গন্ধ, কালো তার</span><span class="en">Much lower than normal, smell, dark wire</span></td><td><span class="bn">টার্ন-টু-টার্ন শর্ট — রিওয়াইন্ডিং লাগবে</span><span class="en">Turn-to-turn short — needs rewinding</span></td></tr>
+    <tr><td><span class="bn">যেকোনো তার থেকে বডিতে কিছু রিডিং</span><span class="en">Any reading from a wire to the metal body</span></td><td><span class="bn">ইনসুলেশন নষ্ট — শক দেবে, চালাবেন না</span><span class="en">Insulation failed — will shock, don't run it</span></td></tr>
+  </table></div>
+  <p><span class="bn">সাধারণ মান (আন্দাজ): সিলিং ফ্যান ৫০–৩০০Ω, ০.৫–১ HP পাম্প ২–২০Ω, ছোট শেডেড-পোল ফ্যান ৩০–৩০০Ω। একই মডেলের ভালো মোটরের সাথে মিলিয়ে দেখাই সবচেয়ে নির্ভরযোগ্য। পাম্পের তার চেনা আরও বিস্তারিত: <a href="#f-pump" data-section="f-pump">পানির পাম্প</a>।</span><span class="en">Typical values (rough): ceiling fan 50–300Ω, 0.5–1 HP pump 2–20Ω, small shaded-pole fan 30–300Ω. Comparing with a good motor of the same model is most reliable. More on pump wires: <a href="#f-pump" data-section="f-pump">Water pump</a>.</span></p>
+
+  <h4><span class="bn">২) আর্মেচার টেস্ট (ব্রাশওয়ালা মোটর)</span><span class="en">2) Armature test (brushed motors)</span></h4>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Commutator bar-to-bar test with two probes on adjacent segments">
+        <circle cx="160" cy="105" r="70" fill="#d97706" stroke="#334155" stroke-width="3"/>
+        <circle cx="160" cy="105" r="22" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+        <g stroke="#334155" stroke-width="2">
+          <line x1="160" y1="35" x2="160" y2="83"/><line x1="210" y1="56" x2="176" y2="90"/><line x1="230" y1="105" x2="182" y2="105"/><line x1="210" y1="154" x2="176" y2="120"/>
+          <line x1="160" y1="175" x2="160" y2="127"/><line x1="110" y1="154" x2="144" y2="120"/><line x1="90" y1="105" x2="138" y2="105"/><line x1="110" y1="56" x2="144" y2="90"/>
+        </g>
+        <path d="M70 20 L180 52" stroke="#dc2626" stroke-width="4"/><path d="M290 30 L205 72" stroke="#111827" stroke-width="4"/>
+        <g font-size="12" fill="#0f172a"><text x="20" y="16" fill="#dc2626">probe +</text><text x="250" y="22">probe −</text><text x="110" y="196">adjacent bars</text></g>
+      </svg>
+      <div class="caption"><span class="bn">পাশাপাশি দুই বার মাপুন, তারপর এক ঘর করে ঘুরিয়ে পুরো বৃত্ত। সব রিডিং প্রায় সমান (সাধারণত ০.৫–১০Ω) হলে ভালো। কোনো জোড়ায় অনেক কম = শর্ট, OL = ছেঁড়া।</span><span class="en">Measure two neighbouring bars, then step round one bar at a time. All readings roughly equal (usually 0.5–10Ω) = good. One pair much lower = shorted coil, OL = open coil.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Carbon brush: new length versus worn to the limit line">
+        <rect x="60" y="40" width="50" height="110" fill="#1f2937"/><path d="M85 40 V20" stroke="#b45309" stroke-width="3"/>
+        <rect x="200" y="100" width="50" height="50" fill="#1f2937"/><path d="M225 100 V20" stroke="#b45309" stroke-width="3"/>
+        <line x1="40" y1="120" x2="280" y2="120" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+        <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="85" y="172">new ~12–18 mm</text><text x="225" y="172">worn ≤ 5–6 mm</text><text x="160" y="114" fill="#dc2626">limit line</text><text x="160" y="195">replace as a pair</text></g>
+      </svg>
+      <div class="caption"><span class="bn">ব্রাশ ৫–৬mm-এর কম বা দাগ পর্যন্ত ক্ষয় হলে জোড়ায় বদলান। স্প্রিং যেন ব্রাশকে জোরে চেপে ধরে, আর ব্রাশ খাপে আটকে না যায়।</span><span class="en">Replace brushes as a pair when worn to 5–6mm or the wear line. The spring must press the brush firmly and the brush must slide freely in its holder.</span></div>
+    </div>
+  </div>
+
+  <h4><span class="bn">৩) ইনসুলেশন (বডিতে লিকেজ) টেস্ট</span><span class="en">3) Insulation (leak to body) test</span></h4>
+  <ul class="check">
+    <li><span class="bn">মাল্টিমিটার সর্বোচ্চ Ω রেঞ্জে (২০MΩ): প্রতিটা তার থেকে মোটরের খালি ধাতুতে (রং চেঁছে) — OL দেখাতে হবে।</span><span class="en">Multimeter on the highest Ω range (20MΩ): from each wire to bare motor metal (scrape the paint) — must show OL.</span></li>
+    <li><span class="bn">মাল্টিমিটার মাত্র কয়েক ভোল্টে মাপে — আসল পরীক্ষা <b>৫০০V মেগার</b>: ঘরের মোটরে ২MΩ-এর বেশি হলে ভালো, ১MΩ-এর কম হলে চালাবেন না।</span><span class="en">A multimeter tests with only a few volts — the real test is a <b>500V megger</b>: above 2MΩ is good for home motors, below 1MΩ don't run it.</span></li>
+    <li><span class="bn">ভেজা মোটর (পাম্প, ওয়াশার) কম রিডিং দিলে আগে ২৪ ঘণ্টা রোদে/হালকা গরমে শুকিয়ে আবার মাপুন।</span><span class="en">A damp motor (pump, washer) reading low: dry it 24 hours in sun/gentle heat and measure again.</span></li>
+  </ul>
+
+  <h3>👃 <span class="bn">চোখ-কান-নাকের টেস্ট</span><span class="en">Eye, ear and nose tests</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>👂 <span class="bn">শব্দ</span><span class="en">Sound</span></h4><p><span class="bn">ঘড়ঘড়/কিচকিচ = বেয়ারিং। গুনগুন কিন্তু ঘোরে না = ক্যাপাসিটর/আটকে আছে। টকটক = ঢিলা ফ্যান/কাপলিং।</span><span class="en">Grinding/squeal = bearing. Hums but won't turn = capacitor/jammed. Knocking = loose fan/coupling.</span></p></div>
+    <div class="card"><h4>👃 <span class="bn">গন্ধ ও রং</span><span class="en">Smell &amp; colour</span></h4><p><span class="bn">ভালো কয়েল চকচকে তামাটে। পোড়া কয়েল কালো/বাদামি, বার্নিশ পোড়া তীব্র গন্ধ — মিটার ঠিক দেখালেও টার্ন-শর্ট থাকতে পারে।</span><span class="en">Good coil is shiny copper. A burnt coil is black/brown with a sharp burnt-varnish smell — it may have turn shorts even if the meter looks OK.</span></p></div>
+    <div class="card"><h4>✋ <span class="bn">হাতে ঘোরানো</span><span class="en">Turn by hand</span></h4><p><span class="bn">বন্ধ অবস্থায় শ্যাফট হাতে মসৃণ ঘুরবে, উপর-নিচ নাড়ালে ঢিলা লাগবে না। শক্ত = বেয়ারিং/মরিচা, ঢিলা = বেয়ারিং ক্ষয়।</span><span class="en">Off, the shaft should turn smoothly by hand and not wobble when rocked. Stiff = bearing/rust, loose = worn bearing.</span></p></div>
+    <div class="card"><h4>✨ <span class="bn">স্পার্ক</span><span class="en">Sparks</span></h4><p><span class="bn">ব্রাশের কাছে ছোট নীল স্পার্ক স্বাভাবিক। পুরো কমিউটেটর ঘিরে আগুনের রিং = আর্মেচার শর্ট বা কমিউটেটর নষ্ট।</span><span class="en">Small blue sparks at the brushes are normal. A ring of fire all round the commutator = shorted armature or damaged commutator.</span></p></div>
+  </div>
+
+  <h3>🛠️ <span class="bn">রিওয়াইন্ডিং ও ক্যাপাসিটর</span><span class="en">Rewinding &amp; capacitors</span></h3>
+  <p><span class="bn">কয়েল পুড়ে গেলে নতুন তার প্যাঁচানো (রিওয়াইন্ডিং) প্রফেশনাল কাজ — পুরনো টার্ন গুনে একই গেজের সুপার এনামেল তার দিয়ে বানাতে হয়। বাংলাদেশে প্রায় প্রতিটা বাজারে "মোটর রিওয়াইন্ডিং" দোকান আছে। আনুমানিক খরচ: সিলিং ফ্যান ৳৪০০–৮০০, ০.৫–১ HP পাম্প ৳১০০০–২৫০০, ড্রিল/ব্লেন্ডার আর্মেচার ৳৬০০–১৫০০ (অনেক সময় নতুন আর্মেচার কেনাই সস্তা)।</span><span class="en">Rewinding a burnt coil is a professional job — the old turns are counted and rewound with the same gauge of super-enamelled wire. Almost every Bangladeshi market has a "motor rewinding" shop. Approx cost: ceiling fan ৳400–800, 0.5–1 HP pump ৳1000–2500, drill/blender armature ৳600–1500 (often a new armature is cheaper).</span></p>
+  <div class="box note"><b>📏 <span class="bn">ক্যাপাসিটর বদলানোর নিয়ম</span><span class="en">Capacitor replacement rule</span></b>
+    <p><span class="bn">সবসময় পুরনোটার <b>একই µF</b>, আর <b>একই বা বেশি</b> AC ভোল্ট (সাধারণত ৪৪০–৪৫০V AC)। ধারণা হিসেবে: PSC রান ক্যাপাসিটর ২৩০V-এ মোটামুটি প্রতি HP-তে ২০–৪০µF (০.৫ HP পাম্প ≈ ১০–২০µF), সিলিং ফ্যান ২.২৫–৩.৫µF। স্টার্ট ক্যাপাসিটর (কালো, বড় µF) কখনো রান ক্যাপাসিটরের জায়গায় দেবেন না — গরম হয়ে ফেটে যাবে।</span><span class="en">Always the <b>same µF</b> as the old one and the <b>same or higher</b> AC voltage (usually 440–450V AC). As a rough guide: a PSC run capacitor at 230V is about 20–40µF per HP (0.5 HP pump ≈ 10–20µF), ceiling fan 2.25–3.5µF. Never fit a start capacitor (black, large µF) in place of a run capacitor — it overheats and bursts.</span></p>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">মোটর খোলার আগে মোবাইলে ছবি তুলুন — ব্রাশের দিক, তারের রং, ওয়াশারের ক্রম। জোড়া লাগানোর সময় এটাই বাঁচাবে।</span><span class="en">Photograph before opening — brush orientation, wire colours, washer order. It saves you at reassembly.</span></li>
+      <li><span class="bn">কমিউটেটর কালো হলে ৬০০–৮০০ গ্রিট শিরিষ কাগজে ঘুরিয়ে হালকা পরিষ্কার করুন; সাধারণ শিরিষ বা ফাইল নয়।</span><span class="en">A black commutator can be lightly cleaned with 600–800 grit paper while turning it; not coarse paper or a file.</span></li>
+      <li><span class="bn">বেয়ারিং বদলালে নম্বর (যেমন 6201, 608) মিলিয়ে কিনুন; ZZ/2RS = সিল করা।</span><span class="en">When replacing bearings, match the number (e.g. 6201, 608); ZZ/2RS = sealed.</span></li>
+      <li><span class="bn">নতুন বা রিওয়াইন্ড করা মোটর প্রথমবার চালিয়ে ক্ল্যাম্প মিটারে কারেন্ট দেখুন — নেমপ্লেটের কাছাকাছি হওয়া উচিত।</span><span class="en">On a new or rewound motor's first run, check the current with a clamp meter — it should be near the nameplate value.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">একটা নষ্ট খেলনা মোটর বড়দের সাথে খুলে দেখো: দুই পাশে বাঁকা চুম্বক (স্টেটর), মাঝে তিনটা তামার কয়েল (আর্মেচার), পেছনে ছোট্ট কমিউটেটর আর দুটো ধাতব ব্রাশ। বলো তো — কোনটা ঘোরে, কোনটা স্থির?</span>
+    <span class="en">Open a broken toy motor with an adult: curved magnets on the sides (stator), three copper coils in the middle (armature), a tiny commutator and two metal brushes at the back. Can you say which part spins and which stays still?</span>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#c-motor" data-section="c-motor">মোটর (মৌলিক)</a> · <a href="#f-fan" data-section="f-fan">সিলিং ফ্যান</a> · <a href="#f-drill" data-section="f-drill">ড্রিল মেশিন</a> · <a href="#f-blower" data-section="f-blower">ব্লোয়ার ফ্যান</a></span><span class="en">See also: <a href="#c-motor" data-section="c-motor">Motors (basics)</a> · <a href="#f-fan" data-section="f-fan">Ceiling fan</a> · <a href="#f-drill" data-section="f-drill">Drill machine</a> · <a href="#f-blower" data-section="f-blower">Blower fan</a></span></p>
+</section>
+
+<!-- ================= f-drill ================= -->
+<section class="page" id="f-drill">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔩 <span class="bn">ড্রিল মেশিন (কর্ডেড ও কর্ডলেস)</span><span class="en">Drill machine (corded &amp; cordless)</span></h2>
+    <p class="lead"><span class="bn">ড্রিল চলে না, থেমে থেমে চলে, খুব স্পার্ক করে বা পোড়া গন্ধ — বেশিরভাগ সময় দোষ কার্বন ব্রাশ, ট্রিগার সুইচ বা তারের গোড়ায়। এগুলো সস্তায় নিজেই বদলানো যায়।</span><span class="en">Drill won't run, cuts in and out, sparks a lot or smells burnt — most of the time it's the carbon brushes, the trigger switch or the cord near the handle. These are cheap and easy to replace yourself.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ কর্ডেড = ২২০V — বড়দের সাথে</span><span class="en">Corded = 220V — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–৯০ মিনিট</span><span class="en">30–90 min</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০–১৫০০</span><span class="en">approx ৳150–1500</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">খোলার আগে প্লাগ খুলুন। কর্ডলেস হলে ব্যাটারি খুলে রাখুন।</span><span class="en">Unplug before opening. For cordless, remove the battery.</span></li>
+      <li><span class="bn">চালিয়ে টেস্ট করার সময় বিট খুলে রাখুন, কেস পুরো বন্ধ ও স্ক্রু টাইট — খোলা ড্রিল কখনো ২২০V-এ চালাবেন না।</span><span class="en">When test-running, remove the bit and fully close the case with all screws tight — never run an opened drill on 220V.</span></li>
+      <li><span class="bn">ধুলো উড়বে — চোখে চশমা, মুখে মাস্ক। শিশুরা একা খুলবে না।</span><span class="en">Dust will fly — wear glasses and a mask. Kids must not open it alone.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">ট্রিগার চাপলে একদম চলে না</span><span class="en">Nothing at all when the trigger is pressed</span></li>
+    <li><span class="bn">থেমে থেমে চলে, তার নাড়ালে বা ড্রিল ঝাঁকালে চলে</span><span class="en">Cuts in and out; works when the cord is wiggled or the drill is shaken</span></li>
+    <li><span class="bn">ভেন্ট দিয়ে বড় স্পার্ক / আগুনের রিং, পোড়া গন্ধ</span><span class="en">Big sparks / ring of fire through the vents, burnt smell</span></li>
+    <li><span class="bn">শুধু ফুল স্পিডে চলে, স্পিড কন্ট্রোল কাজ করে না</span><span class="en">Runs only at full speed, speed control doesn't work</span></li>
+    <li><span class="bn">মোটর ঘোরে কিন্তু চাক ঘোরে না / কটকট শব্দ</span><span class="en">Motor spins but chuck doesn't / clicking noise</span></li>
+    <li><span class="bn">বিট পিছলে যায়, চাক টাইট হয় না</span><span class="en">Bit slips, chuck won't tighten</span></li>
+  </ul>
+
+  <h3>🧠 <span class="bn">লক্ষণ → কারণ → কী চেক করবেন</span><span class="en">Symptom → cause → what to check</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
+    <tr><td><span class="bn">একদম চলে না</span><span class="en">Totally dead</span></td><td><span class="bn">তার ছেঁড়া, ব্রাশ শেষ, ট্রিগার সুইচ পোড়া</span><span class="en">Broken cord, brushes finished, trigger switch burnt</span></td><td><span class="bn">প্লাগের দুই পিনে Ω (ট্রিগার চেপে)</span><span class="en">Ω across plug pins (trigger held)</span></td></tr>
+    <tr><td><span class="bn">থেমে থেমে চলে</span><span class="en">Intermittent</span></td><td><span class="bn">হ্যান্ডেলের কাছে তার ভাঙা, ব্রাশ ছোট</span><span class="en">Cord broken near handle, short brushes</span></td><td><span class="bn">তার বাঁকিয়ে Ω দেখুন; ব্রাশের দৈর্ঘ্য</span><span class="en">Flex the cord while watching Ω; brush length</span></td></tr>
+    <tr><td><span class="bn">আগুনের রিং, গন্ধ, দুর্বল</span><span class="en">Ring of fire, smell, weak</span></td><td><span class="bn">আর্মেচার শর্ট, কমিউটেটর নষ্ট</span><span class="en">Shorted armature, damaged commutator</span></td><td><span class="bn">বার-টু-বার টেস্ট</span><span class="en">Bar-to-bar test</span></td></tr>
+    <tr><td><span class="bn">শুধু ফুল স্পিড</span><span class="en">Full speed only</span></td><td><span class="bn">সুইচের ভেতরের TRIAC শর্ট</span><span class="en">Shorted TRIAC inside the switch</span></td><td><span class="bn">ট্রিগার সুইচ বদল</span><span class="en">Replace trigger switch</span></td></tr>
+    <tr><td><span class="bn">মোটর ঘোরে, চাক না</span><span class="en">Motor spins, chuck doesn't</span></td><td><span class="bn">গিয়ারের দাঁত ভাঙা, আর্মেচারের পিনিয়ন ক্ষয়</span><span class="en">Broken gear teeth, worn armature pinion</span></td><td><span class="bn">গিয়ারবক্স খুলে দেখা</span><span class="en">Open the gearbox and inspect</span></td></tr>
+    <tr><td><span class="bn">কর্ডলেস: ফুল চার্জেও দুর্বল</span><span class="en">Cordless: weak even when charged</span></td><td><span class="bn">ব্যাটারির এক সেল গ্রুপ মৃত, সুইচের MOSFET</span><span class="en">One cell group dead, switch MOSFET</span></td><td><span class="bn">প্রতিটা সেল গ্রুপের ভোল্ট</span><span class="en">Voltage of each cell group</span></td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ভেতরের গঠন</span><span class="en">What's inside</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Inside a corded drill: chuck, gearbox, armature with fan and commutator, field coils, brushes, trigger switch with speed control and forward-reverse lever, cord with strain relief to plug">
+      <!-- body outline -->
+      <path d="M90 50 H470 Q500 50 500 80 V120 H440 L420 215 H350 L370 120 H90 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <!-- chuck -->
+      <path d="M20 70 L90 62 V108 L20 100 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <!-- gearbox -->
+      <rect x="100" y="60" width="60" height="50" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <circle cx="122" cy="85" r="14" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="3 2"/>
+      <!-- fan -->
+      <rect x="170" y="62" width="16" height="46" fill="#64748b"/>
+      <!-- field + armature -->
+      <rect x="195" y="58" width="130" height="54" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="210" y="70" width="100" height="30" fill="#b45309"/>
+      <!-- commutator + brushes -->
+      <rect x="335" y="72" width="30" height="26" fill="#d97706" stroke="#334155" stroke-width="2"/>
+      <rect x="343" y="54" width="14" height="16" fill="#1f2937"/><rect x="343" y="100" width="14" height="16" fill="#1f2937"/>
+      <!-- switch -->
+      <rect x="395" y="130" width="40" height="40" rx="4" fill="#1f2937"/>
+      <rect x="375" y="140" width="18" height="26" rx="4" fill="#dc2626"/>
+      <rect x="440" y="88" width="22" height="12" rx="3" fill="#16a34a"/>
+      <!-- cord -->
+      <path d="M415 215 V232 H640" fill="none" stroke="#111827" stroke-width="6"/>
+      <rect x="405" y="208" width="20" height="16" fill="#64748b"/>
+      <rect x="640" y="220" width="26" height="24" rx="3" fill="#1f2937"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="45" y="130">chuck</text><text x="130" y="40">gearbox</text><text x="178" y="130">fan</text>
+        <text x="260" y="40">field + armature</text><text x="350" y="40">brushes</text>
+        <text x="318" y="135" font-size="11">commutator</text>
+        <text x="470" y="80">F/R lever</text>
+        <text x="300" y="175">trigger</text><text x="300" y="190" font-size="11">(TRIAC speed)</text>
+        <text x="500" y="205" font-size="11">strain relief ← breaks here</text><text x="652" y="212">plug</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">কর্ডেড ড্রিল = ইউনিভার্সাল মোটর। প্লাগ → তার → ট্রিগার সুইচ (ভেতরে TRIAC স্পিড কন্ট্রোল) → F/R সুইচ → ব্রাশ → আর্মেচার, সিরিজে ফিল্ড কয়েল। আর্মেচারের সামনের পিনিয়ন গিয়ার ঘুরিয়ে চাক চালায়।</span><span class="en">A corded drill = universal motor. Plug → cord → trigger switch (TRIAC speed control inside) → F/R switch → brushes → armature, with the field coils in series. The pinion on the armature drives the gears and the chuck.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক (প্লাগ খোলা অবস্থায়)</span><span class="en">Step-by-step check (unplugged)</span></h3>
+  <ol class="steps">
+    <li><span class="bn">মাল্টিমিটার Ω-তে, প্লাগের দুই পিনে প্রোব। ট্রিগার ছাড়া: <b>OL</b> হওয়া উচিত।</span><span class="en">Multimeter on Ω, probes on the two plug pins. Trigger released: should read <b>OL</b>.</span></li>
+    <li><span class="bn">ট্রিগার পুরো চেপে ধরুন (লক বাটন দিয়ে আটকাতে পারেন): ৫০০–৮০০W ড্রিলে সাধারণত <b>৩–১৫Ω</b>। চাক হাতে আস্তে ঘোরান — রিডিং স্থির থাকা উচিত।</span><span class="en">Hold the trigger fully (use the lock button): a 500–800W drill usually reads <b>3–15Ω</b>. Turn the chuck slowly by hand — the reading should stay steady.</span></li>
+    <li><span class="bn">রিডিং OL বা লাফায়: তার বাঁকিয়ে দেখুন (বিশেষ করে হ্যান্ডেলের গোড়া)। তারপর কেস খুলে ধাপে ধাপে — তার → সুইচ → ব্রাশ।</span><span class="en">Reading OL or jumpy: flex the cord (especially at the handle). Then open the case and go step by step — cord → switch → brushes.</span></li>
+    <li><span class="bn">ব্রাশ বের করে মাপুন: ৫–৬mm-এর কম হলে জোড়ায় বদলান।</span><span class="en">Pull the brushes and measure: under 5–6mm, replace as a pair.</span></li>
+    <li><span class="bn">আর্মেচার বের করে কমিউটেটরে বার-টু-বার টেস্ট (সব প্রায় সমান)। আর্মেচার থেকে শ্যাফটে OL।</span><span class="en">Remove the armature and do the bar-to-bar test (all about equal). Armature to shaft: OL.</span></li>
+    <li><span class="bn">ইনসুলেশন: প্লাগের প্রতিটা পিন থেকে চাক/ধাতব গিয়ারবক্সে — অবশ্যই OL।</span><span class="en">Insulation: from each plug pin to the chuck/metal gearbox — must be OL.</span></li>
+    <li><span class="bn">সব জোড়া লাগিয়ে, কেস বন্ধ করে, বিট ছাড়া কয়েক সেকেন্ড চালান; ব্রাশ বসতে ১–২ মিনিট হালকা লোডে চালান।</span><span class="en">Reassemble, close the case, run a few seconds with no bit; run 1–2 minutes at light load so new brushes bed in.</span></li>
+  </ol>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Worn carbon brush next to a new one">
+          <rect x="70" y="40" width="40" height="100" fill="#1f2937"/><path d="M90 40 V15" stroke="#b45309" stroke-width="3"/>
+          <rect x="190" y="110" width="40" height="30" fill="#1f2937"/><path d="M210 110 V15" stroke="#b45309" stroke-width="3"/>
+          <line x1="40" y1="118" x2="260" y2="118" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+          <g font-size="13" fill="#0f172a" text-anchor="middle"><text x="90" y="165">new</text><text x="210" y="165">worn</text><text x="150" y="112" fill="#dc2626" font-size="11">limit</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">কার্বন ব্রাশ শেষ</span><span class="en">Carbon brushes worn out</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">থেমে থেমে চলে, বেশি স্পার্ক, শেষে একদম বন্ধ।</span><span class="en">Cuts in and out, more sparking, finally dead.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্রাশ ক্ষয় হয়ে কমিউটেটরে আর চাপ দেয় না।</span><span class="en">Brushes worn so they no longer press on the commutator.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্রাশ ক্যাপ বা কেস খুলে দৈর্ঘ্য মাপুন (৫–৬mm-এর কম = বদল)।</span><span class="en">Open the brush caps or case and measure (under 5–6mm = replace).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই মাপের জোড়া ব্রাশ (৳৮০–২৫০)। কমিউটেটর হালকা পরিষ্কার করুন।</span><span class="en">Same-size pair of brushes (৳80–250). Lightly clean the commutator.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Trigger switch with burnt contacts">
+          <rect x="90" y="40" width="120" height="100" rx="8" fill="#1f2937"/>
+          <rect x="50" y="70" width="40" height="45" rx="6" fill="#dc2626"/>
+          <g fill="#94a3b8"><rect x="210" y="55" width="30" height="10"/><rect x="210" y="85" width="30" height="10"/><rect x="210" y="115" width="30" height="10"/></g>
+          <circle cx="160" cy="80" r="18" fill="#78350f" opacity="0.9"/><circle cx="150" cy="95" r="10" fill="#451a03"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="70" y="140">trigger</text><text x="160" y="170">burnt contacts / TRIAC</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">ট্রিগার সুইচ পোড়া</span><span class="en">Burnt trigger switch</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চলে না, বা শুধু ফুল স্পিডে চলে, বা ট্রিগার ছাড়লেও চলে।</span><span class="en">Dead, or full speed only, or keeps running when released.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ভারী লোডে কন্টাক্ট পুড়েছে, ভেতরের TRIAC শর্ট/ওপেন।</span><span class="en">Contacts burnt under heavy load; internal TRIAC shorted/open.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সুইচের ইন-আউট টার্মিনালে Ω: চাপলে ~০Ω, ছাড়লে OL।</span><span class="en">Ω across switch in/out: ~0Ω pressed, OL released.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই অ্যাম্প ও টার্মিনাল সংখ্যার সুইচ (৳২৫০–৬০০)। তারের অবস্থানের ছবি তুলে রাখুন।</span><span class="en">Same amp rating and terminal count (৳250–600). Photograph the wire positions first.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Cord broken inside at the strain relief">
+          <rect x="40" y="40" width="90" height="70" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <rect x="110" y="85" width="30" height="20" fill="#64748b"/>
+          <path d="M140 95 Q180 95 190 120 T260 160" fill="none" stroke="#111827" stroke-width="8"/>
+          <path d="M150 85 l10 20 M162 85 l-6 22" stroke="#dc2626" stroke-width="3"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="85" y="80">handle</text><text x="190" y="70" fill="#dc2626">hidden break</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">হ্যান্ডেলের গোড়ায় তার ভাঙা</span><span class="en">Cord broken at the handle</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">তার একদিকে বাঁকালে চলে, অন্যদিকে বন্ধ।</span><span class="en">Works with the cord bent one way, stops the other way.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বারবার বাঁকা হয়ে ভেতরের তামা ভেঙেছে, বাইরে বোঝা যায় না।</span><span class="en">Repeated bending broke the copper inside; nothing shows outside.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ পিন থেকে সুইচ টার্মিনাল পর্যন্ত Ω, তার নাড়াতে নাড়াতে।</span><span class="en">Ω from plug pin to switch terminal while flexing the cord.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ভাঙা অংশ (১৫–২০ সেমি) কেটে বাদ দিয়ে আবার লাগান, বা নতুন ২-কোর রাবার তার। স্ট্রেইন রিলিফ ঠিকমতো বসান।</span><span class="en">Cut off the broken part (15–20 cm) and reconnect, or fit a new 2-core rubber cord. Seat the strain relief properly.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Commutator with a ring of fire around it">
+          <rect x="40" y="80" width="130" height="40" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <rect x="170" y="85" width="50" height="30" fill="#d97706" stroke="#334155" stroke-width="2"/>
+          <line x1="20" y1="100" x2="280" y2="100" stroke="#334155" stroke-width="5"/>
+          <ellipse cx="195" cy="100" rx="40" ry="36" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="6 4"/>
+          <ellipse cx="195" cy="100" rx="48" ry="44" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 6"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="105" y="70">armature</text><text x="195" y="165" fill="#c2410c">ring of fire</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">আর্মেচার শর্ট</span><span class="en">Shorted armature</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কমিউটেটর ঘিরে আগুনের রিং, পোড়া গন্ধ, শক্তি নেই, গরম।</span><span class="en">Ring of fire round the commutator, burnt smell, no power, hot.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ওভারলোড (জ্যাম বিট, বড় হোল)-এ কয়েল গরম হয়ে টার্ন শর্ট।</span><span class="en">Overload (jammed bit, big holes) overheated the coils into turn shorts.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বার-টু-বার রিডিং অসমান, কালো দাগ পড়া বার।</span><span class="en">Uneven bar-to-bar readings, blackened bars.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">মডেল মিলিয়ে নতুন আর্মেচার (৳৬০০–১৫০০) + নতুন ব্রাশ, বা রিওয়াইন্ডিং দোকান।</span><span class="en">Model-matched new armature (৳600–1500) + new brushes, or a rewinding shop.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Cordless drill battery pack: five cells in series, one group reading low">
+          <rect x="30" y="50" width="240" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <g fill="#1d4ed8" stroke="#334155" stroke-width="2"><rect x="45" y="65" width="36" height="60" rx="4"/><rect x="90" y="65" width="36" height="60" rx="4"/><rect x="135" y="65" width="36" height="60" rx="4"/><rect x="225" y="65" width="36" height="60" rx="4"/></g>
+          <rect x="180" y="65" width="36" height="60" rx="4" fill="#dc2626" stroke="#334155" stroke-width="2"/>
+          <g font-size="11" fill="#fff" text-anchor="middle"><text x="63" y="100">4.0</text><text x="108" y="100">4.0</text><text x="153" y="100">4.0</text><text x="198" y="100">1.2</text><text x="243" y="100">4.0</text></g>
+          <text x="150" y="165" font-size="12" fill="#0f172a" text-anchor="middle">5S pack: one dead group</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">কর্ডলেস ব্যাটারি দুর্বল</span><span class="en">Cordless battery weak</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চার্জার "ফুল" দেখায়, কিন্তু কয়েক সেকেন্ডে ড্রিল থেমে যায়।</span><span class="en">Charger says "full", but the drill stops after seconds.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সিরিজের একটা সেল গ্রুপ মৃত/লো — BMS পুরো প্যাক কেটে দেয়।</span><span class="en">One series cell group is dead/low — the BMS cuts the whole pack.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্যাক খুলে প্রতিটা গ্রুপের ভোল্ট (Li-ion ভালো ৩.৬–৪.২V)। গ্রুপের পার্থক্য ০.১V-এর বেশি = সমস্যা।</span><span class="en">Open the pack, measure each group (good Li-ion 3.6–4.2V). Groups differing by more than 0.1V = problem.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই ধরনের সেল স্পট-ওয়েল্ড করে বদল ও BMS চেক — দেখুন <a href="#m-bms" data-section="m-bms">লিথিয়াম BMS</a>। সেলে কখনো সরাসরি সোল্ডারিং আয়রন নয়।</span><span class="en">Replace with matching cells by spot-welding and check the BMS — see <a href="#m-bms" data-section="m-bms">Lithium BMS</a>. Never put a soldering iron directly on cells.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Gear with broken teeth and a keyless chuck">
+          <circle cx="110" cy="95" r="50" fill="#cbd5e1" stroke="#334155" stroke-width="3" stroke-dasharray="10 5"/>
+          <circle cx="110" cy="95" r="12" fill="#334155"/>
+          <path d="M150 62 l14 -6 M158 80 l14 -2" stroke="#dc2626" stroke-width="4"/>
+          <path d="M200 70 L270 78 V112 L200 120 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="110" y="170">broken teeth</text><text x="235" y="145">chuck</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">গিয়ার/চাকের সমস্যা</span><span class="en">Gear / chuck problems</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মোটর শব্দ করে, চাক ঘোরে না বা কটকট করে; বিট পিছলায়।</span><span class="en">Motor whirs, chuck doesn't turn or clicks; bit slips.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">জ্যাম হয়ে গিয়ারের দাঁত ভেঙেছে, গ্রিজ শুকনো; চাকের চোয়াল ক্ষয়।</span><span class="en">Gear teeth broke on a jam, dry grease; worn chuck jaws.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">গিয়ারবক্স খুলে দাঁত দেখুন; চাক বিট ঠিকভাবে মাঝখানে ধরে কিনা।</span><span class="en">Open the gearbox and inspect teeth; check the chuck grips the bit centrally.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">গিয়ার সেট বদল (৳২০০–৬০০), নতুন গ্রিজ। চাক উল্টো-প্যাঁচের স্ক্রু খুলে বদল (৳৩০০–৮০০)।</span><span class="en">Replace the gear set (৳200–600), fresh grease. Chuck: remove the left-hand screw inside and replace (৳300–800).</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">কার্বন ব্রাশ (জোড়া)</span><span class="en">Carbon brushes (pair)</span></td><td>80–250</td></tr>
+    <tr><td><span class="bn">ট্রিগার সুইচ (স্পিড কন্ট্রোলসহ)</span><span class="en">Trigger switch (with speed control)</span></td><td>250–600</td></tr>
+    <tr><td><span class="bn">রাবার কর্ড + প্লাগ</span><span class="en">Rubber cord + plug</span></td><td>150–350</td></tr>
+    <tr><td><span class="bn">আর্মেচার (মডেল অনুযায়ী)</span><span class="en">Armature (model-specific)</span></td><td>600–1500</td></tr>
+    <tr><td><span class="bn">ফিল্ড কয়েল</span><span class="en">Field coil</span></td><td>400–900</td></tr>
+    <tr><td><span class="bn">চাক (চাবি/কিলেস)</span><span class="en">Chuck (keyed/keyless)</span></td><td>300–800</td></tr>
+    <tr><td><span class="bn">কর্ডলেস: ১৮৬৫০ সেল (ভালো ব্র্যান্ড)</span><span class="en">Cordless: 18650 cell (good brand)</span></td><td><span class="bn">২৫০–৬০০ প্রতিটি</span><span class="en">250–600 each</span></td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ভেন্ট বন্ধ করে ধরবেন না — ভেতরের ফ্যান মোটরকে ঠান্ডা রাখে। বড় হোলের পর ৩০ সেকেন্ড খালি চালিয়ে ঠান্ডা করুন।</span><span class="en">Don't cover the vents — the internal fan cools the motor. After big holes, run 30 seconds with no load to cool it.</span></li>
+      <li><span class="bn">হ্যামার মোড শুধু ইট/কংক্রিটে; লোহা/কাঠে বন্ধ রাখুন — গিয়ার ও বেয়ারিং বাঁচে।</span><span class="en">Hammer mode only for brick/concrete; off for steel/wood — saves gears and bearings.</span></li>
+      <li><span class="bn">বছরে একবার ব্রাশ দেখুন আর ধুলো ব্লো করে পরিষ্কার করুন।</span><span class="en">Check brushes and blow the dust out once a year.</span></li>
+      <li><span class="bn">কর্ডলেস ব্যাটারি একদম শেষ করে রাখবেন না; দীর্ঘদিন রাখলে ৫০–৬০% চার্জে রাখুন।</span><span class="en">Don't store cordless batteries flat; for long storage keep them at 50–60% charge.</span></li>
+    </ul>
+  </div>
+  <div class="box warn"><b>🚫 <span class="bn">কখন মিস্ত্রি/প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></b>
+    <ul>
+      <li><span class="bn">আর্মেচার বা ফিল্ড কয়েল রিওয়াইন্ডিং।</span><span class="en">Armature or field coil rewinding.</span></li>
+      <li><span class="bn">বডিতে শক লাগে বা ইনসুলেশন টেস্টে রিডিং আসে।</span><span class="en">The body gives shocks or the insulation test shows a reading.</span></li>
+      <li><span class="bn">লিথিয়াম ব্যাটারি ফোলা, গরম বা গন্ধ — আগুনের ঝুঁকি, খুলবেন না।</span><span class="en">A lithium pack that is swollen, hot or smelly — fire risk, don't open it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= f-pressure-washer ================= -->
+<section class="page" id="f-pressure-washer">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🚿 <span class="bn">প্রেশার ওয়াশার (গাড়ি/মেঝে ধোয়ার মেশিন)</span><span class="en">Pressure washer (car/floor washer)</span></h2>
+    <p class="lead"><span class="bn">ঘরের ১৪০০–২০০০W প্রেশার ওয়াশারে একটা মোটর একটা ছোট পিস্টন পাম্প চালায়। বেশিরভাগ সমস্যা পানির দিকে — ফিল্টার, ভালভ, সিল, নজল। মোটর নষ্ট হয় কম।</span><span class="en">In a 1400–2000W home pressure washer, a motor drives a small piston pump. Most problems are on the water side — filter, valves, seals, nozzle. The motor fails less often.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V + পানি — বড়দের সাথে</span><span class="en">220V + water — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">৩০–১২০ মিনিট</span><span class="en">30–120 min</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১০০–২৫০০</span><span class="en">approx ৳100–2500</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">পানি + ২২০V + উচ্চ চাপ = তিন রকম বিপদ</span><span class="en">Water + 220V + high pressure = three dangers</span></b>
+    <ul>
+      <li><span class="bn">সবসময় আর্থসহ ৩-পিন সকেট আর লাইনে <b>৩০mA RCCB</b>। ভেজা হাতে প্লাগ ধরবেন না, এক্সটেনশন বোর্ড পানিতে রাখবেন না।</span><span class="en">Always an earthed 3-pin socket and a <b>30mA RCCB</b> on the line. No wet hands on the plug, never leave an extension board in water.</span></li>
+      <li><span class="bn">মেরামতের আগে প্লাগ খুলুন, তারপর গানের ট্রিগার চেপে ভেতরের চাপ ছেড়ে দিন।</span><span class="en">Unplug before repair, then squeeze the gun trigger to release trapped pressure.</span></li>
+      <li><span class="bn">জেট কখনো মানুষ/পশুর দিকে নয় — উচ্চ চাপের পানি চামড়া কেটে ভেতরে ঢুকতে পারে (ইনজেকশন ইনজুরি) — সাথে সাথে ডাক্তার।</span><span class="en">Never aim the jet at people/animals — high-pressure water can cut skin and inject into the body (injection injury) — see a doctor immediately.</span></li>
+      <li><span class="bn">পানি ছাড়া (ড্রাই) কখনো চালাবেন না — সিল কয়েক সেকেন্ডে পুড়ে যায়। শিশুরা চালাবে না।</span><span class="en">Never run it dry — seals burn in seconds. Kids must not operate it.</span></li>
+    </ul>
+  </div>
+
+  <h3>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptoms</span></h3>
+  <ul class="check cross">
+    <li><span class="bn">গুনগুন করে কিন্তু চালু হয় না</span><span class="en">Hums but won't start</span></li>
+    <li><span class="bn">চাপ ওঠানামা করে (পালস)</span><span class="en">Pressure pulses up and down</span></li>
+    <li><span class="bn">ট্রিগার ছাড়া অবস্থায়ও মোটর বারবার চালু-বন্ধ হয়</span><span class="en">Motor keeps starting and stopping with the trigger released</span></li>
+    <li><span class="bn">পাম্প থেকে পানি চুইয়ে পড়ে</span><span class="en">Water drips from the pump</span></li>
+    <li><span class="bn">চলে কিন্তু চাপ কম</span><span class="en">Runs but low pressure</span></li>
+    <li><span class="bn">চালু করলেই RCCB/MCB পড়ে যায়</span><span class="en">RCCB/MCB trips as soon as it starts</span></li>
+  </ul>
+
+  <h3>🔌 <span class="bn">ভেতরের গঠন</span><span class="en">What's inside</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 260" role="img" aria-label="Pressure washer: inlet with filter, motor turning a wobble plate that pushes pistons, check valves, unloader valve with bypass, total-stop pressure switch, hose, gun and nozzle">
+      <!-- inlet -->
+      <path d="M20 200 H110" stroke="#0ea5e9" stroke-width="8"/>
+      <rect x="80" y="190" width="30" height="20" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+      <!-- motor -->
+      <rect x="40" y="60" width="140" height="80" rx="10" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+      <line x1="180" y1="100" x2="220" y2="100" stroke="#334155" stroke-width="6"/>
+      <!-- wobble plate -->
+      <path d="M220 60 L245 70 L245 140 L220 130 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <!-- pistons -->
+      <g fill="#cbd5e1" stroke="#334155" stroke-width="2"><rect x="245" y="72" width="60" height="14"/><rect x="245" y="114" width="60" height="14"/></g>
+      <!-- pump head -->
+      <rect x="305" y="60" width="90" height="150" rx="6" fill="#d97706" stroke="#334155" stroke-width="2"/>
+      <path d="M110 200 H305" stroke="#0ea5e9" stroke-width="6"/>
+      <g fill="#fff" stroke="#334155" stroke-width="2"><circle cx="330" cy="160" r="8"/><circle cx="370" cy="160" r="8"/></g>
+      <!-- unloader + total stop -->
+      <rect x="395" y="70" width="70" height="36" rx="4" fill="#fde68a" stroke="#334155" stroke-width="2"/>
+      <path d="M430 106 V140 H395" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="5 3"/>
+      <rect x="410" y="25" width="40" height="22" rx="3" fill="#1f2937"/><path d="M430 47 V70" stroke="#334155" stroke-width="2"/>
+      <!-- hose, gun, nozzle -->
+      <path d="M465 88 C540 88 520 200 590 200" fill="none" stroke="#111827" stroke-width="7"/>
+      <path d="M590 190 h30 l10 25 h-15 l-6 -12 h-19 Z" fill="#facc15" stroke="#334155" stroke-width="2"/>
+      <path d="M620 196 H665" stroke="#334155" stroke-width="5"/>
+      <path d="M665 196 l12 -8 M665 196 l12 0 M665 196 l12 8" stroke="#0ea5e9" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="110" y="104" fill="#fff">MOTOR</text>
+        <text x="60" y="230">water in</text><text x="95" y="182" font-size="11">filter</text>
+        <text x="232" y="160" font-size="11">wobble</text><text x="232" y="174" font-size="11">plate</text>
+        <text x="275" y="54">pistons</text>
+        <text x="350" y="230">pump head</text><text x="350" y="185" font-size="11">check valves</text>
+        <text x="430" y="92" font-size="11">unloader</text><text x="350" y="134" font-size="10">bypass</text>
+        <text x="510" y="30">total-stop switch</text>
+        <text x="600" y="240">gun</text><text x="655" y="180">nozzle</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">মোটর একটা হেলানো প্লেট (ওবল প্লেট) ঘোরায়, প্লেট পিস্টনগুলো আগে-পিছে ঠেলে। চেক ভালভ পানিকে একদিকেই যেতে দেয়। ট্রিগার ছাড়লে চাপ বেড়ে <b>আনলোডার</b> পানি ঘুরিয়ে দেয় (বাইপাস), আর <b>টোটাল-স্টপ সুইচ</b> মোটর বন্ধ করে।</span><span class="en">The motor spins a tilted (wobble) plate that pushes the pistons back and forth. Check valves let water go one way only. When you release the trigger, pressure rises, the <b>unloader</b> sends water round in a loop (bypass) and the <b>total-stop switch</b> switches the motor off.</span></div>
+  </div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Motor humming, shaft stuck after long storage">
+          <rect x="60" y="50" width="140" height="90" rx="10" fill="#1e3a8a"/>
+          <line x1="200" y1="95" x2="250" y2="95" stroke="#334155" stroke-width="8"/>
+          <path d="M40 70 q-12 25 0 50 M28 62 q-18 33 0 66" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <path d="M230 70 a25 25 0 1 1 0 50" fill="none" stroke="#16a34a" stroke-width="3"/><path d="M230 120 l-8 -2 l6 -6" fill="#16a34a"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="130" y="100" fill="#fff">hmmm…</text><text x="150" y="170">turn the shaft by hand</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">গুনগুন করে, চালু হয় না</span><span class="en">Hums but won't start</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ দিলে গুনগুন, ঘোরে না, কখনো ফিউজ/MCB পড়ে।</span><span class="en">Hum when switched on, no spin, sometimes the fuse/MCB trips.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">অনেকদিন পড়ে থাকায় পিস্টন/সিল আটকে গেছে (খনিজ জমা); ইন্ডাকশন মডেলে ক্যাপাসিটর দুর্বল; গানের ভেতরে চাপ আটকে আছে।</span><span class="en">Pistons/seals stuck after storage (mineral deposits); weak capacitor on induction models; pressure trapped in the gun.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সাথে সাথে বন্ধ। প্লাগ খুলে গানের ট্রিগার চেপে চাপ ছাড়ুন, মোটরের পেছনের ফ্যান হাতে ঘোরান। ক্যাপাসিটরের µF মাপুন।</span><span class="en">Switch off at once. Unplug, squeeze the gun trigger to release pressure, turn the motor's rear fan by hand. Measure the capacitor µF.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শ্যাফট ছাড়িয়ে নিন; গানের ট্রিগার চেপে রেখে চালু করুন। ক্যাপাসিটর একই µF/ভোল্টে বদল (৳২০০–৪৫০)।</span><span class="en">Free the shaft; start with the gun trigger held open. Replace the capacitor with the same µF/voltage (৳200–450).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Pulsing pressure graph and a clogged inlet filter">
+          <path d="M20 100 l20 -40 l20 70 l20 -60 l20 60 l20 -50 l20 55" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <rect x="190" y="60" width="80" height="60" rx="6" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+          <g fill="#78350f"><circle cx="210" cy="80" r="5"/><circle cx="235" cy="95" r="6"/><circle cx="255" cy="78" r="4"/><circle cx="220" cy="105" r="4"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="90" y="160">pulsing</text><text x="230" y="145">dirty filter</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">চাপ ওঠানামা (পালস)</span><span class="en">Pulsing pressure</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">জেট দুর্বল-জোর-দুর্বল, পাম্পে ঝাঁকুনি শব্দ।</span><span class="en">Jet weak-strong-weak, pump makes a knocking sound.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ইনলেট ফিল্টার ময়লা, পাইপে বাতাস, কলের পানি কম, চেক ভালভে ময়লা/ক্ষয়।</span><span class="en">Dirty inlet filter, air in the hose, low tap flow, dirty/worn check valves.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বালতিতে ১ মিনিটে কল কত লিটার দেয় (মেশিনের লেবেলের চেয়ে বেশি হতে হবে)। ফিল্টার খুলে দেখুন।</span><span class="en">Measure tap flow into a bucket for 1 minute (must exceed the label's L/min). Open and inspect the filter.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ফিল্টার ধুয়ে দিন; গান খুলে বাতাস বের করে তারপর মোটর চালু; ভালভ পরিষ্কার/বদল (কিট ৳৩০০–৮০০)।</span><span class="en">Wash the filter; bleed air with the gun open before starting the motor; clean/replace valves (kit ৳300–800).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Motor switching on and off repeatedly because of a small leak at the gun">
+          <path d="M20 120 h30 v-40 h20 v40 h40 v-40 h20 v40 h40 v-40 h20 v40 h30" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+          <path d="M220 60 h30 l10 25 h-15 l-6 -12 h-19 Z" fill="#facc15" stroke="#334155" stroke-width="2"/>
+          <g fill="#0ea5e9"><circle cx="262" cy="100" r="4"/><circle cx="266" cy="115" r="3"/><circle cx="262" cy="128" r="3"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="110" y="150">ON-OFF-ON-OFF</text><text x="250" y="160">drip</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">নিজে নিজে চালু-বন্ধ</span><span class="en">Starts and stops by itself</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ট্রিগার ছাড়া, তবু মোটর কয়েক সেকেন্ড পরপর চালু হয়।</span><span class="en">Trigger released, yet the motor kicks on every few seconds.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গান, হোস বা কাপলিং-এ সামান্য লিক — চাপ কমলেই টোটাল-স্টপ চালু করে; বা চেক ভালভ ফিরতি লিক।</span><span class="en">A small leak at the gun, hose or coupling — when pressure drops the total-stop restarts it; or a check valve leaking back.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সব জোড়ায় ফোঁটা খুঁজুন; গানের O-রিং দেখুন।</span><span class="en">Look for drips at every joint; inspect the gun's O-rings.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">O-রিং বদল (৳৫০–১৫০ সেট), কাপলিং টাইট, গান বদল (৳৬০০–১৫০০)।</span><span class="en">Replace O-rings (৳50–150 set), tighten couplings, replace the gun (৳600–1500).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Water dripping from the pump body seals">
+          <rect x="70" y="40" width="160" height="90" rx="8" fill="#d97706" stroke="#334155" stroke-width="2"/>
+          <rect x="90" y="130" width="120" height="10" fill="#1f2937"/>
+          <g fill="#0ea5e9"><circle cx="110" cy="155" r="5"/><circle cx="150" cy="165" r="6"/><circle cx="190" cy="152" r="4"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="150" y="90">pump</text><text x="150" y="185">seal / O-ring leak</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">পাম্প থেকে পানি পড়ে</span><span class="en">Pump leaks water</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চলার সময় নিচে পানি জমে, চাপ কমতে থাকে।</span><span class="en">Water collects underneath while running, pressure falls.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পিস্টন সিল/O-রিং ক্ষয় (ড্রাই রান, বালু, শীতে জমে যাওয়া)।</span><span class="en">Worn piston seals/O-rings (dry running, sand, freezing).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">কোথা থেকে পড়ছে — পাম্প হেড জোড়া নাকি পিস্টনের দিক থেকে।</span><span class="en">Where it comes from — the pump-head joint or the piston side.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">মডেল মিলিয়ে সিল কিট (৳৪০০–১০০০)। <b>পানি মোটরে ঢুকলে</b> আগে মোটর শুকিয়ে ইনসুলেশন টেস্ট।</span><span class="en">Model-matched seal kit (৳400–1000). <b>If water reached the motor</b>, dry it and do an insulation test first.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Worn nozzle with a wide weak spray versus a new nozzle with a sharp jet">
+          <rect x="30" y="50" width="70" height="20" fill="#334155"/><path d="M100 60 L280 40 M100 60 L280 80" stroke="#0ea5e9" stroke-width="2"/>
+          <rect x="30" y="120" width="70" height="20" fill="#334155"/><path d="M100 130 L280 95 M100 130 L280 165" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="3 4"/>
+          <g font-size="12" fill="#0f172a"><text x="30" y="40">new: sharp jet</text><text x="30" y="170">worn/blocked: weak</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">চলে, কিন্তু চাপ কম</span><span class="en">Runs, but low pressure</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">স্বাভাবিক শব্দ, কিন্তু জেট দুর্বল।</span><span class="en">Normal sound, but a weak jet.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">নজল ক্ষয়/আটকানো, লো-প্রেশার (সাবান) মোডে নজল, আনলোডার আটকে বাইপাস খোলা।</span><span class="en">Worn/blocked nozzle, nozzle on low-pressure (soap) mode, unloader stuck in bypass.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">নজল খুলে দেখুন; নজল ছাড়া চালালে পানির ধারা জোরালো কিনা।</span><span class="en">Remove and inspect the nozzle; check if flow is strong without it.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নজল সূঁচ/তার দিয়ে পরিষ্কার বা বদল (৳১৫০–৫০০)। আনলোডার খুলে পরিষ্কার, স্প্রিং/O-রিং বদল।</span><span class="en">Clear the nozzle with a pin or replace it (৳150–500). Clean the unloader, replace its spring/O-ring.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="RCCB tripping because water reached the motor">
+          <rect x="40" y="40" width="70" height="110" rx="6" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+          <rect x="60" y="80" width="30" height="20" fill="#dc2626"/>
+          <rect x="160" y="60" width="110" height="70" rx="10" fill="#1e3a8a"/>
+          <g fill="#0ea5e9"><circle cx="200" cy="150" r="5"/><circle cx="225" cy="160" r="6"/><circle cx="245" cy="148" r="4"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="75" y="170">RCCB trips</text><text x="215" y="100" fill="#fff">wet motor</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">চালুতেই RCCB পড়ে</span><span class="en">RCCB trips on start</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ দিলেই RCCB/ELCB ট্রিপ।</span><span class="en">RCCB/ELCB trips the moment it's switched on.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পানি মোটরে/সুইচে ঢুকে বডিতে লিকেজ — এটাই RCCB-এর আপনাকে বাঁচানো।</span><span class="en">Water in the motor/switch leaking to the body — this is the RCCB saving you.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগের পিন থেকে আর্থ পিনে Ω (OL হওয়া উচিত)।</span><span class="en">Ω from the plug pins to the earth pin (should be OL).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">RCCB বাইপাস করে কখনো চালাবেন না। শুকিয়ে মেগার টেস্ট, লিক উৎস ঠিক — অভিজ্ঞ মিস্ত্রি দিয়ে।</span><span class="en">Never bypass the RCCB to run it. Dry, megger-test and fix the leak source — by an experienced technician.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">পানির দিক আগে: কলের প্রবাহ, ইনলেট ফিল্টার, হোসে ভাঁজ, নজল।</span><span class="en">Water side first: tap flow, inlet filter, kinks in the hose, nozzle.</span></li>
+    <li><span class="bn">প্লাগ খুলে: প্লাগের L/N পিনে Ω — সুইচ অন করে। ইউনিভার্সাল মোটর মডেলে সাধারণত ২–১০Ω, ইন্ডাকশন মডেলে রান কয়েল ~২–১০Ω।</span><span class="en">Unplugged: Ω across the plug's L/N pins with the switch ON. Universal-motor models usually 2–10Ω; induction models' run winding ~2–10Ω.</span></li>
+    <li><span class="bn">L/N পিন থেকে আর্থ পিনে: অবশ্যই OL।</span><span class="en">From L/N pins to the earth pin: must be OL.</span></li>
+    <li><span class="bn">টোটাল-স্টপ মাইক্রো-সুইচ: চাপ নেই অবস্থায় বন্ধ (~০Ω)। খোলা থাকলে মোটর কখনো চালু হবে না।</span><span class="en">Total-stop micro-switch: closed (~0Ω) with no pressure. If it stays open, the motor never starts.</span></li>
+    <li><span class="bn">ইন্ডাকশন মডেলে ক্যাপাসিটরের µF মাপুন (লেবেলের ±১০%)। ইউনিভার্সাল মডেলে ব্রাশ দেখুন।</span><span class="en">On induction models measure the capacitor µF (within ±10% of label). On universal models check the brushes.</span></li>
+    <li><span class="bn">ঠিক করার পর: পানি চালু → গান খুলে বাতাস বের → তারপর মোটর চালু।</span><span class="en">After fixing: water on → open the gun to bleed air → then start the motor.</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">ইনলেট ফিল্টার / O-রিং সেট</span><span class="en">Inlet filter / O-ring set</span></td><td>50–200</td></tr>
+    <tr><td><span class="bn">নজল / লান্স</span><span class="en">Nozzle / lance</span></td><td>150–600</td></tr>
+    <tr><td><span class="bn">ট্রিগার গান</span><span class="en">Trigger gun</span></td><td>600–1500</td></tr>
+    <tr><td><span class="bn">হাই-প্রেশার হোস (৫–১০ মি)</span><span class="en">High-pressure hose (5–10 m)</span></td><td>800–2000</td></tr>
+    <tr><td><span class="bn">সিল / ভালভ কিট</span><span class="en">Seal / valve kit</span></td><td>300–1000</td></tr>
+    <tr><td><span class="bn">মোটর ক্যাপাসিটর / কার্বন ব্রাশ</span><span class="en">Motor capacitor / carbon brushes</span></td><td>150–450</td></tr>
+    <tr><td><span class="bn">টোটাল-স্টপ মাইক্রো-সুইচ</span><span class="en">Total-stop micro-switch</span></td><td>150–400</td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ট্রিগার ছেড়ে ২ মিনিটের বেশি চালু রাখবেন না — বাইপাসের পানি গরম হয়ে সিল নষ্ট করে।</span><span class="en">Don't leave it running more than 2 minutes with the trigger released — bypass water heats up and kills the seals.</span></li>
+      <li><span class="bn">লম্বা এক্সটেনশন লাগলে মোটা তার (≥১.৫mm², ২০০০W-এ ২.৫mm²) আর পুরো খুলে ব্যবহার — নইলে ভোল্ট কমে মোটর গরম।</span><span class="en">If you need an extension, use thick wire (≥1.5mm², 2.5mm² for 2000W) fully unrolled — otherwise voltage drops and the motor overheats.</span></li>
+      <li><span class="bn">অনেকদিন রাখার আগে পাম্প থেকে পানি ঝরিয়ে ফেলুন, পারলে "পাম্প সেভার" তরল দিন — পরে আটকাবে না।</span><span class="en">Before long storage, drain the pump and, if possible, add "pump saver" fluid — it won't seize later.</span></li>
+    </ul>
+  </div>
+  <div class="box warn"><b>🚫 <span class="bn">কখন মিস্ত্রি/প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></b>
+    <ul>
+      <li><span class="bn">RCCB বারবার পড়ে বা বডিতে শক।</span><span class="en">RCCB keeps tripping or the body shocks.</span></li>
+      <li><span class="bn">মোটর পোড়া গন্ধ, কয়েল রিওয়াইন্ড।</span><span class="en">Burnt motor smell, coil rewind.</span></li>
+      <li><span class="bn">পাম্প হেড ফাটা বা ওবল প্লেট ভাঙা — প্রায়ই নতুন মেশিনই সাশ্রয়ী।</span><span class="en">Cracked pump head or broken wobble plate — often a new machine is cheaper.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= f-blower ================= -->
+<section class="page" id="f-blower">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🌬️ <span class="bn">ব্লোয়ার ফ্যান ও সেন্ট্রিফিউগাল ফ্যান</span><span class="en">Blower fans &amp; centrifugal fans</span></h2>
+    <p class="lead"><span class="bn">হাতের ব্লোয়ার, কিচেন হুডের ব্লোয়ার, AC/IPS/ওভেনের ফ্যান, ডাক্ট ফ্যান, এক্সস্ট ফ্যান — ধীরে ঘোরা, গরম হওয়া, শব্দ আর একদম বন্ধ — এই চার সমস্যার বেশিরভাগই বুশ/বেয়ারিং, ক্যাপাসিটর, ধুলো বা থার্মাল ফিউজে।</span><span class="en">Hand blowers, kitchen hood blowers, AC/IPS/oven fans, duct fans, exhaust fans — slow, hot, noisy or dead. Most of these come down to the bush/bearing, capacitor, dust or a thermal fuse.</span></p>
+    <div class="tags">
+      <span class="tag mains"><span class="bn">⚡ ২২০V মডেল — বড়দের সাথে</span><span class="en">220V models — adults only</span></span>
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৯০ মিনিট</span><span class="en">20–90 min</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৫০–১২০০</span><span class="en">approx ৳50–1200</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">প্লাগ খুলুন / সার্কিট ব্রেকার বন্ধ করুন। হুড বা এক্সস্ট ফ্যান দেয়ালে লাগানো হলে টেস্টারে নিশ্চিত হোন।</span><span class="en">Unplug / switch off the breaker. For wall-fixed hoods or exhaust fans, confirm dead with a tester.</span></li>
+      <li><span class="bn">ক্যাপাসিটর ডিসচার্জ করুন। ব্লোয়ারের চাকা হাত দিয়ে থামাবেন না — ধারালো পাখা আঙুল কাটে।</span><span class="en">Discharge the capacitor. Never stop a blower wheel with your hand — sharp blades cut fingers.</span></li>
+      <li><span class="bn">কিচেন হুডে তেলের আস্তর আগুনের ঝুঁকি — নিয়মিত পরিষ্কার রাখুন। শিশুরা একা খুলবে না।</span><span class="en">Grease build-up in kitchen hoods is a fire risk — keep them clean. Kids must not open these alone.</span></li>
+    </ul>
+  </div>
+
+  <h3>🔍 <span class="bn">সেন্ট্রিফিউগাল বনাম অক্ষীয় (অ্যাক্সিয়াল) ফ্যান</span><span class="en">Centrifugal vs axial fans</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Centrifugal blower: air enters at the centre of a squirrel-cage wheel and is thrown out at the rim through a scroll housing. Axial fan: air passes straight through along the shaft.">
+      <!-- scroll housing -->
+      <path d="M120 40 A90 90 0 1 0 210 130 V210 H290 V120 A110 110 0 0 0 180 30 Z" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+      <circle cx="140" cy="130" r="62" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="140" y1="68" x2="150" y2="80"/><line x1="184" y1="86" x2="180" y2="100"/><line x1="202" y1="130" x2="190" y2="138"/><line x1="184" y1="174" x2="172" y2="170"/>
+        <line x1="140" y1="192" x2="132" y2="180"/><line x1="96" y1="174" x2="100" y2="160"/><line x1="78" y1="130" x2="90" y2="122"/><line x1="96" y1="86" x2="108" y2="90"/>
+      </g>
+      <circle cx="140" cy="130" r="22" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="3"/>
+      <circle cx="140" cy="130" r="5" fill="#0ea5e9"/>
+      <path d="M250 200 V240" stroke="#0ea5e9" stroke-width="4"/><path d="M242 228 L250 242 L258 228" fill="#0ea5e9"/>
+      <path d="M140 130 m30 -45 a55 55 0 0 1 30 60" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+      <!-- axial fan -->
+      <rect x="430" y="50" width="160" height="160" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+      <g fill="#94a3b8" stroke="#334155" stroke-width="2">
+        <ellipse cx="510" cy="95" rx="16" ry="34"/><ellipse cx="510" cy="165" rx="16" ry="34"/>
+        <ellipse cx="475" cy="130" rx="34" ry="16"/><ellipse cx="545" cy="130" rx="34" ry="16"/>
+      </g>
+      <circle cx="510" cy="130" r="14" fill="#334155"/>
+      <path d="M370 130 H420 M600 130 H660" stroke="#0ea5e9" stroke-width="4"/><path d="M648 122 L662 130 L648 138" fill="#0ea5e9"/><path d="M408 122 L422 130 L408 138" fill="#0ea5e9"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="150" y="20" font-weight="700">CENTRIFUGAL (blower)</text>
+        <text x="130" y="242">air in at centre (⊙)</text><text x="310" y="235">out at rim</text>
+        <text x="345" y="70">scroll housing</text>
+        <text x="510" y="30" font-weight="700">AXIAL (normal fan)</text>
+        <text x="390" y="155">in</text><text x="640" y="155">out</text>
+        <text x="510" y="232">air goes straight through</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সেন্ট্রিফিউগাল (স্কুইরেল-কেজ) চাকা: বাতাস মাঝখান দিয়ে ঢোকে, ঘোরা চাকা ছুঁড়ে দেয় কিনারায়, শামুকের মতো খোল (স্ক্রল) একদিকে বের করে। <b>বেশি চাপ</b> দেয় — সরু ডাক্ট, ফিল্টার, হুডের জন্য ভালো। অক্ষীয় ফ্যান সোজা দিয়ে <b>অনেক বাতাস</b> নেয়, কিন্তু চাপ কম।</span><span class="en">Centrifugal (squirrel-cage) wheel: air enters at the centre, the spinning wheel flings it to the rim, and the snail-shaped scroll housing sends it out one side. It gives <b>more pressure</b> — good for narrow ducts, filters and hoods. An axial fan moves <b>lots of air</b> straight through, but at low pressure.</span></div>
+  </div>
+  <div class="box note"><b>🧠 <span class="bn">অবাক করা তথ্য</span><span class="en">Surprising fact</span></b>
+    <p><span class="bn">সেন্ট্রিফিউগাল ব্লোয়ারের মুখ আটকে দিলে মোটরের কারেন্ট <b>কমে</b> যায় (বাতাস সরাতে হয় না)। খোলা অবস্থায় (ডাক্ট ছাড়া) সবচেয়ে বেশি কারেন্ট টানে — তাই খোল ছাড়া বা ডাক্ট ছাড়া বেশিক্ষণ চালালে মোটর গরম হতে পারে।</span><span class="en">Block a centrifugal blower's outlet and the motor current <b>drops</b> (no air to move). It draws the most current running wide open (no duct) — so running it long without its housing or duct can overheat the motor.</span></p>
+  </div>
+
+  <h3>🧲 <span class="bn">ভেতরে কোন মোটর?</span><span class="en">Which motor is inside?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">যন্ত্র</span><span class="en">Device</span></th><th><span class="bn">মোটর</span><span class="en">Motor</span></th><th><span class="bn">তার</span><span class="en">Wires</span></th><th><span class="bn">স্বাভাবিক কয়েল রিডিং</span><span class="en">Typical coil reading</span></th></tr>
+    <tr><td><span class="bn">ছোট এক্সস্ট, ওভেন/ফ্রিজ ফ্যান</span><span class="en">Small exhaust, oven/fridge fan</span></td><td><span class="bn">শেডেড-পোল</span><span class="en">Shaded-pole</span></td><td>2</td><td>30–300 Ω</td></tr>
+    <tr><td><span class="bn">কিচেন হুড, ডাক্ট ফ্যান, AC ইনডোর ব্লোয়ার</span><span class="en">Kitchen hood, duct fan, AC indoor blower</span></td><td><span class="bn">PSC + ক্যাপাসিটর (১–৫µF)</span><span class="en">PSC + capacitor (1–5µF)</span></td><td><span class="bn">৩+ (স্পিড ট্যাপ)</span><span class="en">3+ (speed taps)</span></td><td>20–300 Ω</td></tr>
+    <tr><td><span class="bn">হাতের এয়ার/ডাস্ট ব্লোয়ার</span><span class="en">Hand air/dust blower</span></td><td><span class="bn">ইউনিভার্সাল (ব্রাশ)</span><span class="en">Universal (brushes)</span></td><td>2</td><td><span class="bn">প্লাগে ২–১০ Ω (সুইচ অন)</span><span class="en">2–10 Ω at plug (switch on)</span></td></tr>
+    <tr><td><span class="bn">IPS/PC/১২–২৪V DC ব্লোয়ার</span><span class="en">IPS/PC/12–24V DC blower</span></td><td><span class="bn">BLDC (ভেতরে ড্রাইভার)</span><span class="en">BLDC (driver inside)</span></td><td><span class="bn">২–৪ (+, −, FG, PWM)</span><span class="en">2–4 (+, −, FG, PWM)</span></td><td><span class="bn">Ω মাপা অর্থহীন — ভোল্ট দিয়ে টেস্ট</span><span class="en">Ω is meaningless — test with voltage</span></td></tr>
+  </table></div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Sintered bronze bush with felt oil pad around the shaft">
+          <line x1="20" y1="95" x2="280" y2="95" stroke="#334155" stroke-width="6"/>
+          <rect x="120" y="70" width="60" height="50" rx="6" fill="#d97706" stroke="#334155" stroke-width="2"/>
+          <rect x="100" y="60" width="100" height="70" rx="10" fill="none" stroke="#ca8a04" stroke-width="6" stroke-dasharray="4 3"/>
+          <circle cx="235" cy="45" r="8" fill="#facc15"/><path d="M235 53 V75" stroke="#facc15" stroke-width="3"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="150" y="155">bronze bush + felt pad</text><text x="240" y="30">oil drop</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">শুকনো বুশ/বেয়ারিং</span><span class="en">Dry bush / bearing</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ধীরে চালু হয় বা হাতে ঠেলতে হয়, খুব গরম, কিচকিচ শব্দ।</span><span class="en">Slow to start or needs a push, very hot, squeaks.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্রোঞ্জ বুশের তেল শুকিয়ে গেছে, ধুলো-তেল জমে শক্ত।</span><span class="en">The bronze bush has dried out; dust and grease have gummed it up.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বন্ধ অবস্থায় চাকা হাতে ঘোরান — এক টোকায় কয়েক পাক ঘোরা উচিত।</span><span class="en">Off, spin the wheel by hand — one flick should give several turns.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শ্যাফট পরিষ্কার করে বুশে ২–৩ ফোঁটা হালকা মেশিন তেল (সেলাই মেশিনের তেল); WD-40 নয় (শুকিয়ে যায়)। বল বেয়ারিং হলে নম্বর মিলিয়ে বদল।</span><span class="en">Clean the shaft and put 2–3 drops of light machine oil (sewing-machine oil) on the bush; not WD-40 (it dries out). Ball bearings: replace with the same number.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Fan run capacitor with a bulging top">
+          <rect x="110" y="50" width="80" height="110" rx="10" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+          <path d="M110 55 Q150 25 190 55" fill="#e5e7eb" stroke="#dc2626" stroke-width="3"/>
+          <g stroke="#334155" stroke-width="3"><line x1="130" y1="160" x2="130" y2="180"/><line x1="170" y1="160" x2="170" y2="180"/></g>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="150" y="105">2.5µF</text><text x="150" y="122">450V AC</text><text x="240" y="40" fill="#dc2626">bulged</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ক্যাপাসিটর দুর্বল (PSC)</span><span class="en">Weak capacitor (PSC)</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গুনগুন করে, হাতে ঠেললে চলে; সব স্পিডেই ধীর।</span><span class="en">Hums, runs if pushed; slow on every speed.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গরমে ক্যাপাসিটরের µF কমে গেছে।</span><span class="en">Heat has reduced the capacitor's µF.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডিসচার্জ করে মিটারের µF রেঞ্জে মাপুন; লেবেলের ৮০%-এর কম = বদল।</span><span class="en">Discharge and measure on the meter's µF range; below 80% of label = replace.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF, ৪৪০–৪৫০V AC (৳৮০–২৫০)।</span><span class="en">Same µF, 440–450V AC (৳80–250).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Squirrel-cage wheel blades clogged with dust and grease">
+          <circle cx="150" cy="95" r="70" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+          <circle cx="150" cy="95" r="30" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <g fill="#78350f" opacity="0.85"><circle cx="110" cy="50" r="10"/><circle cx="200" cy="70" r="12"/><circle cx="190" cy="140" r="9"/><circle cx="95" cy="125" r="11"/></g>
+          <text x="150" y="182" font-size="12" fill="#0f172a" text-anchor="middle">dust + grease on blades</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ময়লা চাকা — কাঁপুনি, বাতাস কম</span><span class="en">Dirty wheel — vibration, weak airflow</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">জোরে শব্দ ও কাঁপুনি, বাতাস কম।</span><span class="en">Loud and vibrating, little airflow.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">চাকার ছোট ছোট পাখার খাঁজ ধুলো/তেলে ভরে গেছে, একদিকে বেশি ভারী।</span><span class="en">The small blade pockets are packed with dust/grease, heavier on one side.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">টর্চ দিয়ে চাকার ভেতর দেখুন।</span><span class="en">Look inside the wheel with a torch.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">চাকা খুলে গরম পানি + ডিটারজেন্ট দিয়ে ব্রাশে ধুয়ে <b>পুরো শুকিয়ে</b> লাগান। মোটর ভেজাবেন না।</span><span class="en">Remove the wheel, scrub with hot water + detergent, <b>dry completely</b>, refit. Don't wet the motor.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Wheel hub slipping on the motor shaft, set screw loose">
+          <line x1="30" y1="95" x2="270" y2="95" stroke="#334155" stroke-width="8"/>
+          <rect x="130" y="60" width="50" height="70" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <rect x="148" y="35" width="14" height="25" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <path d="M175 30 l20 -10" stroke="#dc2626" stroke-width="3"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="155" y="155">hub</text><text x="225" y="18" fill="#dc2626">loose set screw</text><text x="60" y="80">shaft (flat side)</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">চাকা শ্যাফটে ঢিলা</span><span class="en">Wheel loose on the shaft</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মোটর জোরে ঘোরে কিন্তু বাতাস প্রায় নেই, ঘষার শব্দ।</span><span class="en">Motor spins fast but almost no air, rubbing noise.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">হাবের সেট-স্ক্রু ঢিলা বা প্লাস্টিক হাব ফেটে গেছে।</span><span class="en">Hub set screw loose or plastic hub cracked.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">মোটর শ্যাফট ধরে চাকা ঘোরান — আলাদা ঘুরলে ঢিলা।</span><span class="en">Hold the shaft and turn the wheel — if it turns separately, it's loose.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শ্যাফটের সমান (flat) দিকে সেট-স্ক্রু টাইট, থ্রেড-লক দিন; ফাটা হাব হলে চাকা বদল (৳২৫০–৮০০)।</span><span class="en">Tighten the set screw on the shaft's flat, add thread-lock; cracked hub — replace the wheel (৳250–800).</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Thermal fuse hidden inside the winding insulation">
+          <rect x="60" y="50" width="180" height="90" rx="40" fill="#b45309"/>
+          <rect x="120" y="85" width="60" height="20" rx="4" fill="#e5e7eb" stroke="#334155" stroke-width="2"/>
+          <path d="M120 95 H90 M180 95 H210" stroke="#334155" stroke-width="2"/>
+          <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="150" y="40">winding</text><text x="150" y="99" font-size="10">130°C</text><text x="150" y="170">thermal fuse under the tape</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে</span><span class="en">With care</span></span>
+        <h4><span class="bn">কয়েলের ভেতরের থার্মাল ফিউজ খোলা</span><span class="en">Thermal fuse inside the winding open</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">একদম চলে না, কোনো শব্দ নেই; আগে গরম হয়ে আটকে ছিল।</span><span class="en">Completely dead, no hum; it had previously overheated or jammed.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">শুকনো বুশে আটকে গরম হয়ে ফিউজ কেটেছে (এটা মোটর বাঁচিয়েছে)।</span><span class="en">A seized bush overheated it and the fuse blew (it saved the motor).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">মোটরের দুই তারে OL। কয়েলের টেপের নিচে ছোট ফিউজ খুঁজে তার দুই পায়ে Ω।</span><span class="en">OL across the motor leads. Find the small fuse under the winding tape and measure across it.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই °C আর অ্যাম্পের থার্মাল ফিউজ (৳২০–৫০) ক্রিম্প করে লাগান (সোল্ডারিং আয়রনের গরমে নতুনটা কেটে যেতে পারে)। আসল কারণ (বুশ) আগে ঠিক করুন। কখনো তার জোড়া দিয়ে বাইপাস নয়।</span><span class="en">Fit a thermal fuse of the same °C and amps (৳20–50) using crimps (soldering heat can blow the new one). Fix the real cause (the bush) first. Never bypass it with a wire.</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="DC blower with four wires: red plus, black minus, yellow FG tach, blue PWM">
+          <rect x="40" y="40" width="110" height="110" rx="12" fill="#1f2937"/>
+          <circle cx="95" cy="95" r="35" fill="#334155"/>
+          <g stroke-width="4"><path d="M150 70 H270" stroke="#dc2626"/><path d="M150 90 H270" stroke="#111827"/><path d="M150 110 H270" stroke="#eab308"/><path d="M150 130 H270" stroke="#2563eb"/></g>
+          <g font-size="11" fill="#0f172a"><text x="210" y="64">+12V</text><text x="210" y="84">GND</text><text x="210" y="104">FG (tach)</text><text x="210" y="124">PWM</text></g>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">DC ব্লোয়ার চলে না</span><span class="en">DC blower won't run</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">IPS/ইনভার্টার/PC-র ব্লোয়ার ঘোরে না বা শুধু কাঁপে।</span><span class="en">IPS/inverter/PC blower won't spin or just twitches.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সাপ্লাই নেই, PWM তার না পেলে কিছু ফ্যান বন্ধ থাকে, বেয়ারিং আটকে, ভেতরের ড্রাইভার IC নষ্ট।</span><span class="en">No supply; some fans stay off with no PWM signal; seized bearing; dead internal driver IC.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">লাল-কালোতে ভোল্ট মাপুন (১২/২৪V)। ফ্যানটা আলাদা করে সঠিক ভোল্টের অ্যাডাপ্টারে লাগান, PWM তার +-এ বা খোলা রাখুন (সাধারণত ফুল স্পিড)।</span><span class="en">Measure volts on red-black (12/24V). Test the fan alone on an adapter of the right voltage, PWM wire open or to + (usually full speed).</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই ভোল্ট, সাইজ ও তারের ফ্যান (৳২০০–৮০০); FG তার না থাকলে কিছু বোর্ড "ফ্যান ফল্ট" দেখায়।</span><span class="en">Same voltage, size and wire-count fan (৳200–800); without the FG wire some boards report "fan fault".</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn">বন্ধ অবস্থায় চাকা হাতে ঘোরান: মসৃণ ও কয়েক পাক? না হলে আগে বুশ/বেয়ারিং।</span><span class="en">Off, spin the wheel by hand: smooth and several turns? If not, bush/bearing first.</span></li>
+    <li><span class="bn">সাপ্লাই আসছে কিনা: সকেটে/টার্মিনালে ২২০V (বা DC ব্লোয়ারে ১২/২৪V)।</span><span class="en">Is supply arriving: 220V at the socket/terminal (or 12/24V for DC blowers).</span></li>
+    <li><span class="bn">প্লাগ খুলে মোটরের তারে Ω: উপরের টেবিলের রেঞ্জে? OL হলে থার্মাল ফিউজ/তার ছেঁড়া।</span><span class="en">Unplugged, Ω across the motor leads: within the table's range? OL = thermal fuse/broken wire.</span></li>
+    <li><span class="bn">PSC হলে ক্যাপাসিটর মাপুন; ইউনিভার্সাল হলে ব্রাশ দেখুন।</span><span class="en">PSC: measure the capacitor; universal: inspect the brushes.</span></li>
+    <li><span class="bn">যেকোনো তার থেকে ধাতব বডিতে: OL।</span><span class="en">From any lead to the metal frame: OL.</span></li>
+    <li><span class="bn">চাকা পরিষ্কার, সেট-স্ক্রু টাইট, তারপর জোড়া লাগিয়ে চালান; ১০ মিনিট পর হাত দিয়ে গরম দেখুন (হাত রাখা যায় এমন হওয়া উচিত)।</span><span class="en">Clean the wheel, tighten the set screw, reassemble and run; after 10 minutes feel the heat (you should be able to keep a hand on it).</span></li>
+  </ol>
+
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্ট</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">approx ৳</span></th></tr>
+    <tr><td><span class="bn">ফ্যান ক্যাপাসিটর ১–৫µF</span><span class="en">Fan capacitor 1–5µF</span></td><td>80–250</td></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ</span><span class="en">Thermal fuse</span></td><td>20–50</td></tr>
+    <tr><td><span class="bn">বল বেয়ারিং (608/6200 ইত্যাদি)</span><span class="en">Ball bearing (608/6200 etc.)</span></td><td>60–200</td></tr>
+    <tr><td><span class="bn">ব্লোয়ার চাকা</span><span class="en">Blower wheel</span></td><td>250–800</td></tr>
+    <tr><td><span class="bn">শেডেড-পোল মোটর (এক্সস্ট/ওভেন)</span><span class="en">Shaded-pole motor (exhaust/oven)</span></td><td>350–900</td></tr>
+    <tr><td><span class="bn">DC ব্লোয়ার ১২/২৪V</span><span class="en">DC blower 12/24V</span></td><td>200–800</td></tr>
+    <tr><td><span class="bn">হাতের ব্লোয়ারের কার্বন ব্রাশ</span><span class="en">Hand blower carbon brushes</span></td><td>80–200</td></tr>
+  </table></div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">কিচেন হুডের গ্রিজ ফিল্টার মাসে একবার গরম পানি-সাবানে ধুলে মোটর আর চাকা দুটোই অনেক বছর চলে।</span><span class="en">Washing the kitchen hood's grease filter monthly in hot soapy water keeps both motor and wheel going for years.</span></li>
+      <li><span class="bn">চাকা খোলার আগে কোন দিকে কতটা শ্যাফটে বসানো ছিল তা মার্কার দিয়ে দাগ দিন — ভুল অবস্থানে খোলে ঘষা লাগে।</span><span class="en">Mark the wheel's position on the shaft before removing it — refit in the wrong place and it rubs the housing.</span></li>
+      <li><span class="bn">নতুন মোটর কিনতে: একই ভোল্ট, rpm, ঘোরার দিক (CW/CCW), শ্যাফটের ব্যাস ও লম্বা, মাউন্টিং মিলান।</span><span class="en">Buying a new motor: match voltage, rpm, rotation direction (CW/CCW), shaft diameter and length, and mounting.</span></li>
+    </ul>
+  </div>
+  <div class="box warn"><b>🚫 <span class="bn">কখন মিস্ত্রি/প্রফেশনাল ডাকবেন</span><span class="en">When to call a professional</span></b>
+    <ul>
+      <li><span class="bn">AC-এর ইনডোর ব্লোয়ার মোটর (প্রায়ই PCB-চালিত BLDC) — AC টেকনিশিয়ান।</span><span class="en">AC indoor blower motors (often PCB-driven BLDC) — an AC technician.</span></li>
+      <li><span class="bn">কয়েল পোড়া গন্ধ বা বডিতে লিকেজ।</span><span class="en">Burnt-coil smell or leakage to the body.</span></li>
+      <li><span class="bn">দেয়াল কেটে বা উঁচুতে লাগানো এক্সস্ট/ডাক্ট ফ্যান — মই ও ২২০V একসাথে বিপজ্জনক।</span><span class="en">Exhaust/duct fans set high or into walls — ladders plus 220V are dangerous together.</span></li>
+    </ul>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#c-motor-adv" data-section="c-motor-adv">মোটরের ভেতর</a> · <a href="#f-fan" data-section="f-fan">সিলিং ফ্যান</a></span><span class="en">See also: <a href="#c-motor-adv" data-section="c-motor-adv">Inside motors</a> · <a href="#f-fan" data-section="f-fan">Ceiling fan</a></span></p>
+</section>

@@ -1,0 +1,486 @@
+<!-- ===== 82-appliances-d: rechargeable fan & water purifier (picture-based problem cards) ===== -->
+
+<!-- ========================= F-RECHARGEABLE-FAN ========================= -->
+<section class="page" id="f-rechargeable-fan">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>🔋 <span class="bn">চার্জার ফ্যান ও চার্জার লাইট মেরামত</span><span class="en">Rechargeable fan & light repair</span></h2>
+    <p class="lead"><span class="bn">লোডশেডিংয়ের সঙ্গী চার্জার ফ্যান — বাংলাদেশে সবচেয়ে বেশি বিক্রি হওয়া যন্ত্রের একটি। বেশিরভাগ সমস্যা: অ্যাডাপ্টার, ব্যাটারি আর ঢিলা তার। ছবি দেখে ধরুন, মিটারে মিলিয়ে ঠিক করুন।</span><span class="en">The load-shedding companion — one of Bangladesh's best-selling gadgets. Most faults are the adapter, the battery and loose wires. Spot it in the pictures, confirm with a meter, then fix.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ–মাঝারি</span><span class="en">Beginner–intermediate</span></span>
+      <span class="tag time"><span class="bn">২০–৬০ মিনিট</span><span class="en">20–60 min</span></span>
+      <span class="tag cost"><span class="bn">৳২০–১৪০০ (আনুমানিক)</span><span class="en">৳20–1,400 (approx)</span></span>
+      <span class="tag mains"><span class="bn">অ্যাডাপ্টারে ২২০V — বড়দের সাথে</span><span class="en">Adapter side is 220V — adults only</span></span>
+    </div>
+  </div>
+
+  <div class="box danger">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">খোলার আগে অ্যাডাপ্টার দেওয়াল থেকে খুলুন। যেসব ফ্যানের ভেতরে ট্রান্সফরমার আছে (কর্ড সরাসরি ২২০V-এ), সেগুলো প্লাগ খুলে তারপরই খুলবেন।</span><span class="en">Unplug the adapter from the wall before opening. Fans with an internal transformer (mains cord straight in) must be unplugged before you open them.</span></li>
+      <li><span class="bn">ব্যাটারির দুই টার্মিনাল কখনো শর্ট করবেন না — ছোট ব্যাটারিও তার গলিয়ে আগুন ধরাতে পারে।</span><span class="en">Never short the battery terminals — even a small battery can melt wires and start a fire.</span></li>
+      <li><span class="bn">ফোলা লিথিয়াম ব্যাটারি চার্জ দেবেন না, ফুটো করবেন না। শিশুরা শুধু দেখবে, হাত দেবে না।</span><span class="en">Never charge or puncture a swollen lithium battery. Children watch only — hands off.</span></li>
+    </ul>
+  </div>
+  <h3>🔍 <span class="bn">ভেতরে কী আছে</span><span class="en">What's inside</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 660 280" role="img" aria-label="Rechargeable fan block diagram: adapter, charging board, battery, switch board, motor, LED">
+      <g font-family="Inter,sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">
+        <rect x="10" y="40" width="110" height="60" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="65" y="66" font-weight="700">220V AC</text><text x="65" y="84" font-size="11" fill="#64748b">wall socket</text>
+        <rect x="150" y="40" width="130" height="60" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <text x="215" y="62" font-weight="700">ADAPTER</text><text x="215" y="78" font-size="11" fill="#64748b">or transformer</text><text x="215" y="92" font-size="11" fill="#64748b">+ bridge inside</text>
+        <rect x="310" y="40" width="140" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="380" y="62" font-weight="700">CHARGING BOARD</text><text x="380" y="78" font-size="11" fill="#64748b">fuse, diode, LED,</text><text x="380" y="92" font-size="11" fill="#64748b">cut-off / BMS</text>
+        <rect x="310" y="170" width="140" height="70" rx="8" fill="#1f2937" stroke="#0f172a" stroke-width="2"/>
+        <text x="380" y="196" fill="#f8fafc" font-weight="700">BATTERY</text><text x="380" y="213" fill="#cbd5e1" font-size="11">6V/12V SLA 4.5–7Ah</text><text x="380" y="228" fill="#cbd5e1" font-size="11">or Li-ion 18650 pack</text>
+        <rect x="490" y="40" width="150" height="60" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+        <text x="565" y="62" font-weight="700">SWITCH / SPEED</text><text x="565" y="78" font-size="11" fill="#64748b">PCB, push buttons,</text><text x="565" y="92" font-size="11" fill="#64748b">AC/DC changeover</text>
+        <circle cx="530" cy="200" r="38" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="530" y="197" font-weight="700">DC</text><text x="530" y="213" font-size="11">MOTOR</text>
+        <rect x="590" y="175" width="60" height="50" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="620" y="205" font-weight="700">LED</text>
+      </g>
+      <g fill="none" stroke-width="3">
+        <path d="M120,70 H150" stroke="#dc2626"/>
+        <path d="M280,70 H310" stroke="#334155"/>
+        <path d="M380,100 V170" stroke="#334155"/>
+        <path d="M450,70 H490" stroke="#334155"/>
+        <path d="M450,205 H470 V120 H565 V100" stroke="#334155" stroke-dasharray="6 4"/>
+        <path d="M545,100 V162" stroke="#334155"/>
+        <path d="M600,100 V175" stroke="#334155"/>
+      </g>
+      <text x="145" y="135" font-family="Inter,sans-serif" font-size="12" fill="#64748b">DC jack (often 9–15V)</text>
+      <text x="470" y="140" font-family="Inter,sans-serif" font-size="12" fill="#64748b" text-anchor="end">battery → switch board</text>
+    </svg>
+    <div class="caption"><span class="bn">চার্জার ফ্যানের ভেতর: অ্যাডাপ্টার (বা ভেতরে ট্রান্সফরমার) → চার্জিং বোর্ড → ব্যাটারি → সুইচ/স্পিড বোর্ড → DC মোটর ও LED। বিদ্যুৎ থাকলে অনেক মডেল অ্যাডাপ্টার থেকেই সরাসরি চলে।</span><span class="en">Inside a rechargeable fan: adapter (or internal transformer) → charging board → battery → switch/speed board → DC motor and LED. Many models run straight from the adapter when mains is on.</span></div>
+  </div>
+  <h3>🧪 <span class="bn">ব্যাটারি ভালো আছে কিনা — ভোল্টেজ দেখে</span><span class="en">Is the battery OK? — read the voltage</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ব্যাটারি</span><span class="en">Battery</span></th><th><span class="bn">পুরো চার্জ (বিশ্রামে)</span><span class="en">Full (resting)</span></th><th><span class="bn">অর্ধেক</span><span class="en">Half</span></th><th><span class="bn">গভীর ডিসচার্জ / নষ্টের পথে</span><span class="en">Deeply discharged / dying</span></th><th><span class="bn">চার্জিং ভোল্টেজ</span><span class="en">Charging voltage</span></th></tr>
+    <tr><td><span class="bn">6V সিল্ড লেড-এসিড</span><span class="en">6V sealed lead-acid</span></td><td>6.3–6.4V</td><td>≈ 6.1V</td><td>< 5.8V</td><td>≈ 7.2–7.4V</td></tr>
+    <tr><td><span class="bn">12V সিল্ড লেড-এসিড</span><span class="en">12V sealed lead-acid</span></td><td>12.7–12.8V</td><td>≈ 12.2V</td><td>< 11.6V</td><td>≈ 14.4–14.7V</td></tr>
+    <tr><td><span class="bn">Li-ion 1S (3.7V)</span><span class="en">Li-ion 1S (3.7V)</span></td><td>4.15–4.2V</td><td>≈ 3.7V</td><td>< 3.0V</td><td>4.2V (CC/CV)</td></tr>
+    <tr><td><span class="bn">Li-ion 2S (7.4V)</span><span class="en">Li-ion 2S (7.4V)</span></td><td>8.3–8.4V</td><td>≈ 7.4V</td><td>< 6.0V</td><td>8.4V (CC/CV)</td></tr>
+  </table></div>
+  <p><span class="bn">মাপার নিয়ম: অ্যাডাপ্টার খুলে, ফ্যান বন্ধ রেখে, অন্তত ১–২ ঘণ্টা বিশ্রামের পর মাপুন। চার্জ চলাকালীন রিডিং বেশি দেখায় — সেটা ধোঁকা।</span><span class="en">How to measure: adapter unplugged, fan off, after at least 1–2 hours of rest. Readings taken while charging look higher — they fool you.</span></p>
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <p><span class="bn">প্রতিটি কার্ডে ছবি, লক্ষণ, কারণ, চেক ও সমাধান। রং দেখে বুঝুন: 🟢 নিজে পারবেন, 🟡 সাবধানে/বড়দের সাথে, 🔴 মিস্ত্রি ডাকুন।</span><span class="en">Each card shows the picture, symptom, cause, check and fix. Colour code: 🟢 DIY, 🟡 with care / with an adult, 🔴 call a pro.</span></p>
+  <div class="issue-grid">
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Won&#x27;t charge — adapter"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="20" y="40" width="70" height="96" rx="10" fill="#facc15" stroke="#334155" stroke-width="2"/><rect x="28" y="48" width="54" height="26" rx="3" fill="#bef264" stroke="#334155"/><text font-family="Inter,sans-serif" x="55" y="67" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="700">0.0</text><circle cx="55" cy="102" r="16" fill="#1f2937"/><path d="M55,102 L64,92" stroke="#fff" stroke-width="3"/><rect x="130" y="70" width="80" height="50" rx="8" fill="#1f2937"/><text font-family="Inter,sans-serif" x="170" y="100" font-size="12" fill="#f8fafc" text-anchor="middle" font-weight="700">ADAPTER</text><path d="M210,95 H262" stroke="#334155" stroke-width="5"/><circle cx="268" cy="95" r="8" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M90,70 Q110,60 128,80 M90,120 Q110,130 128,110" stroke="#dc2626" stroke-width="2" fill="none"/><text font-family="Inter,sans-serif" x="150" y="170" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">no DC at jack = adapter fault</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">চার্জ হয় না — অ্যাডাপ্টার</span><span class="en">Won't charge — adapter</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">অ্যাডাপ্টার লাগালেও চার্জিং বাতি জ্বলে না।</span><span class="en">The charging light stays off with the adapter plugged in.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">অ্যাডাপ্টারের ভেতর নষ্ট বা তার ছেঁড়া — সবচেয়ে বেশি দেখা যায়।</span><span class="en">The adapter is dead or its lead is broken — the most common cause.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">মিটার DC V-এ, অ্যাডাপ্টারের পিনে মাপুন: লেবেলের কাছাকাছি (যেমন 12V লেবেলে খালি অবস্থায় 12–16V) আসা উচিত। ০ = অ্যাডাপ্টার নষ্ট।</span><span class="en">Meter on DC V, measure at the adapter plug: it should be near the label (e.g. 12–16V unloaded for a 12V label). 0 = adapter dead.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই ভোল্ট, একই পোলারিটি (মাঝখানে +/−) ও সমান বা বেশি mA-এর অ্যাডাপ্টার কিনুন (৳২০০–৪০০)।</span><span class="en">Buy an adapter with the same volts, same polarity (centre +/−) and equal or higher mA (৳200–400).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-plug-burn-0.jpg" alt="Burnt-out USB charger" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Burnt_out_Sansai_USB_charger_20190728-001.jpg" target="_blank" rel="noopener">Gary Houston</a> · CC0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">পোড়া অ্যাডাপ্টার / গলা জ্যাক</span><span class="en">Burnt adapter / melted jack</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পোড়া গন্ধ, কালো দাগ, জ্যাক ঢিলা বা গলে গেছে।</span><span class="en">Burning smell, black marks, a loose or melted jack.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সস্তা অ্যাডাপ্টারের ভেতরে শর্ট বা ঢিলা জ্যাকে স্পার্ক।</span><span class="en">A short inside a cheap adapter, or sparking at a loose jack.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে দেখুন — কালো/গলা অংশ আছে কি?</span><span class="en">Unplug and look — any black or melted parts?</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পোড়া অ্যাডাপ্টার খুলে মেরামত করবেন না — নতুন কিনুন। ফ্যানের DC জ্যাক নতুন করে সোল্ডার করুন (৳২০–৫০)।</span><span class="en">Don't open and repair a burnt adapter — buy a new one. Re-solder a new DC jack on the fan (৳20–50).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Runs only on mains — battery dead"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="70" y="50" width="160" height="90" rx="8" fill="#1f2937"/><rect x="95" y="38" width="22" height="12" fill="#dc2626"/><rect x="183" y="38" width="22" height="12" fill="#111827"/><text font-family="Inter,sans-serif" x="150" y="92" font-size="15" fill="#f8fafc" text-anchor="middle" font-weight="700">6V SLA</text><text font-family="Inter,sans-serif" x="150" y="115" font-size="14" fill="#fca5a5" text-anchor="middle" font-weight="700">rest: 5.4V</text><text font-family="Inter,sans-serif" x="150" y="165" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="700">6V: < 5.8V  •  12V: < 11.6V</text><text font-family="Inter,sans-serif" x="150" y="182" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">= deeply discharged</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">শুধু কারেন্টে চলে — ব্যাটারি মরা</span><span class="en">Runs only on mains — battery dead</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">অ্যাডাপ্টার খুললেই ফ্যান বন্ধ।</span><span class="en">The fan stops as soon as the adapter is unplugged.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্যাটারি অনেক দিন খালি পড়ে থেকে "সালফেশন" হয়ে মরে গেছে।</span><span class="en">The battery sat empty for a long time and died from "sulfation".</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অ্যাডাপ্টার খুলে ২ ঘণ্টা পর ব্যাটারির টার্মিনালে DC V: 6V ব্যাটারি ৫.৮V-এর নিচে, 12V ব্যাটারি ১১.৬V-এর নিচে = গভীর ডিসচার্জ।</span><span class="en">Unplugged and rested 2 h, measure DC V at the battery: a 6V battery below 5.8V or a 12V below 11.6V = deeply discharged.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">১২–১৬ ঘণ্টা একটানা চার্জ দিয়ে দেখুন; না উঠলে একই V ও সাইজের ব্যাটারি বদলান।</span><span class="en">Try a continuous 12–16 h charge; if it won't recover, replace with the same V and size battery.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Very short backup"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="40" y="60" width="90" height="60" rx="6" fill="none" stroke="#334155" stroke-width="3"/><rect x="130" y="78" width="8" height="24" fill="#334155"/><rect x="45" y="65" width="80" height="50" fill="#16a34a"/><text font-family="Inter,sans-serif" x="85" y="140" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">new: 6–8 h</text><rect x="170" y="60" width="90" height="60" rx="6" fill="none" stroke="#334155" stroke-width="3"/><rect x="260" y="78" width="8" height="24" fill="#334155"/><rect x="175" y="65" width="16" height="50" fill="#dc2626"/><text font-family="Inter,sans-serif" x="215" y="140" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="700">old: 30–60 min</text><text font-family="Inter,sans-serif" x="150" y="175" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">aged battery = lost capacity</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">ব্যাকআপ খুব কম</span><span class="en">Very short backup</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">আগে ৬–৮ ঘণ্টা চলত, এখন আধা ঘণ্টা।</span><span class="en">Used to run 6–8 h, now only half an hour.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্যাটারি পুরোনো (সাধারণত ১–২ বছর), ক্ষমতা কমে গেছে।</span><span class="en">The battery is old (usually 1–2 years) and has lost capacity.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পুরো চার্জের পর ফুল স্পিডে কতক্ষণ চলে সময় লিখে রাখুন।</span><span class="en">After a full charge, time how long it runs at full speed.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই ভোল্ট, একই সাইজ ও একই ধরন (SLA বা Li-ion) এর ব্যাটারি বসান। ভুল ধরন দিলে চার্জার মিলবে না।</span><span class="en">Fit a battery with the same volts, size and type (SLA or Li-ion). The wrong type won't match the charger.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Fan runs slow"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><circle cx="150" cy="90" r="55" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="142" y="35" width="16" height="110" fill="#94a3b8"/><path d="M135,70 q15,10 30,0 q-15,12 -30,24 q15,10 30,0" stroke="#78350f" stroke-width="3" fill="none"/><text font-family="Inter,sans-serif" x="150" y="170" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">hair & dust wound on the shaft</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">ফ্যান ধীরে ঘোরে</span><span class="en">Fan runs slow</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ফুল চার্জেও বাতাস কম; শব্দ বেশি।</span><span class="en">Weak airflow even when fully charged; extra noise.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">শ্যাফটে চুল/ধুলা পেঁচানো, মোটরের ব্রাশ ক্ষয়, বা ব্যাটারি দুর্বল।</span><span class="en">Hair/dust wound on the shaft, worn motor brushes, or a weak battery.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্লেড খুলে শ্যাফট দেখুন; বন্ধ অবস্থায় হাতে ঘুরিয়ে দেখুন সহজে ঘোরে কি না।</span><span class="en">Remove the blade and look at the shaft; with power off, check it spins freely by hand.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">শ্যাফট পরিষ্কার করে এক ফোঁটা সেলাই-মেশিন তেল দিন। ব্রাশ ক্ষয় হলে মোটর বদলান (৳৩০০–৭০০)।</span><span class="en">Clean the shaft and add one drop of sewing-machine oil. Worn brushes → replace the motor (৳300–700).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Light works, fan doesn&#x27;t"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><circle cx="80" cy="90" r="40" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><circle cx="80" cy="90" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M74,84 L86,96 M86,84 L74,96" stroke="#dc2626" stroke-width="3"/><rect x="175" y="60" width="80" height="60" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/><path d="M180,50 L170,38 M215,48 V32 M250,50 L260,38" stroke="#f59e0b" stroke-width="3"/><text font-family="Inter,sans-serif" x="215" y="96" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">LED OK</text><text font-family="Inter,sans-serif" x="150" y="165" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">light works, fan doesn't</text><text font-family="Inter,sans-serif" x="150" y="182" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">motor / connector / switch</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">বাতি জ্বলে, ফ্যান চলে না</span><span class="en">Light works, fan doesn't</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">LED বাতি ঠিক, কিন্তু ফ্যান একদম চলে না।</span><span class="en">The LED light works but the fan is completely dead.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">মোটরের তার/কানেক্টর খুলে গেছে, স্পিড সুইচ নষ্ট, বা মোটর পুড়েছে।</span><span class="en">Motor wire/connector came loose, speed switch faulty, or the motor burnt.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্যাটারি থেকে সরাসরি দুটো তার দিয়ে মোটরে ভোল্টেজ দিন — ঘুরলে দোষ সুইচ/বোর্ডের; না ঘুরলে মোটরের।</span><span class="en">Feed the motor straight from the battery with two wires — if it spins, the switch/board is at fault; if not, the motor.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কানেক্টর আবার লাগান/সোল্ডার করুন; সুইচ বা মোটর একই ভোল্টের বদলান।</span><span class="en">Re-seat or re-solder the connector; replace the switch or motor with the same voltage.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-bulged-cap-0.jpg" alt="Bulging (failed) capacitors on a board" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:D865PERL_bulge_1.jpg" target="_blank" rel="noopener">WizardTim</a> · CC BY 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">চার্জিং বোর্ডে ফোলা ক্যাপাসিটর</span><span class="en">Bulged capacitor on the charging board</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">চার্জ মাঝে মাঝে হয়, বাতি ঝিকমিক করে, বা একদম চার্জ হয় না।</span><span class="en">Charges only sometimes, the light flickers, or it won't charge at all.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">গরমে বোর্ডের ইলেক্ট্রোলাইটিক ক্যাপাসিটর শুকিয়ে ফুলে গেছে (ছবির মতো)।</span><span class="en">Heat dried out the board's electrolytic capacitor and it bulged (like in the photo).</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বোর্ড খুলে ক্যাপাসিটরের মাথা দেখুন: সমান = ভালো; ফোলা বা বাদামি তরল = নষ্ট।</span><span class="en">Open the board and look at the capacitor tops: flat = good; domed or brown fluid = bad.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF ও সমান বা বেশি ভোল্টের ক্যাপাসিটর পোলারিটি মিলিয়ে সোল্ডার করুন (৳৫–২০)।</span><span class="en">Solder in the same µF and equal or higher voltage capacitor, matching polarity (৳5–20).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Swollen lithium battery"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M60,70 Q150,20 240,70 L240,120 Q150,170 60,120 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><text font-family="Inter,sans-serif" x="150" y="100" font-size="15" fill="#f8fafc" text-anchor="middle" font-weight="700">Li-ion</text><path d="M150,20 L140,45 L152,45 L142,68" stroke="#f59e0b" stroke-width="4" fill="none"/><text font-family="Inter,sans-serif" x="150" y="175" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="700">SWOLLEN = stop & remove</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+      <h4><span class="bn">লিথিয়াম ব্যাটারি ফুলে গেছে</span><span class="en">Swollen lithium battery</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বডি ফুলে উঠেছে, ঢাকনা ঠেলে বের হচ্ছে, গরম বা মিষ্টি গন্ধ।</span><span class="en">The body bulges, pushes the cover out, gets hot or smells sweet.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পুরোনো/ক্ষতিগ্রস্ত Li-ion সেলের ভেতরে গ্যাস জমেছে — আগুনের ঝুঁকি।</span><span class="en">Gas has built up inside an old or damaged Li-ion cell — fire risk.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">আর চার্জ দেবেন না। বাইরে, ধাতব ট্রে বা বালির উপরে রাখুন।</span><span class="en">Do not charge it again. Move it outside onto a metal tray or sand.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ফুটো করবেন না, চাপ দেবেন না, ময়লার ঝুড়িতে ফেলবেন না। BMS-সহ একই ধরনের প্যাক দিয়ে মিস্ত্রি দিয়ে বদলান।</span><span class="en">Don't puncture it, squeeze it or bin it. Have a technician replace it with the same type of pack with a BMS.</span></dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>অ্যাডাপ্টার:</b> DC V-এ অ্যাডাপ্টারের পিন মাপুন — লেবেলের কাছাকাছি ভোল্ট আসছে? না এলে অ্যাডাপ্টার বদলান, বাকিটা দেখার দরকার নেই।</span><span class="en"><b>Adapter:</b> measure the plug on DC V — close to the label voltage? If not, replace the adapter; no need to go further.</span></li>
+    <li><span class="bn"><b>চার্জিং বাতি:</b> অ্যাডাপ্টার লাগালে বাতি জ্বলে? না জ্বললে ফ্যানের DC জ্যাক ও চার্জিং বোর্ডের ফিউজ/ডায়োডে কন্টিনিউটি দেখুন।</span><span class="en"><b>Charging light:</b> does it light with the adapter in? If not, check continuity of the fan's DC jack and the charging board fuse/diode.</span></li>
+    <li><span class="bn"><b>ব্যাটারি টার্মিনালে চার্জিং ভোল্টেজ:</b> অ্যাডাপ্টার লাগানো অবস্থায় ব্যাটারির দুই প্রান্তে মাপুন — 6V ব্যাটারিতে ~৭V, 12V-এ ~১৪V আসা উচিত। না এলে চার্জিং বোর্ড।</span><span class="en"><b>Charging voltage at the battery:</b> adapter in, measure across the battery — about 7V for a 6V battery, about 14V for 12V. If not, the charging board is at fault.</span></li>
+    <li><span class="bn"><b>ব্যাটারির বিশ্রাম ভোল্টেজ:</b> উপরের টেবিলের সঙ্গে মিলিয়ে দেখুন।</span><span class="en"><b>Battery resting voltage:</b> compare with the table above.</span></li>
+    <li><span class="bn"><b>লোড টেস্ট:</b> ফুল চার্জের পর ফুল স্পিডে চালিয়ে ১০ মিনিট পর ভোল্টেজ দেখুন। দ্রুত নেমে গেলে (6V ব্যাটারি ৫.৫V-এর নিচে) ব্যাটারি দুর্বল।</span><span class="en"><b>Load test:</b> after a full charge, run at full speed for 10 minutes and re-measure. If it drops fast (a 6V battery below 5.5V), the battery is weak.</span></li>
+    <li><span class="bn"><b>মোটর:</b> ব্যাটারি থেকে সরাসরি মোটরে ভোল্ট দিন (পোলারিটি উল্টালে উল্টো ঘুরবে — সমস্যা নেই)। না ঘুরলে মোটর বদলান।</span><span class="en"><b>Motor:</b> feed the motor straight from the battery (reversed polarity just reverses it — no harm). If it won't spin, replace the motor.</span></li>
+  </ol>
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ — ব্যাটারি বেশি দিন টেকাতে</span><span class="en">Maintenance — make the battery last</span></h3>
+  <ul class="check">
+    <li><span class="bn">নতুন ফ্যান প্রথমবার ১২–১৬ ঘণ্টা একটানা চার্জ দিন।</span><span class="en">Charge a new fan for 12–16 hours straight the first time.</span></li>
+    <li><span class="bn">লেড-এসিড ব্যাটারি কখনো খালি অবস্থায় ফেলে রাখবেন না — ব্যবহারের পর যত দ্রুত সম্ভব চার্জ দিন।</span><span class="en">Never leave a lead-acid battery empty — recharge as soon as possible after use.</span></li>
+    <li><span class="bn">শীতকালে (যখন ব্যবহার কম) মাসে অন্তত একবার পুরো চার্জ দিন।</span><span class="en">In winter (little use), give it a full charge at least once a month.</span></li>
+    <li><span class="bn">ব্লেড ও গ্রিল মাসে একবার মুছুন; শ্যাফটে চুল জমতে দেবেন না।</span><span class="en">Wipe the blade and grille monthly; don't let hair build up on the shaft.</span></li>
+    <li><span class="bn">রোদে বা গরম জায়গায় চার্জ দেবেন না — ব্যাটারির আয়ু কমে।</span><span class="en">Don't charge it in the sun or a hot spot — it shortens battery life.</span></li>
+  </ul>
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts & approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">অ্যাডাপ্টার (একই V, পোলারিটি)</span><span class="en">Adapter (same V, polarity)</span></td><td>৳ 200–400</td></tr>
+    <tr><td><span class="bn">6V 4.5Ah সিল্ড লেড-এসিড ব্যাটারি</span><span class="en">6V 4.5Ah sealed lead-acid battery</span></td><td>৳ 350–550</td></tr>
+    <tr><td><span class="bn">12V 7Ah সিল্ড লেড-এসিড ব্যাটারি</span><span class="en">12V 7Ah sealed lead-acid battery</span></td><td>৳ 900–1400</td></tr>
+    <tr><td><span class="bn">ভালো মানের 18650 সেল (প্রতিটি)</span><span class="en">Good-quality 18650 cell (each)</span></td><td>৳ 250–450</td></tr>
+    <tr><td><span class="bn">চার্জিং বোর্ড</span><span class="en">Charging board</span></td><td>৳ 150–400</td></tr>
+    <tr><td><span class="bn">DC মোটর (১২V)</span><span class="en">DC motor (12V)</span></td><td>৳ 300–700</td></tr>
+    <tr><td><span class="bn">DC জ্যাক / সুইচ</span><span class="en">DC jack / switch</span></td><td>৳ 20–80</td></tr>
+  </table></div>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ব্যাটারি কেনার আগে ফ্যানের ভেতরেরটার গায়ে লেখা V ও Ah এর ছবি তুলে নিন — দোকানে মিলিয়ে কিনুন।</span><span class="en">Before buying a battery, photograph the V and Ah printed on the old one — match it at the shop.</span></li>
+      <li><span class="bn">লেড-এসিডের জায়গায় লিথিয়াম বসাতে চাইলে চার্জিং বোর্ডও বদলাতে হবে (BMS + সঠিক চার্জার) — নাহলে ঝুঁকি।</span><span class="en">Swapping lead-acid for lithium also needs a new charging board (BMS + correct charger) — otherwise it is risky.</span></li>
+      <li><span class="bn">চার্জিং বাতি জ্বলা মানেই ব্যাটারিতে চার্জ ঢুকছে না — ব্যাটারির টার্মিনালে ভোল্ট মেপে নিশ্চিত হোন।</span><span class="en">A lit charging light doesn't prove the battery is charging — confirm with a voltage reading at the battery.</span></li>
+      <li><span class="bn">অনেক ফ্যানে "AC/DC" সুইচ থাকে — DC-তে রাখলে বিদ্যুৎ থাকলেও ব্যাটারি খরচ হয়।</span><span class="en">Many fans have an "AC/DC" switch — leaving it on DC drains the battery even with mains on.</span></li>
+    </ul>
+  </div>
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি / নতুন কিনবেন</span><span class="en">When to call a pro / buy new</span></b>
+    <p><span class="bn">ভেতরের ট্রান্সফরমার/২২০V অংশে কাজ, ফুলে যাওয়া লিথিয়াম প্যাক, পোড়া বোর্ড — মিস্ত্রির কাজ। ব্যাটারি + মোটর + বোর্ড একসাথে নষ্ট হলে নতুন ফ্যানই সস্তা।</span><span class="en">Work on an internal transformer/220V section, a swollen lithium pack or a burnt board — leave to a technician. If the battery, motor and board are all dead, a new fan is cheaper.</span></p>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#h-rechargeable" data-section="h-rechargeable">চার্জার ফ্যান ও লাইট (কেনা ও ব্যবহার)</a> • <a href="#c-battery" data-section="c-battery">ব্যাটারি</a> • <a href="#m-dcdc" data-section="m-dcdc">বাক/বুস্ট ও চার্জার মডিউল</a></span><span class="en">See also: <a href="#h-rechargeable" data-section="h-rechargeable">Rechargeable fan &amp; light (buying &amp; use)</a> • <a href="#c-battery" data-section="c-battery">Batteries</a> • <a href="#m-dcdc" data-section="m-dcdc">Buck/boost &amp; charger modules</a></span></p>
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">ব্যাটারি হলো "বিদ্যুতের পানির ট্যাংক"। দিনে কারেন্ট থাকলে ট্যাংক ভরে, রাতে লোডশেডিংয়ে সেই পানি দিয়ে ফ্যান ঘোরে। ট্যাংক অনেক দিন খালি রাখলে তলায় "শ্যাওলা" জমে (সালফেশন) — তাই ব্যাটারিকে কখনো খালি ফেলে রেখো না!</span><span class="en">A battery is an "electricity water tank". By day the tank fills; at night during load-shedding that water spins the fan. Leave the tank empty too long and "moss" grows at the bottom (sulfation) — so never leave a battery empty!</span></p>
+  </div>
+</section>
+
+<!-- ========================= F-WATER-PURIFIER ========================= -->
+<section class="page" id="f-water-purifier">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">ঘরের যন্ত্র মেরামত</span><span class="en">Home appliance fixes</span></div>
+    <h2>💧 <span class="bn">পানির ফিল্টার (RO পিউরিফায়ার)</span><span class="en">Water purifier (RO)</span></h2>
+    <p class="lead"><span class="bn">ঢাকাসহ বড় শহরে প্রায় প্রতিটি বাসায় এখন RO পিউরিফায়ার। বেশিরভাগ সমস্যা শুধু ফিল্টার বদল, অ্যাডাপ্টার আর পাইপের জোড়া — নিজেই ঠিক করা যায়।</span><span class="en">Most city homes in Bangladesh now have an RO purifier. Most problems are just filter changes, the adapter and pipe joints — you can fix them yourself.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
+      <span class="tag time"><span class="bn">১৫–৪৫ মিনিট</span><span class="en">15–45 min</span></span>
+      <span class="tag cost"><span class="bn">৳১৫০–৩৫০০ (আনুমানিক)</span><span class="en">৳150–3,500 (approx)</span></span>
+      <span class="tag mains"><span class="bn">অ্যাডাপ্টারে ২২০V — বড়দের সাথে</span><span class="en">Adapter is 220V — adults only</span></span>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <b>⚠️ <span class="bn">আগে নিরাপত্তা</span><span class="en">Safety first</span></b>
+    <ul>
+      <li><span class="bn">কাজের আগে প্লাগ খুলুন এবং ইনলেট পানির কল বন্ধ করুন। ট্যাংকের কল খুলে চাপ ছেড়ে দিন।</span><span class="en">Unplug and close the inlet water valve before working. Open the tank tap to release pressure.</span></li>
+      <li><span class="bn">UV বাতির আলো সরাসরি চোখে দেখবেন না — চোখের ক্ষতি করে।</span><span class="en">Never look directly at the UV lamp — it can harm your eyes.</span></li>
+      <li><span class="bn">ফিল্টার হাউজিং খোলার জন্য নিচে বালতি/কাপড় রাখুন; ২২০V অ্যাডাপ্টার যেন ভিজে না যায়।</span><span class="en">Keep a bucket/cloth underneath when opening filter housings; never let the 220V adapter get wet.</span></li>
+    </ul>
+  </div>
+  <h3>🔍 <span class="bn">ভেতরে কী আছে ও কীভাবে কাজ করে</span><span class="en">What's inside & how it works</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 270" role="img" aria-label="RO purifier stages and parts">
+      <g font-family="Inter,sans-serif" font-size="12" fill="#0f172a" text-anchor="middle">
+        <rect x="8" y="30" width="70" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="43" y="50" font-weight="700">TAP</text><text x="43" y="65" font-size="10" fill="#64748b">supply</text>
+        <rect x="98" y="20" width="56" height="70" rx="10" fill="#fff" stroke="#334155" stroke-width="2"/><text x="126" y="50" font-weight="700">PP</text><text x="126" y="66" font-size="10" fill="#64748b">sediment</text>
+        <rect x="168" y="20" width="56" height="70" rx="10" fill="#1f2937" stroke="#0f172a" stroke-width="2"/><text x="196" y="50" fill="#f8fafc" font-weight="700">CTO</text><text x="196" y="66" font-size="10" fill="#cbd5e1">carbon</text>
+        <rect x="238" y="20" width="56" height="70" rx="10" fill="#334155" stroke="#0f172a" stroke-width="2"/><text x="266" y="50" fill="#f8fafc" font-weight="700">GAC</text><text x="266" y="66" font-size="10" fill="#cbd5e1">carbon</text>
+        <rect x="316" y="30" width="62" height="50" rx="25" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="347" y="52" font-weight="700">SV</text><text x="347" y="67" font-size="10" fill="#64748b">solenoid</text>
+        <circle cx="425" cy="55" r="30" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><text x="425" y="52" font-weight="700">PUMP</text><text x="425" y="67" font-size="10" fill="#64748b">24V DC</text>
+        <rect x="478" y="22" width="150" height="66" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="553" y="50" font-weight="700">RO MEMBRANE</text><text x="553" y="66" font-size="10" fill="#64748b">removes salts/TDS</text>
+        <rect x="478" y="140" width="150" height="40" rx="10" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/><text x="553" y="164" font-weight="700">POST-CARBON / UF</text>
+        <rect x="478" y="200" width="150" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="553" y="224" font-weight="700">UV LAMP</text>
+        <rect x="300" y="150" width="100" height="90" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2"/><text x="350" y="190" font-weight="700">TANK</text><text x="350" y="206" font-size="10" fill="#64748b">storage</text>
+        <rect x="150" y="190" width="110" height="46" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><text x="205" y="210" font-weight="700">SMPS</text><text x="205" y="225" font-size="10" fill="#64748b">220V → 24V DC</text>
+        <rect x="20" y="190" width="100" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="70" y="210" font-weight="700">HP SWITCH</text><text x="70" y="225" font-size="10" fill="#64748b">tank full → off</text>
+        <text x="640" y="110" text-anchor="end" font-size="11" fill="#64748b">reject (waste) →</text>
+      </g>
+      <g fill="none" stroke="#0284c7" stroke-width="3">
+        <path d="M78,52 H98"/><path d="M154,55 H168"/><path d="M224,55 H238"/><path d="M294,55 H316"/><path d="M378,55 H395"/><path d="M455,55 H478"/>
+        <path d="M553,88 V140"/><path d="M553,180 V200"/><path d="M478,160 H400 V170"/>
+        <path d="M628,72 Q660,90 640,100" stroke="#94a3b8"/>
+      </g>
+      <g fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4">
+        <path d="M205,190 V140 H425 V85"/><path d="M120,213 H150"/>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">RO পিউরিফায়ারের ভেতর: সেডিমেন্ট (PP) → কার্বন (CTO, GAC) → সোলেনয়েড ভালভ → ২৪V বুস্টার পাম্প → RO মেমব্রেন → ট্যাংক → পোস্ট-কার্বন/UF → UV বাতি → কল। লাল দাগ = ২৪V বিদ্যুৎ পথ।</span><span class="en">Inside an RO purifier: sediment (PP) → carbon (CTO, GAC) → solenoid valve → 24V booster pump → RO membrane → tank → post-carbon/UF → UV lamp → tap. Red dashes = 24V power path.</span></div>
+  </div>
+  <div class="figure">
+    <img src="images/a-ro-1.jpg" alt="Home water purifiers of different types" loading="lazy" style="max-width:100%;max-height:340px;border-radius:8px">
+    <div class="caption"><span class="bn">বাসায় ব্যবহৃত নানা ধরনের পানির ফিল্টার ও পিউরিফায়ার</span><span class="en">Different kinds of home water filters and purifiers</span><br><small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Home_water_filters,_water_purifiers,_and_bottled_water_in_India.jpg" target="_blank" rel="noopener">FacetsOfNonStickPans</a> · CC BY-SA 4.0 · Wikimedia Commons</small></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধাপ</span><span class="en">Stage</span></th><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">কবে বদলাবেন (সাধারণত)</span><span class="en">Change every (typical)</span></th></tr>
+    <tr><td><span class="bn">PP সেডিমেন্ট</span><span class="en">PP sediment</span></td><td><span class="bn">বালি, জং, ময়লা আটকায়</span><span class="en">Traps sand, rust, dirt</span></td><td><span class="bn">৩–৬ মাস</span><span class="en">3–6 months</span></td></tr>
+    <tr><td><span class="bn">কার্বন (CTO/GAC)</span><span class="en">Carbon (CTO/GAC)</span></td><td><span class="bn">ক্লোরিন, গন্ধ, কিছু রাসায়নিক</span><span class="en">Chlorine, smell, some chemicals</span></td><td><span class="bn">৬–১২ মাস</span><span class="en">6–12 months</span></td></tr>
+    <tr><td><span class="bn">RO মেমব্রেন</span><span class="en">RO membrane</span></td><td><span class="bn">লবণ, ভারী ধাতু, বেশিরভাগ TDS</span><span class="en">Salts, heavy metals, most TDS</span></td><td><span class="bn">১–২ বছর</span><span class="en">1–2 years</span></td></tr>
+    <tr><td><span class="bn">পোস্ট-কার্বন / UF</span><span class="en">Post-carbon / UF</span></td><td><span class="bn">স্বাদ ও শেষ ছাঁকনি</span><span class="en">Taste and final polish</span></td><td><span class="bn">৬–১২ মাস</span><span class="en">6–12 months</span></td></tr>
+    <tr><td><span class="bn">UV বাতি</span><span class="en">UV lamp</span></td><td><span class="bn">জীবাণু নষ্ট করে</span><span class="en">Kills germs</span></td><td><span class="bn">~১ বছর</span><span class="en">~1 year</span></td></tr>
+  </table></div>
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <p><span class="bn">প্রতিটি কার্ডে ছবি, লক্ষণ, কারণ, চেক ও সমাধান। রং দেখে বুঝুন: 🟢 নিজে পারবেন, 🟡 সাবধানে/বড়দের সাথে, 🔴 মিস্ত্রি ডাকুন।</span><span class="en">Each card shows the picture, symptom, cause, check and fix. Colour code: 🟢 DIY, 🟡 with care / with an adult, 🔴 call a pro.</span></p>
+  <div class="issue-grid">
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-ro-2.jpg" alt="RO water purifier" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Eureka_Forbes_RO_water_purifier.jpg" target="_blank" rel="noopener">Mickey rnmb</a> · CC BY-SA 3.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">একদম পানি আসে না</span><span class="en">No water at all</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পিউরিফায়ার চালু, কিন্তু ট্যাংকে/কলে পানি নেই; পাম্পের শব্দও নেই।</span><span class="en">Purifier on, but no water in the tank or tap; no pump sound either.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ইনলেট কল বন্ধ, লাইনের চাপ খুব কম, ২৪V অ্যাডাপ্টার নষ্ট, বা সোলেনয়েড ভালভ খোলে না।</span><span class="en">Inlet valve closed, very low line pressure, dead 24V adapter, or the solenoid valve won't open.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ইনলেট কল খোলা? সেডিমেন্ট ফিল্টার থেকে পাইপ খুলে পানি আসে কি না দেখুন; অ্যাডাপ্টারের ভোল্ট মাপুন।</span><span class="en">Is the inlet valve open? Pull the pipe after the sediment filter to see if water arrives; measure the adapter voltage.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কারণ অনুযায়ী: কল খুলুন, অ্যাডাপ্টার বদলান (৳৪০০–৯০০), সোলেনয়েড বদলান (৳৪০০–৮০০)।</span><span class="en">By cause: open the valve, replace the adapter (৳400–900) or the solenoid (৳400–800).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <img src="images/a-ro-filter-3.jpg" alt="Rusty/dirty water filter cartridge" loading="lazy">
+      <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:Filterpatrone_Wasserfilter_Rost.JPG" target="_blank" rel="noopener">Hungchaka</a> · CC BY-SA 4.0 · Wikimedia Commons</small>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">পানি খুব ধীরে আসে</span><span class="en">Very slow flow</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ট্যাংক ভরতে অনেক সময় লাগে; কলে সরু ধারা।</span><span class="en">The tank takes ages to fill; a thin stream at the tap.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">প্রি-ফিল্টার (সেডিমেন্ট/কার্বন) ময়লা ও জংয়ে বন্ধ, বা মেমব্রেন আটকে গেছে।</span><span class="en">Pre-filters (sediment/carbon) clogged with dirt and rust, or the membrane is blocked.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ফিল্টার হাউজিং খুলে কার্টিজের রং দেখুন: সাদা = ভালো, বাদামি/কমলা = বদলান (ছবির মতো)।</span><span class="en">Open the filter housing and check the cartridge colour: white = good, brown/orange = replace (like the photo).</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সেডিমেন্ট ৩–৬ মাসে, কার্বন ৬–১২ মাসে, মেমব্রেন ১–২ বছরে বদলান (পানি অনুযায়ী কম-বেশি)।</span><span class="en">Replace sediment every 3–6 months, carbon every 6–12 months, membrane every 1–2 years (varies with water).</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Adapter (SMPS) dead"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="30" y="60" width="110" height="60" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><text font-family="Inter,sans-serif" x="85" y="88" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">SMPS</text><text font-family="Inter,sans-serif" x="85" y="106" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">24V 1.5–2A</text><path d="M140,90 H170" stroke="#dc2626" stroke-width="3"/><rect x="175" y="42" width="70" height="96" rx="10" fill="#facc15" stroke="#334155" stroke-width="2"/><rect x="183" y="50" width="54" height="26" rx="3" fill="#bef264" stroke="#334155"/><text font-family="Inter,sans-serif" x="210" y="69" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="700">24.1</text><circle cx="210" cy="104" r="16" fill="#1f2937"/><path d="M210,104 L219,94" stroke="#fff" stroke-width="3"/><text font-family="Inter,sans-serif" x="150" y="165" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">unloaded: ≈ 24–26V DC</text><text font-family="Inter,sans-serif" x="150" y="182" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="400">0V / very low = replace adapter</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">অ্যাডাপ্টার (SMPS) নষ্ট</span><span class="en">Adapter (SMPS) dead</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কোনো বাতি জ্বলে না, পাম্প চলে না।</span><span class="en">No lights, pump never runs.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">২২০V→২৪V অ্যাডাপ্টার ভোল্টেজ ওঠানামায় নষ্ট — খুব সাধারণ।</span><span class="en">The 220V→24V adapter died from voltage swings — very common.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অ্যাডাপ্টারের আউটপুট DC V-এ মাপুন: খালি অবস্থায় ~২৪–২৬V আসা উচিত।</span><span class="en">Measure the adapter output on DC V: about 24–26V unloaded.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই ভোল্ট ও সমান বা বেশি অ্যাম্পের (সাধারণত 24V 1.5–2A) অ্যাডাপ্টার লাগান। ভোল্টেজ গার্ড দিলে বেশি টেকে।</span><span class="en">Fit an adapter with the same volts and equal or higher amps (usually 24V 1.5–2A). A voltage guard helps it last.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Pump never stops"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="40" y="30" width="90" height="120" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="2"/><rect x="44" y="40" width="82" height="106" rx="12" fill="#93c5fd"/><text font-family="Inter,sans-serif" x="85" y="100" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="700">FULL</text><circle cx="210" cy="80" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><text font-family="Inter,sans-serif" x="210" y="85" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="700">PUMP</text><path d="M250,55 q8,-6 0,-12 M258,62 q14,-12 0,-26" stroke="#f59e0b" stroke-width="3" fill="none"/><text font-family="Inter,sans-serif" x="150" y="172" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="700">tank full but pump keeps running</text><text font-family="Inter,sans-serif" x="150" y="186" font-size="11" fill="#334155" text-anchor="middle" font-weight="400">HP switch / check valve</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">পাম্প থামে না / অনবরত চলে</span><span class="en">Pump never stops</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ট্যাংক ভরা, তবুও পাম্প চলছে; ড্রেনে অনবরত পানি যায়।</span><span class="en">Tank full, but the pump keeps running; water keeps going down the drain.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">হাই-প্রেশার সুইচ নষ্ট, চেক ভালভ লিক, বা ট্যাংকের বাতাসের চাপ কম।</span><span class="en">Faulty high-pressure switch, leaking check valve, or low air pressure in the tank.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ট্যাংকের কল বন্ধ করে দেখুন পাম্প থামে কি না; HP সুইচের দুই তার আলাদা করে কন্টিনিউটি দেখুন।</span><span class="en">Close the tank valve and see if the pump stops; check continuity across the HP switch with its wires removed.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">HP সুইচ (৳৩০০–৬০০) বা চেক ভালভ বদলান। পানি অপচয় ও পাম্প পুড়ে যাওয়া রোধ হবে।</span><span class="en">Replace the HP switch (৳300–600) or the check valve. Saves water and the pump.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Leaks at fittings"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M20,90 H130" stroke="#0284c7" stroke-width="12"/><path d="M170,90 H280" stroke="#0284c7" stroke-width="12"/><rect x="125" y="72" width="50" height="36" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><path d="M150,108 q-6,12 0,18 q6,-6 0,-18" fill="#60a5fa"/><path d="M165,112 q-5,10 0,15 q5,-5 0,-15" fill="#60a5fa"/><text font-family="Inter,sans-serif" x="150" y="160" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">push-fit / O-ring leak</text><text font-family="Inter,sans-serif" x="150" y="178" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">re-cut pipe square, push fully in</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">জোড়া থেকে পানি পড়ে</span><span class="en">Leaks at fittings</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">নিচে পানি জমে; পাইপের জোড়ায় ফোঁটা।</span><span class="en">Water pools underneath; drips at pipe joints.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পুশ-ফিট পাইপ পুরো ঢোকেনি, পাইপের মুখ বাঁকা কাটা, বা O-রিং শুকিয়ে গেছে।</span><span class="en">A push-fit pipe isn't fully in, the pipe end was cut crooked, or an O-ring has dried out.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">শুকনো টিস্যু দিয়ে প্রতিটি জোড়া মুছে দেখুন কোথায় ভিজে যায়।</span><span class="en">Wipe each joint with dry tissue to find which one gets wet.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পাইপ সোজা করে কেটে পুরো ঢুকিয়ে দিন; ফিল্টার হাউজিংয়ের O-রিং বদলান, হালকা ফুড-গ্রেড সিলিকন গ্রিজ দিন।</span><span class="en">Re-cut the pipe square and push it fully home; replace the filter-housing O-ring with a light smear of food-grade silicone grease.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Bad taste or smell"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><path d="M110,40 H190 L180,150 H120 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/><path d="M115,80 H185" stroke="#93c5fd" stroke-width="4"/><path d="M130,30 q6,-10 0,-18 M150,30 q6,-10 0,-18 M170,30 q6,-10 0,-18" stroke="#84cc16" stroke-width="3" fill="none"/><text font-family="Inter,sans-serif" x="150" y="172" font-size="13" fill="#991b1b" text-anchor="middle" font-weight="700">bad taste / smell</text><text font-family="Inter,sans-serif" x="150" y="186" font-size="11" fill="#334155" text-anchor="middle" font-weight="400">old carbon or dirty tank</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+      <h4><span class="bn">খারাপ স্বাদ বা গন্ধ</span><span class="en">Bad taste or smell</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">পানিতে গন্ধ, তেতো/পানসে স্বাদ।</span><span class="en">Water smells, tastes bitter or flat.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পুরোনো কার্বন ফিল্টার, ট্যাংকে জীবাণু, বা অতিরিক্ত বিশুদ্ধ (খুব কম TDS) পানি।</span><span class="en">Old carbon filter, germs in the tank, or over-purified (very low TDS) water.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">শেষ কবে ফিল্টার বদলেছেন? TDS মিটারে আউটপুট পানি মাপুন।</span><span class="en">When were filters last changed? Check output water with a TDS meter.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">পোস্ট-কার্বন বদলান; ট্যাংক খালি করে নির্দেশনা অনুযায়ী জীবাণুমুক্ত করুন। স্বাদ পানসে হলে মিনারেল/TDS কন্ট্রোলার একটু খুলুন।</span><span class="en">Replace the post-carbon; drain and sanitise the tank per the manual. If it tastes flat, open the mineral/TDS controller a little.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="UV lamp not glowing"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><rect x="40" y="70" width="220" height="40" rx="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><rect x="60" y="82" width="180" height="16" rx="8" fill="#c4b5fd"/><circle cx="250" cy="50" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M244,44 L256,56 M256,44 L244,56" stroke="#dc2626" stroke-width="3"/><text font-family="Inter,sans-serif" x="150" y="140" font-size="13" fill="#5b21b6" text-anchor="middle" font-weight="700">UV lamp not glowing</text><text font-family="Inter,sans-serif" x="150" y="160" font-size="12" fill="#334155" text-anchor="middle" font-weight="400">check ballast & lamp; replace yearly</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">UV বাতি জ্বলে না</span><span class="en">UV lamp not glowing</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">UV নির্দেশক বাতি নিভে আছে বা লাল/সতর্ক সংকেত দেখায়।</span><span class="en">The UV indicator is off or shows a red/warning signal.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">UV বাতির আয়ু শেষ (সাধারণত ~১ বছর) বা তার ব্যালাস্ট নষ্ট।</span><span class="en">The UV lamp is at end of life (usually about 1 year) or its ballast has failed.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্লাগ খুলে ল্যাম্প বের করে দুই প্রান্ত কালো কি না দেখুন। সরাসরি UV আলোর দিকে কখনো তাকাবেন না।</span><span class="en">Unplug, remove the lamp and check for blackened ends. Never look straight at UV light.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই মাপের UV ল্যাম্প (৳৫০০–১২০০) বা ব্যালাস্ট বদলান। বাতি বদলের সময় কোয়ার্টজ স্লিভ মুছে দিন।</span><span class="en">Replace with the same size UV lamp (৳500–1,200) or the ballast. Wipe the quartz sleeve when changing it.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="issue-card">
+    <div class="issue-img">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Noisy pump"><rect x="0" y="0" width="300" height="190" fill="#f8fafc"/><circle cx="110" cy="90" r="40" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><text font-family="Inter,sans-serif" x="110" y="95" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">PUMP</text><path d="M160,70 q10,-8 0,-16 M170,78 q18,-16 0,-32 M180,86 q26,-24 0,-48" stroke="#f59e0b" stroke-width="3" fill="none"/><rect x="70" y="135" width="80" height="10" rx="4" fill="#334155"/><text font-family="Inter,sans-serif" x="220" y="120" font-size="12" fill="#92400e" text-anchor="middle" font-weight="400">loose screws?</text><text font-family="Inter,sans-serif" x="150" y="178" font-size="12" fill="#991b1b" text-anchor="middle" font-weight="700">noisy pump: low inlet / air / mounts</text></svg>
+    </div>
+    <div class="issue-body">
+      <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+      <h4><span class="bn">পাম্পে বেশি শব্দ</span><span class="en">Noisy pump</span></h4>
+      <dl>
+        <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">গোঁ-গোঁ বা কাঁপুনির শব্দ।</span><span class="en">Loud humming or vibration.</span></dd>
+        <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ইনলেটে চাপ/পানি কম (পাম্প শুকনো চলে), ভেতরে বাতাস, বা মাউন্টের স্ক্রু ঢিলা।</span><span class="en">Low inlet pressure/water (pump runs dry), air inside, or loose mounting screws.</span></dd>
+        <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">প্রি-ফিল্টার ও ইনলেট পরিষ্কার কি না দেখুন; পাম্পের স্ক্রু ও রাবার মাউন্ট দেখুন।</span><span class="en">Check the pre-filters and inlet are clear; check the pump screws and rubber mounts.</span></dd>
+        <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ফিল্টার বদলান, বাতাস বের করুন, স্ক্রু টাইট করুন। শব্দ থাকলে পাম্প হেড বা পুরো পাম্প বদলান (৳১৮০০–৩৫০০)।</span><span class="en">Replace filters, bleed the air, tighten screws. If still noisy, replace the pump head or pump (৳1,800–3,500).</span></dd>
+      </dl>
+    </div>
+  </div>
+  </div>
+  <h3>🔧 <span class="bn">ধাপে ধাপে চেক</span><span class="en">Step-by-step check</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>পানি আসছে?</b> ইনলেট কল খোলা আছে কি না, আর বাসার লাইনে পানি আছে কি না দেখুন।</span><span class="en"><b>Is water arriving?</b> Check the inlet valve is open and the house line has water.</span></li>
+    <li><span class="bn"><b>বিদ্যুৎ:</b> অ্যাডাপ্টারের আউটপুট DC V-এ মাপুন — ~২৪V? না হলে অ্যাডাপ্টার।</span><span class="en"><b>Power:</b> measure the adapter output on DC V — about 24V? If not, the adapter.</span></li>
+    <li><span class="bn"><b>পাম্প চলে?</b> চালু করলে গুনগুন শব্দ? না হলে পাম্পের প্লাগে ২৪V আছে কি না দেখুন — ভোল্ট আছে কিন্তু চলে না = পাম্প নষ্ট।</span><span class="en"><b>Does the pump run?</b> Any hum when switched on? If not, check 24V at the pump plug — voltage present but no run = pump fault.</span></li>
+    <li><span class="bn"><b>ফিল্টার:</b> একটা একটা হাউজিং খুলে কার্টিজের রং দেখুন; বাদামি হলে বদলান।</span><span class="en"><b>Filters:</b> open each housing and check the cartridge colour; brown → replace.</span></li>
+    <li><span class="bn"><b>ট্যাংক ভরলে থামে?</b> ট্যাংক ভরা অবস্থায় পাম্প থামা উচিত — না থামলে HP সুইচ/চেক ভালভ।</span><span class="en"><b>Stops when full?</b> The pump should stop with a full tank — if not, the HP switch/check valve.</span></li>
+    <li><span class="bn"><b>TDS মাপুন:</b> কলের (ইনপুট) ও পিউরিফায়ারের (আউটপুট) পানির TDS মিটারে মাপুন। আউটপুট ইনপুটের অনেক কম হওয়া উচিত; কমছে না মানে মেমব্রেন দুর্বল।</span><span class="en"><b>Measure TDS:</b> test tap (input) and purifier (output) water with a TDS meter. Output should be much lower than input; if not, the membrane is weak.</span></li>
+  </ol>
+  <div class="box note">
+    <b>📏 <span class="bn">TDS নিয়ে সহজ কথা</span><span class="en">TDS made simple</span></b>
+    <ul>
+      <li><span class="bn">TDS = পানিতে গলে থাকা খনিজ/লবণের পরিমাণ (ppm বা mg/L)। সস্তা TDS কলম-মিটার (৳৩০০–৬০০) দিয়ে মাপা যায়।</span><span class="en">TDS = the amount of dissolved minerals/salts in water (ppm or mg/L). A cheap TDS pen meter (৳300–600) measures it.</span></li>
+      <li><span class="bn">WHO-এর নির্দেশনায় প্রায় ৩০০ mg/L-এর নিচের পানি সাধারণত স্বাদে ভালো ধরা হয়। খুব কম TDS (প্রায় শূন্য) পানি পানসে লাগে।</span><span class="en">WHO guidance treats water below about 300 mg/L as generally good-tasting. Very low TDS (near zero) tastes flat.</span></li>
+      <li><span class="bn">কলের পানির TDS আগে থেকেই কম হলে (যেমন ২০০-এর নিচে) অনেক সময় RO দরকার নেই — UF/UV ফিল্টারই যথেষ্ট হতে পারে, পানির অপচয়ও কম।</span><span class="en">If your tap water TDS is already low (say under 200), RO is often not needed — a UF/UV filter may be enough and wastes less water.</span></li>
+      <li><span class="bn">TDS শুধু খনিজ মাপে — জীবাণু, আর্সেনিক বা আয়রন আলাদা টেস্ট ছাড়া বোঝা যায় না।</span><span class="en">TDS only measures minerals — germs, arsenic or iron need separate tests.</span></li>
+    </ul>
+  </div>
+  <h3>🧽 <span class="bn">রক্ষণাবেক্ষণ</span><span class="en">Maintenance</span></h3>
+  <ul class="check">
+    <li><span class="bn">ফিল্টার বদলের তারিখ মার্কার দিয়ে হাউজিংয়ের গায়ে লিখে রাখুন।</span><span class="en">Write the filter-change date on the housing with a marker.</span></li>
+    <li><span class="bn">৬ মাসে একবার ট্যাংক খালি করে পরিষ্কার পানি দিয়ে ধুয়ে নিন।</span><span class="en">Every 6 months, drain the tank and flush it with clean water.</span></li>
+    <li><span class="bn">অ্যাডাপ্টার শুকনো, উঁচু জায়গায় রাখুন; ভোল্টেজ গার্ড বা স্টেবিলাইজার ব্যবহার করুন।</span><span class="en">Keep the adapter dry and high up; use a voltage guard or stabilizer.</span></li>
+    <li><span class="bn">রিজেক্ট (বর্জ্য) পানি ফেলে না দিয়ে ঘর মোছা, বাগান বা টয়লেটে ব্যবহার করুন।</span><span class="en">Reuse reject (waste) water for mopping, the garden or toilets instead of throwing it away.</span></li>
+  </ul>
+  <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts & approx. cost</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">PP সেডিমেন্ট ফিল্টার</span><span class="en">PP sediment filter</span></td><td>৳ 150–300</td></tr>
+    <tr><td><span class="bn">কার্বন ফিল্টার (প্রতিটি)</span><span class="en">Carbon filter (each)</span></td><td>৳ 250–500</td></tr>
+    <tr><td><span class="bn">RO মেমব্রেন (৭৫ GPD)</span><span class="en">RO membrane (75 GPD)</span></td><td>৳ 1200–2500</td></tr>
+    <tr><td><span class="bn">বুস্টার পাম্প (২৪V)</span><span class="en">Booster pump (24V)</span></td><td>৳ 1800–3500</td></tr>
+    <tr><td><span class="bn">২৪V অ্যাডাপ্টার (SMPS)</span><span class="en">24V adapter (SMPS)</span></td><td>৳ 400–900</td></tr>
+    <tr><td><span class="bn">সোলেনয়েড ভালভ</span><span class="en">Solenoid valve</span></td><td>৳ 400–800</td></tr>
+    <tr><td><span class="bn">হাই-প্রেশার সুইচ</span><span class="en">High-pressure switch</span></td><td>৳ 300–600</td></tr>
+    <tr><td><span class="bn">UV ল্যাম্প</span><span class="en">UV lamp</span></td><td>৳ 500–1200</td></tr>
+    <tr><td><span class="bn">TDS মিটার</span><span class="en">TDS meter</span></td><td>৳ 300–600</td></tr>
+  </table></div>
+  <div class="box pro">
+    <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">প্রি-ফিল্টার সময়মতো বদলালে দামি মেমব্রেন অনেক বেশি দিন টেকে — সস্তা জিনিস বদলে দামি জিনিস বাঁচান।</span><span class="en">Changing pre-filters on time makes the costly membrane last much longer — replace the cheap part to save the expensive one.</span></li>
+      <li><span class="bn">ফিল্টার বদলের পর প্রথম ১–২ ট্যাংক পানি ফেলে দিন — কার্বনের কালো গুঁড়া বের হয়ে যাবে।</span><span class="en">After a filter change, throw away the first 1–2 tanks of water — it flushes out carbon dust.</span></li>
+      <li><span class="bn">পুরোনো কার্টিজ নিয়ে দোকানে যান — মাপ (১০ ইঞ্চি, থ্রেড) মিলিয়ে কেনা সহজ।</span><span class="en">Take the old cartridge to the shop — matching the size (10-inch, thread) is easy.</span></li>
+      <li><span class="bn">অ্যাডাপ্টার বারবার নষ্ট হলে সমস্যা বিদ্যুতের — ভোল্টেজ গার্ড লাগান, শুধু অ্যাডাপ্টার বদলাবেন না।</span><span class="en">If the adapter keeps dying, the problem is the mains — add a voltage guard instead of only replacing adapters.</span></li>
+    </ul>
+  </div>
+  <div class="box warn">
+    <b>🚫 <span class="bn">কখন মিস্ত্রি ডাকবেন</span><span class="en">When to call a technician</span></b>
+    <p><span class="bn">মেমব্রেন হাউজিং ফাটা, পাম্প পুড়ে গেছে, বোর্ড/টাইমার আছে এমন মডেলের ইলেকট্রনিক্স সমস্যা, বা আর্সেনিক/আয়রনযুক্ত পানির জন্য বিশেষ ফিল্টার লাগলে অনুমোদিত সার্ভিস সেন্টারে যোগাযোগ করুন।</span><span class="en">A cracked membrane housing, a burnt pump, electronics faults on models with a control board/timer, or special filters for arsenic/iron water — contact an authorised service centre.</span></p>
+  </div>
+  <p><span class="bn">আরও দেখুন: <a href="#h-ips-stabilizer" data-section="h-ips-stabilizer">ভোল্টেজ গার্ড ও স্ট্যাবিলাইজার</a> • <a href="#e-multimeter" data-section="e-multimeter">মাল্টিমিটার</a> • <a href="#h-kitchen" data-section="h-kitchen">রান্নাঘরের যন্ত্র</a></span><span class="en">See also: <a href="#h-ips-stabilizer" data-section="h-ips-stabilizer">Voltage guard &amp; stabilizer</a> • <a href="#e-multimeter" data-section="e-multimeter">Multimeter</a> • <a href="#h-kitchen" data-section="h-kitchen">Kitchen appliances</a></span></p>
+  <div class="box kid">
+    <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">RO মেমব্রেন এত সূক্ষ্ম যে পানির অণু ঢুকতে পারে, কিন্তু লবণের কণা পারে না! পাম্প জোর দিয়ে পানি ঠেলে দেয়, আর লবণওয়ালা বাকি পানি "রিজেক্ট" হয়ে ড্রেনে যায়। এক গ্লাস পরিষ্কার পানির জন্য প্রায় দুই-তিন গ্লাস পানি রিজেক্ট হয় — তাই রিজেক্ট পানি ফেলে না দিয়ে কাজে লাগাও।</span><span class="en">An RO membrane is so fine that water molecules pass but salt particles can't! The pump pushes the water hard, and the salty leftover goes down the drain as "reject". For one glass of clean water, about two or three glasses become reject — so reuse that water!</span></p>
+  </div>
+</section>

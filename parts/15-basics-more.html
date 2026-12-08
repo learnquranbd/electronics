@@ -1,0 +1,522 @@
+<!-- 15 · Basics (more): voltage divider, noise filter -->
+
+<!-- ================= b-divider ================= -->
+<section class="page" id="b-divider">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মৌলিক ধারণা</span><span class="en">Basics</span></div>
+    <h2>➗ <span class="bn">ভোল্টেজ ডিভাইডারের নিয়ম</span><span class="en">Voltage divider rules</span></h2>
+    <p class="lead"><span class="bn">দুটো রেজিস্টর সিরিজে জুড়ে মাঝখান থেকে তার নিলে বড় ভোল্টেজ থেকে ছোট ভোল্টেজ পাওয়া যায়। সেন্সর, আরডুইনো, ব্যাটারি মিটার — সবখানে এই কৌশল। ৮টা নিয়ম জানলে আর কখনো ভুল হবে না।</span><span class="en">Join two resistors in series and take a wire from the middle — you get a smaller voltage from a bigger one. Sensors, Arduino, battery meters all use this trick. Learn 8 rules and you will never get it wrong.</span></p>
+    <div class="tags"><span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span><span class="tag kids"><span class="bn">কিডস</span><span class="en">Kids</span></span><span class="tag time"><span class="bn">২০ মিনিট পড়া</span><span class="en">20 min read</span></span></div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 250" role="img" aria-label="Voltage divider schematic: 12V, R1 10k, R2 10k, Vout 6V">
+        <text x="60" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">+12V</text>
+        <g fill="none" stroke="#334155" stroke-width="3">
+          <path d="M60 30 V55 M60 115 V135 M60 125 H170 M60 195 V215"/>
+          <path d="M44 215 H76 M50 222 H70 M56 229 H64" stroke="#111827"/>
+        </g>
+        <rect x="48" y="55" width="24" height="60" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <rect x="48" y="135" width="24" height="60" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <circle cx="60" cy="125" r="4" fill="#334155"/>
+        <circle cx="175" cy="125" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <g font-size="14" fill="#0f172a">
+          <text x="80" y="82">R1</text><text x="80" y="99" font-size="12">10k</text>
+          <text x="80" y="162">R2</text><text x="80" y="179" font-size="12">10k</text>
+          <text x="186" y="130" font-weight="700" fill="#1d4ed8">Vout = 6V</text>
+          <text x="80" y="236">GND 0V</text>
+          <text x="120" y="45" font-size="12">Vout = Vin × R2 / (R1+R2)</text>
+          <text x="120" y="63" font-size="12">= 12 × 10 / 20 = 6V</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">সূত্র: Vout = Vin × R2 ÷ (R1 + R2)। R2 হলো নিচের (GND-এর দিকের) রেজিস্টর। সমান দুটো রেজিস্টর = ঠিক অর্ধেক।</span><span class="en">Formula: Vout = Vin × R2 ÷ (R1 + R2). R2 is the bottom (ground-side) resistor. Two equal resistors = exactly half.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 250" role="img" aria-label="Water analogy: tank, two narrow pipe sections, pressure gauge in the middle reads half">
+        <rect x="20" y="15" width="80" height="45" rx="4" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>
+        <rect x="22" y="28" width="76" height="30" fill="#60a5fa"/>
+        <g stroke="#334155" stroke-width="2">
+          <rect x="50" y="60" width="20" height="30" fill="#bfdbfe"/>
+          <rect x="56" y="90" width="8" height="50" fill="#93c5fd"/>
+          <rect x="50" y="140" width="20" height="30" fill="#bfdbfe"/>
+          <rect x="56" y="170" width="8" height="45" fill="#93c5fd"/>
+          <rect x="70" y="150" width="40" height="10" fill="#bfdbfe"/>
+          <circle cx="128" cy="155" r="18" fill="#fff"/>
+        </g>
+        <line x1="128" y1="155" x2="128" y2="141" stroke="#dc2626" stroke-width="3"/>
+        <rect x="20" y="215" width="80" height="8" fill="#94a3b8"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="110" y="35">tank = 12V</text>
+          <text x="75" y="118">narrow pipe R1</text>
+          <text x="152" y="152">gauge</text>
+          <text x="152" y="168" font-weight="700" fill="#1d4ed8">half = 6V</text>
+          <text x="75" y="196">narrow pipe R2</text>
+          <text x="110" y="224">floor = 0V</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">পানির উপমা: ছাদের ট্যাংক থেকে পানি দুটো সরু পাইপ পার হয়ে মেঝেতে যায়। দুই পাইপ সমান সরু হলে মাঝখানের চাপ-মিটার ঠিক অর্ধেক চাপ দেখাবে।</span><span class="en">Water analogy: water from the roof tank passes two narrow pipes to the floor. If both pipes are equally narrow, the gauge in the middle shows exactly half the pressure.</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">এটা কী?</span><span class="en">What is it?</span></h3>
+  <p><span class="bn">ভোল্টেজ ডিভাইডার মানে "ভোল্টেজ ভাগ করা"। সিরিজে থাকা রেজিস্টরগুলো মোট ভোল্টেজ নিজেদের মধ্যে ভাগ করে নেয় — যার রেজিস্ট্যান্স বেশি, সে বেশি ভোল্ট "খায়"। মাঝের বিন্দুর ভোল্টেজটাই আমাদের Vout। এটা আসলে <a href="#b-series" data-section="b-series">সিরিজ সার্কিট</a> আর <a href="#b-ohm" data-section="b-ohm">ওহমের সূত্র</a> একসাথে।</span><span class="en">A voltage divider "shares out" a voltage. Resistors in series split the total voltage between them — the bigger resistance "eats" more volts. The voltage at the middle point is our Vout. It is really just a <a href="#b-series" data-section="b-series">series circuit</a> plus <a href="#b-ohm" data-section="b-ohm">Ohm's law</a>.</span></p>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করে? — তিন লাইনে হিসাব</span><span class="en">How it works — the maths in three lines</span></h3>
+  <ol class="steps">
+    <li><span class="bn">মোট কারেন্ট: I = Vin ÷ (R1 + R2)। উদাহরণ: ৯V, R1 = ১k, R2 = ২k → I = ৯ ÷ ৩০০০ = ৩mA।</span><span class="en">Total current: I = Vin ÷ (R1 + R2). Example: 9V, R1 = 1k, R2 = 2k → I = 9 ÷ 3000 = 3mA.</span></li>
+    <li><span class="bn">R2-এর ওপর ভোল্ট: V = I × R2 = ০.০০৩ × ২০০০ = <b>৬V</b> — এটাই Vout।</span><span class="en">Volts across R2: V = I × R2 = 0.003 × 2000 = <b>6V</b> — that is Vout.</span></li>
+    <li><span class="bn">R1-এর ওপর বাকিটা: ৯ − ৬ = ৩V। যোগ করলে সবসময় Vin হবে (৩ + ৬ = ৯)।</span><span class="en">R1 gets the rest: 9 − 6 = 3V. They always add up to Vin (3 + 6 = 9).</span></li>
+  </ol>
+  <div class="box tip"><b>🧠 <span class="bn">মনে রাখার সহজ কৌশল</span><span class="en">Easy way to remember</span></b>
+    <p><span class="bn">"<b>যার ভাগ বড়, তার ভোল্ট বেশি।</b>" R1:R2 = ১:২ হলে ভোল্টও ১:২ ভাগে ভাগ হবে — ৯V কে ৩ ভাগ করুন, R1 পাবে ১ ভাগ (৩V), R2 পাবে ২ ভাগ (৬V)।</span><span class="en">"<b>Bigger share, bigger volts.</b>" If R1:R2 = 1:2, the voltage splits 1:2 as well — cut 9V into 3 parts, R1 gets 1 part (3V), R2 gets 2 parts (6V).</span></p></div>
+
+  <h3>📏 <span class="bn">৮টা নিয়ম — এগুলো জানলে আর বিভ্রান্তি নেই</span><span class="en">8 rules — know these and there's no confusion</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>1️⃣ <span class="bn">মান নয়, অনুপাত ঠিক করে ভোল্টেজ</span><span class="en">The ratio sets the voltage, not the size</span></h4>
+      <p><span class="bn">১k+১k, ১০k+১০k, ১০০k+১০০k — তিনটাতেই Vout = অর্ধেক। মান বড়-ছোট করলে বদলায় শুধু কারেন্ট আর "শক্তি" (লোড সামলানোর ক্ষমতা)।</span><span class="en">1k+1k, 10k+10k, 100k+100k — all three give Vout = half. Changing the size only changes the current and the "strength" (how well it handles a load).</span></p></div>
+    <div class="card"><h4>2️⃣ <span class="bn">লোডিং নিয়ম: লোড ≥ ১০ × R2</span><span class="en">Loading rule: load ≥ 10 × R2</span></h4>
+      <p><span class="bn">Vout-এ কিছু লাগালে সেটা R2-এর সাথে প্যারালালে বসে, তাই নিচের অংশ ছোট হয়ে Vout নেমে যায়।<br>উদাহরণ: ১২V, ১০k/১০k → ৬V।<br>• ১০০k লোড: ১০k‖১০০k = ৯.০৯k → Vout ≈ <b>৫.৭১V</b> (মাত্র ৫% কম, চলবে)।<br>• ১০k লোড: ১০k‖১০k = ৫k → Vout = <b>৪V</b> (৩৩% কম — ভুল!)।</span><span class="en">Anything connected to Vout sits in parallel with R2, so the bottom part shrinks and Vout drops.<br>Example: 12V, 10k/10k → 6V.<br>• 100k load: 10k‖100k = 9.09k → Vout ≈ <b>5.71V</b> (only 5% low, fine).<br>• 10k load: 10k‖10k = 5k → Vout = <b>4V</b> (33% low — wrong!).</span></p></div>
+    <div class="card"><h4>3️⃣ <span class="bn">ডিভাইডার সারাক্ষণ কারেন্ট খায়</span><span class="en">A divider always wastes current</span></h4>
+      <p><span class="bn">১২V-এ ১০০Ω+১০০Ω দিলে ৬০mA চলে, ০.৭২W গরম — ব্যাটারি শেষ, রেজিস্টর গরম। ১০k+১০k দিলে মাত্র ০.৬mA (৭mW)। সাধারণ কাজে <b>১k থেকে ১০০k</b> ভালো। খুব বড় (MΩ) দিলে আবার নয়েজ আর লোডিং-এর সমস্যা।</span><span class="en">At 12V, 100Ω+100Ω draws 60mA and wastes 0.72W — flat battery, hot resistors. 10k+10k draws only 0.6mA (7mW). For normal jobs <b>1k to 100k</b> is sensible. Very large (MΩ) values bring noise and loading problems instead.</span></p></div>
+    <div class="card"><h4>4️⃣ <span class="bn">ডিভাইডার দিয়ে কখনো পাওয়ার দেবেন না</span><span class="en">Never power anything from a divider</span></h4>
+      <p><span class="bn">মোটর, LED স্ট্রিপ, রিলে, মোবাইল চার্জ — এগুলো কারেন্ট নেয়, ফলে Vout ধসে পড়ে, লোড বদলালে ভোল্টও বদলায়। পাওয়ারের জন্য <a href="#c-regulator" data-section="c-regulator">রেগুলেটর (7805) বা বাক কনভার্টার</a> লাগবে। ডিভাইডার শুধু <b>সিগন্যাল</b> (মাপা/সেন্স করা) এর জন্য।</span><span class="en">Motors, LED strips, relays, phone charging — they draw current, so Vout collapses and changes with the load. For power use a <a href="#c-regulator" data-section="c-regulator">regulator (7805) or buck converter</a>. A divider is for <b>signals</b> only (measuring/sensing).</span></p></div>
+    <div class="card"><h4>5️⃣ <span class="bn">সেন্সর ডিভাইডার: "Vout নিচের রেজিস্টরকে মানে"</span><span class="en">Sensor dividers: "Vout follows the bottom resistor"</span></h4>
+      <p><span class="bn">নিচের রেজিস্টর (R2) বাড়লে Vout বাড়ে, কমলে Vout কমে। ওপরেরটা (R1) বাড়লে উল্টো — Vout কমে। <a href="#c-ldr" data-section="c-ldr">LDR</a> বা <a href="#c-thermistor" data-section="c-thermistor">NTC</a> ওপরে না নিচে বসাবেন, সেটাই ঠিক করে "অন্ধকারে/গরমে Vout বাড়বে না কমবে" (নিচের টেবিল)।</span><span class="en">If the bottom resistor (R2) rises, Vout rises; if it falls, Vout falls. If the top one (R1) rises, the opposite — Vout falls. Whether you put the <a href="#c-ldr" data-section="c-ldr">LDR</a> or <a href="#c-thermistor" data-section="c-thermistor">NTC</a> on top or bottom decides if Vout goes up or down in the dark/heat (table below).</span></p></div>
+    <div class="card"><h4>6️⃣ <span class="bn">৫V সিগন্যাল → ৩.৩V (লেভেল শিফট)</span><span class="en">5V signal → 3.3V (level shift)</span></h4>
+      <p><span class="bn">R1 = ১k, R2 = ২k → ৫ × ২ ÷ ৩ = <b>৩.৩৩V</b>। আরডুইনোর TX (৫V) থেকে ESP8266/ESP32-এর RX (৩.৩V) এ দিতে কাজে লাগে। শুধু এক দিকে চলে (৫V → ৩.৩V); ৩.৩V কে ৫V বানাতে পারে না।</span><span class="en">R1 = 1k, R2 = 2k → 5 × 2 ÷ 3 = <b>3.33V</b>. Handy from an Arduino TX (5V) into an ESP8266/ESP32 RX (3.3V). Works one way only (5V → 3.3V); it cannot raise 3.3V to 5V.</span></p></div>
+    <div class="card"><h4>7️⃣ <span class="bn">আরডুইনো দিয়ে ব্যাটারি মাপা</span><span class="en">Measuring a battery with Arduino</span></h4>
+      <p><span class="bn">আরডুইনোর পিনে ৫V-এর বেশি দেওয়া যায় না। ৩০k (ওপরে) + ৭.৫k (নিচে) → অনুপাত ০.২। ১২V → ২.৪V, ১৪.৪V (চার্জিং) → ২.৮৮V, সর্বোচ্চ ২৫V → ৫V। বাজারের "০–২৫V ভোল্টেজ সেন্সর মডিউল" ঠিক এটাই। কোডে: V = analogRead(A0) × ৫.০ ÷ ১০২৩ × ৫।</span><span class="en">An Arduino pin must never see more than 5V. 30k (top) + 7.5k (bottom) → ratio 0.2. 12V → 2.4V, 14.4V (charging) → 2.88V, max 25V → 5V. The market "0–25V voltage sensor module" is exactly this. In code: V = analogRead(A0) × 5.0 ÷ 1023 × 5.</span></p></div>
+    <div class="card"><h4>8️⃣ <span class="bn">পট = নিজে ঘোরানো ডিভাইডার</span><span class="en">A pot is a divider you can turn</span></h4>
+      <p><span class="bn"><a href="#c-pot" data-section="c-pot">পটেনশিওমিটার</a>-এর দুই মাথা Vin আর GND-এ, মাঝের পিন (ওয়াইপার) = Vout। নব ঘোরালে R1 আর R2-এর ভাগ বদলায় — ০V থেকে Vin পর্যন্ত যেকোনো ভোল্ট। ভলিউম নব, থার্মোস্ট্যাট সেট, সেন্সর মডিউলের নীল প্রিসেট — সব এটা।</span><span class="en">A <a href="#c-pot" data-section="c-pot">potentiometer</a>'s two ends go to Vin and GND; the middle pin (wiper) = Vout. Turning the knob changes the R1/R2 split — any voltage from 0V to Vin. Volume knobs, thermostat set-points, the blue preset on sensor modules — all this.</span></p></div>
+  </div>
+
+  <h3>🌗 <span class="bn">সেন্সর কোথায় বসাবেন? (নিয়ম ৫ টেবিলে)</span><span class="en">Where to put the sensor? (rule 5 as a table)</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সেন্সর</span><span class="en">Sensor</span></th><th><span class="bn">কী হলে রেজিস্ট্যান্স কমে</span><span class="en">Resistance falls when</span></th><th><span class="bn">সেন্সর ওপরে (R1)</span><span class="en">Sensor on top (R1)</span></th><th><span class="bn">সেন্সর নিচে (R2)</span><span class="en">Sensor at bottom (R2)</span></th></tr>
+    <tr><td>LDR</td><td><span class="bn">আলো পড়লে</span><span class="en">light falls on it</span></td><td><span class="bn">আলোয় Vout বাড়ে, অন্ধকারে কমে</span><span class="en">Vout rises in light, falls in dark</span></td><td><span class="bn">অন্ধকারে Vout বাড়ে (নাইট লাইট)</span><span class="en">Vout rises in dark (night light)</span></td></tr>
+    <tr><td>NTC</td><td><span class="bn">গরম হলে</span><span class="en">it gets hot</span></td><td><span class="bn">গরমে Vout বাড়ে (ফ্যান চালু)</span><span class="en">Vout rises when hot (fan on)</span></td><td><span class="bn">গরমে Vout কমে</span><span class="en">Vout falls when hot</span></td></tr>
+    <tr><td><span class="bn">পানির প্রোব</span><span class="en">Water probe</span></td><td><span class="bn">পানি ছুঁলে</span><span class="en">water touches it</span></td><td><span class="bn">পানি এলে Vout বাড়ে</span><span class="en">Vout rises with water</span></td><td><span class="bn">পানি এলে Vout কমে</span><span class="en">Vout falls with water</span></td></tr>
+  </table></div>
+  <p><span class="bn">সঙ্গী ফিক্সড রেজিস্টরটা সেন্সরের "মাঝামাঝি" রেজিস্ট্যান্সের সমান নিন (যেমন ১০k NTC-এর সাথে ১০k) — তাহলে Vout সবচেয়ে বেশি ওঠানামা করবে, মাপা সহজ হবে।</span><span class="en">Pick the partner fixed resistor equal to the sensor's "middle" resistance (e.g. 10k with a 10k NTC) — then Vout swings the most and is easiest to read.</span></p>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">হিসাবে ৬V, মিটারে ৫.৭V কেন?</span><span class="en">Calculated 6V, meter shows 5.7V — why?</span></h4>
+      <p><span class="bn">(১) পরে যা লাগিয়েছেন সেটা লোড করছে (নিয়ম ২)। (২) রেজিস্টরের ±৫% টলারেন্স। (৩) মিটারও লোড — ডিজিটাল মিটার প্রায় ১০MΩ, তাই ১০k-এ কিছু হয় না, কিন্তু ১MΩ ডিভাইডারে ~৫% কম দেখায়; পুরনো কাঁটা মিটার আরও বেশি টানে।</span><span class="en">(1) Whatever you connected is loading it (rule 2). (2) Resistors have ±5% tolerance. (3) The meter is a load too — a digital meter is about 10MΩ, harmless on 10k but ~5% low on a 1MΩ divider; old needle meters pull much more.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">ব্যাটারি কমলে Vout-ও কমে কেন?</span><span class="en">Why does Vout drop as the battery drains?</span></h4>
+      <p><span class="bn">ডিভাইডার সবসময় Vin-এর একটা <b>অংশ</b> দেয় (যেমন অর্ধেক)। Vin কমলে অংশও কমে। মাপার জন্য এটাই চাই (ব্যাটারি মিটার), কিন্তু স্থির পাওয়ারের জন্য এটা খারাপ — তাই রেগুলেটর।</span><span class="en">A divider always gives a <b>fraction</b> of Vin (e.g. half). If Vin drops, so does the fraction. That's what we want for measuring (battery meter), but bad for a steady supply — hence regulators.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">কোন রেজিস্টর "ওপরে" বুঝব কীভাবে?</span><span class="en">How do I know which resistor is "top"?</span></h4>
+      <p><span class="bn">যেটা +Vin-এর সাথে লাগানো সেটা R1 (ওপরে), যেটা GND-এ সেটা R2 (নিচে)। Vout সবসময় GND-এর সাপেক্ষে মাপা হয় — তাই সূত্রে ওপরে (লবে) R2 থাকে।</span><span class="en">The one tied to +Vin is R1 (top); the one tied to GND is R2 (bottom). Vout is always measured against GND — that's why R2 is on top of the fraction.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">ডিভাইডার, জেনার, না রেগুলেটর?</span><span class="en">Divider, zener or regulator?</span></h4>
+      <p><span class="bn">নিচের টেবিল দেখুন। সংক্ষেপে: মাপা = ডিভাইডার, ছোট রেফারেন্স = জেনার, কিছু চালানো = রেগুলেটর।</span><span class="en">See the table below. In short: measuring = divider, small reference = zener, powering something = regulator.</span></p></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span class="bn">ভোল্টেজ ডিভাইডার</span><span class="en">Voltage divider</span></th><th><a href="#c-zener" data-section="c-zener"><span class="bn">জেনার + রেজিস্টর</span><span class="en">Zener + resistor</span></a></th><th><a href="#c-regulator" data-section="c-regulator"><span class="bn">রেগুলেটর (7805/বাক)</span><span class="en">Regulator (7805/buck)</span></a></th></tr>
+    <tr><td><span class="bn">Vin বদলালে Vout</span><span class="en">Vout when Vin changes</span></td><td><span class="bn">সাথে সাথে বদলায়</span><span class="en">changes with it</span></td><td><span class="bn">প্রায় স্থির</span><span class="en">nearly fixed</span></td><td><span class="bn">স্থির</span><span class="en">fixed</span></td></tr>
+    <tr><td><span class="bn">লোড সামলায়?</span><span class="en">Handles a load?</span></td><td><span class="bn">না (শুধু সিগন্যাল)</span><span class="en">no (signals only)</span></td><td><span class="bn">অল্প (কয়েক mA)</span><span class="en">a little (a few mA)</span></td><td><span class="bn">হ্যাঁ (১A বা বেশি)</span><span class="en">yes (1A or more)</span></td></tr>
+    <tr><td><span class="bn">কাজ</span><span class="en">Use</span></td><td><span class="bn">সেন্সর, ব্যাটারি মাপা, লেভেল শিফট</span><span class="en">sensors, battery sensing, level shift</span></td><td><span class="bn">রেফারেন্স, ইনপুট সুরক্ষা</span><span class="en">reference, input protection</span></td><td><span class="bn">সার্কিটে পাওয়ার দেওয়া</span><span class="en">powering circuits</span></td></tr>
+  </table></div>
+
+  <h3>🧮 <span class="bn">ডিভাইডার ক্যালকুলেটর</span><span class="en">Divider calculator</span></h3>
+  <div class="tool">
+    <h4>➗ <span class="bn">Vout বের করুন, বা দরকারি R2 খুঁজুন</span><span class="en">Find Vout, or find the R2 you need</span></h4>
+    <div class="row">
+      <label><span class="bn">কী করবেন</span><span class="en">Mode</span>
+        <select id="b-divider-mode"><option value="fwd">Vin, R1, R2 → Vout</option><option value="inv">Vin, R1, target Vout → R2</option></select></label>
+      <label><span class="bn">Vin (ভোল্ট)</span><span class="en">Vin (volts)</span><input id="b-divider-vin" type="number" step="any" value="12"></label>
+      <label><span class="bn">R1 ওপরে (Ω)</span><span class="en">R1 top (Ω)</span><input id="b-divider-r1" type="number" step="any" value="10000"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label><span class="bn">R2 নিচে (Ω)</span><span class="en">R2 bottom (Ω)</span><input id="b-divider-r2" type="number" step="any" value="10000"></label>
+      <label><span class="bn">লোড RL (Ω, ঐচ্ছিক)</span><span class="en">Load RL (Ω, optional)</span><input id="b-divider-rl" type="number" step="any" placeholder="100000"></label>
+      <label><span class="bn">চাওয়া Vout (ভোল্ট)</span><span class="en">Target Vout (volts)</span><input id="b-divider-vt" type="number" step="any" value="3.3"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="b-divider-go"><span class="bn">হিসাব করুন</span><span class="en">Calculate</span></button></div>
+    <div class="result" id="b-divider-out">—</div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">টিপ: ১০kΩ = ১০০০০ লিখুন। উল্টো মোডে কাছের স্ট্যান্ডার্ড (E12) মানও দেখাবে।</span><span class="en">Tip: type 10kΩ as 10000. Reverse mode also shows the nearest standard (E12) value.</span></p>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">আরডুইনোর ADC পিনে ডিভাইডারের মোট রেজিস্ট্যান্স ১০k-এর আশেপাশে রাখুন, বা R2-এর সাথে ১০০nF ক্যাপাসিটর দিন — রিডিং স্থির থাকবে।</span><span class="en">On an Arduino ADC pin keep the divider around 10k total, or add 100nF across R2 — readings stay steady.</span></li>
+      <li><span class="bn">টিভি/SMPS বোর্ডে ফিডব্যাকের দুই রেজিস্টর (যেমন TL431-এর পাশে) একটা ডিভাইডার। এর একটা খারাপ হলে আউটপুট ভোল্ট ভুল হয় — রিপেয়ারে আগে এগুলো মাপুন।</span><span class="en">On TV/SMPS boards the two feedback resistors (e.g. next to a TL431) form a divider. If one drifts, the output voltage goes wrong — measure these first when repairing.</span></li>
+      <li><span class="bn">উচ্চ ভোল্টেজ (২২০V) মাপার ডিভাইডারে একটা বড় রেজিস্টর না দিয়ে কয়েকটা সিরিজে দিন — প্রতিটার ভোল্টেজ রেটিং (সাধারণ ¼W ≈ ২০০–২৫০V) সীমিত।</span><span class="en">For high-voltage (220V) dividers use several resistors in series instead of one — each has a limited voltage rating (a normal ¼W ≈ 200–250V).</span></li>
+    </ul></div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">দুটো AA ব্যাটারি সিরিজে (৩V)। দুটো একই রেজিস্টর (যেমন ১k + ১k) সিরিজে জুড়ে ব্যাটারিতে লাগাও। মাল্টিমিটার DC 20V-এ রেখে কালো প্রোব (–) এ, লাল প্রোব দুই রেজিস্টরের মাঝখানে — দেখবে প্রায় ১.৫V! এবার নিচের রেজিস্টর ২.২k দাও — কত দেখায়? (উত্তর: প্রায় ২.০৬V)</span>
+    <span class="en">Two AA batteries in series (3V). Join two equal resistors (e.g. 1k + 1k) in series across them. Set the multimeter to DC 20V, black probe on (–), red probe between the resistors — about 1.5V! Now make the bottom one 2.2k — what does it show? (Answer: about 2.06V)</span></div>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function fmt(x, unit) {
+      if (!isFinite(x)) return '—';
+      var a = Math.abs(x), p = '';
+      if (a >= 1e6) { x /= 1e6; p = 'M'; } else if (a >= 1e3) { x /= 1e3; p = 'k'; }
+      else if (a > 0 && a < 1e-3) { x *= 1e6; p = 'µ'; } else if (a > 0 && a < 1) { x *= 1e3; p = 'm'; }
+      return (Math.round(x * 1000) / 1000) + ' ' + p + unit;
+    }
+    function e12(x) {
+      var m = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10], d = Math.pow(10, Math.floor(Math.log10(x))), best = d;
+      m.forEach(function (v) { if (Math.abs(v * d - x) < Math.abs(best - x)) best = v * d; });
+      return best;
+    }
+    function msg(bn, en) { return '<span class="bn">' + bn + '</span><span class="en">' + en + '</span>'; }
+    $('b-divider-go').addEventListener('click', function () {
+      var mode = $('b-divider-mode').value, vin = parseFloat($('b-divider-vin').value), r1 = parseFloat($('b-divider-r1').value),
+          r2 = parseFloat($('b-divider-r2').value), rl = parseFloat($('b-divider-rl').value), vt = parseFloat($('b-divider-vt').value),
+          out = $('b-divider-out');
+      if (!(vin > 0) || !(r1 > 0)) { out.innerHTML = msg('Vin আর R1 দিন (শূন্যের বেশি)।', 'Enter Vin and R1 (above zero).'); return; }
+      if (mode === 'inv') {
+        if (!(vt > 0) || vt >= vin) { out.innerHTML = msg('চাওয়া Vout শূন্যের বেশি আর Vin-এর কম হতে হবে।', 'Target Vout must be above zero and below Vin.'); return; }
+        var r2n = r1 * vt / (vin - vt), r2s = e12(r2n), vs = vin * r2s / (r1 + r2s);
+        $('b-divider-r2').value = +r2n.toFixed(1);
+        out.innerHTML = 'R2 = ' + fmt(r2n, 'Ω') + ' &nbsp;|&nbsp; E12: ' + fmt(r2s, 'Ω') + ' → Vout ≈ ' + fmt(vs, 'V');
+        return;
+      }
+      if (!(r2 > 0)) { out.innerHTML = msg('R2 দিন।', 'Enter R2.'); return; }
+      var i = vin / (r1 + r2), vout = vin * r2 / (r1 + r2),
+          s = 'Vout = <b>' + fmt(vout, 'V') + '</b> &nbsp;|&nbsp; I = ' + fmt(i, 'A') + ' &nbsp;|&nbsp; P = ' + fmt(vin * i, 'W');
+      if (rl > 0) {
+        var r2e = r2 * rl / (r2 + rl), vl = vin * r2e / (r1 + r2e), drop = (vout - vl) / vout * 100;
+        s += '<br>' + msg('লোডসহ', 'With load') + ' Vout = <b>' + fmt(vl, 'V') + '</b> (−' + drop.toFixed(1) + '%)';
+        if (rl < 10 * r2) s += '<br>⚠️ ' + msg('লোড R2-এর ১০ গুণের কম — ভোল্ট অনেক নেমে যাবে। ছোট R1/R2 নিন বা বাফার দিন।', 'Load is less than 10 × R2 — voltage sags a lot. Use smaller R1/R2 or a buffer.');
+      }
+      out.innerHTML = s;
+    });
+  })();
+  </script>
+</section>
+
+<!-- ================= b-filter ================= -->
+<section class="page" id="b-filter">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">মৌলিক ধারণা</span><span class="en">Basics</span></div>
+    <h2>🧹 <span class="bn">নয়েজ ফিল্টার — বিদ্যুতের ময়লা পরিষ্কার</span><span class="en">Noise filters — cleaning up electrical dirt</span></h2>
+    <p class="lead"><span class="bn">রিলে ক্লিক করলে আরডুইনো রিসেট, মিক্সার চালালে রেডিওতে ঝিরঝির, অ্যাম্পে গুনগুন — সবই "নয়েজ"। ক্যাপাসিটর, কয়েল আর ফেরাইট দিয়ে এই ময়লা কীভাবে ছেঁকে ফেলা যায়, সহজ উপমায় শিখুন।</span><span class="en">Arduino resets when a relay clicks, a radio crackles when the mixer runs, an amp hums — all of that is "noise". Learn, with simple analogies, how capacitors, coils and ferrites strain that dirt out.</span></p>
+    <div class="tags"><span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span><span class="tag time"><span class="bn">৩০ মিনিট পড়া</span><span class="en">30 min read</span></span><span class="tag mains"><span class="bn">২২০V অংশ: শুধু অভিজ্ঞরা</span><span class="en">220V part: experienced only</span></span></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 640 190" role="img" aria-label="Noisy 5V supply with ripple and spikes, then a filter, then a clean flat 5V">
+      <g stroke="#94a3b8" stroke-width="1.5"><line x1="20" y1="150" x2="280" y2="150"/><line x1="360" y1="150" x2="620" y2="150"/></g>
+      <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="20,80 35,72 45,88 55,76 62,38 66,98 75,78 90,84 105,74 120,86 135,76 150,82 160,70 164,122 170,80 185,76 200,86 215,74 230,84 240,78 246,44 250,94 260,80 280,78"/>
+      <polyline fill="none" stroke="#16a34a" stroke-width="3" points="360,80 420,81 480,79 540,81 620,80"/>
+      <rect x="292" y="60" width="56" height="40" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <path d="M282 80 H290 M350 80 H358" stroke="#334155" stroke-width="3"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="320" y="85" text-anchor="middle" font-weight="700" fill="#1d4ed8">FILTER</text>
+        <text x="70" y="30">spike</text><text x="100" y="112">ripple</text>
+        <text x="150" y="20" text-anchor="middle" font-weight="700">NOISY 5V</text>
+        <text x="490" y="20" text-anchor="middle" font-weight="700">CLEAN 5V</text>
+        <text x="24" y="168">0V</text><text x="364" y="168">0V</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে: ঢেউ (রিপল) আর হঠাৎ খোঁচা (স্পাইক) মেশানো "নোংরা" ৫V। ডানে: ফিল্টারের পরে পরিষ্কার, সমান ৫V।</span><span class="en">Left: a "dirty" 5V with waves (ripple) and sudden jabs (spikes). Right: clean, flat 5V after the filter.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">নয়েজ কী? — ৬ রকম ময়লা</span><span class="en">What is noise? — 6 kinds of dirt</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">নয়েজ</span><span class="en">Noise</span></th><th><span class="bn">কোথা থেকে আসে</span><span class="en">Where it comes from</span></th><th><span class="bn">কেমন লাগে / দেখায়</span><span class="en">What you notice</span></th></tr>
+    <tr><td><span class="bn">রিপল</span><span class="en">Ripple</span></td><td><span class="bn">রেক্টিফায়ারের পরের DC — বাংলাদেশে ৫০Hz, তাই ব্রিজের পরে ১০০Hz ঢেউ</span><span class="en">DC after a rectifier — 50Hz mains in Bangladesh, so a 100Hz wave after a bridge</span></td><td><span class="bn">অ্যাম্পে গুনগুন, LED মিটমিট</span><span class="en">amp hum, LED flicker</span></td></tr>
+    <tr><td><span class="bn">স্পাইক / ট্রানজিয়েন্ট</span><span class="en">Spikes / transients</span></td><td><span class="bn">রিলে, কন্টাক্টর, মোটর বন্ধ হওয়ার মুহূর্ত; বজ্রপাত</span><span class="en">relay, contactor or motor switching off; lightning</span></td><td><span class="bn">আরডুইনো রিসেট/হ্যাং, IC পুড়ে যাওয়া</span><span class="en">Arduino reset/hang, ICs dying</span></td></tr>
+    <tr><td><span class="bn">হাম</span><span class="en">Hum</span></td><td><span class="bn">৫০Hz মেইন্স — গ্রাউন্ড লুপ, খোলা অডিও তার</span><span class="en">50Hz mains — ground loops, unshielded audio wires</span></td><td><span class="bn">স্পিকারে একটানা "ভোঁ"</span><span class="en">steady "hmmm" in speakers</span></td></tr>
+    <tr><td>EMI / RF</td><td><span class="bn">SMPS চার্জার, LED ড্রাইভার, মোবাইল, ওয়াইফাই</span><span class="en">SMPS chargers, LED drivers, phones, Wi-Fi</span></td><td><span class="bn">রেডিওতে ঝিরঝির, টাচস্ক্রিন পাগলামি</span><span class="en">radio hiss, crazy touchscreens</span></td></tr>
+    <tr><td><span class="bn">ব্রাশের স্পার্ক</span><span class="en">Brush sparks</span></td><td><span class="bn">মিক্সার-ব্লেন্ডার, ড্রিল, DC মোটরের কার্বন ব্রাশ</span><span class="en">carbon brushes in mixers, drills, DC motors</span></td><td><span class="bn">টিভি/রেডিওতে কড়কড় শব্দ</span><span class="en">crackle on TV/radio</span></td></tr>
+    <tr><td><span class="bn">SMPS হুইন</span><span class="en">SMPS whine</span></td><td><span class="bn">সুইচিং সাপ্লাইয়ের কয়েল/ক্যাপ কাঁপা</span><span class="en">coils/caps vibrating in switching supplies</span></td><td><span class="bn">চিকন "চিঁ" শব্দ</span><span class="en">thin high-pitched squeal</span></td></tr>
+  </table></div>
+
+  <h3>⚙️ <span class="bn">তিন বন্ধু — সহজ উপমায়</span><span class="en">Three helpers — in simple analogies</span></h3>
+  <div class="grid3">
+    <div class="card"><h4>🪣 <span class="bn">ক্যাপাসিটর = ছোট ট্যাংক / শক অ্যাবজর্বার</span><span class="en">Capacitor = small tank / shock absorber</span></h4>
+      <p><span class="bn">ভোল্ট বাড়লে নিজে ভরে নেয়, কমলে ছেড়ে দেয় — ঢেউ সমান হয়। দ্রুত কাঁপুনির (উঁচু ফ্রিকোয়েন্সি) কাছে এটা প্রায় তার, তাই GND-এ লাগালে ময়লা সোজা মাটিতে চলে যায়।</span><span class="en">It fills up when voltage rises and gives back when it falls — waves get flattened. To fast wiggles (high frequency) it looks almost like a wire, so placed to GND it dumps the dirt straight to ground.</span></p></div>
+    <div class="card"><h4>🎡 <span class="bn">ইন্ডাক্টর = ভারী চাকা</span><span class="en">Inductor = heavy flywheel</span></h4>
+      <p><span class="bn">ভারী চাকা হঠাৎ জোরে বা আস্তে ঘোরানো যায় না। কয়েলও কারেন্টের হঠাৎ বদল আটকায় — স্থির DC সহজে পার হয়, দ্রুত কাঁপুনি বাধা পায়। তাই লাইনের <b>সিরিজে</b> বসে। দেখুন <a href="#c-inductor" data-section="c-inductor">ইন্ডাক্টর</a>।</span><span class="en">You can't suddenly speed up or slow down a heavy flywheel. A coil likewise resists sudden current changes — steady DC passes easily, fast wiggles are blocked. So it sits <b>in series</b> with the line. See <a href="#c-inductor" data-section="c-inductor">inductor</a>.</span></p></div>
+    <div class="card"><h4>🚧 <span class="bn">ফেরাইট = স্পিড ব্রেকার</span><span class="en">Ferrite = speed breaker</span></h4>
+      <p><span class="bn">চার্জার/মনিটরের তারে যে কালো "গুটি" থাকে সেটা ফেরাইট। ধীর গাড়ি (DC, সিগন্যাল) স্বাভাবিক যায়, কিন্তু খুব দ্রুত গাড়ি (MHz নয়েজ) ঝাঁকুনি খেয়ে তাপ হয়ে হারিয়ে যায়।</span><span class="en">The black "lump" on charger/monitor cables is a ferrite. Slow traffic (DC, signals) passes normally, but very fast traffic (MHz noise) gets jolted and lost as heat.</span></p></div>
+  </div>
+  <div class="box tip"><b>🧠 <span class="bn">এক লাইনের নিয়ম</span><span class="en">The one-line rule</span></b>
+    <p><span class="bn"><b>ক্যাপাসিটর GND-এর দিকে = নয়েজের জন্য শর্টকাট। কয়েল/রেজিস্টর/ফেরাইট সিরিজে = নয়েজের জন্য দেয়াল।</b> সব ফিল্টার এই দুইয়ের মিশ্রণ।</span><span class="en"><b>Capacitor to GND = a shortcut for noise. Coil/resistor/ferrite in series = a wall for noise.</b> Every filter is a mix of these two.</span></p></div>
+  <p><span class="bn">সংখ্যায় দেখুন — একই পার্টস ফ্রিকোয়েন্সি বদলালে কেমন আচরণ করে (Xc = 1/(2πfC), XL = 2πfL):</span><span class="en">See it in numbers — how the same parts behave at different frequencies (Xc = 1/(2πfC), XL = 2πfL):</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ফ্রিকোয়েন্সি</span><span class="en">Frequency</span></th><th><span class="bn">১০০nF ক্যাপাসিটরের বাধা</span><span class="en">100nF capacitor's opposition</span></th><th><span class="bn">১০০µH কয়েলের বাধা</span><span class="en">100µH coil's opposition</span></th></tr>
+    <tr><td>50 Hz <span class="bn">(মেইন্স)</span><span class="en">(mains)</span></td><td>31.8 kΩ — <span class="bn">প্রায় খোলা</span><span class="en">almost open</span></td><td>0.03 Ω — <span class="bn">প্রায় তার</span><span class="en">almost a wire</span></td></tr>
+    <tr><td>1 kHz <span class="bn">(অডিও)</span><span class="en">(audio)</span></td><td>1.59 kΩ</td><td>0.63 Ω</td></tr>
+    <tr><td>100 kHz <span class="bn">(SMPS)</span><span class="en">(SMPS)</span></td><td>15.9 Ω</td><td>62.8 Ω</td></tr>
+    <tr><td>10 MHz <span class="bn">(RF নয়েজ)</span><span class="en">(RF noise)</span></td><td>0.16 Ω — <span class="bn">প্রায় শর্ট</span><span class="en">almost a short</span></td><td>6.3 kΩ — <span class="bn">দেয়াল</span><span class="en">a wall</span></td></tr>
+  </table></div>
+
+  <h3>🧰 <span class="bn">ফিল্টারের রেসিপি — কোনটা কখন</span><span class="en">Filter recipes — which one when</span></h3>
+
+  <h4>1. <span class="bn">ডিকাপলিং ক্যাপাসিটর — প্রতিটা IC-এর পাশে</span><span class="en">Decoupling capacitor — next to every IC</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 300 200" role="img" aria-label="IC with 100nF ceramic capacitor close to its power pins and a 47uF bulk capacitor">
+      <line x1="20" y1="30" x2="280" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <line x1="20" y1="165" x2="280" y2="165" stroke="#111827" stroke-width="3"/>
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M40 30 V88 M40 104 V165 M110 30 V90 M110 102 V165 M220 30 V70 M220 130 V165"/>
+      </g>
+      <line x1="28" y1="90" x2="52" y2="90" stroke="#1d4ed8" stroke-width="4"/>
+      <path d="M28 102 Q40 96 52 102" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+      <line x1="98" y1="92" x2="122" y2="92" stroke="#f59e0b" stroke-width="4"/>
+      <line x1="98" y1="100" x2="122" y2="100" stroke="#f59e0b" stroke-width="4"/>
+      <rect x="175" y="70" width="90" height="60" rx="4" fill="#1f2937"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="20" y="22" fill="#dc2626" font-weight="700">+5V</text><text x="20" y="184" font-weight="700">GND</text>
+        <text x="32" y="84">+</text><text x="54" y="122">47µF</text><text x="118" y="122">100nF</text>
+        <text x="220" y="105" text-anchor="middle" fill="#fff" font-weight="700">IC</text>
+        <text x="150" y="196" text-anchor="middle" font-size="12">100nF: as close to the IC pins as possible</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">১০০nF সিরামিক (হলুদ) IC-এর VCC আর GND পিনের একদম পাশে; বোর্ডে একটা ১০–১০০µF ইলেকট্রোলাইটিক (নীল) বড় রিজার্ভ হিসেবে।</span><span class="en">A 100nF ceramic (yellow) right beside the IC's VCC and GND pins; one 10–100µF electrolytic (blue) on the board as the big reserve.</span></div>
+  </div>
+  <p><span class="bn">IC যখন হঠাৎ কারেন্ট টানে, দূরের পাওয়ার সাপ্লাই থেকে আসতে দেরি হয় — পাশের ছোট ক্যাপাসিটর সাথে সাথে "ধার" দেয়। এটা না থাকলে আরডুইনো/৫৫৫/লজিক IC হঠাৎ রিসেট বা ভুল আচরণ করে। নিয়ম: <b>প্রতিটা IC = একটা ১০০nF</b>।</span><span class="en">When an IC suddenly pulls current, the far-away supply is too slow — the little capacitor next to it "lends" it instantly. Without it Arduinos/555s/logic ICs reset or misbehave. Rule: <b>every IC = one 100nF</b>.</span></p>
+
+  <h4>2. <span class="bn">RC ফিল্টার — লো-পাস আর হাই-পাস</span><span class="en">RC filter — low-pass and high-pass</span></h4>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 160" role="img" aria-label="RC low-pass filter: series resistor, capacitor to ground">
+        <line x1="20" y1="135" x2="280" y2="135" stroke="#111827" stroke-width="3"/>
+        <g fill="none" stroke="#334155" stroke-width="3"><path d="M24 50 H60 M120 50 H272 M170 50 V88 M170 100 V135"/></g>
+        <rect x="60" y="41" width="60" height="18" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <line x1="155" y1="90" x2="185" y2="90" stroke="#f59e0b" stroke-width="4"/>
+        <line x1="155" y1="98" x2="185" y2="98" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="20" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <circle cx="277" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <circle cx="170" cy="50" r="4" fill="#334155"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="14" y="32">IN</text><text x="90" y="32" text-anchor="middle">R</text><text x="194" y="99">C</text>
+          <text x="262" y="32">OUT</text><text x="150" y="155" text-anchor="middle" font-weight="700">LOW-PASS</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">লো-পাস: ধীর সিগন্যাল যায়, দ্রুত নয়েজ C দিয়ে GND-এ চলে যায়।</span><span class="en">Low-pass: slow signals pass, fast noise goes to GND through C.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 160" role="img" aria-label="RC high-pass filter: series capacitor, resistor to ground">
+        <line x1="20" y1="135" x2="280" y2="135" stroke="#111827" stroke-width="3"/>
+        <g fill="none" stroke="#334155" stroke-width="3"><path d="M24 50 H86 M94 50 H272 M170 50 V72 M170 118 V135"/></g>
+        <line x1="86" y1="36" x2="86" y2="64" stroke="#f59e0b" stroke-width="4"/>
+        <line x1="94" y1="36" x2="94" y2="64" stroke="#f59e0b" stroke-width="4"/>
+        <rect x="161" y="72" width="18" height="46" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <circle cx="20" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <circle cx="277" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <circle cx="170" cy="50" r="4" fill="#334155"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="14" y="32">IN</text><text x="90" y="28" text-anchor="middle">C</text><text x="188" y="100">R</text>
+          <text x="262" y="32">OUT</text><text x="150" y="155" text-anchor="middle" font-weight="700">HIGH-PASS</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">হাই-পাস: DC আর ধীর পরিবর্তন আটকায়, দ্রুত সিগন্যাল যায় (অডিও কাপলিং, টুইটার)।</span><span class="en">High-pass: blocks DC and slow changes, fast signals pass (audio coupling, tweeters).</span></div>
+    </div>
+  </div>
+  <p><span class="bn">কাট-অফ ফ্রিকোয়েন্সি <b>fc = 1 ÷ (2π × R × C)</b>। এর নিচে লো-পাস ছেড়ে দেয়, ওপরে ধীরে ধীরে কমায় (প্রতি ১০ গুণ ফ্রিকোয়েন্সিতে ১০ গুণ কম)।<br>উদাহরণ: R = ১k, C = ১০০nF → fc = ১ ÷ (৬.২৮ × ১০০০ × ০.০০০০০০১) ≈ <b>১.৫৯kHz</b>। R = ১০k, C = ১µF → ≈ ১৬Hz।<br>ব্যবহার: PWM থেকে মসৃণ DC, সেন্সরের কাঁপা রিডিং স্থির করা, বাটন ডিবাউন্স (১০k + ১০০nF → τ = ১ms)।</span><span class="en">Cut-off frequency <b>fc = 1 ÷ (2π × R × C)</b>. Below it a low-pass lets signals through; above it, it cuts them more and more (10× less for every 10× frequency).<br>Example: R = 1k, C = 100nF → fc = 1 ÷ (6.28 × 1000 × 0.0000001) ≈ <b>1.59kHz</b>. R = 10k, C = 1µF → ≈ 16Hz.<br>Uses: smooth DC from PWM, steadying jumpy sensor readings, button debounce (10k + 100nF → τ = 1ms).</span></p>
+
+  <h4>3. <span class="bn">LC / পাই (π) ফিল্টার — পাওয়ার সাপ্লাইয়ে</span><span class="en">LC / Pi (π) filter — in power supplies</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 400 165" role="img" aria-label="Pi filter: capacitor to ground, series inductor, capacitor to ground">
+      <line x1="20" y1="140" x2="380" y2="140" stroke="#111827" stroke-width="3"/>
+      <g fill="none" stroke="#334155" stroke-width="3">
+        <path d="M24 50 H130 M250 50 H372 M90 50 V86 M90 100 V140 M290 50 V86 M290 100 V140"/>
+        <path d="M130 50 a15 15 0 0 1 30 0 a15 15 0 0 1 30 0 a15 15 0 0 1 30 0 a15 15 0 0 1 30 0" stroke="#b45309"/>
+      </g>
+      <line x1="76" y1="88" x2="104" y2="88" stroke="#1d4ed8" stroke-width="4"/>
+      <path d="M76 100 Q90 94 104 100" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+      <line x1="276" y1="88" x2="304" y2="88" stroke="#1d4ed8" stroke-width="4"/>
+      <path d="M276 100 Q290 94 304 100" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+      <circle cx="20" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+      <circle cx="377" cy="50" r="5" fill="#fff" stroke="#334155" stroke-width="3"/>
+      <g fill="#334155"><circle cx="90" cy="50" r="4"/><circle cx="290" cy="50" r="4"/></g>
+      <g font-size="13" fill="#0f172a">
+        <text x="14" y="32">IN</text><text x="362" y="32">OUT</text>
+        <text x="190" y="25" text-anchor="middle">L 100µH</text>
+        <text x="110" y="100">C1 1000µF</text><text x="310" y="100">C2 470µF</text>
+        <text x="80" y="84">+</text><text x="280" y="84">+</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">পাই ফিল্টার: প্রথম C বড় ঢেউ শুষে নেয়, কয়েল বাকি কাঁপুনি আটকায়, দ্বিতীয় C শেষ ময়লা পরিষ্কার করে। আকৃতি π অক্ষরের মতো।</span><span class="en">Pi filter: the first C soaks up the big waves, the coil blocks the remaining wiggle, the second C cleans the last dirt. It looks like the letter π.</span></div>
+  </div>
+  <p><span class="bn">কোথায় দেখবেন: SMPS আউটপুটে (দুই ক্যাপের মাঝে ছোট কয়েল), গাড়ির অডিওতে অল্টারনেটরের "উঁই" শব্দ দূর করতে, পুরনো রেডিও/অ্যাম্পে। কয়েলের কারেন্ট রেটিং লোডের চেয়ে বেশি হতে হবে, নইলে গরম হয়ে কাজ করে না।</span><span class="en">Where you'll see it: SMPS outputs (a small coil between two caps), car audio to kill alternator whine, old radios/amps. The coil's current rating must exceed the load, or it overheats and stops filtering.</span></p>
+  <div class="box note"><b>📐 <span class="bn">রেক্টিফায়ারের পরে কত µF?</span><span class="en">How many µF after a rectifier?</span></b>
+    <p><span class="bn">৫০Hz ব্রিজ রেক্টিফায়ারের পরে রিপল ≈ <b>I ÷ (১০০ × C)</b>। ০.৫A লোড, ২২০০µF → ০.৫ ÷ (১০০ × ০.০০২২) ≈ ২.৩V রিপল। কম রিপল চাইলে C বাড়ান, বা পরে রেগুলেটর দিন। মোটামুটি নিয়ম: প্রতি ১A-এ ২০০০–৪৭০০µF।</span><span class="en">After a 50Hz bridge rectifier, ripple ≈ <b>I ÷ (100 × C)</b>. 0.5A load, 2200µF → 0.5 ÷ (100 × 0.0022) ≈ 2.3V ripple. For less ripple, raise C or add a regulator after it. Rough rule: 2000–4700µF per 1A.</span></p></div>
+
+  <h4>4. <span class="bn">মোটর আর রিলের নয়েজ থামানো</span><span class="en">Silencing motors and relays</span></h4>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 280 180" role="img" aria-label="DC motor with 100nF capacitor soldered across its terminals">
+        <line x1="20" y1="30" x2="160" y2="30" stroke="#dc2626" stroke-width="3"/>
+        <line x1="20" y1="150" x2="160" y2="150" stroke="#111827" stroke-width="3"/>
+        <g fill="none" stroke="#334155" stroke-width="3">
+          <path d="M160 30 V60 M160 120 V150 M160 45 H215 V86 M215 94 V135 H160"/>
+        </g>
+        <circle cx="160" cy="90" r="30" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+        <line x1="200" y1="86" x2="230" y2="86" stroke="#f59e0b" stroke-width="4"/>
+        <line x1="200" y1="94" x2="230" y2="94" stroke="#f59e0b" stroke-width="4"/>
+        <g fill="#334155"><circle cx="160" cy="45" r="4"/><circle cx="160" cy="135" r="4"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="160" y="96" text-anchor="middle" font-weight="700" font-size="18">M</text>
+          <text x="20" y="22" fill="#dc2626" font-weight="700">+12V</text><text x="20" y="168" font-weight="700">GND</text>
+          <text x="226" y="112">100nF</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">DC মোটরের দুই টার্মিনালে সরাসরি ১০০nF সিরামিক সোল্ডার করুন; চাইলে প্রতিটা টার্মিনাল থেকে মোটরের বডিতেও একটা করে ৪৭–১০০nF।</span><span class="en">Solder a 100nF ceramic straight across the DC motor's terminals; optionally one 47–100nF from each terminal to the motor case too.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 280 180" role="img" aria-label="Relay coil with 1N4007 flyback diode, cathode to plus">
+        <line x1="20" y1="30" x2="260" y2="30" stroke="#dc2626" stroke-width="3"/>
+        <g fill="none" stroke="#334155" stroke-width="3">
+          <path d="M90 30 V55 M90 115 V135 M90 45 H180 V78 M180 98 V125 H90"/>
+        </g>
+        <rect x="76" y="55" width="28" height="60" fill="#fde68a" stroke="#334155" stroke-width="2"/>
+        <polygon points="168,98 192,98 180,79" fill="#334155"/>
+        <line x1="166" y1="78" x2="194" y2="78" stroke="#334155" stroke-width="3"/>
+        <rect x="70" y="135" width="40" height="24" rx="3" fill="#1f2937"/>
+        <path d="M90 159 V170 M76 170 H104" stroke="#111827" stroke-width="3"/>
+        <g fill="#334155"><circle cx="90" cy="45" r="4"/><circle cx="90" cy="125" r="4"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="20" y="22" fill="#dc2626" font-weight="700">+12V</text>
+          <text x="40" y="90">coil</text><text x="200" y="88">1N4007</text>
+          <text x="200" y="106" font-size="11">band to +</text>
+          <text x="90" y="151" text-anchor="middle" fill="#fff" font-size="11">NPN</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">ফ্লাইব্যাক ডায়োড: রিলে/সোলেনয়েড কয়েলের উল্টো দিকে (দাগ +-এর দিকে)। কয়েল বন্ধের মুহূর্তের শত ভোল্টের খোঁচা এখানে নিভে যায়।</span><span class="en">Flyback diode: across the relay/solenoid coil, reversed (band to +). The hundreds-of-volts kick when the coil switches off dies here.</span></div>
+    </div>
+  </div>
+
+  <h4>5. <span class="bn">AC কন্টাক্টে RC স্নাবার</span><span class="en">RC snubber on AC contacts</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 360 160" role="img" aria-label="RC snubber, 100 ohm and 100nF X2, across a relay contact switching a 220V load">
+      <g fill="none" stroke="#dc2626" stroke-width="3"><path d="M20 40 H120 M180 40 H262"/></g>
+      <circle cx="120" cy="40" r="4" fill="#334155"/><circle cx="180" cy="40" r="4" fill="#334155"/>
+      <line x1="120" y1="40" x2="174" y2="20" stroke="#334155" stroke-width="3"/>
+      <g fill="none" stroke="#334155" stroke-width="3"><path d="M100 40 V100 H115 M165 100 H193 M201 100 H215 V40"/></g>
+      <rect x="115" y="91" width="50" height="18" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <line x1="193" y1="86" x2="193" y2="114" stroke="#f59e0b" stroke-width="4"/>
+      <line x1="201" y1="86" x2="201" y2="114" stroke="#f59e0b" stroke-width="4"/>
+      <circle cx="280" cy="40" r="18" fill="#fde047" stroke="#334155" stroke-width="3"/>
+      <path d="M298 40 H340" stroke="#111827" stroke-width="3"/>
+      <g fill="#334155"><circle cx="100" cy="40" r="4"/><circle cx="215" cy="40" r="4"/></g>
+      <g font-size="13" fill="#0f172a">
+        <text x="20" y="30" fill="#dc2626" font-weight="700">L 220V</text><text x="150" y="14" text-anchor="middle">contact</text>
+        <text x="280" y="75" text-anchor="middle">load</text><text x="330" y="30">N</text>
+        <text x="140" y="130" text-anchor="middle">100Ω 1W</text><text x="210" y="130" text-anchor="middle">100nF X2</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">রিলে/কন্টাক্টরের কন্টাক্টের দুই পাশে ১০০Ω + ১০০nF X2 (২৭৫V AC) সিরিজে — কন্টাক্ট খোলার সময় স্পার্ক কম, কন্টাক্ট বেশি দিন টেকে, নয়েজও কম।</span><span class="en">100Ω + 100nF X2 (275V AC) in series across the relay/contactor contact — less sparking when it opens, longer contact life, less noise.</span></div>
+  </div>
+  <p><span class="bn">সতর্কতা: স্নাবার দিয়ে বন্ধ অবস্থাতেও অল্প কারেন্ট (২২০V-এ ১০০nF দিয়ে প্রায় ৭mA) যায় — ছোট LED বাল্ব অফ থাকলেও হালকা জ্বলতে পারে। রেডিমেড স্নাবার মডিউল কেনাই নিরাপদ।</span><span class="en">Caution: a snubber passes a small current even when off (about 7mA through 100nF at 220V) — a small LED bulb may glow faintly when "off". A ready-made snubber module is the safer buy.</span></p>
+
+  <h4>6. <span class="bn">মেইন্স EMI লাইন ফিল্টার</span><span class="en">Mains EMI line filter</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 420 200" role="img" aria-label="Mains EMI filter: X capacitor, common-mode choke, X capacitor, Y capacitors to earth">
+      <g fill="none" stroke-width="3">
+        <path d="M20 50 H150 M250 50 H400" stroke="#dc2626"/>
+        <path d="M20 130 H150 M250 130 H400" stroke="#111827"/>
+        <path d="M20 180 H400" stroke="#16a34a"/>
+        <path d="M150 50 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0" stroke="#b45309"/>
+        <path d="M150 130 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0 a12.5 12.5 0 0 1 25 0" stroke="#b45309"/>
+        <path d="M80 50 V86 M80 94 V130 M290 50 V86 M290 94 V130 M340 130 V151 M340 159 V180 M370 50 V71 M370 79 V180" stroke="#334155"/>
+      </g>
+      <g stroke="#f59e0b" stroke-width="4">
+        <path d="M66 86 H94 M66 94 H94 M276 86 H304 M276 94 H304 M326 151 H354 M326 159 H354 M356 71 H384 M356 79 H384"/>
+      </g>
+      <g stroke="#475569" stroke-width="2"><path d="M150 86 H250 M150 94 H250"/></g>
+      <g font-size="12" fill="#0f172a">
+        <text x="20" y="42" fill="#dc2626" font-weight="700">L</text><text x="20" y="122" font-weight="700">N</text><text x="20" y="196" fill="#16a34a" font-weight="700">E</text>
+        <text x="60" y="114" text-anchor="end">X2</text><text x="300" y="114">X2</text>
+        <text x="200" y="22" text-anchor="middle">common-mode choke</text>
+        <text x="320" y="174" text-anchor="end">Y2</text><text x="390" y="66">Y2</text>
+        <text x="40" y="22">LINE</text><text x="380" y="22" text-anchor="end">LOAD</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">X ক্যাপাসিটর L আর N-এর মাঝে, দুই লাইনে একই কোরে প্যাঁচানো কমন-মোড চোক, আর Y ক্যাপাসিটর L/N থেকে আর্থে। SMPS, কম্পিউটার PSU, ভালো এক্সটেনশন বোর্ডে এটা থাকে।</span><span class="en">X capacitors between L and N, a common-mode choke wound on one core for both lines, and Y capacitors from L/N to earth. SMPS, PC power supplies and good extension boards have this.</span></div>
+  </div>
+  <div class="box danger"><b>⚠️ <span class="bn">২২০V-এ শুধু সেফটি-রেটেড ক্যাপাসিটর</span><span class="en">Only safety-rated capacitors on 220V</span></b>
+    <ul>
+      <li><span class="bn">L–N এর মাঝে শুধু <b>X2</b> (২৭৫/৩০৫V AC লেখা), L/N থেকে আর্থে শুধু <b>Y2</b> (বা Y1)। সাধারণ সিরামিক বা ইলেকট্রোলাইটিক ২২০V-এ লাগালে ফেটে আগুন লাগতে পারে।</span><span class="en">Between L–N use only <b>X2</b> (marked 275/305V AC); from L/N to earth use only <b>Y2</b> (or Y1). Ordinary ceramic or electrolytic caps on 220V can burst and catch fire.</span></li>
+      <li><span class="bn">Y ক্যাপাসিটরের জায়গায় কখনো X বা সাধারণ ক্যাপ নয় — শর্ট হলে বডিতে কারেন্ট চলে আসবে।</span><span class="en">Never put an X or ordinary cap where a Y belongs — if it shorts, the metal body becomes live.</span></li>
+      <li><span class="bn">কাজের আগে প্লাগ খুলুন; বড় ক্যাপাসিটর ডিসচার্জ করুন। বাচ্চারা ২২০V অংশ একা করবে না।</span><span class="en">Unplug before working; discharge big capacitors. Kids must not do the 220V part alone.</span></li>
+    </ul></div>
+
+  <h4>7. <span class="bn">তার, গ্রাউন্ড আর ফেরাইট</span><span class="en">Wires, grounding and ferrites</span></h4>
+  <div class="grid3">
+    <div class="card"><h4>🧲 <span class="bn">ফেরাইট ক্লিপ</span><span class="en">Ferrite clip</span></h4>
+      <p><span class="bn">স্ন্যাপ-অন ফেরাইট তারের ওপর লাগান, ডিভাইসের কাছে। তারটা ২–৩ প্যাঁচ ঘুরিয়ে ঢোকালে কাজ কয়েক গুণ বাড়ে। USB, ক্যামেরা, স্পিকার তারে কাজে লাগে।</span><span class="en">Clip a snap-on ferrite on the cable, near the device. Looping the cable through 2–3 turns multiplies the effect. Useful on USB, camera and speaker cables.</span></p></div>
+    <div class="card"><h4>⭐ <span class="bn">স্টার গ্রাউন্ড</span><span class="en">Star ground</span></h4>
+      <p><span class="bn">মোটর/রিলের বড় কারেন্টের GND আর সেন্সর/অ্যাম্পের ছোট সিগন্যালের GND আলাদা তারে এনে এক বিন্দুতে মেলান। নইলে বড় কারেন্টের ভোল্ট ড্রপ সিগন্যালে মিশে নয়েজ বানায়।</span><span class="en">Bring the heavy GND of motors/relays and the light GND of sensors/amps on separate wires and join them at one point. Otherwise the big current's voltage drop mixes into the signal as noise.</span></p></div>
+    <div class="card"><h4>🪢 <span class="bn">পেঁচানো জোড়া তার</span><span class="en">Twisted pair</span></h4>
+      <p><span class="bn">সিগন্যাল আর তার GND তার একসাথে পেঁচিয়ে নিন (প্রতি ইঞ্চিতে ২–৩ প্যাঁচ)। বাইরের নয়েজ দুই তারে সমান লাগে আর কেটে যায়। লম্বা সেন্সর তার ২২০V তারের সাথে পাশাপাশি টানবেন না।</span><span class="en">Twist the signal wire with its GND wire (2–3 twists per inch). Outside noise hits both equally and cancels. Don't run long sensor cables alongside 220V wires.</span></p></div>
+  </div>
+  <p><span class="bn"><b>অ্যাম্পে গুনগুন (গ্রাউন্ড লুপ):</b> দুটো যন্ত্র দুই আলাদা সকেট থেকে চললে আর অডিও তারেও যুক্ত থাকলে GND-এর একটা বড় লুপ তৈরি হয়, তাতে ৫০Hz ঢুকে পড়ে। সমাধান: সব যন্ত্র একই এক্সটেনশন বোর্ডে লাগান, শিল্ডেড অডিও তার ব্যবহার করুন, দরকারে "গ্রাউন্ড লুপ আইসোলেটর"। <b>কখনো আর্থ তার খুলে হাম দূর করবেন না</b> — এটা জীবন বাঁচানোর তার।</span><span class="en"><b>Amp hum (ground loop):</b> when two devices run from different sockets and are also joined by an audio cable, a big GND loop forms and 50Hz sneaks in. Fix: plug everything into the same extension board, use shielded audio cable, or a "ground loop isolator" if needed. <b>Never remove the earth wire to cure hum</b> — it is the wire that saves lives.</span></p>
+
+  <h3>🩺 <span class="bn">লক্ষণ → ফিল্টার সমাধান</span><span class="en">Symptom → filter fix</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">রিলে ক্লিক করলেই আরডুইনো রিসেট</span><span class="en">Arduino resets whenever the relay clicks</span></td><td><span class="bn">কয়েলের খোঁচা, সাপ্লাই ড্রপ</span><span class="en">coil kick, supply dip</span></td><td><span class="bn">কয়েলে ফ্লাইব্যাক ডায়োড, আরডুইনোর ৫V-এ ১০০nF + ১০০µF, রিলের আলাদা সাপ্লাই/অপটো-আইসোলেটেড মডিউল, AC কন্টাক্টে স্নাবার</span><span class="en">flyback diode on coil, 100nF + 100µF on Arduino 5V, separate relay supply/opto-isolated module, snubber on AC contact</span></td></tr>
+    <tr><td><span class="bn">মিক্সার চালালে রেডিও/টিভিতে কড়কড়</span><span class="en">Radio/TV crackles when the mixer runs</span></td><td><span class="bn">ব্রাশ মোটরের স্পার্ক</span><span class="en">brush motor sparks</span></td><td><span class="bn">মিক্সারের ভেতরের সাপ্রেশন ক্যাপ (X2) খারাপ কিনা দেখান, অন্য সকেটে লাগান, রেডিও দূরে রাখুন</span><span class="en">have the mixer's internal suppression cap (X2) checked, use another socket, keep the radio away</span></td></tr>
+    <tr><td><span class="bn">LED স্ট্রিপ মিটমিট করে</span><span class="en">LED strip flickers</span></td><td><span class="bn">সস্তা অ্যাডাপ্টারে বেশি রিপল, ঢিলা কানেকশন</span><span class="en">high ripple from a cheap adapter, loose joint</span></td><td><span class="bn">স্ট্রিপের ইনপুটে ৪৭০–১০০০µF ক্যাপ, ভালো অ্যাডাপ্টার, জোড়া শক্ত করুন</span><span class="en">470–1000µF cap at the strip input, better adapter, tighten joints</span></td></tr>
+    <tr><td><span class="bn">অ্যাম্পে একটানা গুনগুন</span><span class="en">Steady hum in the amp</span></td><td><span class="bn">শুকনো ফিল্টার ক্যাপ বা গ্রাউন্ড লুপ</span><span class="en">dried filter cap or ground loop</span></td><td><span class="bn">মেইন ফিল্টার ক্যাপ বদল, একই বোর্ডে সব যন্ত্র, শিল্ডেড তার</span><span class="en">replace main filter cap, all gear on one board, shielded cable</span></td></tr>
+    <tr><td><span class="bn">সেন্সরের রিডিং লাফায়</span><span class="en">Sensor readings jump around</span></td><td><span class="bn">লম্বা তারে নয়েজ</span><span class="en">noise on a long cable</span></td><td><span class="bn">ADC পিনে RC (১k + ১০০nF), পেঁচানো তার, কোডে কয়েকটা রিডিংয়ের গড়</span><span class="en">RC on the ADC pin (1k + 100nF), twisted cable, average several readings in code</span></td></tr>
+  </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">ফিল্টার ক্যাপ আর ডিকাপলিং ক্যাপ কি এক?</span><span class="en">Filter cap vs decoupling cap — same thing?</span></h4>
+      <p><span class="bn">দুটোই GND-এ লাগানো ক্যাপাসিটর, কাজ আলাদা। <b>ফিল্টার ক্যাপ</b> (বড়, ১০০০µF+) রেক্টিফায়ারের পরে ১০০Hz ঢেউ সমান করে। <b>ডিকাপলিং ক্যাপ</b> (ছোট, ১০০nF) IC-এর পাশে MHz-এর দ্রুত খোঁচা সামলায়।</span><span class="en">Both are caps to GND, with different jobs. A <b>filter cap</b> (big, 1000µF+) smooths the 100Hz waves after a rectifier. A <b>decoupling cap</b> (small, 100nF) next to an IC handles fast MHz jabs.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">বড় µF দিলেই কি বেশি ভালো?</span><span class="en">Is a bigger µF always better?</span></h4>
+      <p><span class="bn">না! বড় ইলেকট্রোলাইটিকের ভেতরে প্যাঁচানো ফয়েল আছে, তাই উঁচু ফ্রিকোয়েন্সিতে এটা কয়েলের মতো আচরণ করে — MHz নয়েজ আটকাতে পারে না। সমাধান: <b>বড় ইলেকট্রোলাইটিক + ছোট সিরামিক প্যারালালে</b>। একজন ধীর ঢেউ, আরেকজন দ্রুত খোঁচা সামলায়।</span><span class="en">No! A big electrolytic has rolled-up foil inside, so at high frequency it acts like a coil — it can't stop MHz noise. Fix: <b>big electrolytic + small ceramic in parallel</b>. One handles slow waves, the other fast jabs.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">X আর Y ক্যাপাসিটরের পার্থক্য?</span><span class="en">X vs Y capacitor?</span></h4>
+      <p><span class="bn">X = লাইন থেকে লাইনে (L–N); নষ্ট হলে শর্ট হয়, ফিউজ কাটে। Y = লাইন থেকে আর্থে; এমনভাবে বানানো যে নষ্ট হলে খোলা হয়ে যায়, যাতে বডিতে কারেন্ট না আসে। তাই Y-এর নিয়ম বেশি কড়া।</span><span class="en">X = line to line (L–N); if it fails it shorts and the fuse blows. Y = line to earth; built to fail open so the body never becomes live. That's why Y rules are stricter.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">ফিল্টার কি ভোল্টেজ বাড়ায়/কমায়?</span><span class="en">Does a filter change the voltage?</span></h4>
+      <p><span class="bn">না, ফিল্টার শুধু ময়লা সরায়। ভোল্ট কমাতে চাইলে <a href="#b-divider" data-section="b-divider">ডিভাইডার</a> (সিগন্যাল) বা <a href="#c-regulator" data-section="c-regulator">রেগুলেটর</a> (পাওয়ার)। তবে রেক্টিফায়ারের পরে বড় ক্যাপ দিলে DC "পিক" পর্যন্ত ওঠে (১২V AC → প্রায় ১৬V DC) — এটা অবাক হওয়ার কিছু নয়।</span><span class="en">No, a filter only removes dirt. To lower voltage use a <a href="#b-divider" data-section="b-divider">divider</a> (signals) or a <a href="#c-regulator" data-section="c-regulator">regulator</a> (power). But a big cap after a rectifier charges to the peak (12V AC → about 16V DC) — that's normal, not a fault.</span></p></div>
+  </div>
+
+  <h3>🧮 <span class="bn">RC ফিল্টার ক্যালকুলেটর</span><span class="en">RC filter calculator</span></h3>
+  <div class="tool">
+    <h4>📉 <span class="bn">কাট-অফ ফ্রিকোয়েন্সি ও টাইম কনস্ট্যান্ট</span><span class="en">Cut-off frequency &amp; time constant</span></h4>
+    <div class="row">
+      <label><span class="bn">R (ওহম)</span><span class="en">R (ohms)</span><input id="b-filter-r" type="number" step="any" value="1000"></label>
+      <label><span class="bn">C (µF)</span><span class="en">C (µF)</span><input id="b-filter-c" type="number" step="any" value="0.1"></label>
+      <label><span class="bn">নয়েজের ফ্রিকোয়েন্সি (Hz, ঐচ্ছিক)</span><span class="en">Noise frequency (Hz, optional)</span><input id="b-filter-f" type="number" step="any" placeholder="100000"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="b-filter-go"><span class="bn">হিসাব করুন</span><span class="en">Calculate</span></button></div>
+    <div class="result" id="b-filter-out">—</div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">টিপ: ১০০nF = ০.১µF, ১nF = ০.০০১µF।</span><span class="en">Tip: 100nF = 0.1µF, 1nF = 0.001µF.</span></p>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">পুরনো যন্ত্রে নতুন গুনগুন বা মিটমিট = প্রথমে ফুলে যাওয়া/শুকনো ফিল্টার ক্যাপাসিটর সন্দেহ করুন। ESR মিটার থাকলে সবচেয়ে দ্রুত ধরা পড়ে। দেখুন <a href="#c-capacitor" data-section="c-capacitor">ক্যাপাসিটর</a>।</span><span class="en">New hum or flicker in an old device = suspect a swollen/dried filter capacitor first. An ESR meter finds it fastest. See <a href="#c-capacitor" data-section="c-capacitor">capacitor</a>.</span></li>
+      <li><span class="bn">নয়েজ সবচেয়ে ভালো থামে <b>উৎসে</b> — মোটর/রিলের গায়েই ক্যাপ বা ডায়োড দিন, দূরের সার্কিটে নয়।</span><span class="en">Noise is best stopped <b>at its source</b> — put the cap or diode right on the motor/relay, not on the far circuit.</span></li>
+      <li><span class="bn">ক্যাপাসিটরের পা যত ছোট, উঁচু ফ্রিকোয়েন্সিতে তত ভালো কাজ করে — লম্বা পা নিজেই ছোট কয়েল।</span><span class="en">The shorter a capacitor's legs, the better it works at high frequency — long legs are tiny coils themselves.</span></li>
+    </ul></div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <span class="bn">একটা AM রেডিও চালু করে স্টেশনের মাঝে (শুধু শোঁ শোঁ) রাখো। এবার পাশে মোবাইল চার্জার, মিক্সার বা সস্তা LED বাল্ব চালু করো (বড়দের সাথে) — রেডিওতে কড়কড় শব্দ শুনবে! ওটাই নয়েজ, বাতাস দিয়ে উড়ে আসছে।</span>
+    <span class="en">Turn on an AM radio and tune between stations (just hiss). Now switch on a phone charger, mixer or cheap LED bulb nearby (with an adult) — you'll hear crackling on the radio! That's noise, flying through the air.</span></div>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function fmt(x, unit) {
+      if (!isFinite(x)) return '—';
+      var a = Math.abs(x), p = '';
+      if (a >= 1e6) { x /= 1e6; p = 'M'; } else if (a >= 1e3) { x /= 1e3; p = 'k'; }
+      else if (a > 0 && a < 1e-3) { x *= 1e6; p = 'µ'; } else if (a > 0 && a < 1) { x *= 1e3; p = 'm'; }
+      return (Math.round(x * 1000) / 1000) + ' ' + p + unit;
+    }
+    $('b-filter-go').addEventListener('click', function () {
+      var r = parseFloat($('b-filter-r').value), c = parseFloat($('b-filter-c').value) * 1e-6, f = parseFloat($('b-filter-f').value),
+          out = $('b-filter-out');
+      if (!(r > 0) || !(c > 0)) { out.innerHTML = '<span class="bn">R আর C দিন (শূন্যের বেশি)।</span><span class="en">Enter R and C (above zero).</span>'; return; }
+      var tau = r * c, fc = 1 / (2 * Math.PI * tau),
+          s = 'fc = <b>' + fmt(fc, 'Hz') + '</b> &nbsp;|&nbsp; τ = RC = ' + fmt(tau, 's');
+      if (f > 0) {
+        var xc = 1 / (2 * Math.PI * f * c), g = 1 / Math.sqrt(1 + Math.pow(f / fc, 2));
+        s += '<br>@ ' + fmt(f, 'Hz') + ': Xc = ' + fmt(xc, 'Ω') + ' &nbsp;|&nbsp; <span class="bn">লো-পাস আউটপুটে থাকে</span><span class="en">low-pass passes</span> ' + (g * 100).toFixed(1) + '%';
+      }
+      out.innerHTML = s;
+    });
+  })();
+  </script>
+</section>

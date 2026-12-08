@@ -1,0 +1,824 @@
+<!-- ===================================================== -->
+<!-- 49 · READY-MADE MODULES (B): DC-DC & chargers,        -->
+<!--      meters & sensors, relay/SSR, motor & AC, audio   -->
+<!-- ===================================================== -->
+
+<!-- ===================== DC-DC / POWER MODULES ===================== -->
+<section class="page" id="m-dcdc">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔋 <span class="bn">বাক/বুস্ট, 220V→5V ও TP4056 চার্জার</span><span class="en">Buck/boost, 220V→5V &amp; TP4056 charger</span></h2>
+    <p class="lead"><span class="bn">এক ভোল্টেজ থেকে আরেক ভোল্টেজ বানানোর ছোট্ট "পাওয়ার কনভার্টার" বোর্ড — ১২V থেকে ৫V, ৩.৭V থেকে ১২V, বা ২২০V থেকে ৫V। প্রায় সব DIY প্রজেক্টে এগুলো লাগে।</span><span class="en">Tiny "power converter" boards that make one voltage from another — 12V to 5V, 3.7V to 12V, or 220V to 5V. Almost every DIY project needs one.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ-মাঝারি</span><span class="en">Beginner–intermediate</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৩০–৩৫০</span><span class="en">approx ৳30–350</span></span>
+      <span class="tag mains"><span class="bn">HLK-PM01 অংশে ২২০V</span><span class="en">HLK-PM01 part is 220V</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 190" role="img" aria-label="LM2596 buck module drawing">
+        <rect x="20" y="30" width="280" height="130" rx="8" fill="#1d4ed8"/>
+        <circle cx="40" cy="60" r="9" fill="#cbd5e1" stroke="#475569"/><circle cx="40" cy="130" r="9" fill="#cbd5e1" stroke="#475569"/>
+        <circle cx="280" cy="60" r="9" fill="#cbd5e1" stroke="#475569"/><circle cx="280" cy="130" r="9" fill="#cbd5e1" stroke="#475569"/>
+        <rect x="70" y="50" width="40" height="40" rx="4" fill="#1f2937"/><text x="90" y="74" fill="#e2e8f0" font-size="9" text-anchor="middle">LM2596</text>
+        <circle cx="160" cy="70" r="24" fill="#374151"/><circle cx="160" cy="70" r="14" fill="#b45309"/>
+        <text x="160" y="110" fill="#e2e8f0" font-size="11" text-anchor="middle">33µH coil</text>
+        <circle cx="90" cy="125" r="16" fill="#111827"/><circle cx="235" cy="125" r="16" fill="#111827"/>
+        <rect x="205" y="50" width="22" height="34" fill="#2563eb" stroke="#e2e8f0"/><circle cx="216" cy="56" r="4" fill="#fbbf24"/>
+        <text x="40" y="22" font-size="13" fill="#0f172a" text-anchor="middle">IN+</text>
+        <text x="40" y="180" font-size="13" fill="#0f172a" text-anchor="middle">IN−</text>
+        <text x="280" y="22" font-size="13" fill="#dc2626" text-anchor="middle">OUT+</text>
+        <text x="280" y="180" font-size="13" fill="#0f172a" text-anchor="middle">OUT−</text>
+        <text x="216" y="44" font-size="11" fill="#fde047" text-anchor="middle">pot</text>
+        <text x="90" y="129" fill="#e2e8f0" font-size="8" text-anchor="middle">cap</text>
+        <text x="235" y="129" fill="#e2e8f0" font-size="8" text-anchor="middle">cap</text>
+      </svg>
+      <div class="caption"><span class="bn">LM2596 বাক (স্টেপ-ডাউন) মডিউল: বাঁয়ে IN, ডানে OUT, নীল মাল্টি-টার্ন পট দিয়ে ভোল্টেজ সেট।</span><span class="en">LM2596 buck (step-down) module: IN on the left, OUT on the right, set the voltage with the blue multi-turn pot.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 190" role="img" aria-label="TP4056 charger module with protection">
+        <rect x="30" y="40" width="260" height="110" rx="8" fill="#1d4ed8"/>
+        <rect x="30" y="75" width="34" height="40" fill="#94a3b8"/><text x="47" y="99" font-size="9" text-anchor="middle" fill="#0f172a">USB</text>
+        <rect x="110" y="60" width="34" height="30" fill="#1f2937"/><text x="127" y="79" font-size="8" fill="#e2e8f0" text-anchor="middle">4056</text>
+        <rect x="170" y="100" width="26" height="22" fill="#1f2937"/><text x="183" y="114" font-size="7" fill="#e2e8f0" text-anchor="middle">DW01</text>
+        <rect x="205" y="100" width="26" height="22" fill="#1f2937"/><text x="218" y="114" font-size="7" fill="#e2e8f0" text-anchor="middle">8205</text>
+        <circle cx="120" cy="118" r="6" fill="#ef4444"/><circle cx="140" cy="118" r="6" fill="#3b82f6"/>
+        <rect x="150" y="62" width="14" height="8" fill="#e7d3a8"/><text x="157" y="56" font-size="9" text-anchor="middle" fill="#e2e8f0">RPROG</text>
+        <circle cx="270" cy="55" r="7" fill="#fbbf24"/><circle cx="270" cy="80" r="7" fill="#fbbf24"/>
+        <circle cx="270" cy="110" r="7" fill="#fbbf24"/><circle cx="270" cy="135" r="7" fill="#fbbf24"/>
+        <text x="300" y="59" font-size="11" fill="#dc2626">OUT+</text>
+        <text x="300" y="84" font-size="11" fill="#dc2626">B+</text>
+        <text x="300" y="114" font-size="11" fill="#0f172a">B−</text>
+        <text x="300" y="139" font-size="11" fill="#0f172a">OUT−</text>
+        <text x="130" y="170" font-size="11" text-anchor="middle" fill="#0f172a">red = charging · blue = full</text>
+      </svg>
+      <div class="caption"><span class="bn">TP4056 (প্রোটেকশনসহ): B+/B− তে সেল, OUT+/OUT− থেকে লোড। লাল LED = চার্জ হচ্ছে, নীল/সবুজ = ফুল।</span><span class="en">TP4056 (with protection): cell on B+/B−, load from OUT+/OUT−. Red LED = charging, blue/green = full.</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn"><b>বাক (Buck)</b> = ভোল্টেজ কমায় (১২V→৫V)। <b>বুস্ট (Boost)</b> = ভোল্টেজ বাড়ায় (৩.৭V→১২V)। <b>বাক-বুস্ট</b> = দুটোই পারে। এগুলো "সুইচিং" কনভার্টার — খুব দ্রুত অন-অফ করে আর কয়েলে শক্তি জমিয়ে নতুন ভোল্টেজ বানায়, তাই গরম কম হয় (দক্ষতা ৮০–৯২%)। পুরোনো <a href="#c-regulator" data-section="c-regulator">7805</a> বাড়তি ভোল্টেজ পুড়িয়ে তাপ বানায়।</span><span class="en"><b>Buck</b> = steps voltage down (12V→5V). <b>Boost</b> = steps it up (3.7V→12V). <b>Buck-boost</b> = both. These are "switching" converters — they switch on/off very fast and store energy in a coil to make a new voltage, so they stay cool (80–92% efficient). The old <a href="#c-regulator" data-section="c-regulator">7805</a> burns the extra voltage as heat.</span></p>
+  <div class="flow">
+    <div class="node in">12V <span class="bn">ব্যাটারি</span><span class="en">battery</span><small>IN+ / IN−</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">Buck<small><span class="bn">দ্রুত সুইচ + কয়েল</span><span class="en">fast switch + coil</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">5V <span class="bn">লোড</span><span class="en">load</span><small>OUT+ / OUT−</small></div>
+  </div>
+
+  <h3>📋 <span class="bn">জনপ্রিয় মডিউল ও স্পেসিফিকেশন</span><span class="en">Popular modules &amp; specifications</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">ইনপুট</span><span class="en">Input</span></th><th><span class="bn">আউটপুট</span><span class="en">Output</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">~৳</span><span class="en">~৳</span></th></tr>
+    <tr><td>LM2596</td><td><span class="bn">বাক</span><span class="en">Buck</span></td><td>~4.5–40V</td><td>1.25–35V</td><td><span class="bn">৩A পিক, হিটসিংক ছাড়া ~২A টানা</span><span class="en">3A peak, ~2A continuous without heatsink</span></td><td>80–120</td></tr>
+    <tr><td>XL4015</td><td><span class="bn">বাক CC/CV</span><span class="en">Buck CC/CV</span></td><td>~8–36V</td><td>1.25–32V</td><td><span class="bn">৫A ক্লাস; কারেন্ট লিমিট পট আছে</span><span class="en">5A class; has a current-limit pot</span></td><td>250–350</td></tr>
+    <tr><td>MT3608</td><td><span class="bn">বুস্ট</span><span class="en">Boost</span></td><td>2–24V</td><td><span class="bn">২৮V পর্যন্ত</span><span class="en">up to 28V</span></td><td><span class="bn">সুইচ ২A, বাস্তবে আউটপুট কয়েকশো mA</span><span class="en">2A switch; a few hundred mA out in practice</span></td><td>50–80</td></tr>
+    <tr><td>XL6009</td><td><span class="bn">বুস্ট (বড়)</span><span class="en">Boost (bigger)</span></td><td>~3–32V</td><td>~5–35V</td><td><span class="bn">MT3608 এর চেয়ে বেশি; বোর্ড লেবেল দেখুন</span><span class="en">more than MT3608; check board label</span></td><td>150–220</td></tr>
+    <tr><td><span class="bn">বাক-বুস্ট</span><span class="en">Buck-boost</span></td><td>SEPIC / LTC3780-type</td><td><span class="bn">বোর্ড অনুযায়ী</span><span class="en">per board</span></td><td><span class="bn">ইনপুটের কম বা বেশি</span><span class="en">below or above input</span></td><td><span class="bn">লিফলেট দেখুন</span><span class="en">see leaflet</span></td><td>300–1500</td></tr>
+    <tr><td>HLK-PM01</td><td><span class="bn">২২০V→৫V SMPS</span><span class="en">220V→5V SMPS</span></td><td>100–240V AC</td><td>5V DC</td><td>3W ≈ 600mA</td><td>250–350</td></tr>
+    <tr><td>TP4056</td><td><span class="bn">১-সেল লি-আয়ন চার্জার</span><span class="en">1-cell Li-ion charger</span></td><td>5V (USB)</td><td>4.2V CC/CV</td><td><span class="bn">১A (RPROG 1.2k)</span><span class="en">1A (RPROG 1.2k)</span></td><td>30–60</td></tr>
+    <tr><td>BMS 2S/3S/4S</td><td><span class="bn">প্যাক প্রোটেকশন</span><span class="en">Pack protection</span></td><td>—</td><td>—</td><td><span class="bn">১০–৪০A, বোর্ড লেবেল</span><span class="en">10–40A, board label</span></td><td>150–400</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: ১২V ব্যাটারি → LM2596 → ৫V লোড</span><span class="en">Wiring: 12V battery → LM2596 → 5V load</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 560 200" role="img" aria-label="Battery to buck module to load wiring">
+      <rect x="20" y="60" width="90" height="80" rx="6" fill="#1f2937"/><text x="65" y="105" fill="#fde047" font-size="16" text-anchor="middle">12V</text>
+      <rect x="220" y="55" width="120" height="90" rx="6" fill="#1d4ed8"/><text x="280" y="105" fill="#e2e8f0" font-size="14" text-anchor="middle">LM2596</text>
+      <rect x="450" y="65" width="90" height="70" rx="8" fill="#15803d"/><text x="495" y="105" fill="#fff" font-size="13" text-anchor="middle">5V load</text>
+      <path d="M110 75 H220" stroke="#dc2626" stroke-width="3" fill="none"/><path d="M110 125 H220" stroke="#111827" stroke-width="3" fill="none"/>
+      <path d="M340 75 H450" stroke="#dc2626" stroke-width="3" fill="none"/><path d="M340 125 H450" stroke="#111827" stroke-width="3" fill="none"/>
+      <rect x="150" y="65" width="30" height="18" rx="3" fill="#fff" stroke="#334155"/><text x="165" y="78" font-size="10" text-anchor="middle">2A</text>
+      <text x="165" y="58" font-size="12" text-anchor="middle" fill="#0f172a">fuse</text>
+      <text x="200" y="70" font-size="12" fill="#dc2626">IN+</text><text x="200" y="142" font-size="12" fill="#0f172a">IN−</text>
+      <text x="345" y="70" font-size="12" fill="#dc2626">OUT+</text><text x="345" y="142" font-size="12" fill="#0f172a">OUT−</text>
+      <circle cx="400" cy="170" r="20" fill="#fbbf24" stroke="#334155"/><text x="400" y="175" font-size="11" text-anchor="middle">V</text>
+      <path d="M400 150 V75" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="430" y="180" font-size="12" fill="#0f172a">set 5.0V first!</text>
+    </svg>
+    <div class="caption"><span class="bn">আগে লোড ছাড়া আউটপুট মেপে ৫.০V সেট করুন, তারপর লোড লাগান। ইনপুটে ফিউজ রাখুন।</span><span class="en">Set 5.0V with no load connected first, then connect the load. Keep a fuse on the input.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting it up, step by step</span></h3>
+  <h4><span class="bn">বাক/বুস্ট (LM2596, MT3608)</span><span class="en">Buck/boost (LM2596, MT3608)</span></h4>
+  <ol class="steps">
+    <li><span class="bn">IN+ / IN− চিনে নিন (বোর্ডে লেখা থাকে)। উল্টো দিলে মডিউল পুড়ে যেতে পারে।</span><span class="en">Identify IN+ / IN− (printed on the board). Reversing them can kill the module.</span></li>
+    <li><span class="bn">লোড ছাড়া শুধু ইনপুট দিন। মাল্টিমিটার OUT+/OUT− এ লাগান।</span><span class="en">Apply only the input, no load. Put the multimeter on OUT+/OUT−.</span></li>
+    <li><span class="bn">ছোট স্ক্রু ড্রাইভারে পট ঘোরান আর মিটার দেখুন। কোন দিকে ঘোরালে বাড়ে তা বোর্ডভেদে আলাদা — তাই মাপতে মাপতে ঘোরান। মাল্টি-টার্ন পট ১০–২৫ পাক লাগতে পারে।</span><span class="en">Turn the pot with a small screwdriver while watching the meter. Which direction raises the voltage varies by board — so measure while turning. A multi-turn pot may need 10–25 turns.</span></li>
+    <li><span class="bn">বাক-এ আউটপুট সবসময় ইনপুটের চেয়ে ~১.৫–২V কম রাখুন; বুস্টে ইনপুটের চেয়ে বেশি।</span><span class="en">On a buck, keep the output at least ~1.5–2V below the input; on a boost, above the input.</span></li>
+    <li><span class="bn">লোড লাগিয়ে আবার মাপুন। ভোল্টেজ অনেক পড়ে গেলে লোডের কারেন্ট বেশি — বড় মডিউল লাগবে।</span><span class="en">Connect the load and measure again. If the voltage sags a lot the load draws too much — use a bigger module.</span></li>
+  </ol>
+  <h4><span class="bn">XL4015 CC/CV (চার্জিং বা LED এর জন্য)</span><span class="en">XL4015 CC/CV (for charging or LEDs)</span></h4>
+  <ol class="steps">
+    <li><span class="bn">লোড ছাড়া CV পট ঘুরিয়ে ভোল্টেজ সেট করুন (যেমন ৩S লি-আয়ন প্যাকের জন্য ১২.৬V)।</span><span class="en">With no load, set the voltage with the CV pot (e.g. 12.6V for a 3S Li-ion pack).</span></li>
+    <li><span class="bn">মাল্টিমিটার 10A রেঞ্জে নিয়ে OUT+ আর OUT− সরাসরি মিটার দিয়ে জুড়ুন (শর্ট-সার্কিট কারেন্ট মাপা)। CC পট ঘুরিয়ে কাঙ্ক্ষিত কারেন্ট সেট করুন (যেমন ১A)।</span><span class="en">Set the multimeter to the 10A range and connect it straight across OUT+ and OUT− (measuring short-circuit current). Turn the CC pot to the wanted current (e.g. 1A).</span></li>
+    <li><span class="bn">এখন মডিউল কখনো ওই কারেন্টের বেশি দেবে না — চার্জিং ও হাই-পাওয়ার LED এর জন্য দারুণ। CC LED জ্বললে বুঝবেন কারেন্ট লিমিটে আছে।</span><span class="en">Now the module never gives more than that current — great for charging and high-power LEDs. When the CC LED lights it is current-limiting.</span></li>
+  </ol>
+  <h4><span class="bn">TP4056 — RPROG রেজিস্টর দিয়ে চার্জ কারেন্ট</span><span class="en">TP4056 — charge current set by RPROG</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>RPROG</th><th>10k</th><th>5k</th><th>4k</th><th>3k</th><th>2k</th><th>1.66k</th><th>1.5k</th><th>1.33k</th><th>1.2k</th></tr>
+    <tr><td><span class="bn">কারেন্ট</span><span class="en">Current</span></td><td>130mA</td><td>250mA</td><td>300mA</td><td>400mA</td><td>580mA</td><td>690mA</td><td>780mA</td><td>900mA</td><td>1000mA</td></tr>
+  </table></div>
+  <p><span class="bn">ছোট সেলের (যেমন ৫০০mAh) জন্য ১A বেশি — RPROG বদলে কারেন্ট কমান (সাধারণ নিয়ম: সেলের mAh এর ০.৫–১ গুণ)। সুরক্ষা সংস্করণে (DW01 + 8205) সেল B+/B− তে, লোড OUT+/OUT− থেকে — তাহলে ওভার-ডিসচার্জ ও শর্ট থেকে সেল বাঁচে।</span><span class="en">1A is too much for a small cell (e.g. 500mAh) — change RPROG to lower it (rule of thumb: 0.5–1× the cell's mAh). On the protected version (DW01 + 8205) the cell goes on B+/B− and the load comes from OUT+/OUT− so the cell is protected from over-discharge and shorts.</span></p>
+  <h4><span class="bn">BMS বোর্ড (২S/৩S/৪S প্যাক)</span><span class="en">BMS boards (2S/3S/4S packs)</span></h4>
+  <p><span class="bn">BMS প্রতিটা সেলকে ওভারচার্জ/ওভার-ডিসচার্জ/শর্ট থেকে বাঁচায়, ব্যালান্স মডেল সেলগুলো সমান রাখে। ব্যালান্স তার লাগানোর ক্রম: B− (প্যাকের মোট মাইনাস) → B1 (১ম সেলের +) → B2 → … → B+ (প্যাকের মোট প্লাস)। লাগানোর আগে প্রতিটি পয়েন্টের ভোল্টেজ মেপে নিন (৩.৭, ৭.৪, ১১.১…)। BMS চার্জার নয় — সঠিক CC/CV চার্জার লাগবে।</span><span class="en">A BMS protects each cell from overcharge/over-discharge/shorts; balance versions keep cells equal. Balance-lead order: B− (pack negative) → B1 (+ of cell 1) → B2 → … → B+ (pack positive). Measure each point before connecting (3.7, 7.4, 11.1…). A BMS is not a charger — you still need a proper CC/CV charger.</span></p>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">কনভার্টার বনাম 7805 — তাপ ক্যালকুলেটর</span><span class="en">Converter vs 7805 — heat calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">ইনপুট V</span><span class="en">Input V</span><input id="m-dcdc-vin" type="number" value="12" step="0.1"></label>
+      <label><span class="bn">আউটপুট V</span><span class="en">Output V</span><input id="m-dcdc-vout" type="number" value="5" step="0.1"></label>
+      <label><span class="bn">আউটপুট A</span><span class="en">Output A</span><input id="m-dcdc-iout" type="number" value="1" step="0.05"></label>
+      <label><span class="bn">দক্ষতা %</span><span class="en">Efficiency %</span><input id="m-dcdc-eff" type="number" value="85" step="1"></label>
+      <button id="m-dcdc-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="m-dcdc-out"></div>
+  </div>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">IPS/১২V ব্যাটারি থেকে মোবাইল চার্জ বা রাউটার চালানো (১২V→৫V বা ১২V→৯V/১২V)।</span><span class="en">Charge phones or run a router from an IPS/12V battery (12V→5V, or 12V→9V/12V).</span></li>
+    <li><span class="bn">১৮৬৫০ সেল + TP4056 + MT3608 = নিজের পাওয়ার ব্যাংক বা রিচার্জেবল ১২V LED লাইট।</span><span class="en">18650 cell + TP4056 + MT3608 = your own power bank or rechargeable 12V LED light.</span></li>
+    <li><span class="bn">সোলার প্যানেল → XL4015 (CC/CV) → ব্যাটারি চার্জ (ছোট সিস্টেম)।</span><span class="en">Solar panel → XL4015 (CC/CV) → battery charging (small systems).</span></li>
+    <li><span class="bn">HLK-PM01 দিয়ে ২২০V থেকে সরাসরি আরডুইনো/ESP8266 স্মার্ট সুইচ চালানো (বক্সে বন্ধ করে)।</span><span class="en">Power an Arduino/ESP8266 smart switch straight from 220V with an HLK-PM01 (inside a closed box).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">পুরোনো TP4056 + MT3608 জুটির জায়গায় এখন USB-C, ফাস্ট চার্জ আর ডিসপ্লেওয়ালা বোর্ড সহজে পাওয়া যায়। কাজ একই — কিন্তু কম তার, বেশি সুরক্ষা।</span><span class="en">The old TP4056 + MT3608 combo now has easy-to-find replacements with USB-C, fast charging and displays. Same job — fewer wires, more protection.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What&#39;s better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>TP4056 (micro-USB)</td><td><span class="bn">TP4056 USB-C বোর্ড</span><span class="en">TP4056 USB-C board</span></td><td><span class="bn">আধুনিক USB-C কেবল চলে; কারেন্ট ও RPROG নিয়ম একই</span><span class="en">Takes a modern USB-C cable; same current and RPROG rules</span></td><td>40–80</td><td><span class="bn">যেকোনো নতুন ১-সেল প্রজেক্ট</span><span class="en">Any new 1-cell project</span></td></tr>
+    <tr><td>TP4056 (1A)</td><td><span class="bn">TP5100 ধরনের চার্জার</span><span class="en">TP5100-class charger</span></td><td><span class="bn">২A পর্যন্ত চার্জ; জাম্পারে ১S (৪.২V) বা ২S (৮.৪V)</span><span class="en">Up to 2A charge; 1S (4.2V) or 2S (8.4V) by jumper</span></td><td>150–250</td><td><span class="bn">বড় সেল/প্যারালাল প্যাক, বা ২S প্যাক (২S এ ৯–১২V ইনপুট দিন)</span><span class="en">Big cells / parallel packs, or a 2S pack (give 9–12V input for 2S)</span></td></tr>
+    <tr><td>TP4056 + MT3608</td><td><span class="bn">পাওয়ার-ব্যাংক চিপ বোর্ড: IP5306 ধরন (৫V ২.১A); IP5328P / SW6206 ধরন (QC/PD ফাস্ট চার্জ, ~১৮–২২.৫W)</span><span class="en">Power-bank SoC boards: IP5306 class (5V 2.1A); IP5328P / SW6206 class (QC/PD fast charge, ~18–22.5W)</span></td><td><span class="bn">চার্জ + বুস্ট + প্রোটেকশন + লেভেল LED এক বোর্ডে</span><span class="en">Charge + boost + protection + level LEDs on one board</span></td><td>120–700</td><td><span class="bn">নিজের পাওয়ার ব্যাংক; ফাস্ট চার্জে ভালো মানের সেল লাগবে</span><span class="en">Your own power bank; fast charge needs good cells</span></td></tr>
+    <tr><td><span class="bn">১২V অ্যাডাপ্টার / বাক</span><span class="en">12V adapter / buck</span></td><td><span class="bn">USB-C PD ট্রিগার (ডিকয়) বোর্ড — CH224K / IP2721 ধরন</span><span class="en">USB-C PD trigger (decoy) board — CH224K / IP2721 class</span></td><td><span class="bn">PD চার্জার থেকে ৯/১৫/২০V চেয়ে নেয়; জাম্পার/বোতামে ভোল্ট বাছাই</span><span class="en">Asks a PD charger for 9/15/20V; pick the voltage by jumper/button</span></td><td>100–250</td><td><span class="bn">ল্যাপটপ/ফোনের PD চার্জার দিয়ে সোল্ডারিং আয়রন, LED স্ট্রিপ, রাউটার চালানো</span><span class="en">Run a soldering iron, LED strip or router from a laptop/phone PD charger</span></td></tr>
+    <tr><td>LM2596 + VC288</td><td><span class="bn">ডিসপ্লেওয়ালা ডিজিটাল বাক-বুস্ট (XY-SK120 / ZK-4KX ধরন)</span><span class="en">Digital buck-boost with display (XY-SK120 / ZK-4KX class)</span></td><td><span class="bn">বোতামে V ও A সেট (CC/CV), V/A/W দেখায়, আউটপুট অন-অফ</span><span class="en">Set V and A with buttons (CC/CV), shows V/A/W, output on/off</span></td><td>700–2000</td><td><span class="bn">মিনি বেঞ্চ সাপ্লাই বা ব্যাটারি চার্জিং</span><span class="en">Mini bench supply or battery charging</span></td></tr>
+    <tr><td>HLK-PM01 (3W)</td><td><span class="bn">HLK-5M05 (৫W) / HLK-10M05 (১০W)</span><span class="en">HLK-5M05 (5W) / HLK-10M05 (10W)</span></td><td><span class="bn">৫V এ ১A / ২A — ESP32 + কয়েকটা রিলে একসাথে চলে</span><span class="en">1A / 2A at 5V — runs an ESP32 plus several relays</span></td><td>350–600</td><td><span class="bn">২২০V থেকে চলা স্মার্ট সুইচ বা কন্ট্রোলার (বক্সে, বড়দের সাথে)</span><span class="en">220V-powered smart switch or controller (boxed, with an adult)</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড কেনার আগে জানুন</span><span class="en">Know before you upgrade</span></b>
+    <ul>
+      <li><span class="bn">USB PD এর নির্দিষ্ট ভোল্টেজ ৫/৯/১৫/২০V। ১২V ঐচ্ছিক — অনেক চার্জার দেয় না, তখন ট্রিগার ৫V এ নেমে যায়। ১২V দরকার হলে ১৫V নিয়ে বাক দিয়ে নামান। লোড লাগানোর আগে মাল্টিমিটারে ভোল্ট মেপে নিন।</span><span class="en">USB PD fixed voltages are 5/9/15/20V. 12V is optional — many chargers don’t offer it, and the trigger then falls back to 5V. For 12V, take 15V and step it down with a buck. Measure with a multimeter before connecting the load.</span></li>
+      <li><span class="bn">USB-C TP4056 বোর্ড A-to-C কেবলে চার্জ নেয় কিন্তু C-to-C তে নেয় না? বোর্ডে দুটো ৫.১kΩ CC রেজিস্টর নেই — A-to-C কেবল ব্যবহার করুন বা ভালো বোর্ড কিনুন।</span><span class="en">USB-C TP4056 board charges with an A-to-C cable but not C-to-C? It lacks the two 5.1kΩ CC resistors — use an A-to-C cable or buy a better board.</span></li>
+      <li><span class="bn">IP5306 ধরনের বোর্ড লোড খুব কম হলে (কয়েক দশ mA) নিজে বন্ধ হয়ে যায় — আরডুইনো/সেন্সর প্রজেক্টে সমস্যা। সেখানে TP4056 + MT3608 ই ভালো।</span><span class="en">IP5306-class boards switch themselves off when the load is very small (tens of mA) — a problem for Arduino/sensor projects. There, TP4056 + MT3608 is still better.</span></li>
+      <li><span class="bn">ডিসপ্লে মডিউলের "সর্বোচ্চ" রেটিং এর ৬০–৭০% এ চালান, বাতাস চলাচলের জায়গা রাখুন।</span><span class="en">Run display modules at 60–70% of their "max" rating and give them airflow.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">আউটপুট = ইনপুট (বাক)</span><span class="en">Output = input (buck)</span></td><td><span class="bn">পট সর্বোচ্চে, বা IC শর্ট হয়ে গেছে</span><span class="en">Pot at max, or the IC has failed short</span></td><td><span class="bn">পট ঘুরিয়ে দেখুন; না বদলালে মডিউল বদলান — লোডে লাগাবেন না!</span><span class="en">Turn the pot; if nothing changes replace the module — don't connect the load!</span></td></tr>
+    <tr><td><span class="bn">লোড দিলে ভোল্ট পড়ে যায়</span><span class="en">Voltage drops under load</span></td><td><span class="bn">লোড বেশি, ইনপুট সাপ্লাই দুর্বল, পাতলা তার</span><span class="en">Too much load, weak input supply, thin wires</span></td><td><span class="bn">বড় মডিউল, মোটা তার, ভালো সাপ্লাই</span><span class="en">Bigger module, thicker wires, better supply</span></td></tr>
+    <tr><td><span class="bn">মডিউল খুব গরম</span><span class="en">Module very hot</span></td><td><span class="bn">রেটিং এর কাছাকাছি কারেন্ট</span><span class="en">Running near its rating</span></td><td><span class="bn">হিটসিংক/ফ্যান, অথবা রেটিং এর ৫০–৭০% এ চালান</span><span class="en">Heatsink/fan, or run at 50–70% of the rating</span></td></tr>
+    <tr><td><span class="bn">বুস্ট আউটপুট আসে না</span><span class="en">Boost gives no output</span></td><td><span class="bn">ইনপুট খুব কম বা কারেন্ট কম (দুর্বল সেল)</span><span class="en">Input too low or can't supply current (weak cell)</span></td><td><span class="bn">সেল চার্জ করুন; লোড কমান</span><span class="en">Charge the cell; reduce load</span></td></tr>
+    <tr><td><span class="bn">TP4056 লাল-নীল দুটোই জ্বলে/ঝিকমিক</span><span class="en">TP4056 red and blue both on/flicker</span></td><td><span class="bn">সেল নেই/খারাপ সংযোগ বা সেল নষ্ট</span><span class="en">No cell / bad contact, or dead cell</span></td><td><span class="bn">সোল্ডার চেক, সেলের ভোল্ট মাপুন (&lt;২.৫V হলে সাবধান)</span><span class="en">Check solder, measure cell voltage (careful if &lt;2.5V)</span></td></tr>
+    <tr><td><span class="bn">BMS আউটপুট দেয় না</span><span class="en">BMS gives no output</span></td><td><span class="bn">প্রোটেকশন ট্রিপ (ওভার-ডিসচার্জ/শর্ট)</span><span class="en">Protection tripped (over-discharge/short)</span></td><td><span class="bn">চার্জার কিছুক্ষণ লাগিয়ে "জাগান"; ব্যালান্স তারের ক্রম চেক</span><span class="en">Connect the charger briefly to "wake" it; check balance-lead order</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></b>
+    <ul>
+      <li><span class="bn">ভোল্টেজ সেট না করে দামি লোড (আরডুইনো, ফোন) লাগাবেন না — অনেক বাক বোর্ড বাক্স থেকে আউটপুট সর্বোচ্চে সেট থাকে।</span><span class="en">Don't connect a valuable load (Arduino, phone) before setting the voltage — many buck boards ship with the output at maximum.</span></li>
+      <li><span class="bn">HLK-PM01 এর ২২০V পাশে খোলা হাতে কাজ নয়। ইনপুটে ফিউজ (০.৫–১A), ২২০V ও ৫V অংশের মধ্যে PCB তে ফাঁক (কমপক্ষে ~৬mm) আর বন্ধ প্লাস্টিক বক্স বাধ্যতামূলক। শিশুরা একা নয়।</span><span class="en">Never touch the 220V side of an HLK-PM01. A fuse on the input (0.5–1A), a gap of at least ~6mm on the PCB between the 220V and 5V parts, and a closed plastic box are a must. Not for kids alone.</span></li>
+      <li><span class="bn">TP4056 দিয়ে একাধিক সিরিজ সেল চার্জ করবেন না — এটা শুধু ১ সেল (বা প্যারালাল সেল)।</span><span class="en">Don't charge series cells with a TP4056 — it is for 1 cell (or cells in parallel) only.</span></li>
+      <li><span class="bn">ফোলা লি-আয়ন সেল চার্জ করবেন না।</span><span class="en">Never charge a swollen Li-ion cell.</span></li>
+    </ul>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সেট করার পর পটে এক ফোঁটা নেইল-পলিশ/গ্লু দিন — কম্পনে ভোল্টেজ সরে যাবে না।</span><span class="en">After setting, put a drop of nail polish/glue on the pot so vibration can't change the voltage.</span></li>
+      <li><span class="bn">বাজারের "৩A" বা "৫A" লেবেল সর্বোচ্চ মান — টানা চালাতে অর্ধেক ধরুন।</span><span class="en">Market "3A" or "5A" labels are peak values — assume half for continuous use.</span></li>
+      <li><span class="bn">সুইচিং মডিউল রেডিওতে নয়েজ দিতে পারে; অডিও বা রেডিও কাজে আউটপুটে আরেকটা ক্যাপাসিটর (১০০–৪৭০µF) দিন।</span><span class="en">Switching modules can add noise to radios; for audio/radio work add another capacitor (100–470µF) on the output.</span></li>
+    </ul>
+  </div>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function calc() {
+      var vin = parseFloat($('m-dcdc-vin').value), vout = parseFloat($('m-dcdc-vout').value);
+      var iout = parseFloat($('m-dcdc-iout').value), eff = parseFloat($('m-dcdc-eff').value) / 100;
+      var out = $('m-dcdc-out');
+      if (!(vin > 0 && vout > 0 && iout > 0 && eff > 0 && eff <= 1)) { out.textContent = 'সঠিক সংখ্যা দিন / Enter valid numbers'; return; }
+      var pout = vout * iout, pin = pout / eff, iin = pin / vin, heat = pin - pout;
+      var kind = vout < vin ? 'Buck' : 'Boost';
+      var html = '🔁 ' + kind + ': P<sub>out</sub> = ' + pout.toFixed(2) + ' W · P<sub>in</sub> = ' + pin.toFixed(2) + ' W · I<sub>in</sub> = ' + iin.toFixed(2) + ' A · <span style="color:#b45309">heat ≈ ' + heat.toFixed(2) + ' W</span>';
+      if (vout < vin) {
+        var lin = (vin - vout) * iout;
+        html += '<br>🔥 7805/linear: I<sub>in</sub> = ' + iout.toFixed(2) + ' A · heat = ' + lin.toFixed(2) + ' W' + (lin > 1 ? ' — <span style="color:#dc2626">needs a big heatsink / বড় হিটসিংক লাগবে</span>' : '');
+      } else {
+        html += '<br>ℹ️ 7805 cannot step up / 7805 ভোল্টেজ বাড়াতে পারে না।';
+      }
+      out.innerHTML = html;
+    }
+    $('m-dcdc-go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+</section>
+
+<!-- ===================== METERS & SENSORS ===================== -->
+<section class="page" id="m-meters">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>📟 <span class="bn">ভোল্ট-অ্যাম্প মিটার ও কারেন্ট/ভোল্টেজ সেন্সর</span><span class="en">Volt-amp meters &amp; current/voltage sensors</span></h2>
+    <p class="lead"><span class="bn">প্যানেলে লাগানো ছোট ডিজিটাল মিটার সবসময় দেখায় কত ভোল্ট, কত অ্যাম্প, কত ওয়াট — IPS, সোলার, চার্জার, পাওয়ার সাপ্লাই বানাতে খুব কাজের।</span><span class="en">Small digital panel meters show volts, amps and watts all the time — very handy when building IPS, solar, charger and power-supply projects.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০–১৩০০</span><span class="en">approx ৳150–1300</span></span>
+      <span class="tag mains"><span class="bn">AC মিটারে ২২০V</span><span class="en">AC meters are 220V</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="DC volt-amp meter with five wires">
+        <rect x="40" y="20" width="200" height="90" rx="6" fill="#111827"/>
+        <rect x="55" y="32" width="170" height="30" fill="#1f2937"/><text x="140" y="54" font-size="20" fill="#ef4444" text-anchor="middle">12.6 V</text>
+        <rect x="55" y="68" width="170" height="30" fill="#1f2937"/><text x="140" y="90" font-size="20" fill="#3b82f6" text-anchor="middle">1.25 A</text>
+        <path d="M80 110 V160" stroke="#dc2626" stroke-width="2"/><path d="M100 110 V160" stroke="#111827" stroke-width="2"/><path d="M120 110 V160" stroke="#eab308" stroke-width="2"/>
+        <path d="M180 110 V170" stroke="#111827" stroke-width="6"/><path d="M210 110 V170" stroke="#dc2626" stroke-width="6"/>
+        <text x="80" y="176" font-size="10" text-anchor="middle">red</text><text x="100" y="188" font-size="10" text-anchor="middle">black</text><text x="120" y="176" font-size="10" text-anchor="middle">yellow</text>
+        <text x="100" y="198" font-size="10" text-anchor="middle" fill="#475569">thin</text>
+        <text x="195" y="186" font-size="10" text-anchor="middle" fill="#475569">thick (shunt)</text>
+        <text x="255" y="54" font-size="11" fill="#0f172a">voltage</text><text x="255" y="90" font-size="11" fill="#0f172a">current</text>
+      </svg>
+      <div class="caption"><span class="bn">DSN-VC288 ধরনের DC ভোল্ট-অ্যাম্প মিটার: ৩টা চিকন + ২টা মোটা তার।</span><span class="en">DSN-VC288-style DC volt-amp meter: 3 thin + 2 thick wires.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 320 200" role="img" aria-label="AC panel meter with CT coil">
+        <rect x="30" y="20" width="170" height="110" rx="6" fill="#1f2937"/>
+        <text x="115" y="48" font-size="15" fill="#22c55e" text-anchor="middle">228.4 V</text>
+        <text x="115" y="70" font-size="15" fill="#fde047" text-anchor="middle">1.32 A</text>
+        <text x="115" y="92" font-size="15" fill="#60a5fa" text-anchor="middle">301 W</text>
+        <text x="115" y="114" font-size="13" fill="#f472b6" text-anchor="middle">12.5 kWh</text>
+        <circle cx="260" cy="90" r="34" fill="none" stroke="#0f172a" stroke-width="12"/>
+        <path d="M200 70 C230 60 232 120 226 90" stroke="#64748b" stroke-width="2" fill="none"/>
+        <path d="M260 20 V170" stroke="#dc2626" stroke-width="4"/>
+        <text x="270" y="185" font-size="12" fill="#dc2626">phase (L) only</text>
+        <text x="245" y="140" font-size="11" fill="#0f172a">CT coil</text>
+      </svg>
+      <div class="caption"><span class="bn">AC ভোল্ট-অ্যাম্প-ওয়াট মিটার + CT কয়েল: কয়েলের ভেতর দিয়ে শুধু ফেজ তার।</span><span class="en">AC volt-amp-watt meter + CT coil: only the phase wire goes through the coil.</span></div>
+    </div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">ভোল্টমিটার দুই পয়েন্টের মধ্যে চাপ (V) মাপে — তাই <b>প্যারালালে</b> লাগে। অ্যামিটার কত কারেন্ট যাচ্ছে মাপে — তাই <b>সিরিজে</b> লাগে (DC মিটারে "শান্ট" নামের খুব কম রেজিস্ট্যান্সের তারের ওপর ভোল্ট ড্রপ মেপে)। AC মিটারে CT কয়েল তারের চারপাশের চুম্বক থেকে কারেন্ট মাপে, তার কাটতে হয় না।</span><span class="en">A voltmeter measures pressure (V) between two points — so it goes in <b>parallel</b>. An ammeter measures how much current flows — so it goes in <b>series</b> (DC meters measure the tiny voltage drop across a very low-resistance "shunt"). AC meters use a CT coil that senses the magnetic field around the wire — no cutting needed.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specifications</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">মাপে</span><span class="en">Measures</span></th><th><span class="bn">রেঞ্জ</span><span class="en">Range</span></th><th><span class="bn">নোট</span><span class="en">Notes</span></th><th>~৳</th></tr>
+    <tr><td>DSN-VC288 style</td><td>DC V + A</td><td>0–100V, 10A</td><td><span class="bn">মিটারের নিজের পাওয়ার ~৪.৫–৩০V (বোর্ড দেখুন)</span><span class="en">Meter's own supply ~4.5–30V (check board)</span></td><td>300–450</td></tr>
+    <tr><td><span class="bn">২-তার ভোল্টমিটার</span><span class="en">2-wire voltmeter</span></td><td>DC V</td><td><span class="bn">যেমন ৪.৫–৩০V</span><span class="en">e.g. 4.5–30V</span></td><td><span class="bn">যে ভোল্ট মাপে সেটা থেকেই চলে — ৪.৫V এর নিচে মাপতে পারে না</span><span class="en">Powered by what it measures — can't read below ~4.5V</span></td><td>80–150</td></tr>
+    <tr><td><span class="bn">৩-তার ভোল্টমিটার</span><span class="en">3-wire voltmeter</span></td><td>DC V</td><td>0–100V</td><td><span class="bn">আলাদা পাওয়ার তার — ০V থেকেই মাপে</span><span class="en">Separate power wire — reads from 0V</span></td><td>100–180</td></tr>
+    <tr><td><span class="bn">AC প্যানেল মিটার (PZEM-ধরন)</span><span class="en">AC panel meter (PZEM-style)</span></td><td>V, A, W, kWh</td><td>80–260V, 100A (CT)</td><td><span class="bn">CT কয়েলসহ; কিছু মডেলে PF, Hz</span><span class="en">With CT coil; some show PF, Hz</span></td><td>600–900</td></tr>
+    <tr><td>PZEM-004T</td><td>V, A, W, kWh</td><td>80–260V, 100A</td><td><span class="bn">আরডুইনো/ESP এর জন্য TTL সিরিয়াল, আইসোলেটেড</span><span class="en">TTL serial for Arduino/ESP, isolated</span></td><td>900–1300</td></tr>
+    <tr><td><span class="bn">ব্যাটারি লেভেল ইন্ডিকেটর</span><span class="en">Battery level indicator</span></td><td><span class="bn">% বার</span><span class="en">% bars</span></td><td>12–60V</td><td><span class="bn">ব্যাটারির ধরন সিলেক্ট করতে হয়</span><span class="en">Select the battery type</span></td><td>250–400</td></tr>
+    <tr><td><span class="bn">USB টেস্টার</span><span class="en">USB tester</span></td><td>V, A, mAh</td><td>~3–20V, 3A</td><td><span class="bn">চার্জার/ক্যাবল যাচাই</span><span class="en">Checks chargers/cables</span></td><td>200–400</td></tr>
+    <tr><td>ACS712</td><td><span class="bn">DC/AC কারেন্ট</span><span class="en">DC/AC current</span></td><td>5A / 20A / 30A</td><td>185 / 100 / 66 mV/A; 0A = 2.5V</td><td>150–250</td></tr>
+    <tr><td>SCT-013</td><td><span class="bn">AC কারেন্ট (ক্ল্যাম্প)</span><span class="en">AC current (clamp)</span></td><td><span class="bn">মডেলভেদে ৫–১০০A</span><span class="en">5–100A by model</span></td><td><span class="bn">-000 = কারেন্ট আউটপুট (বার্ডেন রেজিস্টর লাগে); অন্যগুলো ১V আউটপুট</span><span class="en">-000 = current output (needs burden resistor); others give 1V</span></td><td>600–900</td></tr>
+    <tr><td>ZMPT101B</td><td><span class="bn">AC ভোল্টেজ</span><span class="en">AC voltage</span></td><td><span class="bn">২৫০V পর্যন্ত</span><span class="en">up to 250V</span></td><td><span class="bn">আউটপুট VCC/2 কেন্দ্রিক AC তরঙ্গ; ট্রিমার দিয়ে ক্যালিব্রেট</span><span class="en">Output is an AC wave centred at VCC/2; calibrate with trimmer</span></td><td>200–300</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: DC ভোল্ট-অ্যাম্প মিটার (VC288)</span><span class="en">Wiring: DC volt-amp meter (VC288)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 580 230" role="img" aria-label="VC288 wiring diagram">
+      <rect x="20" y="70" width="90" height="90" rx="6" fill="#1f2937"/><text x="65" y="120" fill="#fde047" font-size="14" text-anchor="middle">12V</text>
+      <text x="115" y="80" font-size="13" fill="#dc2626">+</text><text x="115" y="160" font-size="14" fill="#0f172a">−</text>
+      <rect x="430" y="70" width="120" height="90" rx="8" fill="#15803d"/><text x="490" y="120" fill="#fff" font-size="14" text-anchor="middle">LOAD</text>
+      <path d="M110 85 H430" stroke="#dc2626" stroke-width="3"/>
+      <path d="M110 150 H250" stroke="#111827" stroke-width="5"/>
+      <path d="M310 150 H430" stroke="#dc2626" stroke-width="5"/>
+      <rect x="230" y="170" width="100" height="45" rx="5" fill="#111827"/><text x="280" y="197" font-size="12" fill="#fff" text-anchor="middle">VC288</text>
+      <path d="M250 150 V170" stroke="#111827" stroke-width="5"/><path d="M310 150 V170" stroke="#dc2626" stroke-width="5"/>
+      <path d="M160 85 V30 H360 V170" stroke="#eab308" stroke-width="2" fill="none"/>
+      <path d="M200 85 V45 H340 V170" stroke="#dc2626" stroke-width="2" fill="none"/>
+      <path d="M140 150 V215 H230" stroke="#111827" stroke-width="2" fill="none"/>
+      <text x="260" y="25" font-size="11" fill="#a16207">thin yellow: measure V</text>
+      <text x="215" y="58" font-size="11" fill="#dc2626">thin red: meter power</text>
+      <text x="145" y="228" font-size="11" fill="#0f172a">thin black: GND</text>
+      <text x="160" y="143" font-size="11" fill="#0f172a">thick black</text><text x="345" y="143" font-size="11" fill="#dc2626">thick red</text>
+    </svg>
+    <div class="caption"><span class="bn">মোটা তার দুটো লোডের নেগেটিভ লাইনে সিরিজে (শান্ট)। চিকন হলুদ মাপবে ভোল্ট, চিকন লাল-কালো মিটারের পাওয়ার। রং ভিন্ন হতে পারে — আপনার বোর্ডের কালার কী আগে দেখুন।</span><span class="en">The two thick wires go in series in the load's NEGATIVE line (shunt). Thin yellow measures voltage, thin red/black power the meter. Colours can differ — check your board's colour key first.</span></div>
+  </div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: AC মিটার + CT কয়েল</span><span class="en">Wiring: AC meter + CT coil</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 580 220" role="img" aria-label="AC meter with CT wiring">
+      <text x="20" y="55" font-size="14" fill="#dc2626">L (phase)</text><text x="20" y="175" font-size="14" fill="#111827">N</text>
+      <path d="M20 65 H560" stroke="#dc2626" stroke-width="3"/>
+      <path d="M20 185 H560" stroke="#111827" stroke-width="3"/>
+      <rect x="90" y="56" width="40" height="18" rx="3" fill="#fff" stroke="#334155"/><text x="110" y="69" font-size="10" text-anchor="middle">fuse</text>
+      <circle cx="350" cy="65" r="22" fill="none" stroke="#0f172a" stroke-width="8"/>
+      <text x="350" y="30" font-size="12" text-anchor="middle">CT</text>
+      <rect x="180" y="95" width="120" height="60" rx="6" fill="#1f2937"/><text x="240" y="130" font-size="13" fill="#22c55e" text-anchor="middle">AC meter</text>
+      <path d="M160 65 V110 H180" stroke="#dc2626" stroke-width="2" fill="none"/>
+      <path d="M160 185 V140 H180" stroke="#111827" stroke-width="2" fill="none"/>
+      <path d="M335 82 C320 110 310 115 300 115" stroke="#64748b" stroke-width="2" fill="none"/>
+      <path d="M365 82 C360 130 320 135 300 135" stroke="#64748b" stroke-width="2" fill="none"/>
+      <rect x="470" y="95" width="80" height="60" rx="8" fill="#15803d"/><text x="510" y="130" font-size="13" fill="#fff" text-anchor="middle">LOAD</text>
+      <path d="M510 65 V95" stroke="#dc2626" stroke-width="3"/><path d="M510 155 V185" stroke="#111827" stroke-width="3"/>
+    </svg>
+    <div class="caption"><span class="bn">মিটারের ভোল্টেজ টার্মিনাল L আর N এ; CT কয়েলের ভেতর দিয়ে শুধু লোডের ফেজ তার। পুরো কর্ড (L+N একসাথে) ঢোকালে রিডিং প্রায় শূন্য আসবে।</span><span class="en">Meter voltage terminals to L and N; only the load's phase wire passes through the CT. Put the whole cord (L+N together) through and you'll read almost zero.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">DC মিটার: প্রথমে লোড ছাড়া লাগান — ভোল্ট ঠিক দেখাচ্ছে কিনা মাল্টিমিটারের সাথে মিলিয়ে নিন। পেছনে ছোট ট্রিমার থাকলে (V/A ক্যালিব্রেশন) সামান্য ঘুরিয়ে মিলান।</span><span class="en">DC meter: connect without load first — compare the voltage to your multimeter. If there are small trimmers on the back (V/A calibration), adjust slightly to match.</span></li>
+    <li><span class="bn">তারপর লোড দিন; কারেন্ট রিডিং ক্ল্যাম্প মিটার বা মাল্টিমিটারের সাথে মেলান।</span><span class="en">Then connect the load; compare the current with a clamp meter or multimeter.</span></li>
+    <li><span class="bn">AC মিটার (মেইন বন্ধ করে): L, N টার্মিনালে লাগান, CT প্লাগ মিটারে, ফেজ তার CT এর ভেতর দিয়ে। বক্সে বন্ধ করে তারপর মেইন চালু।</span><span class="en">AC meter (mains OFF): connect L and N, plug the CT into the meter, pass the phase wire through the CT. Close it in a box, then switch on.</span></li>
+    <li><span class="bn">kWh রিসেট: সাধারণত বোতাম লম্বা চাপলে — আপনার মডেলের লিফলেট দেখুন।</span><span class="en">kWh reset: usually a long press of the button — check your model's leaflet.</span></li>
+    <li><span class="bn">ACS712: খালি অবস্থায় আউটপুট ~২.৫V আছে কিনা মাপুন; I = (V<sub>out</sub> − 2.5) ÷ sensitivity।</span><span class="en">ACS712: check the output is ~2.5V with no current; I = (V<sub>out</sub> − 2.5) ÷ sensitivity.</span></li>
+  </ol>
+  <pre class="code"><code><span class="c">// ACS712-20A on A0 (sensitivity 0.100 V/A) — DC current</span>
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">long</span> sum = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">200</span>; i++) sum += <span class="f">analogRead</span>(A0);   <span class="c">// average out noise</span>
+  <span class="k">float</span> v = (sum / <span class="n">200.0</span>) * <span class="n">5.0</span> / <span class="n">1023.0</span>;
+  <span class="k">float</span> amps = (v - <span class="n">2.5</span>) / <span class="n">0.100</span>;
+  Serial.<span class="f">println</span>(amps);
+  <span class="f">delay</span>(<span class="n">500</span>);
+}</code></pre>
+  <p><span class="bn">(setup() এ <code>Serial.begin(9600);</code> দিতে ভুলবেন না। AC কারেন্টের জন্য অনেকগুলো স্যাম্পল নিয়ে RMS হিসাব করতে হয় — EmonLib লাইব্রেরি সহজ।)</span><span class="en">(Don't forget <code>Serial.begin(9600);</code> in setup(). For AC current you need many samples and an RMS calculation — the EmonLib library makes it easy.)</span></p>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">IPS/সোলার ব্যাটারির পাশে VC288 — চার্জ হচ্ছে না ডিসচার্জ, এক নজরে।</span><span class="en">VC288 next to an IPS/solar battery — charging or discharging, at a glance.</span></li>
+    <li><span class="bn">ঘরের সার্কিটে AC মিটার — ফ্রিজ, এসি, মোটর কত ওয়াট নেয় দেখুন, বিদ্যুৎ বিল বুঝুন।</span><span class="en">AC meter on a house circuit — see how many watts the fridge, AC or motor use, and understand your bill.</span></li>
+    <li><span class="bn">PZEM-004T + ESP8266 = মোবাইলে বাসার বিদ্যুৎ খরচ দেখা।</span><span class="en">PZEM-004T + ESP8266 = view home energy use on your phone.</span></li>
+    <li><span class="bn">নিজের বেঞ্চ পাওয়ার সাপ্লাই (XL4015 + VC288)।</span><span class="en">Your own bench power supply (XL4015 + VC288).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">প্যানেল মিটার এখন শুধু দেখায় না — ফোনে গ্রাফ, দিনের kWh হিসাব আর ব্যাটারির আসল % ও দেখায়।</span><span class="en">Panel meters no longer just display — they now log graphs to your phone, count daily kWh and show a battery’s true %.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What&#39;s better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">PZEM-004T + ESP8266 (পুরোনো)</span><span class="en">PZEM-004T + ESP8266 (old)</span></td><td><span class="bn">PZEM-004T v3 (Modbus, TTL) + ESP32 + Home Assistant / ESPHome</span><span class="en">PZEM-004T v3 (Modbus, TTL) + ESP32 + Home Assistant / ESPHome</span></td><td><span class="bn">কোড প্রায় লাগে না; দিন/মাসের kWh গ্রাফ; ঠিকানা বদলে এক লাইনে কয়েকটা মিটার</span><span class="en">Almost no code; daily/monthly kWh graphs; several meters on one bus with different addresses</span></td><td>900–1300</td><td><span class="bn">পুরো বাসা বা ফ্রিজ/AC এর বিদ্যুৎ খরচ লগ করা</span><span class="en">Logging the whole house or a fridge/AC</span></td></tr>
+    <tr><td>DSN-VC288</td><td><span class="bn">PZEM-017 ধরনের DC মিটার + আলাদা শান্ট (৫০–৩০০A)</span><span class="en">PZEM-017-class DC meter + external shunt (50–300A)</span></td><td><span class="bn">৩০০V পর্যন্ত DC, বড় কারেন্ট, RS485 দিয়ে ডেটা</span><span class="en">DC up to 300V, big currents, data over RS485</span></td><td>1000–2000</td><td><span class="bn">সোলার/ব্যাটারি সিস্টেম লগিং</span><span class="en">Solar/battery system logging</span></td></tr>
+    <tr><td>INA219 (26V, 12-bit)</td><td><span class="bn">INA226 (৩৬V, ১৬-বিট) / INA3221 (৩ চ্যানেল) / INA228 (৮৫V, ২০-বিট)</span><span class="en">INA226 (36V, 16-bit) / INA3221 (3 channels) / INA228 (85V, 20-bit)</span></td><td><span class="bn">বেশি সূক্ষ্ম, বেশি ভোল্ট; I²C তে V, A, W একসাথে</span><span class="en">Finer resolution, higher voltage; V, A, W together over I²C</span></td><td>200–1200</td><td><span class="bn">আরডুইনো/ESP32 এ নিখুঁত কারেন্ট; ৩৬–৪৮V সিস্টেমে INA228</span><span class="en">Accurate current on Arduino/ESP32; INA228 for 36–48V systems</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি % ইন্ডিকেটর</span><span class="en">Battery % indicator</span></td><td><span class="bn">কুলম্ব মিটার (শান্ট দিয়ে Ah গোনে, অনেকগুলোতে ব্লুটুথ অ্যাপ)</span><span class="en">Coulomb meter (counts Ah through a shunt; many have a Bluetooth app)</span></td><td><span class="bn">ভোল্টেজ আন্দাজ নয় — ঢোকা-বেরোনো চার্জ গুনে আসল %</span><span class="en">Not a voltage guess — true % from charge in and out</span></td><td>1500–4000</td><td><span class="bn">IPS, সোলার বা LiFePO4 ব্যাটারি</span><span class="en">IPS, solar or LiFePO4 batteries</span></td></tr>
+    <tr><td><span class="bn">সাধারণ USB টেস্টার</span><span class="en">Basic USB tester</span></td><td><span class="bn">USB-C PD টেস্টার (FNIRSI FNB58 ধরন)</span><span class="en">USB-C PD tester (FNIRSI FNB58 class)</span></td><td><span class="bn">২০V+ পর্যন্ত মাপে, QC/PD প্রোটোকল চেনে, PD ভোল্ট ট্রিগার করতে পারে</span><span class="en">Reads up to 20V+, detects QC/PD protocols, can trigger PD voltages</span></td><td>600–4500</td><td><span class="bn">ফাস্ট চার্জার/কেবল আসল কিনা যাচাই</span><span class="en">Checking if a fast charger/cable is genuine</span></td></tr>
+    <tr><td><span class="bn">AC প্যানেল মিটার</span><span class="en">AC panel meter</span></td><td><span class="bn">Wi-Fi এনার্জি প্লাগ / DIN-রেল এনার্জি মিটার</span><span class="en">Wi-Fi energy plug / DIN-rail energy meter</span></td><td><span class="bn">অ্যাপে খরচ, শিডিউল, ওভারলোড কাট-অফ; প্লাগে কোনো ওয়্যারিং নেই</span><span class="en">Usage in the app, schedules, overload cut-off; the plug needs no wiring</span></td><td>1200–3500</td><td><span class="bn">তার না কেটে প্লাগের খরচ দেখা; DIN মিটার বোর্ডে</span><span class="en">See a plug’s usage without cutting wires; DIN meter for the board</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড কেনার আগে জানুন</span><span class="en">Know before you upgrade</span></b>
+    <ul>
+      <li><span class="bn">PZEM-004T v3 আর পুরোনো সংস্করণের প্রোটোকল আলাদা — v3 এর জন্য "PZEM004Tv30" লাইব্রেরি বা ESPHome এর pzemac ব্যবহার করুন।</span><span class="en">PZEM-004T v3 uses a different protocol from older versions — use the "PZEM004Tv30" library or ESPHome’s pzemac for v3.</span></li>
+      <li><span class="bn">INA মডিউলের শান্ট রেজিস্টর (সাধারণত R100 = ০.১Ω) রেঞ্জ ঠিক করে। শান্ট বদলালে কোডেও মান বদলাতে হবে।</span><span class="en">The INA module’s shunt resistor (usually R100 = 0.1Ω) sets the range. If you change the shunt, change the value in code too.</span></li>
+      <li><span class="bn">কুলম্ব মিটারে ব্যাটারির Ah সেট করুন আর প্রথমবার পুরো চার্জ করে ১০০% এ মিলিয়ে নিন — নাহলে % ভুল দেখাবে।</span><span class="en">Set the battery’s Ah on a coulomb meter and sync it at 100% after the first full charge — otherwise the % will be wrong.</span></li>
+      <li><span class="bn">DIN-রেল মিটার ২২০V বোর্ডে বসে — মেইন MCB বন্ধ করে, ইলেকট্রিশিয়ান দিয়ে লাগান। শিশুরা একা নয়।</span><span class="en">DIN-rail meters sit in the 220V board — fit them with the main MCB off, by an electrician. Not for kids alone.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">কারেন্ট সবসময় ০.০০</span><span class="en">Current always 0.00</span></td><td><span class="bn">মোটা তার সিরিজে নয়, বা পজিটিভ লাইনে দেওয়া</span><span class="en">Thick wires not in series, or put in the positive line</span></td><td><span class="bn">নেগেটিভ লাইনে সিরিজে দিন</span><span class="en">Put them in series in the negative line</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট মাইনাস/অদ্ভুত</span><span class="en">Current negative/odd</span></td><td><span class="bn">মোটা তার উল্টো</span><span class="en">Thick wires swapped</span></td><td><span class="bn">দুটো অদলবদল করুন</span><span class="en">Swap them</span></td></tr>
+    <tr><td><span class="bn">মিটার জ্বলে না</span><span class="en">Meter doesn't light</span></td><td><span class="bn">চিকন লাল/কালো পাওয়ার নেই বা ৪.৫V এর কম</span><span class="en">No thin red/black power, or below 4.5V</span></td><td><span class="bn">৫–১২V আলাদা পাওয়ার দিন</span><span class="en">Give a separate 5–12V supply</span></td></tr>
+    <tr><td><span class="bn">AC কারেন্ট শূন্য</span><span class="en">AC current zero</span></td><td><span class="bn">CT তে L+N দুটোই ঢুকেছে, বা CT প্লাগ খোলা</span><span class="en">Both L+N through the CT, or CT not plugged in</span></td><td><span class="bn">শুধু ফেজ তার; প্লাগ চেক</span><span class="en">Phase wire only; check the plug</span></td></tr>
+    <tr><td><span class="bn">ACS712 রিডিং লাফায়</span><span class="en">ACS712 reading jumps</span></td><td><span class="bn">নয়েজ, ৫V অস্থির</span><span class="en">Noise, unstable 5V</span></td><td><span class="bn">গড় নিন, ভালো ৫V, ছোট তার</span><span class="en">Average readings, stable 5V, short wires</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></b>
+    <ul>
+      <li><span class="bn">DC মিটারের মোটা তার সরাসরি ব্যাটারির + আর − এ লাগাবেন না — এটা শর্ট সার্কিট, শান্ট পুড়ে যাবে।</span><span class="en">Never connect the DC meter's thick wires straight across battery + and − — that is a short circuit and burns the shunt.</span></li>
+      <li><span class="bn">ACS712 ও ZMPT101B এর ২২০V পাশের পিন খোলা থাকে — মেইনে ব্যবহার করলে বন্ধ বক্স বাধ্যতামূলক, আর আরডুইনো USB তে লাগানো অবস্থায় হাত দেবেন না। মেইনের কাজ শুধু বড়দের।</span><span class="en">ACS712 and ZMPT101B have exposed 220V-side pins — use a closed box on mains and don't touch while the Arduino is on USB. Mains work is for adults only.</span></li>
+      <li><span class="bn">মিটারের রেঞ্জের বেশি কারেন্ট (যেমন VC288 এ ১০A এর বেশি) চালাবেন না।</span><span class="en">Don't exceed the meter's current rating (e.g. more than 10A on a VC288).</span></li>
+    </ul>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">মাপার জন্য SCT-013 ক্ল্যাম্প সবচেয়ে নিরাপদ — মেইন তার কাটতে হয় না।</span><span class="en">For measuring, the SCT-013 clamp is safest — no need to cut the mains wire.</span></li>
+      <li><span class="bn">সস্তা AC মিটারে W দেখায় V×A×PF; মোটর/LED ড্রাইভারে PF কম, তাই V×A এর চেয়ে W কম আসা স্বাভাবিক।</span><span class="en">Cheap AC meters show W = V×A×PF; motors/LED drivers have low PF, so W being less than V×A is normal.</span></li>
+      <li><span class="bn">ব্যাটারি ইন্ডিকেটরের % শুধু ভোল্টেজ দেখে অনুমান — লোড চলার সময় কম দেখাবে।</span><span class="en">A battery indicator's % is just a guess from voltage — it reads lower while a load runs.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== RELAY / SSR / REMOTE ===================== -->
+<section class="page" id="m-relay">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔀 <span class="bn">রিলে মডিউল, SSR ও রিমোট/WiFi সুইচ</span><span class="en">Relay modules, SSR &amp; remote/WiFi switches</span></h2>
+    <p class="lead"><span class="bn">ছোট ৫V সিগন্যাল দিয়ে বড় ২২০V লোড (বাতি, ফ্যান, পাম্প) চালু-বন্ধ করার রেডিমেড বোর্ড। আরডুইনো, সেন্সর, রিমোট বা মোবাইল থেকে ঘরের যন্ত্র কন্ট্রোল করার মূল চাবি।</span><span class="en">Ready-made boards that let a small 5V signal switch big 220V loads (lights, fans, pumps). The key to controlling home devices from an Arduino, sensor, remote or phone.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৮০–৭০০</span><span class="en">approx ৳80–700</span></span>
+      <span class="tag mains"><span class="bn">২২০V — শুধু বড়রা</span><span class="en">220V — adults only</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 420 200" role="img" aria-label="1-channel relay module drawing">
+      <rect x="40" y="30" width="300" height="140" rx="8" fill="#1d4ed8"/>
+      <rect x="150" y="50" width="110" height="80" rx="4" fill="#2563eb" stroke="#e2e8f0"/><text x="205" y="85" font-size="11" fill="#fff" text-anchor="middle">RELAY</text><text x="205" y="102" font-size="9" fill="#e2e8f0" text-anchor="middle">10A 250VAC</text>
+      <rect x="90" y="60" width="30" height="20" fill="#f8fafc"/><text x="105" y="74" font-size="8" text-anchor="middle">opto</text>
+      <circle cx="105" cy="110" r="6" fill="#ef4444"/><text x="105" y="135" font-size="9" fill="#e2e8f0" text-anchor="middle">LED</text>
+      <rect x="290" y="45" width="40" height="110" fill="#0ea5e9" stroke="#e2e8f0"/>
+      <circle cx="310" cy="65" r="7" fill="#cbd5e1"/><circle cx="310" cy="100" r="7" fill="#cbd5e1"/><circle cx="310" cy="135" r="7" fill="#cbd5e1"/>
+      <text x="345" y="69" font-size="13" fill="#0f172a">NO</text><text x="345" y="104" font-size="13" fill="#0f172a">COM</text><text x="345" y="139" font-size="13" fill="#0f172a">NC</text>
+      <rect x="45" y="70" width="12" height="60" fill="#111827"/>
+      <text x="35" y="80" font-size="12" text-anchor="end" fill="#dc2626">VCC</text><text x="35" y="102" font-size="12" text-anchor="end">GND</text><text x="35" y="124" font-size="12" text-anchor="end" fill="#15803d">IN</text>
+      <rect x="180" y="145" width="40" height="14" fill="#111827"/><text x="200" y="190" font-size="11" text-anchor="middle">JD-VCC jumper (multi-ch)</text>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে কন্ট্রোল পিন (VCC, GND, IN), ডানে স্ক্রু টার্মিনাল (NO, COM, NC)। অপটোকাপলার কন্ট্রোল ও রিলে অংশ আলাদা রাখে।</span><span class="en">Control pins on the left (VCC, GND, IN), screw terminals on the right (NO, COM, NC). The optocoupler keeps the control and relay sides apart.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">মডিউলে <a href="#c-relay" data-section="c-relay">রিলে</a>, ট্রানজিস্টর ড্রাইভার, ফ্লাইব্যাক ডায়োড, LED, আর অনেক সময় অপটোকাপলার একসাথে বসানো — তাই আরডুইনোর পিন সরাসরি লাগালেই কাজ করে। <b>COM</b> হলো সাধারণ পয়েন্ট; রিলে বন্ধ অবস্থায় COM–<b>NC</b> জোড়া, চালু হলে COM–<b>NO</b> জোড়া।</span><span class="en">The module combines a <a href="#c-relay" data-section="c-relay">relay</a>, transistor driver, flyback diode, LED and often an optocoupler — so an Arduino pin can drive it directly. <b>COM</b> is the common point; relay off = COM–<b>NC</b> connected, relay on = COM–<b>NO</b> connected.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specifications</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">কন্ট্রোল</span><span class="en">Control</span></th><th><span class="bn">লোড</span><span class="en">Load</span></th><th><span class="bn">নোট</span><span class="en">Notes</span></th><th>~৳</th></tr>
+    <tr><td><span class="bn">রিলে মডিউল ১/২/৪/৮ চ্যানেল</span><span class="en">Relay module 1/2/4/8 ch</span></td><td><span class="bn">৫V বা ১২V কয়েল; বেশিরভাগ IN = LOW হলে চালু</span><span class="en">5V or 12V coil; most turn ON when IN = LOW</span></td><td><span class="bn">লেবেল ১০A ২৫০VAC (রিলের গায়ে দেখুন)</span><span class="en">Label 10A 250VAC (see relay body)</span></td><td><span class="bn">কিছুতে H/L জাম্পার; মাল্টি-চ্যানেলে JD-VCC</span><span class="en">Some have H/L jumper; multi-ch have JD-VCC</span></td><td><span class="bn">৮০–১২০ (১ch), ৩০০–৪০০ (৪ch)</span><span class="en">80–120 (1ch), 300–400 (4ch)</span></td></tr>
+    <tr><td>SSR-25DA / 40DA</td><td>3–32V DC</td><td>24–380V AC</td><td><span class="bn">হিটসিংক লাগে; শুধু AC লোড</span><span class="en">Needs heatsink; AC loads only</span></td><td>400–700</td></tr>
+    <tr><td><span class="bn">RF ৪৩৩MHz রিমোট রিলে</span><span class="en">RF 433MHz remote relay</span></td><td><span class="bn">রিমোট (দেয়াল ভেদ করে কাজ করে)</span><span class="en">Remote (works through walls)</span></td><td><span class="bn">বোর্ড লেবেল</span><span class="en">board label</span></td><td><span class="bn">কোড শেখানো; মোমেন্টারি/টগল/ল্যাচ মোড</span><span class="en">Learn code; momentary/toggle/latched modes</span></td><td>400–700</td></tr>
+    <tr><td><span class="bn">IR রিমোট রিলে</span><span class="en">IR remote relay</span></td><td><span class="bn">টিভি-ধরনের রিমোট (সোজা দেখতে হয়)</span><span class="en">TV-style remote (needs line of sight)</span></td><td><span class="bn">বোর্ড লেবেল</span><span class="en">board label</span></td><td><span class="bn">সস্তা, একই ঘরে</span><span class="en">Cheap, same room only</span></td><td>200–400</td></tr>
+    <tr><td><span class="bn">WiFi রিলে (ESP-01/ESP8266)</span><span class="en">WiFi relay (ESP-01/ESP8266)</span></td><td><span class="bn">মোবাইল অ্যাপ/ওয়েব</span><span class="en">Phone app/web</span></td><td><span class="bn">বোর্ড লেবেল</span><span class="en">board label</span></td><td><span class="bn">প্রোগ্রাম করতে হয়; রেডিমেড স্মার্ট সুইচ সহজ</span><span class="en">Needs programming; ready smart switches are easier</span></td><td>250–350</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: আরডুইনো → রিলে মডিউল → ২২০V বাতি</span><span class="en">Wiring: Arduino → relay module → 220V bulb</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 260" role="img" aria-label="Arduino relay bulb wiring">
+      <rect x="20" y="70" width="120" height="110" rx="8" fill="#0e7490"/><text x="80" y="128" fill="#fff" font-size="14" text-anchor="middle">Arduino</text>
+      <rect x="210" y="70" width="140" height="110" rx="8" fill="#1d4ed8"/><text x="280" y="128" fill="#fff" font-size="13" text-anchor="middle">Relay module</text>
+      <path d="M140 90 H210" stroke="#dc2626" stroke-width="3"/><text x="175" y="85" font-size="11" text-anchor="middle">5V→VCC</text>
+      <path d="M140 125 H210" stroke="#111827" stroke-width="3"/><text x="175" y="120" font-size="11" text-anchor="middle">GND</text>
+      <path d="M140 160 H210" stroke="#16a34a" stroke-width="3"/><text x="175" y="155" font-size="11" text-anchor="middle">D7→IN</text>
+      <rect x="370" y="20" width="215" height="230" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="6 4"/>
+      <text x="478" y="40" font-size="13" fill="#dc2626" text-anchor="middle">220V — adults only</text>
+      <text x="385" y="70" font-size="13" fill="#dc2626">L</text><text x="385" y="235" font-size="13">N</text>
+      <path d="M400 65 H440" stroke="#dc2626" stroke-width="3"/>
+      <rect x="440" y="56" width="40" height="18" rx="3" fill="#fff" stroke="#334155"/><text x="460" y="69" font-size="10" text-anchor="middle">fuse</text>
+      <path d="M480 65 H500 V100 H350" stroke="#dc2626" stroke-width="3" fill="none"/><text x="356" y="96" font-size="11">COM</text>
+      <path d="M350 140 H520 V160" stroke="#dc2626" stroke-width="3" fill="none"/><text x="356" y="136" font-size="11">NO</text>
+      <circle cx="520" cy="182" r="22" fill="#fde047" stroke="#334155" stroke-width="2"/><path d="M505 167 L535 197 M535 167 L505 197" stroke="#334155" stroke-width="2"/>
+      <path d="M520 204 V230 H400" stroke="#111827" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="caption"><span class="bn">ফেজ (L) → ফিউজ → COM; NO → বাতি → নিউট্রাল (N)। রিলে শুধু ফেজ তার কাটে-জোড়ে।</span><span class="en">Phase (L) → fuse → COM; NO → bulb → neutral (N). The relay only breaks/makes the phase wire.</span></div>
+  </div>
+  <pre class="code"><code><span class="c">// Most opto relay modules are ACTIVE-LOW: LOW = ON, HIGH = OFF</span>
+<span class="k">const int</span> RELAY = <span class="n">7</span>;
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">digitalWrite</span>(RELAY, HIGH);   <span class="c">// set OFF before making it an output (no click at boot)</span>
+  <span class="f">pinMode</span>(RELAY, OUTPUT);
+}
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(RELAY, LOW);  <span class="f">delay</span>(<span class="n">2000</span>);   <span class="c">// bulb ON</span>
+  <span class="f">digitalWrite</span>(RELAY, HIGH); <span class="f">delay</span>(<span class="n">2000</span>);   <span class="c">// bulb OFF</span>
+}</code></pre>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">প্রথমে ২২০V ছাড়া পরীক্ষা: শুধু VCC/GND/IN লাগিয়ে কোড চালান — ক্লিক শব্দ আর LED দেখুন।</span><span class="en">First test without 220V: connect only VCC/GND/IN and run the code — listen for the click and watch the LED.</span></li>
+    <li><span class="bn">মাল্টিমিটার কন্টিনিউটি মোডে COM–NO তে ধরে দেখুন রিলে চালু হলে বিপ দেয় কিনা।</span><span class="en">Put the multimeter (continuity) on COM–NO and check it beeps when the relay is on.</span></li>
+    <li><span class="bn">H/L জাম্পার থাকলে আপনার কোড অনুযায়ী সেট করুন।</span><span class="en">If there is an H/L jumper, set it to match your code.</span></li>
+    <li><span class="bn">মাল্টি-চ্যানেল বোর্ডে সত্যিকারের আইসোলেশন চাইলে JD-VCC জাম্পার খুলে রিলের জন্য আলাদা ৫V দিন (JD-VCC ও তার GND), আর আরডুইনোর ৫V শুধু VCC তে।</span><span class="en">On multi-channel boards, for true isolation remove the JD-VCC jumper and give the relays a separate 5V (JD-VCC and its GND); the Arduino 5V goes only to VCC.</span></li>
+    <li><span class="bn">মেইন বন্ধ করে ২২০V অংশ লাগান, ফিউজ দিন, বক্সে বন্ধ করুন, তারপর চালু।</span><span class="en">With mains OFF, wire the 220V side, add a fuse, close it in a box, then switch on.</span></li>
+  </ol>
+  <h4><span class="bn">RF ৪৩৩MHz রিমোট রিলে — কোড শেখানো</span><span class="en">RF 433MHz remote relay — learning the code</span></h4>
+  <p><span class="bn">সাধারণত বোর্ডের "Learn" বোতাম চাপলে LED জ্বলে, তারপর রিমোটের বোতাম চাপলে LED ঝিকমিক করে শিখে নেয়। মোড: <b>মোমেন্টারি</b> (চাপ ধরে থাকলে চালু), <b>টগল</b> (এক চাপে চালু, আরেক চাপে বন্ধ), <b>ল্যাচ</b> (এক বোতাম চালু, আরেক বন্ধ)। ঠিক ক্রম আপনার বোর্ডের লিফলেট দেখুন।</span><span class="en">Usually pressing the board's "Learn" button lights the LED, then pressing a remote button makes it blink and learn. Modes: <b>momentary</b> (on while held), <b>toggle</b> (press on, press off), <b>latched</b> (one button on, another off). Check your board's leaflet for the exact sequence.</span></p>
+
+  <h3>⚖️ <span class="bn">রিলে বনাম SSR বনাম কন্টাক্টর</span><span class="en">Relay vs SSR vs contactor</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span class="bn">রিলে মডিউল</span><span class="en">Relay module</span></th><th>SSR</th><th><span class="bn">কন্টাক্টর</span><span class="en">Contactor</span></th></tr>
+    <tr><td><span class="bn">শব্দ</span><span class="en">Noise</span></td><td><span class="bn">ক্লিক করে</span><span class="en">Clicks</span></td><td><span class="bn">নিঃশব্দ</span><span class="en">Silent</span></td><td><span class="bn">জোরে ক্লিক</span><span class="en">Loud clack</span></td></tr>
+    <tr><td><span class="bn">ভালো কাজ</span><span class="en">Best for</span></td><td><span class="bn">বাতি, ছোট ফ্যান, AC/DC দুটোই</span><span class="en">Lights, small fans, AC or DC</span></td><td><span class="bn">হিটার, ঘন ঘন অন-অফ (থার্মোস্ট্যাট)</span><span class="en">Heaters, frequent switching (thermostats)</span></td><td><span class="bn">পাম্প, মোটর, এসি, বড় হিটার</span><span class="en">Pumps, motors, AC units, big heaters</span></td></tr>
+    <tr><td><span class="bn">দুর্বলতা</span><span class="en">Weakness</span></td><td><span class="bn">মোটর স্টার্টে কন্টাক্ট পুড়ে যায়</span><span class="en">Contacts burn on motor starts</span></td><td><span class="bn">গরম হয়, বন্ধ অবস্থায় সামান্য লিক, DC পারে না (AC টাইপ)</span><span class="en">Gets hot, small off-state leakage, can't switch DC (AC type)</span></td><td><span class="bn">কয়েল চালাতে রিলে লাগে, বড়</span><span class="en">Needs a relay to drive its coil, bulky</span></td></tr>
+  </table></div>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">অটো নাইট লাইট, পাম্প কন্ট্রোল, ফ্যান কন্ট্রোল — দেখুন <a href="#k-auto-light" data-section="k-auto-light">শর্তযুক্ত নিয়ন্ত্রণ</a>।</span><span class="en">Auto night light, pump control, fan control — see <a href="#k-auto-light" data-section="k-auto-light">Conditional control</a>.</span></li>
+    <li><span class="bn">RF রিমোট দিয়ে ছাদের পাম্প বা গেটের বাতি নিচ থেকে চালু।</span><span class="en">Switch a rooftop pump or gate light from downstairs with an RF remote.</span></li>
+    <li><span class="bn">৪-চ্যানেল রিলে + ESP8266 = ঘরের ৪টা বাতি মোবাইল থেকে।</span><span class="en">4-channel relay + ESP8266 = four room lights from your phone.</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">রিলে এখন Wi-Fi, Matter আর নিজস্ব অ্যাপসহ তৈরি অবস্থায় আসে — তবে ৫V সিগন্যাল, তাপ আর মোটরের স্টার্ট কারেন্টের নিয়ম বদলায়নি।</span><span class="en">Relays now come ready-made with Wi-Fi, Matter and their own apps — but the rules about signal levels, heat and motor start current haven’t changed.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What&#39;s better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td><span class="bn">অপটো ছাড়া সাধারণ রিলে মডিউল</span><span class="en">Plain relay module without opto</span></td><td><span class="bn">অপটোকাপলার + H/L ট্রিগার জাম্পার মডিউল</span><span class="en">Opto-isolated module with H/L trigger jumper</span></td><td><span class="bn">কন্ট্রোল পাশ আলাদা; কোড অনুযায়ী অ্যাকটিভ-হাই/লো বাছাই</span><span class="en">Control side isolated; choose active-high/low to suit the code</span></td><td>100–150</td><td><span class="bn">যেকোনো নতুন প্রজেক্ট</span><span class="en">Any new project</span></td></tr>
+    <tr><td><span class="bn">আরডুইনো + রিলে বোর্ড + ESP-01</span><span class="en">Arduino + relay board + ESP-01</span></td><td><span class="bn">ESP32 মাল্টি-রিলে বোর্ড (রিলে + ESP32 + পাওয়ার সাপ্লাই এক PCB তে)</span><span class="en">ESP32 multi-relay board (relays + ESP32 + power supply on one PCB)</span></td><td><span class="bn">কম তার; ESPHome/Tasmota দিয়ে ফোন বা Home Assistant থেকে নিয়ন্ত্রণ</span><span class="en">Fewer wires; control from phone or Home Assistant via ESPHome/Tasmota</span></td><td>800–2500</td><td><span class="bn">৪–৮টা লোড Wi-Fi তে</span><span class="en">4–8 loads over Wi-Fi</span></td></tr>
+    <tr><td><span class="bn">পুরোনো Sonoff Basic (ESP8266)</span><span class="en">Old Sonoff Basic (ESP8266)</span></td><td><span class="bn">Sonoff Basic R4 / Mini R4 ধরন (ESP32-C3), Matter সংস্করণও আছে</span><span class="en">Sonoff Basic R4 / Mini R4 class (ESP32-C3), Matter versions too</span></td><td><span class="bn">Mini সুইচবোর্ডের পেছনে আঁটে, পুরোনো দেয়াল-সুইচ S1/S2 তে চলে; Matter = Google/Alexa/Apple/Home Assistant এ সরাসরি</span><span class="en">Mini fits behind the switchboard, keeps the wall switch on S1/S2; Matter = works directly with Google/Alexa/Apple/Home Assistant</span></td><td>1000–2000</td><td><span class="bn">কোডিং ছাড়া রেডিমেড সার্টিফায়েড স্মার্ট সুইচ</span><span class="en">Ready certified smart switch, no coding</span></td></tr>
+    <tr><td><span class="bn">ক্লাউড-নির্ভর সস্তা স্মার্ট সুইচ</span><span class="en">Cheap cloud-only smart switch</span></td><td><span class="bn">Shelly Gen3 / Gen4 ধরনের মিনি রিলে</span><span class="en">Shelly Gen3 / Gen4-class mini relays</span></td><td><span class="bn">খুব ছোট; ইন্টারনেট ছাড়াও লোকাল ওয়েব পেজ/অ্যাপে চলে; PM সংস্করণ ওয়াটও মাপে</span><span class="en">Very small; works locally (web page/app) without internet; PM versions also measure watts</span></td><td>2000–3500</td><td><span class="bn">ইন্টারনেট গেলেও চলা দরকার এমন লাইট/পাম্প</span><span class="en">Lights/pumps that must work when the internet is down</span></td></tr>
+    <tr><td><span class="bn">সাধারণ রিলে (কয়েল সারাক্ষণ কারেন্ট টানে)</span><span class="en">Normal relay (coil draws current all the time)</span></td><td><span class="bn">ল্যাচিং রিলে মডিউল</span><span class="en">Latching relay module</span></td><td><span class="bn">একটা পালসে অন, আরেকটায় অফ — ধরে রাখতে কোনো কারেন্ট লাগে না</span><span class="en">One pulse ON, another OFF — zero current to hold</span></td><td>250–500</td><td><span class="bn">ব্যাটারি/সোলারে চলা প্রজেক্ট</span><span class="en">Battery/solar-powered projects</span></td></tr>
+    <tr><td><span class="bn">সস্তা "Fotek" SSR</span><span class="en">Cheap "Fotek" SSR</span></td><td><span class="bn">ভালো ব্র্যান্ডের জিরো-ক্রস SSR + হিটসিংক; পাম্প/AC (~২kW+) এ কন্টাক্টর</span><span class="en">Good-brand zero-cross SSR + heatsink; a contactor for pumps/AC (~2kW+)</span></td><td><span class="bn">নকল SSR এর লেবেল-রেটিং বাস্তবে অর্ধেকও না; আসলটা ঠান্ডা থাকে</span><span class="en">Fake SSRs don’t even reach half their label; a genuine one runs cool</span></td><td>700–2000</td><td><span class="bn">হিটার, থার্মোস্ট্যাট, বড় মোটর</span><span class="en">Heaters, thermostats, big motors</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড কেনার আগে জানুন</span><span class="en">Know before you upgrade</span></b>
+    <ul>
+      <li><span class="bn">ESP32 এর পিন ৩.৩V। রিলে মডিউলের VCC তে ৫V দিন, IN এ ৩.৩V সিগন্যাল — কিছু ৫V মডিউল ৩.৩V এ ঠিকমতো ট্রিগার হয় না, আগে বেঞ্চে টেস্ট করুন। বুটের সময় নড়ে এমন স্ট্র্যাপিং পিন (GPIO 0, 2, 12, 15) রিলেতে দেবেন না।</span><span class="en">ESP32 pins are 3.3V. Give the relay module 5V on VCC and a 3.3V signal on IN — some 5V modules don’t trigger reliably at 3.3V, so bench-test first. Don’t use strapping pins (GPIO 0, 2, 12, 15) for relays; they toggle at boot.</span></li>
+      <li><span class="bn">লোকাল কন্ট্রোল (Home Assistant, ESPHome, Matter) বাছুন — লোডশেডিং বা ইন্টারনেট গেলে দেয়াল-সুইচ আর লোকাল অ্যাপ চলতেই থাকবে।</span><span class="en">Prefer local control (Home Assistant, ESPHome, Matter) — during load-shedding or an internet outage the wall switch and local app keep working.</span></li>
+      <li><span class="bn">নকল SSR চেনা: খুব হালকা, দাম অস্বাভাবিক কম। অর্ধেক লোডে ১০ মিনিট চালিয়ে হিটসিংক ছুঁয়ে দেখুন (পাওয়ার বন্ধ করে)।</span><span class="en">Spotting a fake SSR: very light, suspiciously cheap. Run it at half load for 10 minutes, then switch off and feel the heatsink.</span></li>
+      <li><span class="bn">স্মার্ট সুইচ/রিলে ২২০V এ বসাতে মেইন MCB বন্ধ করুন, টেস্টারে চেক করুন — শুধু বড়রা, শিশুরা একা কখনো নয়।</span><span class="en">Fitting a smart switch/relay on 220V: switch off the main MCB and check with a tester — adults only, never kids alone.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">উল্টো কাজ করে (HIGH এ বন্ধ)</span><span class="en">Works backwards (OFF on HIGH)</span></td><td><span class="bn">অ্যাকটিভ-LOW মডিউল</span><span class="en">Active-low module</span></td><td><span class="bn">কোডে LOW = চালু, বা H/L জাম্পার</span><span class="en">Use LOW = on in code, or the H/L jumper</span></td></tr>
+    <tr><td><span class="bn">LED জ্বলে, ক্লিক নেই</span><span class="en">LED lights, no click</span></td><td><span class="bn">৫V দুর্বল; ১২V রিলেতে ৫V দেওয়া</span><span class="en">Weak 5V; 5V given to a 12V relay</span></td><td><span class="bn">ভালো সাপ্লাই; রিলের গায়ের কয়েল ভোল্ট দেখুন</span><span class="en">Better supply; check coil voltage on the relay</span></td></tr>
+    <tr><td><span class="bn">রিলে চালু হলে আরডুইনো রিসেট</span><span class="en">Arduino resets when relay switches</span></td><td><span class="bn">কয়েলের কারেন্ট/নয়েজ</span><span class="en">Coil current/noise</span></td><td><span class="bn">JD-VCC দিয়ে আলাদা ৫V; মোটর লোডে স্নাবার</span><span class="en">Separate 5V via JD-VCC; snubber on motor loads</span></td></tr>
+    <tr><td><span class="bn">SSR বন্ধ, তবু LED বাল্ব হালকা জ্বলে</span><span class="en">SSR off but LED bulb glows faintly</span></td><td><span class="bn">SSR এর লিকেজ কারেন্ট</span><span class="en">SSR leakage current</span></td><td><span class="bn">স্বাভাবিক; বাতির জন্য রিলে ভালো, বা বাতির সমান্তরালে লোড রেজিস্টর</span><span class="en">Normal; use a relay for lamps, or a bleeder across the lamp</span></td></tr>
+    <tr><td><span class="bn">কন্টাক্ট আটকে থাকে/পোড়া</span><span class="en">Contacts stuck/burnt</span></td><td><span class="bn">মোটর/কম্প্রেসার স্টার্ট কারেন্ট</span><span class="en">Motor/compressor start current</span></td><td><span class="bn">কন্টাক্টর ব্যবহার করুন</span><span class="en">Use a contactor</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></b>
+    <ul>
+      <li><span class="bn">"১০A" রিলে দিয়ে ১HP পাম্প বা এসি চালাবেন না — মোটর চালুর মুহূর্তে কারেন্ট ৫–৭ গুণ। কন্টাক্টর লাগান, রিলে দিয়ে কন্টাক্টরের কয়েল চালান।</span><span class="en">Don't run a 1HP pump or AC unit on a "10A" relay — motor start current is 5–7×. Use a contactor and drive its coil with the relay.</span></li>
+      <li><span class="bn">বাজারের SSR প্রায়ই নকল ও বাড়িয়ে লেবেল করা — লেবেলের অর্ধেক কারেন্ট ধরুন, হিটসিংক ছাড়া কখনো নয়।</span><span class="en">Market SSRs are often fake and over-rated — assume half the label current, and never without a heatsink.</span></li>
+      <li><span class="bn">AC SSR দিয়ে DC (সোলার, ব্যাটারি) সুইচ করবেন না — একবার চালু হলে আর বন্ধ হবে না।</span><span class="en">Don't switch DC (solar, battery) with an AC SSR — once on, it won't turn off.</span></li>
+      <li><span class="bn">রিলে বোর্ডের নিচে খোলা ২২০V ট্র্যাক থাকে — ধাতব টেবিলে রাখবেন না, বক্সে রাখুন।</span><span class="en">Relay boards have bare 220V tracks underneath — never on a metal table; keep them in a box.</span></li>
+    </ul>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">সবসময় ফেজ তার সুইচ করুন, নিউট্রাল নয় — বন্ধ অবস্থায় বাতির হোল্ডারে বিদ্যুৎ থাকবে না।</span><span class="en">Always switch the phase wire, not neutral — then the lamp holder is dead when off.</span></li>
+      <li><span class="bn">রেডিমেড স্মার্ট সুইচ (Sonoff-ধরন) কেনার সময় ভালো ব্র্যান্ড ও সার্টিফিকেশন দেখুন; সস্তা নকলে ফাঁক কম, আগুনের ঝুঁকি।</span><span class="en">When buying ready smart switches (Sonoff-type) prefer good brands and certification; cheap clones have small gaps and fire risk.</span></li>
+      <li><span class="bn">RF রিমোটের রেঞ্জ বাড়াতে মডিউলের অ্যান্টেনা তার ১৭.৩cm সোজা রাখুন।</span><span class="en">To extend RF range, keep the module's antenna wire straight at 17.3cm.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== MOTOR DRIVERS & AC REGULATOR ===================== -->
+<section class="page" id="m-motor-ac">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>⚙️ <span class="bn">মোটর ড্রাইভার ও AC ভোল্টেজ রেগুলেটর</span><span class="en">Motor drivers &amp; AC voltage regulator</span></h2>
+    <p class="lead"><span class="bn">মোটর ঘোরানো, দিক বদলানো, স্পিড কমানো-বাড়ানো — DC মোটরের জন্য L298N ও PWM কন্ট্রোলার, স্টেপারের জন্য A4988, আর ২২০V হিটার/ড্রিলের জন্য SCR রেগুলেটর।</span><span class="en">Spin a motor, reverse it, change its speed — L298N and PWM controllers for DC motors, A4988 for steppers, and an SCR regulator for 220V heaters/drills.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳১৫০–৫০০</span><span class="en">approx ৳150–500</span></span>
+      <span class="tag mains"><span class="bn">AC রেগুলেটর ২২০V</span><span class="en">AC regulator is 220V</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 420 230" role="img" aria-label="L298N motor driver board">
+      <rect x="60" y="30" width="300" height="160" rx="8" fill="#b91c1c"/>
+      <rect x="165" y="45" width="90" height="70" fill="#111827"/><path d="M175 45 V30 M190 45 V30 M205 45 V30 M220 45 V30 M235 45 V30" stroke="#94a3b8" stroke-width="3"/>
+      <text x="210" y="85" font-size="12" fill="#e2e8f0" text-anchor="middle">heatsink</text>
+      <rect x="62" y="60" width="26" height="50" fill="#0ea5e9"/><rect x="332" y="60" width="26" height="50" fill="#0ea5e9"/>
+      <text x="52" y="78" font-size="11" text-anchor="end">OUT1</text><text x="52" y="100" font-size="11" text-anchor="end">OUT2</text>
+      <text x="368" y="78" font-size="11">OUT3</text><text x="368" y="100" font-size="11">OUT4</text>
+      <rect x="85" y="150" width="75" height="30" fill="#0ea5e9"/><text x="122" y="205" font-size="11" text-anchor="middle">12V GND 5V</text>
+      <rect x="200" y="155" width="120" height="16" fill="#111827"/>
+      <text x="260" y="205" font-size="11" text-anchor="middle">ENA IN1 IN2 IN3 IN4 ENB</text>
+      <rect x="110" y="125" width="18" height="10" fill="#111827"/><text x="119" y="122" font-size="9" fill="#fde047" text-anchor="middle">5V-EN</text>
+    </svg>
+    <div class="caption"><span class="bn">L298N বোর্ড: দুই পাশে দুই মোটর (OUT1/2, OUT3/4), নিচে পাওয়ার আর কন্ট্রোল পিন। ENA/ENB তে জাম্পার থাকলে ফুল স্পিড।</span><span class="en">L298N board: two motors on the sides (OUT1/2, OUT3/4), power and control pins at the bottom. Jumpers on ENA/ENB = full speed.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">আরডুইনোর পিন মাত্র ~২০mA দিতে পারে, মোটর চায় ৫০০mA–২A। মোটর ড্রাইভার হলো "শক্তিশালী হাত" — ছোট সিগন্যাল শুনে বড় কারেন্ট মোটরে পাঠায়। <b>H-ব্রিজ</b> চারটা সুইচ দিয়ে মোটরের তারের পোলারিটি উল্টাতে পারে, তাই দিক বদলায়। <b>PWM</b> মানে খুব দ্রুত অন-অফ — অন সময় বেশি হলে স্পিড বেশি।</span><span class="en">An Arduino pin gives only ~20mA; a motor wants 500mA–2A. A motor driver is the "strong arm" — it listens to a small signal and sends big current to the motor. An <b>H-bridge</b> uses four switches to flip the motor's polarity, so it changes direction. <b>PWM</b> means switching on/off very fast — more on-time = more speed.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specifications</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মডিউল</span><span class="en">Module</span></th><th><span class="bn">কাজ</span><span class="en">Job</span></th><th><span class="bn">ভোল্টেজ</span><span class="en">Voltage</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">নোট</span><span class="en">Notes</span></th><th>~৳</th></tr>
+    <tr><td>L298N</td><td><span class="bn">২টা DC মোটর বা ১টা স্টেপার</span><span class="en">2 DC motors or 1 stepper</span></td><td>5–35V</td><td><span class="bn">~২A/চ্যানেল</span><span class="en">~2A/channel</span></td><td><span class="bn">~২V ড্রপ, গরম হয়</span><span class="en">~2V drop, runs warm</span></td><td>200–300</td></tr>
+    <tr><td>TB6612FNG</td><td><span class="bn">২টা ছোট DC মোটর</span><span class="en">2 small DC motors</span></td><td><span class="bn">মোটর ১৫V পর্যন্ত</span><span class="en">motor up to 15V</span></td><td><span class="bn">~১A টানা</span><span class="en">~1A continuous</span></td><td><span class="bn">MOSFET, কম গরম</span><span class="en">MOSFET, cooler</span></td><td>250–400</td></tr>
+    <tr><td>L9110S</td><td><span class="bn">২টা খেলনা মোটর</span><span class="en">2 toy motors</span></td><td>2.5–12V</td><td>~0.8A</td><td><span class="bn">ছোট, সস্তা</span><span class="en">Tiny, cheap</span></td><td>100–150</td></tr>
+    <tr><td><span class="bn">PWM স্পিড কন্ট্রোলার</span><span class="en">PWM speed controller</span></td><td><span class="bn">১টা DC মোটর/LED, নব দিয়ে</span><span class="en">1 DC motor/LED, by knob</span></td><td><span class="bn">যেমন ১২–৪০V</span><span class="en">e.g. 12–40V</span></td><td><span class="bn">যেমন ১০A (লেবেল দেখুন)</span><span class="en">e.g. 10A (see label)</span></td><td><span class="bn">শুধু DC; দিক বদলায় না</span><span class="en">DC only; no reversing</span></td><td>250–500</td></tr>
+    <tr><td>A4988 / DRV8825</td><td><span class="bn">স্টেপার মোটর</span><span class="en">Stepper motor</span></td><td>8–35V / 8–45V</td><td><span class="bn">~১–২A (Vref পট দিয়ে লিমিট)</span><span class="en">~1–2A (limit set by Vref pot)</span></td><td><span class="bn">হিটসিংক দিন</span><span class="en">Add heatsink</span></td><td>150–300</td></tr>
+    <tr><td><span class="bn">২০০০W SCR/ট্রায়াক AC রেগুলেটর</span><span class="en">2000W SCR/triac AC regulator</span></td><td><span class="bn">২২০V রেজিস্টিভ লোডের পাওয়ার কমানো</span><span class="en">Reduce power of 220V resistive loads</span></td><td>220V AC</td><td><span class="bn">লেবেল ২০০০W — অর্ধেক ধরুন</span><span class="en">Label 2000W — assume half</span></td><td><span class="bn">হিটসিংক লাইভ হতে পারে!</span><span class="en">Heatsink may be live!</span></td><td>200–350</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং ১: আরডুইনো → L298N → DC মোটর</span><span class="en">Wiring 1: Arduino → L298N → DC motor</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">L298N পিন</span><span class="en">L298N pin</span></th><th><span class="bn">কোথায়</span><span class="en">Goes to</span></th></tr>
+    <tr><td>12V</td><td><span class="bn">মোটর ব্যাটারি + (যেমন ৭.৪–১২V)</span><span class="en">Motor battery + (e.g. 7.4–12V)</span></td></tr>
+    <tr><td>GND</td><td><span class="bn">ব্যাটারি − <b>এবং</b> আরডুইনো GND (কমন গ্রাউন্ড জরুরি)</span><span class="en">Battery − <b>and</b> Arduino GND (common ground is a must)</span></td></tr>
+    <tr><td>ENA</td><td><span class="bn">জাম্পার খুলে আরডুইনো D9 (PWM) — স্পিড</span><span class="en">Remove jumper, to Arduino D9 (PWM) — speed</span></td></tr>
+    <tr><td>IN1 / IN2</td><td>D8 / D7 — <span class="bn">দিক</span><span class="en">direction</span></td></tr>
+    <tr><td>OUT1 / OUT2</td><td><span class="bn">মোটরের দুই তার</span><span class="en">The motor's two wires</span></td></tr>
+  </table></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>ENA</th><th>IN1</th><th>IN2</th><th><span class="bn">মোটর</span><span class="en">Motor</span></th></tr>
+    <tr><td>HIGH/PWM</td><td>HIGH</td><td>LOW</td><td><span class="bn">সামনে</span><span class="en">Forward</span></td></tr>
+    <tr><td>HIGH/PWM</td><td>LOW</td><td>HIGH</td><td><span class="bn">পেছনে</span><span class="en">Reverse</span></td></tr>
+    <tr><td>HIGH</td><td><span class="bn">একই</span><span class="en">same</span></td><td><span class="bn">একই</span><span class="en">same</span></td><td><span class="bn">ব্রেক (দ্রুত থামে)</span><span class="en">Brake (fast stop)</span></td></tr>
+    <tr><td>LOW</td><td>X</td><td>X</td><td><span class="bn">ফ্রি ঘুরে থামে (কোস্ট)</span><span class="en">Coast (free-runs to stop)</span></td></tr>
+  </table></div>
+  <pre class="code"><code><span class="k">const int</span> ENA = <span class="n">9</span>, IN1 = <span class="n">8</span>, IN2 = <span class="n">7</span>;
+<span class="k">void</span> <span class="f">setup</span>() { <span class="f">pinMode</span>(ENA, OUTPUT); <span class="f">pinMode</span>(IN1, OUTPUT); <span class="f">pinMode</span>(IN2, OUTPUT); }
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="f">digitalWrite</span>(IN1, HIGH); <span class="f">digitalWrite</span>(IN2, LOW);   <span class="c">// forward</span>
+  <span class="f">analogWrite</span>(ENA, <span class="n">180</span>);                           <span class="c">// speed 0–255</span>
+  <span class="f">delay</span>(<span class="n">3000</span>);
+  <span class="f">analogWrite</span>(ENA, <span class="n">0</span>); <span class="f">delay</span>(<span class="n">500</span>);                 <span class="c">// stop before reversing</span>
+  <span class="f">digitalWrite</span>(IN1, LOW);  <span class="f">digitalWrite</span>(IN2, HIGH);  <span class="c">// reverse</span>
+  <span class="f">analogWrite</span>(ENA, <span class="n">180</span>); <span class="f">delay</span>(<span class="n">3000</span>);
+  <span class="f">analogWrite</span>(ENA, <span class="n">0</span>); <span class="f">delay</span>(<span class="n">500</span>);
+}</code></pre>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং ২: ২০০০W AC রেগুলেটর (লোডের সাথে সিরিজে)</span><span class="en">Wiring 2: 2000W AC regulator (in series with the load)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 580 210" role="img" aria-label="AC SCR regulator in series with load">
+      <rect x="10" y="10" width="560" height="190" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="6 4"/>
+      <text x="290" y="32" font-size="13" fill="#dc2626" text-anchor="middle">220V — adults only, inside a box</text>
+      <text x="30" y="75" font-size="14" fill="#dc2626">L</text><text x="30" y="175" font-size="14">N</text>
+      <path d="M45 70 H90" stroke="#dc2626" stroke-width="3"/>
+      <rect x="90" y="61" width="40" height="18" rx="3" fill="#fff" stroke="#334155"/><text x="110" y="74" font-size="10" text-anchor="middle">fuse</text>
+      <path d="M130 70 H200" stroke="#dc2626" stroke-width="3"/>
+      <rect x="200" y="50" width="140" height="70" rx="6" fill="#1d4ed8"/><text x="270" y="82" font-size="12" fill="#fff" text-anchor="middle">SCR regulator</text>
+      <circle cx="270" cy="102" r="9" fill="#e2e8f0"/><text x="270" y="140" font-size="11" text-anchor="middle">knob</text>
+      <rect x="225" y="38" width="90" height="12" fill="#94a3b8"/><text x="270" y="47" font-size="9" text-anchor="middle">heatsink (LIVE?)</text>
+      <path d="M340 70 H440" stroke="#dc2626" stroke-width="3"/>
+      <rect x="440" y="55" width="100" height="40" rx="6" fill="#f97316"/><text x="490" y="80" font-size="12" fill="#fff" text-anchor="middle">heater</text>
+      <path d="M490 95 V170 H45" stroke="#111827" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="caption"><span class="bn">L → ফিউজ → রেগুলেটর → লোড → N। কিছু বোর্ডে ২টা টার্মিনাল (ফেজে সিরিজে), কিছুতে ৪টা (IN L/N, OUT L/N) — বোর্ডের লেখা অনুযায়ী লাগান।</span><span class="en">L → fuse → regulator → load → N. Some boards have 2 terminals (in series on the phase), others 4 (IN L/N, OUT L/N) — follow the board's marking.</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">L298N: ১২V এর বেশি সাপ্লাই হলে "5V-EN" জাম্পার খুলুন আর আরডুইনোকে আলাদা ৫V দিন — নইলে বোর্ডের রেগুলেটর পুড়বে।</span><span class="en">L298N: if the supply is above 12V, remove the "5V-EN" jumper and power the Arduino separately — otherwise the onboard regulator burns.</span></li>
+    <li><span class="bn">L298N এ ~২V ড্রপ হয়: ৬V মোটর চালাতে ~৮V সাপ্লাই দিন।</span><span class="en">The L298N drops ~2V: to run a 6V motor give it ~8V.</span></li>
+    <li><span class="bn">PWM কন্ট্রোলার: সাপ্লাই + / − আর মোটর + / − ঠিক জায়গায়; নব সর্বনিম্নে রেখে চালু করে ধীরে বাড়ান।</span><span class="en">PWM controller: supply +/− and motor +/− in the right places; start with the knob at minimum and raise slowly.</span></li>
+    <li><span class="bn">A4988: মোটর না লাগিয়ে Vref পট সেট করুন (মাল্টিমিটার পট-স্ক্রু থেকে GND)। কারেন্ট লিমিট = Vref ÷ (8 × Rsense); সাধারণ বোর্ডে Rsense = 0.1Ω হলে I = 1.25 × Vref। আপনার বোর্ডের Rsense দেখে নিন।</span><span class="en">A4988: set the Vref pot before connecting the motor (multimeter from the pot screw to GND). Current limit = Vref ÷ (8 × Rsense); with the common 0.1Ω Rsense, I = 1.25 × Vref. Check your board's Rsense.</span></li>
+    <li><span class="bn">AC রেগুলেটর: মেইন বন্ধ করে লাগান, বক্সে বন্ধ করুন, নব সর্বনিম্নে রেখে চালু।</span><span class="en">AC regulator: wire with mains OFF, close it in a box, switch on with the knob at minimum.</span></li>
+  </ol>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">L298N + ২টা গিয়ার মোটর + আরডুইনো = রোবট কার (লাইন ফলোয়ার, অবস্টাকল অ্যাভয়ডার)।</span><span class="en">L298N + 2 gear motors + Arduino = robot car (line follower, obstacle avoider).</span></li>
+    <li><span class="bn">PWM কন্ট্রোলার দিয়ে ১২V DC ফ্যান, পানির পাম্প বা LED স্ট্রিপের স্পিড/উজ্জ্বলতা।</span><span class="en">PWM controller for the speed/brightness of a 12V DC fan, water pump or LED strip.</span></li>
+    <li><span class="bn">AC রেগুলেটর দিয়ে সোল্ডারিং আয়রনের তাপ কমানো বা ড্রিলের স্পিড কমানো।</span><span class="en">AC regulator to turn down a soldering iron's heat or a drill's speed.</span></li>
+    <li><span class="bn">A4988 + স্টেপার = ছোট CNC, ক্যামেরা স্লাইডার।</span><span class="en">A4988 + stepper = small CNC, camera slider.</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">মোটর ড্রাইভারে এখন MOSFET ও "সাইলেন্ট" চিপের যুগ; আর বাংলাদেশের বাসায় সবচেয়ে বড় পরিবর্তন — BLDC সিলিং ফ্যান।</span><span class="en">Motor drivers have moved to MOSFET and "silent" chips; and the biggest change in Bangladeshi homes — the BLDC ceiling fan.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What&#39;s better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>L298N</td><td><span class="bn">DRV8833 (ছোট মোটর, ~২.৭–১০.৮V)</span><span class="en">DRV8833 (small motors, ~2.7–10.8V)</span></td><td><span class="bn">MOSFET ব্রিজ — ২V ড্রপ নেই, প্রায় গরম হয় না, ব্যাটারি বেশি চলে</span><span class="en">MOSFET bridge — no 2V drop, barely warms up, longer battery life</span></td><td>100–200</td><td><span class="bn">২টা ১৮৬৫০ (৭.৪V) এ রোবট কার</span><span class="en">Robot car on 2×18650 (7.4V)</span></td></tr>
+    <tr><td><span class="bn">বড় মোটরে L298N</span><span class="en">L298N on big motors</span></td><td><span class="bn">BTS7960 H-ব্রিজ (৪৩A পিক)</span><span class="en">BTS7960 H-bridge (43A peak)</span></td><td><span class="bn">১২–২৪V ওয়াইপার/গিয়ার মোটরের বড় কারেন্ট সামলায়</span><span class="en">Handles the big current of 12–24V wiper/gear motors</span></td><td>600–900</td><td><span class="bn">৫–১৫A টানা মোটর: গেট, হুইলচেয়ার, বড় রোবট</span><span class="en">Motors drawing 5–15A: gates, wheelchairs, big robots</span></td></tr>
+    <tr><td><span class="bn">ব্রাশ DC মোটর</span><span class="en">Brushed DC motor</span></td><td><span class="bn">হল-সেন্সর BLDC ড্রাইভার বোর্ড</span><span class="en">Hall-sensor BLDC driver board</span></td><td><span class="bn">হোভারবোর্ড/ই-বাইক মোটর চালায়; স্পিড পট আর দিক বদল</span><span class="en">Runs hoverboard/e-bike motors; speed pot and direction</span></td><td>800–2500</td><td><span class="bn">পুরোনো হোভারবোর্ড মোটর কাজে লাগানো (মোটর ও বোর্ডের ভোল্ট মেলান)</span><span class="en">Reusing old hoverboard motors (match motor and board voltage)</span></td></tr>
+    <tr><td>A4988 / DRV8825</td><td><span class="bn">TMC2208 / TMC2209</span><span class="en">TMC2208 / TMC2209</span></td><td><span class="bn">প্রায় নিঃশব্দ (StealthChop), মসৃণ, ঠান্ডা; TMC2209 এ UART আর সেন্সর ছাড়া হোমিং</span><span class="en">Near-silent (StealthChop), smoother, cooler; TMC2209 adds UART and sensorless homing</span></td><td>300–600</td><td><span class="bn">৩D প্রিন্টার, CNC, ক্যামেরা স্লাইডার — ঘরে শব্দ চান না</span><span class="en">3D printer, CNC, camera slider — where you want quiet</span></td></tr>
+    <tr><td><span class="bn">সাধারণ সিলিং ফ্যান + ট্রায়াক/স্টেপ রেগুলেটর</span><span class="en">Ordinary ceiling fan + triac/step regulator</span></td><td><span class="bn">BLDC সিলিং ফ্যান (~২৮–৩৫W) নিজের রিমোটসহ</span><span class="en">BLDC ceiling fan (~28–35W) with its own remote</span></td><td><span class="bn">~৭৫W এর জায়গায় অর্ধেকেরও কম; IPS এ অনেক বেশি সময় চলে</span><span class="en">Less than half of ~75W; runs much longer on an IPS</span></td><td>4500–8000</td><td><span class="bn">পুরোনো ফ্যান বদলানো, IPS/সোলার বাসা</span><span class="en">Replacing old fans; IPS/solar homes</span></td></tr>
+    <tr><td><span class="bn">ডিরেক্ট/স্টার-ডেল্টা স্টার্টার (৩-ফেজ পাম্প)</span><span class="en">DOL/star-delta starter (3-phase pump)</span></td><td><span class="bn">VFD (ভ্যারিয়েবল ফ্রিকোয়েন্সি ড্রাইভ)</span><span class="en">VFD (variable frequency drive)</span></td><td><span class="bn">সফট স্টার্ট, স্পিড কন্ট্রোল, পাম্পে বিদ্যুৎ সাশ্রয়</span><span class="en">Soft start, speed control, energy saving on pumps</span></td><td>8000+</td><td><span class="bn">কারখানা/সেচের ৩-ফেজ মোটর — শুধু অভিজ্ঞ ইলেকট্রিশিয়ান</span><span class="en">Factory/irrigation 3-phase motors — qualified electrician only</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড কেনার আগে জানুন</span><span class="en">Know before you upgrade</span></b>
+    <ul>
+      <li><span class="bn">⚠️ BLDC ফ্যানে কখনো ট্রায়াক/ডিমার বা পুরোনো ফ্যান রেগুলেটর লাগাবেন না — ভেতরের ইলেকট্রনিক ড্রাইভার নষ্ট হয়। পুরোনো রেগুলেটর খুলে সাধারণ সুইচে সরাসরি দিন (মেইন বন্ধ করে, বড়দের দিয়ে), স্পিড রিমোটে।</span><span class="en">⚠️ Never put a triac/dimmer or an old fan regulator on a BLDC fan — it kills the electronic driver inside. Remove the old regulator and feed it straight through a plain switch (mains off, by an adult); set speed with the remote.</span></li>
+      <li><span class="bn">TMC2208/2209 এর Vref সূত্র A4988 এর মতো নয় — বোর্ড বিক্রেতার শিট দেখে কারেন্ট সেট করুন।</span><span class="en">The TMC2208/2209 Vref formula is not the A4988 one — set the current from your board seller’s sheet.</span></li>
+      <li><span class="bn">BTS7960 এ হিটসিংক, মোটা তার আর ব্যাটারির পাশে ফিউজ বাধ্যতামূলক।</span><span class="en">A BTS7960 needs a heatsink, thick wires and a fuse at the battery.</span></li>
+      <li><span class="bn">VFD শুধু ৩-ফেজ ইন্ডাকশন মোটরের জন্য — ক্যাপাসিটর-স্টার্ট সিঙ্গেল-ফেজ পাম্পে চলবে না। ২২০V/৪০০V কাজ শুধু অভিজ্ঞ ইলেকট্রিশিয়ান, শিশুরা কখনো নয়।</span><span class="en">A VFD is only for 3-phase induction motors — not capacitor-start single-phase pumps. 220V/400V work is for qualified electricians only, never kids.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">মোটর গুনগুন করে, ঘোরে না</span><span class="en">Motor hums, won't spin</span></td><td><span class="bn">PWM কম, সাপ্লাই দুর্বল, L298N এর ড্রপ</span><span class="en">PWM too low, weak supply, L298N drop</span></td><td><span class="bn">PWM বাড়ান (&gt;১০০), ভালো ব্যাটারি</span><span class="en">Raise PWM (&gt;100), better battery</span></td></tr>
+    <tr><td><span class="bn">কিছুই হয় না</span><span class="en">Nothing happens</span></td><td><span class="bn">কমন GND নেই; ENA জাম্পার/পিন নেই</span><span class="en">No common GND; ENA jumper/pin missing</span></td><td><span class="bn">GND জুড়ুন; ENA চেক</span><span class="en">Join GNDs; check ENA</span></td></tr>
+    <tr><td><span class="bn">মোটর চালু হলে আরডুইনো রিসেট</span><span class="en">Arduino resets when motor starts</span></td><td><span class="bn">ব্যাটারি ভোল্ট পড়ে যায়, নয়েজ</span><span class="en">Battery sags, noise</span></td><td><span class="bn">মোটরে ১০০nF, আলাদা সাপ্লাই</span><span class="en">100nF on motor, separate supply</span></td></tr>
+    <tr><td><span class="bn">স্টেপার কাঁপে, ঘোরে না</span><span class="en">Stepper jitters, won't turn</span></td><td><span class="bn">কয়েলের জোড়া ভুল, কারেন্ট কম</span><span class="en">Coil pairs wrong, current too low</span></td><td><span class="bn">মিটারে জোড়া খুঁজুন (কম Ω = এক কয়েল); Vref বাড়ান</span><span class="en">Find pairs with the meter (low Ω = one coil); raise Vref</span></td></tr>
+    <tr><td><span class="bn">AC রেগুলেটরে লোড ঝিকমিক/গুনগুন</span><span class="en">Load flickers/hums on AC regulator</span></td><td><span class="bn">ভুল ধরনের লোড (LED/মোটর)</span><span class="en">Wrong type of load (LED/motor)</span></td><td><span class="bn">শুধু রেজিস্টিভ/ইউনিভার্সাল মোটর লোড</span><span class="en">Only resistive/universal-motor loads</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></b>
+    <ul>
+      <li><span class="bn">AC রেগুলেটর দিয়ে চালাবেন না: LED বাল্ব/ড্রাইভার, মোবাইল চার্জার, ট্রান্সফরমার, ফ্রিজ/কম্প্রেসার, ক্যাপাসিটর মোটরের পাম্প। সিলিং ফ্যানের জন্য দোকানের সঠিক ফ্যান রেগুলেটর ব্যবহার করুন। ভালো চলে: হিটার, সোল্ডারিং আয়রন, ফিলামেন্ট বাল্ব, ড্রিল/গ্রাইন্ডার (ইউনিভার্সাল মোটর)।</span><span class="en">Do NOT use an AC regulator on: LED bulbs/drivers, phone chargers, transformers, fridges/compressors, capacitor-motor pumps. Use a proper fan regulator for ceiling fans. Good for: heaters, soldering irons, filament bulbs, drills/grinders (universal motors).</span></li>
+      <li><span class="bn">AC রেগুলেটরের হিটসিংক অনেক সময় SCR/ট্রায়াকের ট্যাবের সাথে লাগানো — তাতে ২২০V থাকতে পারে। চালু অবস্থায় হাত দেবেন না।</span><span class="en">The AC regulator's heatsink is often bolted to the SCR/triac tab — it can be at 220V. Never touch it while powered.</span></li>
+      <li><span class="bn">PWM DC কন্ট্রোলার ২২০V AC তে লাগাবেন না।</span><span class="en">Never connect a PWM DC controller to 220V AC.</span></li>
+      <li><span class="bn">চালু অবস্থায় স্টেপার মোটরের তার খুলবেন না — A4988 পুড়ে যায়।</span><span class="en">Don't unplug a stepper while powered — it kills the A4988.</span></li>
+    </ul>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">ব্যাটারি রোবটে L298N এর বদলে TB6612FNG নিন — একই কাজ, অনেক কম গরম, ব্যাটারি বেশিক্ষণ।</span><span class="en">For battery robots, pick a TB6612FNG over the L298N — same job, much cooler, longer battery life.</span></li>
+      <li><span class="bn">দিক বদলানোর আগে মোটর ০.৩–০.৫ সেকেন্ড থামান — ড্রাইভার ও গিয়ার বাঁচে।</span><span class="en">Stop the motor for 0.3–0.5 s before reversing — saves the driver and gears.</span></li>
+      <li><span class="bn">প্রতিটি DC মোটরের দুই টার্মিনালে ০.১µF সিরামিক ক্যাপাসিটর সোল্ডার করুন — নয়েজ অনেক কমে।</span><span class="en">Solder a 0.1µF ceramic capacitor across every DC motor's terminals — noise drops a lot.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== AUDIO ===================== -->
+<section class="page" id="m-audio">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">রেডিমেড মডিউল</span><span class="en">Ready-made modules</span></div>
+    <h2>🔊 <span class="bn">অডিও অ্যাম্প ও ব্লুটুথ MP3 বোর্ড</span><span class="en">Audio amplifier &amp; Bluetooth MP3 boards</span></h2>
+    <p class="lead"><span class="bn">নিজের ব্লুটুথ স্পিকার বানানো বা পুরোনো সাউন্ড বক্স নতুন করা — ছোট অ্যাম্প বোর্ড আর MP3 ডিকোডার দিয়ে খুব সহজ।</span><span class="en">Build your own Bluetooth speaker or revive an old sound box — easy with small amp boards and an MP3 decoder.</span></p>
+    <div class="tags">
+      <span class="tag lvl1"><span class="bn">সহজ-মাঝারি</span><span class="en">Beginner–intermediate</span></span>
+      <span class="tag kids"><span class="bn">কিডস (PAM8403, বড়দের সাথে)</span><span class="en">Kids (PAM8403, with adult)</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৫০–৯০০</span><span class="en">approx ৳50–900</span></span>
+      <span class="tag new"><span class="bn">🆕 ২০২৬ আপডেট</span><span class="en">🆕 2026 update</span></span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 420 200" role="img" aria-label="PAM8403 amplifier board">
+      <rect x="100" y="40" width="220" height="110" rx="8" fill="#15803d"/>
+      <rect x="185" y="70" width="50" height="40" fill="#1f2937"/><text x="210" y="94" font-size="9" fill="#e2e8f0" text-anchor="middle">PAM8403</text>
+      <circle cx="140" cy="95" r="18" fill="#94a3b8"/><circle cx="140" cy="95" r="7" fill="#475569"/><text x="140" y="132" font-size="10" fill="#e2e8f0" text-anchor="middle">volume</text>
+      <text x="90" y="62" font-size="12" text-anchor="end" fill="#dc2626">5V</text><text x="90" y="80" font-size="12" text-anchor="end">GND</text>
+      <text x="90" y="112" font-size="12" text-anchor="end">L in</text><text x="90" y="128" font-size="12" text-anchor="end">G</text><text x="90" y="144" font-size="12" text-anchor="end">R in</text>
+      <text x="330" y="62" font-size="12">L+</text><text x="330" y="80" font-size="12">L−</text>
+      <text x="330" y="125" font-size="12">R+</text><text x="330" y="143" font-size="12">R−</text>
+      <text x="210" y="180" font-size="12" text-anchor="middle" fill="#dc2626">L− / R− are NOT ground!</text>
+    </svg>
+    <div class="caption"><span class="bn">PAM8403: ৫V পাওয়ার, L/G/R অডিও ইনপুট, দুই স্পিকারের জন্য L+/L− ও R+/R−।</span><span class="en">PAM8403: 5V power, L/G/R audio input, L+/L− and R+/R− for two speakers.</span></div>
+  </div>
+
+  <h3>🔍 <span class="bn">কী করে?</span><span class="en">What does it do?</span></h3>
+  <p><span class="bn">মোবাইলের হেডফোন সিগন্যাল খুব দুর্বল — বড় স্পিকার নাড়াতে পারে না। অ্যাম্প সেই ছোট তরঙ্গের হুবহু বড় কপি বানায়। <b>ক্লাস-D</b> অ্যাম্প (PAM8403, TPA3116) সুইচিং করে, তাই ৮৫–৯০% দক্ষ আর কম গরম; <b>ক্লাস-AB</b> (TDA2030/2050) পুরোনো ধরন, ~৫০–৬০% দক্ষ, বড় হিটসিংক লাগে। <b>BTL</b> আউটপুট মানে স্পিকারের দুই তারই অ্যাম্প চালায় — কোনোটাই গ্রাউন্ড নয়।</span><span class="en">A phone's headphone signal is weak — it can't move a big speaker. An amp makes a bigger exact copy of that small wave. <b>Class-D</b> amps (PAM8403, TPA3116) switch, so they're 85–90% efficient and cool; <b>class-AB</b> (TDA2030/2050) is the older type, ~50–60% efficient and needs a big heatsink. A <b>BTL</b> output means the amp drives both speaker wires — neither is ground.</span></p>
+
+  <h3>📋 <span class="bn">স্পেসিফিকেশন</span><span class="en">Specifications</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বোর্ড</span><span class="en">Board</span></th><th><span class="bn">সাপ্লাই</span><span class="en">Supply</span></th><th><span class="bn">আউটপুট</span><span class="en">Output</span></th><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">নোট</span><span class="en">Notes</span></th><th>~৳</th></tr>
+    <tr><td>PAM8403</td><td>5V</td><td><span class="bn">২×৩W (৪Ω)</span><span class="en">2×3W (4Ω)</span></td><td><span class="bn">ক্লাস-D, BTL</span><span class="en">Class-D, BTL</span></td><td><span class="bn">USB/পাওয়ার ব্যাংকে চলে</span><span class="en">Runs from USB/power bank</span></td><td>50–80</td></tr>
+    <tr><td>TPA3116D2</td><td>12–24V</td><td><span class="bn">২×৫০W পর্যন্ত (বোর্ড অনুযায়ী)</span><span class="en">up to 2×50W (by board)</span></td><td><span class="bn">ক্লাস-D, BTL</span><span class="en">Class-D, BTL</span></td><td><span class="bn">১৯–২৪V ৪–৫A সাপ্লাই ভালো</span><span class="en">A 19–24V 4–5A supply works well</span></td><td>500–900</td></tr>
+    <tr><td>TDA2030 / TDA2050</td><td><span class="bn">একক বা ডুয়াল রেইল (±)</span><span class="en">Single or dual rail (±)</span></td><td><span class="bn">~১৪–১৮W / ~৩০W</span><span class="en">~14–18W / ~30W</span></td><td><span class="bn">ক্লাস-AB</span><span class="en">Class-AB</span></td><td><span class="bn">বড় হিটসিংক, সাবউফারে জনপ্রিয়</span><span class="en">Big heatsink, popular for subwoofers</span></td><td>100–250</td></tr>
+    <tr><td>TDA7297</td><td>~12V (6.5–18V)</td><td><span class="bn">২×১০–১৫W</span><span class="en">2×10–15W</span></td><td><span class="bn">ক্লাস-AB, BTL</span><span class="en">Class-AB, BTL</span></td><td><span class="bn">১২V অ্যাডাপ্টারে সহজ</span><span class="en">Easy on a 12V adapter</span></td><td>200–300</td></tr>
+    <tr><td><span class="bn">ব্লুটুথ MP3 ডিকোডার</span><span class="en">Bluetooth MP3 decoder</span></td><td><span class="bn">৫V বা ১২V সংস্করণ</span><span class="en">5V or 12V version</span></td><td><span class="bn">লাইন আউট (কিছুতে ছোট অ্যাম্প)</span><span class="en">Line out (some have a small amp)</span></td><td>USB/TF/FM/BT</td><td><span class="bn">রিমোটসহ</span><span class="en">With remote</span></td><td>200–400</td></tr>
+  </table></div>
+
+  <h3>🔌 <span class="bn">ওয়্যারিং: ব্লুটুথ বোর্ড → অ্যাম্প → স্পিকার</span><span class="en">Wiring: Bluetooth board → amp → speakers</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 240" role="img" aria-label="Bluetooth board to amplifier to speakers">
+      <rect x="20" y="20" width="130" height="50" rx="6" fill="#1f2937"/><text x="85" y="50" font-size="13" fill="#fde047" text-anchor="middle">12V 3A PSU</text>
+      <rect x="20" y="120" width="130" height="80" rx="6" fill="#1d4ed8"/><text x="85" y="160" font-size="12" fill="#fff" text-anchor="middle">BT/MP3 board</text>
+      <rect x="250" y="100" width="130" height="110" rx="6" fill="#15803d"/><text x="315" y="160" font-size="13" fill="#fff" text-anchor="middle">Amp (TDA7297)</text>
+      <path d="M150 35 H315 V100" stroke="#dc2626" stroke-width="3" fill="none"/><path d="M150 55 H295 V100" stroke="#111827" stroke-width="3" fill="none"/>
+      <path d="M100 70 V120" stroke="#dc2626" stroke-width="2"/><path d="M60 70 V120" stroke="#111827" stroke-width="2"/>
+      <path d="M150 140 H250" stroke="#64748b" stroke-width="3"/><path d="M150 160 H250" stroke="#64748b" stroke-width="3"/><path d="M150 180 H250" stroke="#111827" stroke-width="3"/>
+      <text x="200" y="135" font-size="11" text-anchor="middle">L</text><text x="200" y="155" font-size="11" text-anchor="middle">R</text><text x="200" y="197" font-size="11" text-anchor="middle">G (shielded)</text>
+      <path d="M380 125 H470" stroke="#dc2626" stroke-width="3"/><path d="M380 145 H470" stroke="#111827" stroke-width="3"/>
+      <path d="M380 175 H470" stroke="#dc2626" stroke-width="3"/><path d="M380 195 H470" stroke="#111827" stroke-width="3"/>
+      <polygon points="470,120 490,120 520,100 520,170 490,150 470,150" fill="#334155"/><text x="555" y="140" font-size="12">L spk</text>
+      <polygon points="470,170 490,170 520,150 520,220 490,200 470,200" fill="#334155" transform="translate(0,5)"/><text x="555" y="200" font-size="12">R spk</text>
+      <text x="425" y="118" font-size="10" text-anchor="middle">+  −</text>
+    </svg>
+    <div class="caption"><span class="bn">এক সাপ্লাই থেকে দুটো বোর্ড; অডিও তার যত ছোট আর শিল্ডেড, নয়েজ তত কম। প্রতিটা স্পিকারের + / − ঠিক রাখুন (ফেজ)।</span><span class="en">One supply feeds both boards; the shorter and more shielded the audio wire, the less noise. Keep each speaker's +/− the same way round (phase).</span></div>
+  </div>
+
+  <h3>⚙️ <span class="bn">সেটিং ধাপে ধাপে</span><span class="en">Setting up, step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">সাপ্লাই ঠিক করুন: প্রয়োজনীয় ওয়াট ≈ মোট আউটপুট W ÷ দক্ষতা। যেমন TPA3116 ২×৫০W = ১০০W ÷ ০.৯ ≈ ১১০W → ২৪V × ~৫A। গান শোনার সময় গড় পাওয়ার এর চেয়ে অনেক কম, তাই ২৪V ৪A সাধারণত যথেষ্ট।</span><span class="en">Size the supply: needed W ≈ total output W ÷ efficiency. E.g. TPA3116 2×50W = 100W ÷ 0.9 ≈ 110W → 24V × ~5A. Average music power is much lower, so 24V 4A is usually enough.</span></li>
+    <li><span class="bn">স্পিকারের ইম্পিড্যান্স (৪Ω/৮Ω) অ্যাম্পের সাথে মেলান; ৪Ω এর কম স্পিকার লাগাবেন না।</span><span class="en">Match speaker impedance (4Ω/8Ω) to the amp; never go below 4Ω.</span></li>
+    <li><span class="bn">স্পিকারের ওয়াট অ্যাম্পের সমান বা একটু বেশি হওয়া ভালো।</span><span class="en">Speaker wattage should be equal to or a bit above the amp's.</span></li>
+    <li><span class="bn">ভলিউম সর্বনিম্নে রেখে চালু করুন, তারপর বাড়ান।</span><span class="en">Power on with the volume at minimum, then turn it up.</span></li>
+    <li><span class="bn">ক্লাস-AB বোর্ডে (TDA) হিটসিংক লাগান; চালানোর ১০ মিনিট পর ছুঁয়ে দেখুন — হাত রাখা না গেলে বড় হিটসিংক।</span><span class="en">Fit a heatsink on class-AB boards (TDA); feel it after 10 minutes — if you can't keep a hand on it, use a bigger one.</span></li>
+  </ol>
+
+  <h3>🏠 <span class="bn">ব্যবহার ও প্রজেক্ট আইডিয়া</span><span class="en">Uses &amp; project ideas</span></h3>
+  <ul class="check">
+    <li><span class="bn">কিডস প্রজেক্ট: PAM8403 + দুটো ৩W স্পিকার + পাওয়ার ব্যাংক = জুতার বাক্সে মিনি স্পিকার।</span><span class="en">Kids project: PAM8403 + two 3W speakers + power bank = a mini speaker in a shoebox.</span></li>
+    <li><span class="bn">পুরোনো কম্পিউটার স্পিকার বা টিভির স্পিকার + TDA7297 + BT বোর্ড = ব্লুটুথ সাউন্ড বক্স।</span><span class="en">Old PC/TV speakers + TDA7297 + BT board = Bluetooth sound box.</span></li>
+    <li><span class="bn">মসজিদ/মাহফিলের ছোট মাইক সিস্টেম বা দোকানের ঘোষণা (বড় সিস্টেমে প্রফেশনাল অ্যাম্প)।</span><span class="en">Small mic/announcement systems for a shop or gathering (use professional amps for big systems).</span></li>
+  </ul>
+
+  <h3>🆕 <span class="bn">নতুন সংস্করণ ও আপগ্রেড (২০২৬)</span><span class="en">Latest versions &amp; upgrades (2026)</span></h3>
+  <p><span class="bn">আলাদা ব্লুটুথ বোর্ড + অ্যাম্প জোড়া লাগানোর দিন কমছে — এখন এক বোর্ডেই BT 5.x, বেশি ওয়াট, আর Wi-Fi তে ডিজিটাল অডিও।</span><span class="en">Gluing a separate Bluetooth board to an amp is fading — now one board does BT 5.x, more watts, and digital audio over Wi-Fi.</span></p>
+  <div class="tbl-wrap"><table class="tbl upgrade-tbl">
+    <tr><th><span class="bn">পুরোনো/সাধারণ</span><span class="en">Classic</span></th><th><span class="bn">নতুন আপগ্রেড</span><span class="en">Upgrade</span></th><th><span class="bn">কী ভালো</span><span class="en">What&#39;s better</span></th><th>~৳</th><th><span class="bn">কখন নেবেন</span><span class="en">Pick it when</span></th></tr>
+    <tr><td>PAM8403 + BT board</td><td><span class="bn">ব্লুটুথ ৫.x সহ TPA3116D2 বোর্ড (ZK-সিরিজ ধরন)</span><span class="en">TPA3116D2 board with Bluetooth 5.x (ZK-series class)</span></td><td><span class="bn">এক বোর্ডে ২×৫০W ক্লাস, AUX, অনেকগুলোতে বেস/ট্রেবল নব</span><span class="en">2×50W class on one board, AUX, many have bass/treble knobs</span></td><td>900–1800</td><td><span class="bn">বাসার ব্লুটুথ সাউন্ড বক্স (১২–২৪V)</span><span class="en">Home Bluetooth sound box (12–24V)</span></td></tr>
+    <tr><td>TPA3116D2</td><td><span class="bn">TPA3255 ধরনের বোর্ড</span><span class="en">TPA3255-class board</span></td><td><span class="bn">চ্যানেলপ্রতি ১০০W+ ক্লাস, কম ডিস্টরশন; ৩২–৪৮V সাপ্লাই লাগে</span><span class="en">100W+ per channel class, low distortion; needs a 32–48V supply</span></td><td>3000–6000</td><td><span class="bn">বড় ঘর/অনুষ্ঠানের স্পিকার</span><span class="en">Big-room/event speakers</span></td></tr>
+    <tr><td><span class="bn">MP3 ডিকোডার বোর্ড</span><span class="en">MP3 decoder board</span></td><td><span class="bn">I²S DAC-অ্যাম্প (MAX98357A) + ESP32</span><span class="en">I²S DAC-amp (MAX98357A) + ESP32</span></td><td><span class="bn">ডিজিটাল অডিও সরাসরি স্পিকারে (~৩W মনো); Wi-Fi রেডিও, ঘোষণা</span><span class="en">Digital audio straight to a speaker (~3W mono); Wi-Fi radio, announcements</span></td><td>300–500</td><td><span class="bn">ইন্টারনেট রেডিও, কথা বলা ঘড়ি, নামাজের সময় ঘোষণা ঘড়ি</span><span class="en">Internet radio, talking clock, prayer-time announcer clock</span></td></tr>
+    <tr><td><span class="bn">আসল DFPlayer Mini</span><span class="en">Original DFPlayer Mini</span></td><td><span class="bn">বাজারের ক্লোন (ভিন্ন ডিকোডার চিপ)</span><span class="en">Market clones (different decoder chips)</span></td><td><span class="bn">সস্তা ও সহজলভ্য — কিন্তু কিছু কমান্ড উপেক্ষা করে বা দেরিতে সাড়া দেয়</span><span class="en">Cheap and easy to find — but some ignore commands or respond slowly</span></td><td>120–250</td><td><span class="bn">সস্তা MP3 প্লেয়ার; দুটো কিনে টেস্ট করুন</span><span class="en">Cheapest MP3 player; buy two and test</span></td></tr>
+    <tr><td><span class="bn">সাধারণ BT রিসিভার (SBC)</span><span class="en">Basic BT receiver (SBC)</span></td><td><span class="bn">QCC-চিপ BT রিসিভার বোর্ড (aptX / কিছুতে LDAC)</span><span class="en">QCC-chip BT receiver board (aptX / LDAC on some)</span></td><td><span class="bn">ভালো সাউন্ড, কম ল্যাটেন্সি (অ্যান্ড্রয়েডে), BT ৫.x রেঞ্জ</span><span class="en">Better sound, lower latency (on Android), BT 5.x range</span></td><td>800–2500</td><td><span class="bn">হাই-ফাই অ্যাম্পে ব্লুটুথ যোগ</span><span class="en">Adding Bluetooth to a hi-fi amp</span></td></tr>
+  </table></div>
+  <div class="box new"><b>🆕 <span class="bn">আপগ্রেড কেনার আগে জানুন</span><span class="en">Know before you upgrade</span></b>
+    <ul>
+      <li><span class="bn">TPA3116 এ ভোল্টেজই আসল শক্তি: ১২V এ ২৪V এর তুলনায় অনেক কম ওয়াট পাবেন। পুরো শক্তি চাইলে ১৯–২৪V সাপ্লাই দিন।</span><span class="en">On a TPA3116 voltage is the real power: at 12V you get far fewer watts than at 24V. For full power use a 19–24V supply.</span></li>
+      <li><span class="bn">DFPlayer ক্লোন কমান্ড না মানলে: লাইব্রেরির কম্প্যাটিবিলিটি/ধীর-কমান্ড অপশন চালু করুন, কমান্ডের মাঝে একটু delay দিন, আর SD কার্ডে ফাইল 0001.mp3, 0002.mp3 নামে রাখুন।</span><span class="en">If a DFPlayer clone ignores commands: enable the library’s compatibility/slow-command option, add a short delay between commands, and name SD files 0001.mp3, 0002.mp3.</span></li>
+      <li><span class="bn">MAX98357A ২.৫–৫.৫V এ চলে, ৪Ω বা ৮Ω স্পিকার; GAIN পিনে ভলিউম লেভেল বদলায়।</span><span class="en">The MAX98357A runs on 2.5–5.5V with a 4Ω or 8Ω speaker; the GAIN pin changes the loudness level.</span></li>
+      <li><span class="bn">iPhone ব্লুটুথে AAC ব্যবহার করে, aptX/LDAC নয় — iPhone ব্যবহারকারী হলে AAC সাপোর্ট দেখে কিনুন।</span><span class="en">iPhones use AAC over Bluetooth, not aptX/LDAC — if you use an iPhone, look for AAC support.</span></li>
+    </ul>
+  </div>
+
+  <h3>🩺 <span class="bn">সমস্যা ও সমাধান</span><span class="en">Problems &amp; fixes</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">কারণ</span><span class="en">Cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">গুঁ গুঁ হাম শব্দ</span><span class="en">Hum / buzz</span></td><td><span class="bn">গ্রাউন্ড লুপ, খারাপ অ্যাডাপ্টার, লম্বা অডিও তার</span><span class="en">Ground loop, poor adapter, long audio wires</span></td><td><span class="bn">এক পয়েন্টে GND, শিল্ডেড তার, ভালো SMPS; প্রয়োজনে গ্রাউন্ড লুপ আইসোলেটর</span><span class="en">Single-point GND, shielded cable, better SMPS; ground-loop isolator if needed</span></td></tr>
+    <tr><td><span class="bn">ব্লুটুথ বোর্ডে "কিরকির" শব্দ</span><span class="en">Whine/chirp with BT board</span></td><td><span class="bn">BT বোর্ড আর অ্যাম্প একই সাপ্লাইয়ে নয়েজ শেয়ার</span><span class="en">BT board and amp sharing noisy supply</span></td><td><span class="bn">BT বোর্ডকে আলাদা বাক কনভার্টার/ফিল্টার দিন</span><span class="en">Give the BT board its own buck converter/filter</span></td></tr>
+    <tr><td><span class="bn">এক স্পিকার চুপ</span><span class="en">One speaker silent</span></td><td><span class="bn">তার খোলা, স্পিকার কয়েল নষ্ট</span><span class="en">Loose wire, speaker coil open</span></td><td><span class="bn">স্পিকার মাপুন: ৮Ω স্পিকারে ~৬–৭Ω (DC) স্বাভাবিক; OL = নষ্ট</span><span class="en">Measure the speaker: ~6–7Ω DC is normal for an 8Ω one; OL = dead</span></td></tr>
+    <tr><td><span class="bn">ভলিউম বাড়ালে বন্ধ হয়ে যায়</span><span class="en">Cuts out at high volume</span></td><td><span class="bn">সাপ্লাই দুর্বল, ওভারহিট, স্পিকার ৪Ω এর কম</span><span class="en">Weak supply, overheating, speaker below 4Ω</span></td><td><span class="bn">বড় সাপ্লাই, হিটসিংক, সঠিক স্পিকার</span><span class="en">Bigger supply, heatsink, correct speaker</span></td></tr>
+    <tr><td><span class="bn">শব্দ ফাটা ফাটা</span><span class="en">Distorted sound</span></td><td><span class="bn">ইনপুট বেশি জোরে (মোবাইল ভলিউম ফুল)</span><span class="en">Input too loud (phone volume at max)</span></td><td><span class="bn">মোবাইল ভলিউম ~৭০–৮০%, অ্যাম্পের নব দিয়ে বাড়ান</span><span class="en">Phone at ~70–80%, raise the amp knob instead</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">ভুল যা করবেন না</span><span class="en">Mistakes to avoid</span></b>
+    <ul>
+      <li><span class="bn">BTL অ্যাম্পে (PAM8403, TPA3116, TDA7297) স্পিকারের − তার গ্রাউন্ডে লাগাবেন না, আর দুই চ্যানেলের − তার একসাথে জুড়বেন না — IC পুড়ে যায়।</span><span class="en">On BTL amps (PAM8403, TPA3116, TDA7297) never connect a speaker − to ground, and never join the two channels' − wires — the IC dies.</span></li>
+      <li><span class="bn">পাওয়ার উল্টো দেবেন না — বেশিরভাগ অ্যাম্প বোর্ডে রিভার্স প্রোটেকশন নেই।</span><span class="en">Don't reverse the power — most amp boards have no reverse protection.</span></li>
+      <li><span class="bn">আউটপুট শর্ট করে ফুল ভলিউম চালাবেন না।</span><span class="en">Don't run at full volume with outputs shorted.</span></li>
+      <li><span class="bn">কানের কাছে জোরে শব্দ নয় — শিশুদের শ্রবণশক্তি সংবেদনশীল।</span><span class="en">No loud sound near ears — children's hearing is sensitive.</span></li>
+    </ul>
+  </div>
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">বক্সের ভেতরে স্পঞ্জ/তুলা দিন আর ফাঁক সিল করুন — একই অ্যাম্পে বেস অনেক ভালো শোনায়।</span><span class="en">Line the box with foam/cotton and seal gaps — the same amp sounds much bassier.</span></li>
+      <li><span class="bn">সাপ্লাইয়ের কাছে অ্যাম্প বোর্ডে ১০০০–২২০০µF ক্যাপাসিটর যোগ করলে জোরে বাজানোর সময় শব্দ পরিষ্কার থাকে।</span><span class="en">Adding a 1000–2200µF capacitor at the amp's supply input keeps loud passages clean.</span></li>
+      <li><span class="bn">দুই স্পিকারের পোলারিটি একই রাখুন; উল্টো হলে বেস কমে যায় — ১.৫V ব্যাটারি ছুঁইয়ে কোন দিকে কোন ধাক্কা দেয় দেখে মিলান।</span><span class="en">Keep both speakers' polarity the same; reversed = weak bass. Touch a 1.5V cell and see which way each cone pushes to match them.</span></li>
+    </ul>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
+    <p><span class="bn">একটা স্পিকারের ওপর কিছু চাল বা চিনি রেখে বেস বেশি এমন গান চালাও — দানাগুলো নাচবে! এটাই শব্দের কম্পন।</span><span class="en">Put a few grains of rice or sugar on a speaker and play a bassy song — the grains dance! That's sound vibration.</span></p>
+  </div>
+</section>
