@@ -76,6 +76,46 @@
     <div class="caption"><span class="bn">বিদ্যুতের পথ: প্রতিটি ব্লক একটা "দরজা"। কোন দরজা বন্ধ, সেটাই খুঁজবেন।</span><span class="en">The power path: every block is a "door". Your job is to find the closed door.</span></div>
   </div>
 
+  <h3>🪜 <span class="bn">নিরাপদ পরীক্ষার ক্রম — সবচেয়ে নিরাপদটা আগে</span><span class="en">Safe test order — safest first</span></h3>
+  <p><span class="bn">চোখ আর নাকের কোনো ঝুঁকি নেই, তাই ওগুলো আগে। তারপর পাওয়ার বন্ধ রেখে মিটার। চালু অবস্থায় মাপা (লাইভ টেস্ট) সবার শেষে — আর শুধু বড়রা।</span><span class="en">Eyes and nose carry no risk, so they come first. Then the meter with power off. Live testing comes last — and only by adults.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 720 210" role="img" aria-label="Safe test order: look, smell, beep, ohms with power off, then live test by adults only">
+      <path d="M10,40 V30 H550 V40" stroke="#16a34a" stroke-width="2" fill="none"/>
+      <text x="280" y="22" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="700">POWER OFF — unplugged, capacitors discharged</text>
+      <path d="M578,40 V30 H702 V40" stroke="#dc2626" stroke-width="2" fill="none"/>
+      <text x="640" y="22" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">POWER ON</text>
+      <g stroke-width="2">
+        <rect x="10" y="50" width="124" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+        <rect x="152" y="50" width="124" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+        <rect x="294" y="50" width="124" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+        <rect x="436" y="50" width="124" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+        <rect x="578" y="50" width="124" height="86" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+      </g>
+      <g font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">
+        <text x="72" y="76">1 · LOOK</text><text x="214" y="76">2 · SMELL</text><text x="356" y="76">3 · BEEP</text>
+        <text x="498" y="76">4 · OHMS Ω</text><text x="640" y="76">5 · LIVE V</text>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#334155">
+        <text x="72" y="98">burns, bulges,</text><text x="72" y="116">loose wires</text>
+        <text x="214" y="98">varnish = winding</text><text x="214" y="116">fishy = hot plastic</text>
+        <text x="356" y="98">cord, fuse,</text><text x="356" y="116">switch</text>
+        <text x="498" y="98">heater, winding,</text><text x="498" y="116">leak to body</text>
+        <text x="640" y="98">AC V, one hand</text><text x="640" y="116" fill="#dc2626" font-weight="700">ADULTS ONLY</text>
+      </g>
+      <g fill="#334155">
+        <path d="M137,86 L149,93 L137,100 Z"/><path d="M279,86 L291,93 L279,100 Z"/>
+        <path d="M421,86 L433,93 L421,100 Z"/><path d="M563,86 L575,93 L563,100 Z"/>
+      </g>
+      <rect x="10" y="152" width="692" height="10" rx="5" fill="#16a34a" opacity="0.25"/>
+      <rect x="578" y="152" width="124" height="10" rx="5" fill="#dc2626" opacity="0.5"/>
+      <text x="10" y="182" font-size="13" fill="#16a34a" font-weight="700">safest</text>
+      <text x="702" y="182" font-size="13" text-anchor="end" fill="#dc2626" font-weight="700">riskiest</text>
+      <text x="356" y="182" font-size="13" text-anchor="middle" fill="#0f172a">Most faults are found by step 4 — many jobs never need step 5</text>
+      <text x="356" y="202" font-size="12" text-anchor="middle" fill="#64748b">Kids: steps 1–2 beside an adult; steps 3–4 on battery toys only</text>
+    </svg>
+    <div class="caption"><span class="bn">ক্রম কখনো উল্টাবেন না: আগে না দেখে প্লাগ লাগালে একটা শর্ট আরও বড় ক্ষতি (আর স্পার্ক) করতে পারে।</span><span class="en">Never reverse the order: plugging in before looking can turn a small short into bigger damage (and a spark).</span></div>
+  </div>
+
   <h3>🚦 <span class="bn">"একদম মরা" যন্ত্রের সিদ্ধান্ত-পথ</span><span class="en">"Totally dead" decision path</span></h3>
   <div class="flow">
     <div class="node in"><span class="bn">সকেটে কারেন্ট আছে?</span><span class="en">Socket live?</span><small><span class="bn">টেস্টার/অন্য যন্ত্র দিয়ে</span><span class="en">tester or another appliance</span></small></div>
@@ -109,6 +149,59 @@
     <div class="result" id="f-method-out"></div>
   </div>
 
+  <h3>📟 <span class="bn">মিটার রিডিং চিট-শিট — সাধারণ পার্টস</span><span class="en">Meter-reading cheat-sheet — common parts</span></h3>
+  <p><span class="bn">সব মাপ পাওয়ার বন্ধ ও পার্টস অন্তত এক পায়ে আলাদা করে (নাহলে পাশের সার্কিট রিডিং গুলিয়ে দেয়)।</span><span class="en">All readings with power off and the part lifted on at least one leg (otherwise the rest of the circuit confuses the reading).</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মিটার সেটিং</span><span class="en">Meter setting</span></th><th><span class="bn">✅ ভালো</span><span class="en">✅ Good</span></th><th><span class="bn">❌ নষ্ট</span><span class="en">❌ Bad</span></th></tr>
+    <tr><td><span class="bn">ফিউজ (কাচ/সিরামিক)</span><span class="en">Fuse (glass/ceramic)</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td><span class="bn">~0Ω, বিপ করে</span><span class="en">~0Ω, beeps</span></td><td><span class="bn">OL = উড়ে গেছে (সিরামিক বাইরে থেকে ভালো দেখায়)</span><span class="en">OL = blown (ceramic ones look fine outside)</span></td></tr>
+    <tr><td><span class="bn">থার্মাল ফিউজ</span><span class="en">Thermal fuse</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td>~0Ω</td><td><span class="bn">OL = উড়েছে; একবারই কাজ করে — একই °C ও A দিয়ে বদলান</span><span class="en">OL = blown; one-shot — replace with the same °C and A</span></td></tr>
+    <tr><td><span class="bn">থার্মোস্ট্যাট (ঠান্ডা অবস্থায়)</span><span class="en">Thermostat (cold)</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td><span class="bn">MAX-এ ~0Ω, OFF-এ OL</span><span class="en">~0Ω at MAX, OL at OFF</span></td><td><span class="bn">MAX-এ OL = কন্টাক্ট পোড়া; OFF-এও 0Ω = গলে জোড়া লেগেছে</span><span class="en">OL at MAX = burnt contacts; 0Ω even at OFF = welded shut</span></td></tr>
+    <tr><td><span class="bn">হিটার এলিমেন্ট</span><span class="en">Heater element</span></td><td>200Ω</td><td>≈ 220² ÷ W (1000W ≈ 48Ω)</td><td><span class="bn">OL = ভাঙা</span><span class="en">OL = broken</span></td></tr>
+    <tr><td><span class="bn">ফ্যান মোটর ওয়াইন্ডিং</span><span class="en">Fan motor winding</span></td><td>200Ω / 2kΩ</td><td><span class="bn">Run ~৯০Ω, Start ~১৬০Ω; দুটো যোগ = মোট</span><span class="en">Run ~90Ω, Start ~160Ω; the two add up to the total</span></td><td><span class="bn">OL = ছেঁড়া; স্বাভাবিকের চেয়ে অনেক কম + পোড়া গন্ধ = টার্ন শর্ট</span><span class="en">OL = open; much lower than usual + burnt smell = shorted turns</span></td></tr>
+    <tr><td><span class="bn">ফ্যান/পাম্প ক্যাপাসিটর</span><span class="en">Fan/pump capacitor</span></td><td><span class="bn">µF (CAP) মোড</span><span class="en">µF (CAP) mode</span></td><td><span class="bn">লেবেলের ±১০%-এর মধ্যে</span><span class="en">Within ±10% of the label</span></td><td><span class="bn">৮০%-এর নিচে = দুর্বল; 0 বা শর্ট = মৃত; ফোলা = বদলান</span><span class="en">Below 80% = weak; 0 or short = dead; bulged = replace</span></td></tr>
+    <tr><td><span class="bn">বোর্ডের ইলেকট্রোলাইটিক ক্যাপ</span><span class="en">Board electrolytic cap</span></td><td>20kΩ</td><td><span class="bn">রিডিং আস্তে আস্তে বেড়ে OL (চার্জ হচ্ছে)</span><span class="en">Reading climbs slowly to OL (it is charging)</span></td><td><span class="bn">০Ω-এ আটকে = শর্ট; মাথা ফোলা = নষ্ট</span><span class="en">Stuck at 0Ω = shorted; domed top = bad</span></td></tr>
+    <tr><td><span class="bn">সুইচ</span><span class="en">Switch</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td>ON = ~0Ω, OFF = OL</td><td><span class="bn">ON-এ OL বা রিডিং লাফায় = কন্টাক্ট ক্ষয়</span><span class="en">OL or jumpy at ON = worn contacts</span></td></tr>
+    <tr><td><span class="bn">কর্ডের প্রতিটি তার</span><span class="en">Each cord core</span></td><td><span class="bn">বিপ, কর্ড বাঁকিয়ে</span><span class="en">Beep while flexing</span></td><td><span class="bn">স্থির ~0Ω</span><span class="en">Steady ~0Ω</span></td><td><span class="bn">বাঁকালে বিপ কাটে = ভেতরে ভাঙা</span><span class="en">Beep cuts out when flexed = broken inside</span></td></tr>
+    <tr><td><span class="bn">যেকোনো পিন → ধাতব বডি</span><span class="en">Any pin → metal body</span></td><td>20MΩ</td><td>OL</td><td><span class="bn">যেকোনো সংখ্যা = লিকেজ, শকের ঝুঁকি</span><span class="en">Any number = leakage, shock risk</span></td></tr>
+  </table></div>
+
+  <h3>📖 <span class="bn">তিনটি উদাহরণ — লক্ষণ থেকে সমাধান</span><span class="en">Three worked cases — from symptom to fix</span></h3>
+  <h4>☕ <span class="bn">কেস ১: কেটলি একদম মরা</span><span class="en">Case 1: Kettle totally dead</span></h4>
+  <div class="flow">
+    <div class="node in"><span class="bn">বাতিও নেই, গরমও না</span><span class="en">No lamp, no heat</span><small><span class="bn">সকেট ঠিক — অন্য যন্ত্র চলে</span><span class="en">socket OK — other things work</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">কর্ড ও বেস বিপ ✔</span><span class="en">Cord &amp; base beep ✔</span><small>~0Ω</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">এলিমেন্ট 27Ω ✔</span><span class="en">Element 27Ω ✔</span><small><span class="bn">1800W-এর জন্য ঠিক</span><span class="en">right for 1800W</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">থার্মাল ফিউজ OL ✘</span><span class="en">Thermal fuse OL ✘</span><small><span class="bn">এটাই দোষী</span><span class="en">the culprit</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">একই °C/A ফিউজ ক্রিম্প করুন</span><span class="en">Crimp in same °C/A fuse</span><small><span class="bn">খালি কেটলি চালানো হয়েছিল? ~৳৩০–৬০</span><span class="en">was it boiled dry? ~৳30–60</span></small></div>
+  </div>
+  <h4>🌀 <span class="bn">কেস ২: ফ্যান ধীরে ঘোরে</span><span class="en">Case 2: Fan runs slow</span></h4>
+  <div class="flow">
+    <div class="node in"><span class="bn">ধীরে ঘোরে, ধাক্কায় স্টার্ট</span><span class="en">Slow, starts if pushed</span><small><span class="bn">ফুল স্পিডেও</span><span class="en">even at full speed</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">রেগুলেটর বাইপাসেও ধীর</span><span class="en">Still slow, regulator bypassed</span><small><span class="bn">তাই দোষ ফ্যানে</span><span class="en">so the fault is in the fan</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">হাতে ঘোরালে মসৃণ ✔</span><span class="en">Spins freely by hand ✔</span><small><span class="bn">বিয়ারিং ঠিক</span><span class="en">bearings OK</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">ক্যাপ 2.5µF-এ মাপে 1.1µF ✘</span><span class="en">2.5µF cap reads 1.1µF ✘</span><small><span class="bn">ওয়াইন্ডিং Ω স্বাভাবিক</span><span class="en">winding Ω normal</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">একই µF, 440V AC ক্যাপ</span><span class="en">Same µF, 440V AC cap</span><small>~৳50–120</small></div>
+  </div>
+  <h4>🔌 <span class="bn">কেস ৩: মোবাইল চার্জার মরা</span><span class="en">Case 3: Phone charger dead</span></h4>
+  <div class="flow">
+    <div class="node in"><span class="bn">আউটপুট নেই, LED নেই</span><span class="en">No output, no LED</span><small><span class="bn">অন্য কেবলেও না</span><span class="en">not with another cable either</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">ফিউজ রেজিস্টর 10Ω → OL ✘</span><span class="en">Fuse resistor 10Ω → OL ✘</span><small><span class="bn">দেখতে ভালো হলেও</span><span class="en">even though it looks fine</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">কেন উড়ল? সুইচিং ট্রানজিস্টর শর্ট ✘</span><span class="en">Why? Switching transistor shorted ✘</span><small><span class="bn">MOSFET/13003 — ডায়োড মোডে 0.00</span><span class="en">MOSFET/13003 — reads 0.00 in diode mode</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">দুটোই বদলান, সিরিজ বাতিতে টেস্ট</span><span class="en">Replace both, test on series lamp</span><small><span class="bn">শুধু ফিউজ দিলে আবার উড়বে</span><span class="en">a fuse alone just blows again</span></small></div>
+  </div>
+  <p><span class="bn"><b>তিন কেসের শিক্ষা:</b> প্রতিটি ধাপে একটা "✔" কিছু অংশ বাদ দেয়; প্রথম "✘"-তে থামুন — কিন্তু ফিউজ ধরনের পার্টস হলে "কেন" খুঁজে তবেই শেষ। বিস্তারিত: <a href="#f-kettle" data-section="f-kettle">কেটলি</a>, <a href="#f-fan" data-section="f-fan">ফ্যান</a>, <a href="#f-charger" data-section="f-charger">চার্জার</a>।</span><span class="en"><b>Lesson from all three:</b> every "✔" rules part of the path out; stop at the first "✘" — but if it's a fuse-type part, you're only done once you know why. Details: <a href="#f-kettle" data-section="f-kettle">Kettle</a>, <a href="#f-fan" data-section="f-fan">Fan</a>, <a href="#f-charger" data-section="f-charger">Charger</a>.</span></p>
+
   <h3>📋 <span class="bn">প্রিন্ট করে রাখার চেকলিস্ট</span><span class="en">Printable checklist</span></h3>
   <div class="card">
     <ul class="check">
@@ -135,6 +228,26 @@
     <tr><td><span class="bn">স্ক্রুড্রাইভার সেট, প্লায়ার্স</span><span class="en">Screwdriver set, pliers</span></td><td><span class="bn">খোলা ও লাগানো</span><span class="en">Opening and assembling</span></td><td>৳ 300–800</td></tr>
   </table></div>
   <p><span class="bn">টুল সম্পর্কে বিস্তারিত: <a href="#e-multimeter" data-section="e-multimeter">মাল্টিমিটার</a>, <a href="#e-tester" data-section="e-tester">টেস্টার ও সিরিজ বাতি</a>।</span><span class="en">Tool details: <a href="#e-multimeter" data-section="e-multimeter">Multimeter</a>, <a href="#e-tester" data-section="e-tester">Tester &amp; series lamp</a>.</span></p>
+
+  <h3>🧰 <span class="bn">টুল-কিট তিন ধাপে — কাজ বাড়লে কিট বাড়ান</span><span class="en">Tool kit in three tiers — grow it as the work grows</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধাপ</span><span class="en">Tier</span></th><th><span class="bn">কী কী</span><span class="en">What's in it</span></th><th><span class="bn">কী কাজ পারবেন</span><span class="en">Jobs it covers</span></th><th><span class="bn">আনুমানিক ৳ (মোট)</span><span class="en">Approx ৳ (total)</span></th></tr>
+    <tr><td><span class="bn">১ · শুরু (ঘরের জন্য)</span><span class="en">1 · Starter (home)</span></td><td><span class="bn">মাল্টিমিটার, টেস্টার, স্ক্রুড্রাইভার সেট, প্লায়ার্স, সিরিজ বাতি, ইনসুলেশন টেপ</span><span class="en">Multimeter, tester, screwdriver set, pliers, series lamp, insulation tape</span></td><td><span class="bn">কর্ড, প্লাগ, ফিউজ, সুইচ, ইস্ত্রি, কেটলি, ফ্যান ক্যাপ (মিটারে µF থাকলে)</span><span class="en">Cords, plugs, fuses, switches, irons, kettles, fan caps (if the meter has µF)</span></td><td>৳ 1,200–2,500</td></tr>
+    <tr><td><span class="bn">২ · টেকনিশিয়ান</span><span class="en">2 · Technician</span></td><td><span class="bn">+ ৬০W সোল্ডারিং আয়রন ও ডিসোল্ডার পাম্প, ক্ল্যাম্প মিটার, LCR-T4 কম্পোনেন্ট টেস্টার, ম্যাগনিফায়ার/হেড-ল্যাম্প</span><span class="en">+ 60W soldering iron &amp; desolder pump, clamp meter, LCR-T4 component tester, magnifier/head-lamp</span></td><td><span class="bn">চার্জার, LED বাল্ব, রেগুলেটর, বোর্ডের পার্টস বদল, লোড কারেন্ট মাপা</span><span class="en">Chargers, LED bulbs, regulators, board-level part swaps, load-current checks</span></td><td><span class="bn">+ ৳ 3,000–7,000</span><span class="en">+ ৳ 3,000–7,000</span></td></tr>
+    <tr><td><span class="bn">৩ · ওয়ার্কশপ</span><span class="en">3 · Workshop</span></td><td><span class="bn">+ হট-এয়ার স্টেশন, ইনসুলেশন টেস্টার (মেগার), ভেরিয়াক, আইসোলেশন ট্রান্সফরমার, বেঞ্চ পাওয়ার সাপ্লাই</span><span class="en">+ hot-air station, insulation tester (megger), variac, isolation transformer, bench power supply</span></td><td><span class="bn">SMPS, IPS, মোটর রিওয়াইন্ডিং পরীক্ষা, লিকেজ খোঁজা, নিরাপদে লাইভ টেস্ট</span><span class="en">SMPS, IPS, motor rewind checks, leakage hunting, safer live testing</span></td><td><span class="bn">+ ৳ 15,000–35,000</span><span class="en">+ ৳ 15,000–35,000</span></td></tr>
+  </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">"বিপ করলেই পার্টস ভালো"</span><span class="en">"It beeps, so the part is good"</span></h4>
+      <p><span class="bn">বিপ মানে শুধু "রেজিস্ট্যান্স কম" (বেশিরভাগ মিটারে ~৩০–৫০Ω-এর নিচে)। টার্ন-শর্ট ওয়াইন্ডিংও বিপ করে, আবার ভালো ফ্যান ওয়াইন্ডিং (~৯০Ω) বিপ করে না। মোটর ও হিটারে Ω রেঞ্জে সংখ্যা পড়ুন।</span><span class="en">A beep only means "low resistance" (below ~30–50Ω on most meters). A winding with shorted turns beeps too, while a good fan winding (~90Ω) doesn't. For motors and heaters, read the Ω number.</span></p></div>
+    <div class="card"><h4><span class="bn">"টেস্টার জ্বলেনি, তাই নিরাপদ"</span><span class="en">"The tester didn't glow, so it's safe"</span></h4>
+      <p><span class="bn">টেস্টারের নিয়ন নষ্ট হতে পারে, আর নিউট্রাল ছেঁড়া থাকলে "নিউট্রাল" তারেও ফেজ আসে। আগে জানা লাইভ সকেটে টেস্টার চেক করুন, তারপর মাপুন। নিশ্চিত হতে MCB অফ করুন।</span><span class="en">The neon can fail, and with a broken neutral the "neutral" wire can carry phase. Check the tester on a known-live socket first, then test. To be sure, switch the MCB off.</span></p></div>
+    <div class="card"><h4><span class="bn">"ফিউজ উড়েছে — বড়টা দিই"</span><span class="en">"The fuse blew — fit a bigger one"</span></h4>
+      <p><span class="bn">ফিউজ উড়ে যাওয়া রোগ নয়, রোগের লক্ষণ। বড় ফিউজ বা তার দিলে পরের বার পুড়বে বোর্ড, কর্ড বা ঘরের তার। সবসময় একই রেটিং, আর আগে কারণ খুঁজুন।</span><span class="en">A blown fuse is a symptom, not the disease. A bigger fuse or a wire link means next time the board, cord or house wiring burns instead. Same rating always — and find the cause first.</span></p></div>
+    <div class="card"><h4><span class="bn">"ক্যাপাসিটরে রিডিং বদলাচ্ছে — মিটার নষ্ট"</span><span class="en">"The reading keeps changing on a capacitor — bad meter"</span></h4>
+      <p><span class="bn">না! Ω রেঞ্জে মিটার ক্যাপাসিটরকে চার্জ করে, তাই রিডিং বাড়তে বাড়তে OL হয় — এটাই ভালো ক্যাপের লক্ষণ। আসল মান দেখতে µF (CAP) রেঞ্জ ব্যবহার করুন।</span><span class="en">No! On the Ω range the meter charges the capacitor, so the reading climbs to OL — that's a sign of a good cap. Use the µF (CAP) range to see its real value.</span></p></div>
+  </div>
 
   <div class="box pro">
     <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
@@ -1017,6 +1130,192 @@
     <tr><td><span class="bn">জ্বলে, কিছুক্ষণ পর নিভে যায়</span><span class="en">Turns on, then off after a while</span></td><td><span class="bn">অতিরিক্ত গরম → IC-এর থার্মাল প্রোটেকশন; ফাটা সোল্ডার</span><span class="en">Overheating → IC thermal protection; cracked solder</span></td><td><span class="bn">LED বোর্ড ও অ্যালুমিনিয়াম বডির মাঝে তাপ-যোগাযোগ</span><span class="en">Heat contact between LED board and aluminium body</span></td></tr>
   </table></div>
 
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="LED board with one chip showing a black dot under a magnifier">
+          <circle cx="100" cy="90" r="70" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <g fill="#fde047" stroke="#ca8a04"><rect x="141" y="85" width="14" height="10"/><rect x="127" y="119" width="14" height="10"/><rect x="93" y="133" width="14" height="10"/><rect x="59" y="119" width="14" height="10"/><rect x="45" y="85" width="14" height="10"/><rect x="59" y="51" width="14" height="10"/><rect x="93" y="37" width="14" height="10"/></g>
+          <rect x="127" y="51" width="14" height="10" fill="#fde047" stroke="#dc2626" stroke-width="2"/>
+          <path d="M141 56 L192 66" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="235" cy="75" r="42" fill="#fff" stroke="#334155" stroke-width="4"/>
+          <path d="M265 105 L290 135" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+          <rect x="210" y="58" width="50" height="34" rx="3" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="235" cy="75" r="7" fill="#111827"/>
+          <text x="150" y="182" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="700">black dot = dead chip</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">একদম মরা — একটা চিপে কালো দাগ</span><span class="en">Totally dead — one chip has a black dot</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সুইচ দিলে কিছুই হয় না, অন্য বাল্ব একই হোল্ডারে জ্বলে।</span><span class="en">Nothing happens; another bulb lights in the same holder.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সিরিজের একটা চিপ গরমে পুড়ে খুলে গেছে — পুরো মালা বন্ধ।</span><span class="en">One series chip burnt open from heat — the whole string stops.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">আনপ্লাগ করা বোর্ডে ম্যাগনিফায়ার; সন্দেহের চিপে ৯V + ১kΩ টেস্ট।</span><span class="en">Magnifier on the unplugged board; 9V + 1kΩ test on the suspect chip.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই সাইজ ও ভোল্টের চিপ (যেমন 2835 3V) হট-এয়ার/আয়রনে বদলান; জরুরি হলে ব্রিজ (নিচে দেখুন)।</span><span class="en">Swap in a same-size, same-voltage chip (e.g. 2835 3V) with hot air or an iron; bridge it in a pinch (see below).</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <img src="images/a-bulged-cap-0.jpg" alt="Bulging (failed) capacitors on a board" loading="lazy">
+        <small class="credit">📷 <a href="https://commons.wikimedia.org/wiki/File:D865PERL_bulge_1.jpg" target="_blank" rel="noopener">WizardTim</a> · CC BY 4.0 · Wikimedia Commons</small>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">মিটমিট / স্ট্রোব করে</span><span class="en">Flickers or strobes</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">মোবাইল ক্যামেরায় কালো ডোরা, চোখে কাঁপা আলো; গরম হলে বাড়ে।</span><span class="en">Dark bands on a phone camera, shaky light to the eye; worse when warm.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ড্রাইভারের ফিল্টার ইলেকট্রোলাইটিক (৪.৭–১০µF ৪০০V) গরমে শুকিয়ে বা ফুলে গেছে।</span><span class="en">The driver's filter electrolytic (4.7–10µF 400V) has dried out or bulged from heat.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ডিসচার্জ করে দেখুন মাথা উঁচু বা তলায় তরল কিনা; LCR-T4-এ µF ও ESR।</span><span class="en">Discharge, then look for a domed top or leakage underneath; µF and ESR on an LCR-T4.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">একই µF, ≥৪০০V, ১০৫°C রেটিংয়ের ক্যাপ বসান (৳১০–২৫), পোলারিটি মিলিয়ে।</span><span class="en">Fit the same µF, ≥400V, 105°C-rated cap (৳10–25), polarity matched.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Lit switch indicator leaks a tiny current so the LED bulb glows faintly when off">
+          <text x="12" y="60" font-size="15" fill="#dc2626" font-weight="700">L</text>
+          <path d="M28 55 H82" stroke="#dc2626" stroke-width="3"/>
+          <circle cx="86" cy="55" r="4" fill="#334155"/><circle cx="132" cy="55" r="4" fill="#334155"/>
+          <path d="M86 55 L124 36" stroke="#334155" stroke-width="3"/>
+          <path d="M70 55 V94 H96 M126 94 H146 V55 M136 55 H204" stroke="#f59e0b" stroke-width="3" fill="none"/>
+          <rect x="96" y="86" width="30" height="16" rx="4" fill="#fde047" stroke="#ca8a04"/>
+          <text x="111" y="122" font-size="12" text-anchor="middle" fill="#0f172a">neon/LED in switch</text>
+          <circle cx="225" cy="70" r="36" fill="#fde047" opacity="0.25"/>
+          <circle cx="225" cy="70" r="26" fill="#fef9c3" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M225 96 V150 H28" stroke="#111827" stroke-width="3" fill="none"/>
+          <text x="12" y="155" font-size="15" fill="#111827" font-weight="700">N</text>
+          <text x="150" y="180" font-size="14" text-anchor="middle" fill="#7c3aed" font-weight="700">switch OFF — bulb still glows</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">বন্ধ করলেও আভা বা ঝলক</span><span class="en">Ghost glow or flashes when off</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">রাতে সুইচ অফ, তবু বাল্ব হালকা জ্বলে বা কয়েক সেকেন্ড পরপর ঝলক দেয়।</span><span class="en">Switched off at night, yet the bulb glows faintly or flashes every few seconds.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">সুইচের নিয়ন/LED বাতি সুইচের পাশ দিয়ে অল্প কারেন্ট (<১mA) চালায়; বা সুইচ নিউট্রালে বসানো, তাই পুরোনো তারের লিকেজে ড্রাইভারের ক্যাপ চার্জ হয়।</span><span class="en">The switch's neon/LED indicator passes a tiny current (&lt;1mA) around the switch; or the switch sits in the neutral, so wiring leakage charges the driver cap.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সুইচ অফে টেস্টার দিয়ে হোল্ডারের দুই টার্মিনাল দেখুন — ফেজ থাকলে সুইচ ভুল লাইনে।</span><span class="en">Switch off, touch a tester to both holder terminals — phase present means the switch is on the wrong wire.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">বাতিহীন সুইচ লাগান; সুইচ ফেজ লাইনে সরাতে ইলেকট্রিশিয়ান ডাকুন। বাল্ব বদলানোর দরকার নেই।</span><span class="en">Use a switch without an indicator; have an electrician move the switch to the phase. No need to replace the bulb.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="LED board with left string lit brightly and right string dark">
+          <circle cx="150" cy="82" r="68" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <path d="M150 16 V148" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+          <g fill="#fde047" opacity="0.35"><circle cx="112" cy="52" r="13"/><circle cx="112" cy="82" r="13"/><circle cx="112" cy="112" r="13"/><circle cx="132" cy="67" r="12"/><circle cx="132" cy="97" r="12"/></g>
+          <g fill="#fde047" stroke="#ca8a04"><rect x="105" y="47" width="14" height="10"/><rect x="105" y="77" width="14" height="10"/><rect x="105" y="107" width="14" height="10"/><rect x="125" y="62" width="14" height="10"/><rect x="125" y="92" width="14" height="10"/></g>
+          <g fill="#94a3b8" stroke="#64748b"><rect x="161" y="62" width="14" height="10"/><rect x="161" y="92" width="14" height="10"/><rect x="181" y="47" width="14" height="10"/><rect x="181" y="107" width="14" height="10"/></g>
+          <rect x="181" y="77" width="14" height="10" fill="#94a3b8" stroke="#dc2626" stroke-width="2"/><circle cx="188" cy="82" r="3" fill="#111827"/>
+          <text x="105" y="166" font-size="12" text-anchor="middle" fill="#b45309" font-weight="700">A: 2× current</text>
+          <text x="198" y="166" font-size="12" text-anchor="middle" fill="#334155" font-weight="700">B: open</text>
+          <text x="150" y="185" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">half dark → lit half overloaded</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">অর্ধেক বাল্ব অন্ধকার</span><span class="en">Half the bulb is dark</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">ডিফিউজারের এক পাশ উজ্জ্বল, অন্য পাশ কালো।</span><span class="en">One side of the diffuser is bright, the other side dark.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">এই বাল্বে দুটো মালা সমান্তরালে; একটায় চিপ খুলে গেছে, তাই পুরো কারেন্ট (২ গুণ) এখন অন্য মালায়।</span><span class="en">This bulb has two strings in parallel; one has an open chip, so the full current (2×) now flows through the other string.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">অন্ধকার অর্ধেকে কালো দাগ খুঁজুন, ৯V + ১kΩ দিয়ে নিশ্চিত হোন।</span><span class="en">Hunt for the black dot in the dark half; confirm with 9V + 1kΩ.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">তাড়াতাড়ি চিপ বদলান — এভাবে চালালে জ্বলন্ত অর্ধেকও কয়েক দিনে পুড়বে।</span><span class="en">Replace the chip soon — run like this and the lit half burns out within days.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="LED bulb inside a closed glass shade with trapped heat and a thermometer at 90 degrees">
+          <path d="M40 22 H250" stroke="#334155" stroke-width="4"/>
+          <path d="M70 22 Q70 150 150 150 Q230 150 230 22" fill="#e0f2fe" fill-opacity="0.6" stroke="#64748b" stroke-width="2"/>
+          <rect x="140" y="22" width="20" height="24" fill="#94a3b8" stroke="#64748b"/>
+          <circle cx="150" cy="70" r="25" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <g stroke="#dc2626" stroke-width="2.5" fill="none"><path d="M105 120 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M150 135 q-8 -10 0 -20"/><path d="M195 120 q-8 -10 0 -20 q8 -10 0 -20"/></g>
+          <rect x="258" y="40" width="14" height="88" rx="7" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="262" y="58" width="6" height="72" fill="#dc2626"/>
+          <circle cx="265" cy="135" r="10" fill="#dc2626"/>
+          <text x="265" y="165" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">~90°C</text>
+          <text x="150" y="180" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">closed shade traps heat</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">একই জায়গায় বারবার বাল্ব মরে</span><span class="en">Bulbs keep dying in the same fitting</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাথরুম বা বারান্দার ঢাকনাওয়ালা ল্যাম্পে বাল্ব ২–৬ মাসেই নষ্ট।</span><span class="en">In a covered bathroom or veranda lamp, bulbs fail within 2–6 months.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">বন্ধ কাচের শেডে তাপ বেরোতে পারে না; বোর্ড ৮০–৯০°C ছাড়িয়ে যায় — চিপ ও ক্যাপ দ্রুত মরে।</span><span class="en">A closed glass shade traps heat; the board goes past 80–90°C — chips and caps die fast.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">১ ঘণ্টা জ্বালিয়ে বন্ধ করুন, শেড খুলে বেস ছুঁয়ে দেখুন (সাবধানে!) — হাত রাখা যায় না মানে খুব গরম।</span><span class="en">Run it 1 hour, switch off, open the shade and carefully touch the base — too hot to hold means far too hot.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কম ওয়াটের বাল্ব (৯W→৫W), খোলা শেড, বা "এনক্লোজড-ফিক্সচার রেটেড" ভালো ব্র্যান্ডের বাল্ব।</span><span class="en">A lower-watt bulb (9W→5W), an open shade, or a good-brand "enclosed-fixture rated" bulb.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <h3>🔬 <span class="bn">ভেতরে কোন ড্রাইভার? খুলে চিনে নিন</span><span class="en">Which driver is inside? Recognise it when you open it</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 265" role="img" aria-label="Inside view: capacitor dropper driver with big box capacitor versus IC driver with small chip and coil; both live at 220V">
+      <text x="180" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="700">CAPACITOR DROPPER</text>
+      <text x="540" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="700">IC DRIVER (constant current)</text>
+      <line x1="360" y1="12" x2="360" y2="232" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="30" y="38" width="300" height="152" rx="12" fill="#15803d"/>
+      <rect x="390" y="38" width="300" height="152" rx="12" fill="#15803d"/>
+      <rect x="48" y="56" width="96" height="58" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <text x="96" y="82" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="700">474J</text>
+      <text x="96" y="100" font-size="12" text-anchor="middle" fill="#0f172a">400V</text>
+      <rect x="60" y="140" width="50" height="14" rx="3" fill="#e7d3a8"/><text x="85" y="176" font-size="12" text-anchor="middle" fill="#fff">1M bleeder</text>
+      <rect x="165" y="62" width="50" height="14" rx="3" fill="#e7d3a8"/><text x="190" y="96" font-size="12" text-anchor="middle" fill="#fff">fuse R</text>
+      <rect x="170" y="126" width="34" height="24" rx="2" fill="#1f2937"/><text x="187" y="172" font-size="12" text-anchor="middle" fill="#fff">bridge</text>
+      <circle cx="275" cy="106" r="32" fill="#1d4ed8"/>
+      <text x="275" y="103" font-size="12" text-anchor="middle" fill="#fff">4.7µF</text><text x="275" y="118" font-size="11" text-anchor="middle" fill="#fff">400V</text>
+      <rect x="412" y="66" width="52" height="30" rx="2" fill="#1f2937"/>
+      <g stroke="#94a3b8" stroke-width="2"><path d="M418 66 v-6 M430 66 v-6 M442 66 v-6 M454 66 v-6 M418 96 v6 M430 96 v6 M442 96 v6 M454 96 v6"/></g>
+      <text x="438" y="124" font-size="12" text-anchor="middle" fill="#fff">8-pin IC</text>
+      <circle cx="515" cy="80" r="20" fill="#334155" stroke="#b45309" stroke-width="5"/><text x="515" y="124" font-size="12" text-anchor="middle" fill="#fff">coil</text>
+      <rect x="415" y="146" width="18" height="10" fill="#111827"/><rect x="440" y="146" width="18" height="10" fill="#111827"/>
+      <text x="437" y="176" font-size="12" text-anchor="middle" fill="#fff">Rs ×2</text>
+      <rect x="500" y="142" width="30" height="18" rx="2" fill="#1f2937"/><text x="515" y="176" font-size="12" text-anchor="middle" fill="#fff">bridge</text>
+      <circle cx="625" cy="106" r="32" fill="#1d4ed8"/>
+      <text x="625" y="103" font-size="12" text-anchor="middle" fill="#fff">10µF</text><text x="625" y="118" font-size="11" text-anchor="middle" fill="#fff">400V</text>
+      <text x="180" y="210" font-size="13" text-anchor="middle" fill="#0f172a">tell-tale: big box capacitor, no IC</text>
+      <text x="180" y="228" font-size="12" text-anchor="middle" fill="#64748b">cheap; current drifts with mains voltage</text>
+      <text x="540" y="210" font-size="13" text-anchor="middle" fill="#0f172a">tell-tale: small chip (+ coil in buck type)</text>
+      <text x="540" y="228" font-size="12" text-anchor="middle" fill="#64748b">steady current, usually lasts longer</text>
+      <text x="360" y="256" font-size="14" text-anchor="middle" fill="#dc2626" font-weight="700">BOTH ARE LIVE AT 220V WHEN PLUGGED IN — no isolation, never touch</text>
+    </svg>
+    <div class="caption"><span class="bn">খুলে প্রথমে দেখুন কোনটা। কিছু বাল্বে আলাদা ড্রাইভার বোর্ডই নেই — ছোট IC সরাসরি LED বোর্ডে বসানো ("DOB", কয়েল ছাড়া লিনিয়ার টাইপ)। সার্কিট বিস্তারিত: <a href="#f-led-driver" data-section="f-led-driver">LED ড্রাইভার</a>।</span><span class="en">Identify the type first. Some bulbs have no separate driver board at all — a tiny IC sits right on the LED board ("DOB", a linear type with no coil). Circuit details: <a href="#f-led-driver" data-section="f-led-driver">LED driver</a>.</span></div>
+  </div>
+
+  <h3>🔎 <span class="bn">মরা চিপ চেনা ও টেস্ট — ছবিতে</span><span class="en">Spotting and testing a dead chip — in pictures</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 215" role="img" aria-label="Magnified chips: good, black dot, burnt; and a 9V battery with 1 kilo-ohm resistor lighting one chip">
+      <text x="165" y="26" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">magnifier view (bulb unplugged)</text>
+      <g stroke="#94a3b8" stroke-width="2" fill="#f8fafc"><rect x="20" y="45" width="80" height="60" rx="4"/><rect x="125" y="45" width="80" height="60" rx="4"/><rect x="230" y="45" width="80" height="60" rx="4"/></g>
+      <rect x="30" y="55" width="60" height="40" rx="3" fill="#fde047"/>
+      <rect x="135" y="55" width="60" height="40" rx="3" fill="#fde047"/><circle cx="165" cy="75" r="7" fill="#111827"/>
+      <rect x="240" y="55" width="60" height="40" rx="3" fill="#92400e"/><path d="M248 60 l14 12 l-6 8 l16 12" stroke="#111827" stroke-width="2" fill="none"/>
+      <g font-size="13" text-anchor="middle" font-weight="700"><text x="60" y="128" fill="#16a34a">GOOD</text><text x="165" y="128" fill="#dc2626">DEAD</text><text x="270" y="128" fill="#dc2626">DEAD</text></g>
+      <g font-size="12" text-anchor="middle" fill="#334155"><text x="60" y="146">clean yellow</text><text x="165" y="146">black dot</text><text x="270" y="146">brown / cracked</text></g>
+      <line x1="345" y1="20" x2="345" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="398" y="60" width="14" height="10" fill="#94a3b8"/><rect x="424" y="60" width="14" height="10" fill="#94a3b8"/>
+      <rect x="390" y="70" width="56" height="90" rx="6" fill="#1f2937"/>
+      <text x="418" y="122" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">9V</text>
+      <text x="405" y="90" font-size="14" text-anchor="middle" fill="#fca5a5" font-weight="700">+</text><text x="431" y="90" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">−</text>
+      <path d="M405 60 V30 H470 M520 30 H590 V94 H603" stroke="#dc2626" stroke-width="3" fill="none"/>
+      <rect x="470" y="23" width="50" height="14" rx="3" fill="#e7d3a8" stroke="#b45309"/>
+      <text x="495" y="16" font-size="13" text-anchor="middle" fill="#0f172a">1kΩ</text>
+      <path d="M431 60 V50 H560 V140 H660 V94 H647" stroke="#111827" stroke-width="3" fill="none"/>
+      <circle cx="625" cy="94" r="28" fill="#fde047" opacity="0.4"/>
+      <rect x="603" y="80" width="44" height="28" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="610" y="85" width="30" height="18" rx="2" fill="#fde047"/>
+      <text x="540" y="180" font-size="13" text-anchor="middle" fill="#0f172a">I = (9 − 3) ÷ 1000 ≈ 6 mA → a 3V chip glows</text>
+      <text x="540" y="200" font-size="12" text-anchor="middle" fill="#64748b">no glow? swap the leads once — still dark = dead (3V/6V chips)</text>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে: কালো বিন্দু বা বাদামি/ফাটা চিপ মরা। ডানে: ৯V ব্যাটারি + ১kΩ — শুধু ব্যাটারিতে চলে, তাই বাচ্চারাও বড়দের সাথে আনপ্লাগ করা ও ক্যাপাসিটর ডিসচার্জ করা বোর্ডে এটা করতে পারে।</span><span class="en">Left: a black dot or a brown/cracked chip is dead. Right: 9V battery + 1kΩ — battery only, so kids can do this too, with an adult, on an unplugged board whose driver capacitor has been discharged.</span></div>
+  </div>
+
   <h3>🔧 <span class="bn">ধাপে ধাপে মেরামত</span><span class="en">Step-by-step repair</span></h3>
   <ol class="steps">
     <li><span class="bn"><b>খুলুন:</b> ডিফিউজারের জোড়ায় হেয়ার ড্রায়ার দিয়ে ১ মিনিট গরম করুন, তারপর পাতলা প্লাস্টিক কার্ড/ছুরি দিয়ে চারপাশে আলতো চাপ দিয়ে ঘুরিয়ে খুলুন।</span><span class="en"><b>Open:</b> warm the diffuser joint with a hair dryer for a minute, then work around it with a thin plastic card or blade and twist it off.</span></li>
@@ -1028,6 +1327,25 @@
     <li><span class="bn"><b>জোড়া লাগিয়ে টেস্ট:</b> ডিফিউজার লাগানোর পর হোল্ডারে সিরিজ বাতি দিয়ে চালান।</span><span class="en"><b>Reassemble and test:</b> after refitting the diffuser, run it in a holder through a series lamp.</span></li>
   </ol>
 
+  <h3>🩹 <span class="bn">মরা চিপ ব্রিজ করলে কী হয় — ড্রাইভার অনুযায়ী</span><span class="en">What bridging a dead chip does — by driver type</span></h3>
+  <p><span class="bn">ব্রিজ মানে মালার মোট ভোল্টেজ এক চিপ কমে যাওয়া। ১০টা চিপের মালায় একটা ব্রিজ করলে আলো ~১০% কমে। বাকিটা নির্ভর করে ড্রাইভারের ওপর:</span><span class="en">A bridge removes one chip's voltage from the string. Bridge one chip in a string of 10 and you lose ~10% of the light. The rest depends on the driver:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ড্রাইভার</span><span class="en">Driver</span></th><th><span class="bn">ব্রিজের পর</span><span class="en">After the bridge</span></th><th><span class="bn">ঝুঁকি</span><span class="en">Risk</span></th></tr>
+    <tr><td><span class="bn">ক্যাপাসিটর ড্রপার</span><span class="en">Capacitor dropper</span></td><td><span class="bn">কারেন্ট কয়েক % বাড়ে (মালা যত ছোট, তত বেশি) → বাকি চিপ বেশি গরম</span><span class="en">Current rises a few % (more for short strings) → remaining chips run hotter</span></td><td><span class="bn">মাঝারি — পরের চিপ আগে মরবে; ২–৩টা ব্রিজের পর বাল্ব বদলান</span><span class="en">Medium — the next chip dies sooner; after 2–3 bridges, replace the bulb</span></td></tr>
+    <tr><td><span class="bn">লিনিয়ার IC (কয়েল নেই, DOB)</span><span class="en">Linear IC (no coil, DOB)</span></td><td><span class="bn">LED কারেন্ট একই, কিন্তু বাড়তি ভোল্টেজ IC-কে গরম করে: ১৮V চিপ × ৪০mA ≈ ০.৭W বাড়তি তাপ</span><span class="en">LED current stays the same, but the IC eats the extra voltage as heat: 18V chip × 40mA ≈ 0.7W extra</span></td><td><span class="bn">বেশি — IC গরম হয়ে আলো কমায় বা ঝলকায়; ৩V চিপ হলে সমস্যা কম</span><span class="en">High — the IC overheats, dims or blinks; less of a problem with 3V chips</span></td></tr>
+    <tr><td><span class="bn">বাক IC (কয়েল আছে)</span><span class="en">Buck IC (has a coil)</span></td><td><span class="bn">কারেন্ট একই থাকে, IC নিজেই মানিয়ে নেয়</span><span class="en">Current stays the same; the IC adjusts by itself</span></td><td><span class="bn">কম — সবচেয়ে নিরাপদ, শুধু আলো একটু কম</span><span class="en">Low — the safest case, just a little less light</span></td></tr>
+  </table></div>
+
+  <h3>🔥 <span class="bn">সস্তা বাল্ব কেন তাড়াতাড়ি মরে — তাপ</span><span class="en">Why cheap bulbs die early — heat</span></h3>
+  <p><span class="bn">LED বাল্বের ইনপুটের অর্ধেকেরও বেশি আলো না হয়ে তাপ হয়। মোটামুটি নিয়ম: ইলেকট্রোলাইটিক ক্যাপ প্রতি ১০°C বেশি গরমে অর্ধেক দিন বাঁচে। তাই খরচ কমাতে যা বাদ দেওয়া হয়, তা-ই আয়ু খায়:</span><span class="en">Over half of an LED bulb's input becomes heat, not light. Rule of thumb: an electrolytic cap lives half as long for every 10°C hotter. So every cost cut eats into life:</span></p>
+  <ul class="check cross">
+    <li><span class="bn">কম চিপ, বেশি কারেন্ট — ৯W লেখা বাল্বে অল্প চিপ বেশি জোরে চালানো (উজ্জ্বল, কিন্তু কয়েক মাসে কালো দাগ)।</span><span class="en">Fewer chips, more current — a "9W" bulb with few chips driven hard (bright, but black dots within months).</span></li>
+    <li><span class="bn">অ্যালুমিনিয়ামের বদলে প্লাস্টিক বডি বা পাতলা বোর্ড — তাপ বেরোতে পারে না।</span><span class="en">Plastic body or a thin board instead of aluminium — the heat can't get out.</span></li>
+    <li><span class="bn">৮৫°C রেটিংয়ের সস্তা ক্যাপ (১০৫°C-এর বদলে) — শুকিয়ে মিটমিট শুরু।</span><span class="en">Cheap 85°C caps instead of 105°C — they dry out and the flicker starts.</span></li>
+    <li><span class="bn">সার্জ প্রোটেকশন (MOV) নেই — ভোল্টেজ ঝাঁকুনিতে ড্রাইভার মরে।</span><span class="en">No surge protection (MOV) — voltage spikes kill the driver.</span></li>
+  </ul>
+  <p><span class="bn"><b>কেনার সময়:</b> হাতে ভারী (অ্যালুমিনিয়াম) বাল্ব, ভালো ব্র্যান্ড ও ওয়ারেন্টি দেখুন; একই আলোর জন্য বেশি চিপওয়ালা বাল্ব বেশি দিন চলে।</span><span class="en"><b>When buying:</b> pick a bulb that feels heavy (aluminium), a known brand and a warranty; for the same light, more chips means longer life.</span></p>
+
   <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
@@ -1036,6 +1354,18 @@
     <tr><td><span class="bn">LED ব্যাকলাইট টেস্টার (একবার কিনলে বহু বছর)</span><span class="en">LED backlight tester (lasts years)</span></td><td>৳ 500–900</td></tr>
     <tr><td><span class="bn">নতুন LED বাল্ব (তুলনার জন্য)</span><span class="en">New LED bulb (for comparison)</span></td><td>৳ 120–300</td></tr>
   </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">"LED তো ৩V — ভেতরে নিরাপদ"</span><span class="en">"LEDs are 3V — it's safe inside"</span></h4>
+      <p><span class="bn">একটা চিপের ভোল্টেজ কম, কিন্তু সিরিজে মিলে পুরো মালা প্রায় ৫০–২৫০V, আর বোর্ড মেইনের সাথে সরাসরি যুক্ত। চালু বাল্বের যেকোনো ধাতু ছুঁলেই শক।</span><span class="en">One chip is low-voltage, but in series the string adds up to about 50–250V, and the board is tied straight to the mains. Touch any metal on a powered bulb and you get a shock.</span></p></div>
+    <div class="card"><h4><span class="bn">"LED বাল্ব গরম হয় না"</span><span class="en">"LED bulbs don't get hot"</span></h4>
+      <p><span class="bn">আলোর রশ্মিতে তাপ কম, কিন্তু বেস ও বোর্ড ৬০–৮০°C হয়। এই তাপই চিপ ও ক্যাপের এক নম্বর শত্রু।</span><span class="en">The beam carries little heat, but the base and board reach 60–80°C. That heat is enemy number one for chips and caps.</span></p></div>
+    <div class="card"><h4><span class="bn">"যেকোনো ড্রাইভার লাগালেই চলবে"</span><span class="en">"Any spare driver will do"</span></h4>
+      <p><span class="bn">ড্রাইভারকে বোর্ডের ভোল্টেজ ও কারেন্ট (mA) মেলাতে হবে। ৫W বোর্ডে ১২W ড্রাইভার = চিপ পুড়বে; উল্টোটা = আলো কম বা জ্বলবেই না। ডোনার বাল্ব একই ওয়াট ও মডেলের নিন।</span><span class="en">The driver must match the board's voltage and current (mA). A 12W driver on a 5W board burns the chips; the other way round gives dim light or none. Take donors of the same watts and model.</span></p></div>
+    <div class="card"><h4><span class="bn">"ফ্যান রেগুলেটর/ডিমারে LED কমানো যায়"</span><span class="en">"A fan regulator or dimmer can dim any LED"</span></h4>
+      <p><span class="bn">সাধারণ LED বাল্ব "নন-ডিমেবল"। ট্রায়াক ডিমার বা রেগুলেটরে লাগালে মিটমিট, গুনগুন আর ড্রাইভার নষ্ট হয়। শুধু "Dimmable" লেখা বাল্বই ডিমারে চলে।</span><span class="en">Ordinary LED bulbs are "non-dimmable". On a TRIAC dimmer or regulator they flicker, buzz and the driver fails. Only bulbs marked "Dimmable" belong on a dimmer.</span></p></div>
+  </div>
 
   <div class="box pro">
     <b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>

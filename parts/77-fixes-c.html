@@ -181,6 +181,16 @@
     <tr><td>ELCB</td><td><span class="bn">বাজারে "ELCB" বললে সাধারণত RCCB-ই বোঝায় (পুরোনো ভোল্টেজ-টাইপ ELCB এখন অচল)</span><span class="en">In shops "ELCB" usually means an RCCB (the old voltage-type ELCB is obsolete)</span></td><td>—</td></tr>
   </table></div>
 
+  <h3>🎯 <span class="bn">কোন দোষে কে কাটে — ওভারলোড, শর্ট, না লিক?</span><span class="en">Which device trips for which fault — overload, short or leak?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">দোষ</span><span class="en">Fault</span></th><th><span class="bn">কী হচ্ছে</span><span class="en">What's happening</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">কে কাটে, কত দ্রুত</span><span class="en">Who trips, how fast</span></th></tr>
+    <tr><td><span class="bn">ওভারলোড</span><span class="en">Overload</span></td><td><span class="bn">এক লাইনে বেশি যন্ত্র</span><span class="en">Too many appliances on one line</span></td><td><span class="bn">রেটিংয়ের ১.১–৩ গুণ</span><span class="en">1.1–3× the rating</span></td><td><span class="bn">MCB-র থার্মাল (বাইমেটাল) অংশ — সেকেন্ড থেকে এক ঘণ্টা</span><span class="en">MCB thermal (bimetal) part — seconds to an hour</span></td></tr>
+    <tr><td><span class="bn">শর্ট সার্কিট (L–N)</span><span class="en">Short circuit (L–N)</span></td><td><span class="bn">ফেজ নিউট্রালকে ছুঁয়েছে</span><span class="en">Phase touches neutral</span></td><td><span class="bn">কয়েকশো–হাজার A</span><span class="en">Hundreds–thousands of A</span></td><td><span class="bn">MCB-র ম্যাগনেটিক অংশ — ০.১ সেকেন্ডের কম। RCCB টের পায় না (যত যায় তত ফেরে)</span><span class="en">MCB magnetic part — under 0.1 s. The RCCB doesn't see it (as much goes out as comes back)</span></td></tr>
+    <tr><td><span class="bn">আর্থ ফল্ট</span><span class="en">Earth fault</span></td><td><span class="bn">ফেজ ধাতব বডি/আর্থ তারে লেগেছে</span><span class="en">Phase touches a metal body / earth wire</span></td><td><span class="bn">দশ–শত A</span><span class="en">Tens–hundreds of A</span></td><td><span class="bn">RCCB সাথে সাথে; বড় হলে MCB-ও</span><span class="en">RCCB instantly; MCB too if it's large</span></td></tr>
+    <tr><td><span class="bn">ছোট লিক / মানুষ ফেজ ছুঁয়েছে</span><span class="en">Small leak / a person touches phase</span></td><td><span class="bn">ভেজা ইনসুলেশন বা শরীর দিয়ে মাটিতে কারেন্ট</span><span class="en">Current to earth through damp insulation or a body</span></td><td>15–30 mA+</td><td><span class="bn">শুধু RCCB (MCB mA বোঝে না) — ০.৩ সেকেন্ডের মধ্যে, ১৫০mA-এ ৪০ms</span><span class="en">Only the RCCB (an MCB can't feel mA) — within 0.3 s, 40 ms at 150 mA</span></td></tr>
+    <tr><td><span class="bn">RCCB-র পরে নিউট্রাল-আর্থ জোড়া</span><span class="en">Neutral touching earth after the RCCB</span></td><td><span class="bn">নিউট্রালের কিছু কারেন্ট আর্থ দিয়ে ফেরে</span><span class="en">Some neutral current returns via earth</span></td><td><span class="bn">লোড বাড়লে বাড়ে</span><span class="en">Grows with load</span></td><td><span class="bn">RCCB — ভারী যন্ত্র চালালেই কাটে, যন্ত্র ভালো হলেও</span><span class="en">RCCB — trips when a heavy load runs, even though the appliance is fine</span></td></tr>
+  </table></div>
+
   <h3>🤒 <span class="bn">লক্ষণ ও মানে</span><span class="en">Symptoms and what they mean</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">কীভাবে কাটে</span><span class="en">How it trips</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
@@ -191,6 +201,144 @@
     <tr><td><span class="bn">সব যন্ত্র খোলা, তবুও কাটে</span><span class="en">Trips with everything unplugged</span></td><td><span class="bn">দেয়ালের ভেতরের তারে শর্ট/লিক, বা নিউট্রাল-আর্থ জোড়া লেগে আছে</span><span class="en">Short/leak in the fixed wiring, or neutral touching earth somewhere</span></td><td><span class="bn">ইলেকট্রিশিয়ান (মেগার টেস্ট)</span><span class="en">Electrician (megger test)</span></td></tr>
     <tr><td><span class="bn">MCB নিজে গরম, কম লোডেও কাটে</span><span class="en">MCB itself hot, trips at low load</span></td><td><span class="bn">পুরোনো/দুর্বল MCB বা ঢিলা টার্মিনাল</span><span class="en">Old/weak MCB or a loose terminal</span></td><td><span class="bn">একই রেটিংয়ের নতুন MCB</span><span class="en">New MCB of the same rating</span></td></tr>
   </table></div>
+
+  <h3>🖼️ <span class="bn">সাধারণ সমস্যা — ছবিতে</span><span class="en">Common problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="AC starting surge spike trips a B16 MCB">
+          <rect x="20" y="20" width="160" height="50" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <path d="M40 58 H160 M40 63 H160" stroke="#94a3b8" stroke-width="2"/>
+          <text x="100" y="45" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">AC</text>
+          <path d="M20 165 H180 M20 165 V92" stroke="#334155" stroke-width="2"/>
+          <path d="M20 156 H60 L68 98 L76 148 H180" stroke="#7c3aed" stroke-width="3" fill="none"/>
+          <text x="84" y="110" font-size="12" fill="#7c3aed" font-weight="700">start surge</text>
+          <rect x="215" y="40" width="60" height="115" rx="6" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <text x="245" y="64" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">B16</text>
+          <rect x="236" y="80" width="18" height="56" rx="3" fill="#e2e8f0"/>
+          <rect x="238" y="110" width="14" height="24" rx="3" fill="#dc2626"/>
+          <text x="150" y="184" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">trips the moment the AC starts</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">AC চালু হতেই কাটে</span><span class="en">Trips when the AC starts</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কম্প্রেসর স্টার্ট নেওয়ার মুহূর্তে "খট" — MCB নিচে।</span><span class="en">A "clack" the instant the compressor kicks in — the MCB is down.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">নন-ইনভার্টার কম্প্রেসর স্টার্টে চলার ৫–৬ গুণ কারেন্ট টানে। ছোট B-কার্ভ MCB, একই লাইনে কেটলি/ইস্ত্রি, দুর্বল রান ক্যাপাসিটর, বা বন্ধ করে ৩ মিনিটের আগে আবার চালু করা (কম্প্রেসর আটকে যায়)।</span><span class="en">A non-inverter compressor draws 5–6× its running current at start. A small B-curve MCB, a kettle/iron on the same line, a weak run capacitor, or restarting within 3 minutes of switching off (the compressor stalls).</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">MCB-র গায়ে B না C? AC কি নিজস্ব লাইনে? নিচের ক্যালকুলেটরে স্টার্ট-সার্জ মিলিয়ে দেখুন।</span><span class="en">Is the MCB marked B or C? Is the AC on its own line? Check the start surge in the calculator below.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">৩ মিনিট অপেক্ষা করে চালান। AC টেকনিশিয়ান দিয়ে ক্যাপাসিটর চেক; ইলেকট্রিশিয়ান দিয়ে AC-র আলাদা C20 সার্কিট ও ৪mm² তার।</span><span class="en">Wait 3 minutes before restarting. Have an AC technician check the capacitor, and an electrician fit a dedicated C20 circuit with 4mm² wire.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Rain gets into an outdoor junction box and the RCCB trips">
+          <ellipse cx="70" cy="28" rx="45" ry="16" fill="#cbd5e1"/><ellipse cx="100" cy="22" rx="30" ry="14" fill="#cbd5e1"/>
+          <g stroke="#3b82f6" stroke-width="2.5"><path d="M45 50 l-6 16 M65 50 l-6 16 M85 50 l-6 16 M105 50 l-6 16 M55 74 l-5 12 M95 74 l-5 12"/></g>
+          <rect x="40" y="95" width="80" height="55" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <path d="M42 132 q10 -6 19 0 t19 0 t19 0 t19 0 V148 H42 Z" fill="#60a5fa" fill-opacity="0.7"/>
+          <path d="M120 122 H200" stroke="#334155" stroke-width="3"/>
+          <rect x="200" y="40" width="70" height="110" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="235" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="700">RCCB</text>
+          <circle cx="235" cy="84" r="9" fill="#facc15" stroke="#334155"/><text x="235" y="89" font-size="11" text-anchor="middle" fill="#0f172a">T</text>
+          <rect x="226" y="100" width="18" height="44" rx="3" fill="#e2e8f0"/><rect x="228" y="118" width="14" height="24" rx="3" fill="#dc2626"/>
+          <text x="150" y="180" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">water in outdoor box → leak → trip</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">বৃষ্টি হলেই RCCB কাটে</span><span class="en">RCCB trips whenever it rains</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">শুকনো দিনে ঠিক, বৃষ্টি বা ঝড়ের পর বারবার কাটে।</span><span class="en">Fine on dry days; trips again and again during or after rain.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ছাদের বাতি, গেটের লাইট, পাম্পের সুইচ বা জাংশন বক্সে পানি — ভেজা পথে ফেজ থেকে আর্থে কয়েক mA।</span><span class="en">Water in a roof light, gate lamp, pump switch or junction box — a few mA leak from phase to earth along the wet path.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">বৃষ্টির সময় শুধু বাইরের সার্কিটের MCB অফ রাখুন — RCCB টিকে থাকলে দোষ বাইরে।</span><span class="en">During rain, keep only the outdoor circuit's MCB off — if the RCCB now holds, the fault is outside.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ইলেকট্রিশিয়ান দিয়ে IP65 বক্স, কেবল গ্ল্যান্ড ও নিচমুখী তারের "ড্রিপ লুপ" লাগান। টেপ দিয়ে ঢেকে দেওয়া সমাধান নয়।</span><span class="en">Have an electrician fit IP65 boxes, cable glands and downward "drip loops". Taping it over is not a fix.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="At night small leakages from a geyser and fridge add up and trip the RCCB">
+          <circle cx="38" cy="32" r="18" fill="#fde047"/><circle cx="47" cy="26" r="16" fill="#f8fafc"/>
+          <text x="75" y="38" font-size="13" fill="#334155" font-weight="700">3 AM</text>
+          <rect x="30" y="62" width="50" height="94" rx="20" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <path d="M40 136 l5 -9 l5 9 l5 -9 l5 9 l5 -9 l5 9" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+          <rect x="100" y="62" width="50" height="94" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <path d="M100 92 H150" stroke="#334155" stroke-width="2"/>
+          <g stroke="#f59e0b" stroke-width="2.5" fill="none"><path d="M80 100 Q130 70 178 90"/><path d="M150 115 Q165 110 178 102"/></g>
+          <circle cx="198" cy="96" r="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="198" y="101" font-size="13" text-anchor="middle" fill="#92400e" font-weight="700">Σ mA</text>
+          <path d="M218 96 H236" stroke="#f59e0b" stroke-width="2.5"/>
+          <rect x="236" y="52" width="50" height="96" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="261" y="72" font-size="11" text-anchor="middle" fill="#0f172a" font-weight="700">30mA</text>
+          <rect x="254" y="86" width="14" height="50" rx="3" fill="#e2e8f0"/><rect x="254" y="110" width="14" height="24" rx="3" fill="#dc2626"/>
+          <g font-size="12" text-anchor="middle" fill="#334155"><text x="55" y="172">geyser</text><text x="125" y="172">fridge</text></g>
+          <text x="198" y="172" font-size="12" text-anchor="middle" fill="#92400e" font-weight="700">leaks add up</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">রাতে/ভোরে হঠাৎ RCCB কাটে</span><span class="en">RCCB trips at night or near dawn</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সকালে উঠে দেখেন বিদ্যুৎ নেই, RCCB নিচে — দিনে কিছুই হয় না।</span><span class="en">You wake up to no power and the RCCB down — nothing happens by day.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">টাইমারে চালু গিজারের পুরোনো এলিমেন্ট গরম হলে লিক করে; ফ্রস্ট-ফ্রি ফ্রিজের ডিফ্রস্ট হিটার রাতে চলে; IPS চেঞ্জওভার ভুল তারে; শিশিরে ভেজা বাইরের ফিটিং। ৩০mA RCCB ১৫–৩০mA-তেই কাটতে পারে, আর অনেক যন্ত্রের ছোট লিক যোগ হয়।</span><span class="en">An old geyser element on a timer leaks once hot; a frost-free fridge's defrost heater runs at night; a wrongly wired IPS changeover; dew in outdoor fittings. A 30mA RCCB may trip anywhere from 15 to 30mA, and small leaks from many appliances add up.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সময় লিখে রাখুন। প্রতি রাতে একটা সার্কিটের MCB অফ রাখুন — যে রাতে কাটে না, সেই লাইনেই দোষ।</span><span class="en">Note the time. Leave one circuit's MCB off each night — the night it doesn't trip points to that line.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">গিজার এলিমেন্ট বদল (৳৬০০–১,৫০০), ফ্রিজ সার্ভিস, IPS-এর তার ঠিক করা। অনেক যন্ত্র হলে দুটো RCCB-তে ভাগ করুন (ইলেকট্রিশিয়ান)।</span><span class="en">Replace the geyser element (৳600–1,500), service the fridge, rewire the IPS. With many appliances, split them across two RCCBs (electrician).</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="MCB hot with a browned terminal from a loose screw">
+          <path d="M150 8 V38" stroke="#dc2626" stroke-width="4"/>
+          <rect x="110" y="30" width="80" height="130" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <ellipse cx="150" cy="48" rx="30" ry="14" fill="#92400e" fill-opacity="0.45"/>
+          <circle cx="150" cy="46" r="9" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M144 46 H156" stroke="#334155" stroke-width="2"/>
+          <rect x="143" y="80" width="14" height="44" rx="3" fill="#e2e8f0"/><rect x="143" y="82" width="14" height="22" rx="3" fill="#334155"/>
+          <text x="150" y="146" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="700">B16</text>
+          <g stroke="#dc2626" stroke-width="2.5" fill="none"><path d="M88 125 q-8 -10 0 -20 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M212 125 q-8 -10 0 -20 q8 -10 0 -20 q-8 -10 0 -20"/></g>
+          <path d="M197 26 L162 42" stroke="#334155" stroke-width="1.5"/>
+          <text x="200" y="24" font-size="12" fill="#334155" font-weight="700">loose screw</text>
+          <text x="150" y="182" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">hot + brown = loose terminal</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">MCB ছুঁলে গরম</span><span class="en">MCB hot to the touch</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সামনের প্লাস্টিকে হাত রাখা যায় না, স্ক্রুর কাছে বাদামি দাগ, কম লোডেও মাঝে মাঝে কাটে।</span><span class="en">Too hot to keep a hand on the front, brown marks near a screw, random trips even at low load.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ঢিলা টার্মিনাল স্ক্রু — ছোট জায়গায় স্পার্ক ও তাপ; সেই তাপেই MCB-র বাইমেটাল বাঁকে। পাতলা/অ্যালুমিনিয়াম তার বা ঘণ্টার পর ঘণ্টা সীমার কাছে লোডও কারণ।</span><span class="en">A loose terminal screw — sparking and heat in a tiny spot; that heat bends the MCB's own bimetal. Thin or aluminium wire, or hours of near-limit load, also cause it.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">শুধু সামনের প্লাস্টিক পিঠের আঙুলে ছুঁয়ে দেখুন — DB কভার খুলবেন না। হালকা কুসুম গরম স্বাভাবিক; বেশি গরম বা পোড়া গন্ধ নয়।</span><span class="en">Touch only the front plastic with the back of a finger — don't open the DB cover. Slightly warm is normal; hot or a burning smell is not.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ইলেকট্রিশিয়ান মেইন অফ করে পোড়া তারের মাথা কেটে লাগ/ফেরুল দিয়ে টাইট করবেন, দরকারে MCB বদলাবেন।</span><span class="en">An electrician turns the main off, cuts back the burnt wire end, fits a lug/ferrule, tightens it and replaces the MCB if needed.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Resetting an MCB: tripped middle position, push fully down, then up">
+          <g fill="#fff" stroke="#334155" stroke-width="2"><rect x="20" y="35" width="70" height="110" rx="6"/><rect x="115" y="35" width="70" height="110" rx="6"/><rect x="210" y="35" width="70" height="110" rx="6"/></g>
+          <g fill="#e2e8f0"><rect x="46" y="58" width="18" height="64" rx="3"/><rect x="141" y="58" width="18" height="64" rx="3"/><rect x="236" y="58" width="18" height="64" rx="3"/></g>
+          <rect x="48" y="78" width="14" height="24" rx="3" fill="#f59e0b"/>
+          <rect x="143" y="96" width="14" height="24" rx="3" fill="#334155"/>
+          <rect x="238" y="60" width="14" height="24" rx="3" fill="#16a34a"/>
+          <g fill="#334155"><path d="M95 84 L109 90 L95 96 Z"/><path d="M190 84 L204 90 L190 96 Z"/></g>
+          <g font-size="13" text-anchor="middle" font-weight="700"><text x="55" y="164" fill="#b45309">1 tripped</text><text x="150" y="164" fill="#334155">2 fully DOWN</text><text x="245" y="164" fill="#16a34a">3 then UP</text></g>
+          <text x="150" y="184" font-size="12" text-anchor="middle" fill="#dc2626">springs back down? the fault is still there</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">লিভার উপরে থাকে না</span><span class="en">Won't reset — lever won't stay up</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">লিভার তুললেই ঢিলা লাগে বা সাথে সাথে নেমে যায়।</span><span class="en">The lever feels loose or drops straight back down.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ট্রিপের পর অনেক MCB লিভার মাঝখানে থাকে — আগে পুরো নিচে না নামালে আটকায় না। আর দোষ (শর্ট/লিক) এখনও লাগানো থাকলে MCB/RCCB ইচ্ছে করেই ধরে থাকে না ("ট্রিপ-ফ্রি")।</span><span class="en">After a trip many MCBs rest in the middle — they won't latch until pushed fully down first. And while the fault (short/leak) is still connected, an MCB/RCCB deliberately won't hold ("trip-free").</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">পুরো নিচে, তারপর দৃঢ়ভাবে উপরে। না থাকলে ওই লাইনের সব প্লাগ খুলে আবার চেষ্টা।</span><span class="en">Fully down, then firmly up. Still won't stay? Unplug everything on that line and try again.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">এখন থাকলে নিচের ধাপে দোষী যন্ত্র খুঁজুন। সব খোলা অবস্থাতেও না থাকলে বা লিভার ভাঙা হলে ইলেকট্রিশিয়ান।</span><span class="en">If it holds now, find the culprit with the steps below. If it won't hold with everything unplugged, or the lever is broken, call an electrician.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 
   <div class="figure">
     <svg viewBox="0 0 720 270" role="img" aria-label="Distribution board with main switch, RCCB and branch MCBs">
@@ -253,6 +401,61 @@
     <tr><td><span class="bn">মেইন (বাসা)</span><span class="en">Main (home)</span></td><td><span class="bn">DP 32–63A + RCCB 30mA</span><span class="en">DP 32–63A + RCCB 30mA</span></td><td>6–10 mm²</td></tr>
   </table></div>
 
+  <h3>📈 <span class="bn">B কার্ভ বনাম C কার্ভ — সহজ ছবিতে</span><span class="en">B curve vs C curve — in a simple picture</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 720 300" role="img" aria-label="MCB trip time versus current: shared thermal part, B instant zone 3 to 5 times rating, C instant zone 5 to 10 times, motor start point at 3.5 times">
+      <text x="100" y="22" font-size="13" fill="#0f172a" font-weight="700">trip time</text>
+      <path d="M100 80 H520 M100 120 H520 M100 160 H520" stroke="#e2e8f0" stroke-width="1"/>
+      <path d="M100 30 V240 H520" stroke="#334155" stroke-width="2" fill="none"/>
+      <g font-size="12" text-anchor="end" fill="#64748b"><text x="94" y="84">100 s</text><text x="94" y="124">10 s</text><text x="94" y="164">1 s</text><text x="94" y="204">0.1 s</text><text x="94" y="244">0.01 s</text></g>
+      <g font-size="12" text-anchor="middle" fill="#64748b"><text x="100" y="258">1×</text><text x="190" y="258">2×</text><text x="243" y="258">3×</text><text x="310" y="258">5×</text><text x="400" y="258">10×</text><text x="490" y="258">20×</text></g>
+      <text x="310" y="284" font-size="13" text-anchor="middle" fill="#0f172a">current ÷ MCB rating (×In) — e.g. 3× on a 16A MCB = 48A</text>
+      <rect x="243" y="132" width="67" height="108" fill="#3b82f6" fill-opacity="0.18"/>
+      <rect x="310" y="150" width="90" height="90" fill="#f59e0b" fill-opacity="0.22"/>
+      <path d="M116 30 C130 95 180 115 243 132" stroke="#334155" stroke-width="3" fill="none"/>
+      <path d="M243 132 V240" stroke="#1d4ed8" stroke-width="3"/>
+      <path d="M243 132 C270 140 295 146 310 150 V240" stroke="#b45309" stroke-width="3" fill="none"/>
+      <text x="276" y="228" font-size="16" text-anchor="middle" fill="#1d4ed8" font-weight="700">B</text>
+      <text x="355" y="228" font-size="16" text-anchor="middle" fill="#b45309" font-weight="700">C</text>
+      <text x="170" y="70" font-size="12" fill="#334155">thermal part = overload (slow)</text>
+      <text x="515" y="200" font-size="12" text-anchor="end" fill="#334155">magnetic = short</text>
+      <text x="515" y="216" font-size="12" text-anchor="end" fill="#334155">(instant, &lt; 0.1 s)</text>
+      <circle cx="263" cy="181" r="6" fill="#7c3aed"/>
+      <path d="M200 198 L257 184" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="196" y="200" font-size="12" text-anchor="end" fill="#7c3aed" font-weight="700">motor start</text>
+      <text x="196" y="216" font-size="12" text-anchor="end" fill="#7c3aed">3.5× for 0.3 s</text>
+      <g font-size="13" font-weight="700"><text x="545" y="60" fill="#1d4ed8">B: instant at 3–5×</text><text x="545" y="120" fill="#b45309">C: instant at 5–10×</text><text x="545" y="180" fill="#7c3aed">● at 3.5×:</text></g>
+      <g font-size="12" fill="#334155"><text x="545" y="78">lights, sockets,</text><text x="545" y="94">heaters</text><text x="545" y="138">AC, pump, motors</text><text x="545" y="198">B may trip,</text><text x="545" y="214">C holds ✔</text></g>
+    </svg>
+    <div class="caption"><span class="bn">ওভারলোডের জন্য দুই কার্ভেরই একই ধীর থার্মাল অংশ। পার্থক্য তাৎক্ষণিক (ম্যাগনেটিক) অংশে: B কাটে রেটিংয়ের ৩–৫ গুণে, C কাটে ৫–১০ গুণে। উদাহরণ: ১HP পাম্প চলে ~৬A-তে, কিন্তু স্টার্টে মুহূর্তের জন্য ~৩৫A টানে = ১০A MCB-র ৩.৫ গুণ → B10 কাটতে পারে, C10 টিকে থাকে। তবে "কাটা বন্ধ করতে" বাতি/সকেটে C লাগাবেন না — লম্বা সরু তারে শর্টের কারেন্ট ৫–১০ গুণে না-ও পৌঁছাতে পারে।</span><span class="en">For overload, both curves share the same slow thermal part. The difference is the instant (magnetic) part: B trips at 3–5× its rating, C at 5–10×. Example: a 1 HP pump runs at ~6A but grabs ~35A for a split second at start = 3.5× a 10A MCB → a B10 may trip, a C10 holds. But don't put C on lights/sockets "to stop trips" — on long thin wiring a short may never reach 5–10× fast enough.</span></div>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">যন্ত্র যোগ করুন — চলার কারেন্ট ও স্টার্ট-সার্জ, B না C?</span><span class="en">Add up appliances — running current and start surge, B or C?</span></h4>
+    <div class="row">
+      <label><span class="bn">LED বাতি ১০W (টি)</span><span class="en">LED lights 10W (qty)</span><input id="f-mcb-trip-ld-light" type="number" min="0" value="6"></label>
+      <label><span class="bn">সিলিং ফ্যান ৭৫W</span><span class="en">Ceiling fans 75W</span><input id="f-mcb-trip-ld-fan" type="number" min="0" value="3"></label>
+      <label><span class="bn">TV ১০০W</span><span class="en">TV 100W</span><input id="f-mcb-trip-ld-tv" type="number" min="0" value="1"></label>
+      <label><span class="bn">ফ্রিজ (১A; স্টার্টে ~৬A)</span><span class="en">Fridge (1A; ~6A at start)</span><input id="f-mcb-trip-ld-fridge" type="number" min="0" value="1"></label>
+      <label><span class="bn">ইস্ত্রি ১০০০W</span><span class="en">Iron 1000W</span><input id="f-mcb-trip-ld-iron" type="number" min="0" value="0"></label>
+      <label><span class="bn">কেটলি ১৫০০W</span><span class="en">Kettle 1500W</span><input id="f-mcb-trip-ld-kettle" type="number" min="0" value="0"></label>
+      <label><span class="bn">রাইস কুকার ৭০০W</span><span class="en">Rice cooker 700W</span><input id="f-mcb-trip-ld-rice" type="number" min="0" value="0"></label>
+      <label><span class="bn">মাইক্রোওয়েভ ১২০০W</span><span class="en">Microwave 1200W</span><input id="f-mcb-trip-ld-micro" type="number" min="0" value="0"></label>
+      <label><span class="bn">গিজার ২০০০W</span><span class="en">Geyser 2000W</span><input id="f-mcb-trip-ld-geyser" type="number" min="0" value="0"></label>
+      <label><span class="bn">পাম্প ১HP (৬A; স্টার্টে ~৩৫A)</span><span class="en">Pump 1HP (6A; ~35A at start)</span><input id="f-mcb-trip-ld-pump" type="number" min="0" value="0"></label>
+      <label><span class="bn">AC ১.৫ টন নন-ইনভার্টার (৭.৫A; স্টার্টে ~৪০A)</span><span class="en">AC 1.5 ton non-inverter (7.5A; ~40A at start)</span><input id="f-mcb-trip-ld-ac" type="number" min="0" value="0"></label>
+      <label><span class="bn">AC ১.৫ টন ইনভার্টার (~৭A; ধীরে স্টার্ট)</span><span class="en">AC 1.5 ton inverter (~7A; soft start)</span><input id="f-mcb-trip-ld-acinv" type="number" min="0" value="0"></label>
+    </div>
+    <div class="row" style="margin-top:10px;">
+      <label><span class="bn">MCB রেটিং (A)</span><span class="en">MCB rating (A)</span>
+        <select id="f-mcb-trip-ld-a"><option>6</option><option>10</option><option selected>16</option><option>20</option><option>25</option><option>32</option></select></label>
+      <label><span class="bn">কার্ভ</span><span class="en">Curve</span>
+        <select id="f-mcb-trip-ld-c"><option selected>B</option><option>C</option></select></label>
+    </div>
+    <div class="result" id="f-mcb-trip-ld-out"></div>
+    <p style="font-size:13px;margin:8px 0 0;"><span class="bn">মান আনুমানিক — নিজের যন্ত্রের নেমপ্লেটে A/W দেখুন। ধরা হয়েছে একসাথে একটাই মোটর স্টার্ট নেয়।</span><span class="en">Values are typical estimates — check your appliance nameplate for A/W. Assumes only one motor starts at a time.</span></p>
+  </div>
+
   <h3>🛒 <span class="bn">পার্টস ও আনুমানিক খরচ</span><span class="en">Parts &amp; approx. cost</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">জিনিস</span><span class="en">Item</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
@@ -275,6 +478,7 @@
   <div class="box warn">
     <b>🚫 <span class="bn">কখন ইলেকট্রিশিয়ান ডাকবেন</span><span class="en">When to call an electrician</span></b>
     <p><span class="bn">সব আনপ্লাগ করেও কাটলে, পোড়া গন্ধ বা DB গরম হলে, MCB/RCCB বদলাতে হলে (DB-র ভেতরে লাইভ বাসবার থাকে), বা নতুন সার্কিট লাগলে।</span><span class="en">If it trips with everything unplugged, if there's a burning smell or a hot DB, to replace an MCB/RCCB (live busbars inside the DB), or for a new circuit.</span></p>
+    <p><span class="bn">সরকারি লাইসেন্সধারী (বৈদ্যুতিক লাইসেন্সিং বোর্ড) ইলেকট্রিশিয়ান খুঁজুন, লাইসেন্স দেখতে চান। ভালো ইলেকট্রিশিয়ান মেগার দিয়ে ইনসুলেশন টেস্ট করবেন, প্রতিটি সার্কিটে সঠিক তার ও B/C MCB মেলাবেন, আর সব টার্মিনাল টাইট করবেন — "বড় MCB লাগিয়ে দিই" বললে অন্য কাউকে ডাকুন।</span><span class="en">Look for a government-licensed electrician (Electrical Licensing Board) and ask to see the licence. A good one runs a megger insulation test, matches the wire size and B/C MCB on every circuit, and tightens every terminal — if they say "let's just fit a bigger MCB", call someone else.</span></p>
   </div>
   <p><span class="bn">আরও দেখুন: <a href="#c-fuse" data-section="c-fuse">ফিউজ ও MCB</a>, <a href="#f-earth-check" data-section="f-earth-check">আর্থিং চেক</a>, <a href="#h-big-appliances" data-section="h-big-appliances">ফ্রিজ, AC, পাম্প, গিজার</a>।</span><span class="en">See also: <a href="#c-fuse" data-section="c-fuse">Fuse &amp; MCB</a>, <a href="#f-earth-check" data-section="f-earth-check">Check your earthing</a>, <a href="#h-big-appliances" data-section="h-big-appliances">Fridge, AC, pump, geyser</a>.</span></p>
 
@@ -293,6 +497,44 @@
     out.innerHTML = 'I ≈ ' + I.toFixed(1) + ' A &nbsp;(' + pct.toFixed(0) + '% of ' + A + ' A)<br>' + v;
   }
   w.addEventListener('input', calc); a.addEventListener('change', calc); calc();
+})();
+</script>
+<script>
+(function () {
+  // [id suffix, running A, start A] — typical values at 220V
+  var items = [['light', 0.05, 0.05], ['fan', 0.35, 0.35], ['tv', 0.45, 0.45], ['fridge', 1.0, 6], ['iron', 4.5, 4.5],
+    ['kettle', 6.8, 6.8], ['rice', 3.2, 3.2], ['micro', 5.5, 5.5], ['geyser', 9.1, 9.1], ['pump', 6, 35], ['ac', 7.5, 40], ['acinv', 7, 7]];
+  var pre = 'f-mcb-trip-ld-';
+  var a = document.getElementById(pre + 'a'), c = document.getElementById(pre + 'c'), out = document.getElementById(pre + 'out');
+  if (!a || !c || !out) return;
+  function calc() {
+    var run = 0, extra = 0;
+    items.forEach(function (it) {
+      var q = parseFloat(document.getElementById(pre + it[0]).value);
+      if (!(q > 0)) return;
+      run += q * it[1];
+      if (it[2] - it[1] > extra) extra = it[2] - it[1];
+    });
+    var In = parseFloat(a.value), curve = c.value;
+    var lo = curve === 'B' ? 3 : 5, hi = curve === 'B' ? 5 : 10;
+    var r = run / In, sA = run + extra, s = sA / In, v1, v2;
+    if (r <= 0.8) v1 = '<span class="bn">✅ চলার লোড ঠিক আছে (৮০%-এর নিচে)।</span><span class="en">✅ Running load OK (under 80%).</span>';
+    else if (r <= 1) v1 = '<span class="bn">⚠️ সীমার কাছে — দীর্ঘক্ষণ চললে গরম/ট্রিপ হতে পারে।</span><span class="en">⚠️ Near the limit — may heat up or trip on long use.</span>';
+    else if (r <= 1.45) v1 = '<span class="bn">❌ ওভারলোড — কয়েক মিনিট থেকে এক ঘণ্টার মধ্যে কাটবে।</span><span class="en">❌ Overload — will trip within minutes to an hour.</span>';
+    else v1 = '<span class="bn">❌ ভারী ওভারলোড — সেকেন্ড/মিনিটেই কাটবে।</span><span class="en">❌ Heavy overload — trips within seconds to minutes.</span>';
+    var html = 'I ≈ ' + run.toFixed(1) + ' A — ' + Math.round(r * 100) + '% of ' + In + ' A<br>' + v1;
+    if (extra > 0) {
+      var zone = curve + ' ' + lo + '–' + hi + '×';
+      if (s < lo) v2 = '<span class="bn">✅ স্টার্টে কাটবে না (' + zone + ' জোনের নিচে)।</span><span class="en">✅ Won\'t trip at start (below the ' + zone + ' zone).</span>';
+      else if (s < hi) v2 = '<span class="bn">⚠️ স্টার্টে কাটতে পারে — সার্জ ' + zone + ' জোনে।' + (curve === 'B' ? ' মোটরের জন্য আলাদা C-কার্ভ সার্কিট (ইলেকট্রিশিয়ান) সমাধান।' : '') + '</span><span class="en">⚠️ May trip at start — the surge is inside the ' + zone + ' zone.' + (curve === 'B' ? ' A dedicated C-curve circuit for the motor (electrician) fixes it.' : '') + '</span>';
+      else v2 = '<span class="bn">❌ প্রতিবার স্টার্টে কাটবে — এই মোটরের জন্য সার্কিট খুব ছোট।</span><span class="en">❌ Trips at every start — the circuit is too small for this motor.</span>';
+      html += '<br><span class="bn">স্টার্ট-সার্জ ≈ </span><span class="en">Start surge ≈ </span>' + sA.toFixed(0) + ' A = ' + s.toFixed(1) + '× In<br>' + v2;
+    }
+    out.innerHTML = html;
+  }
+  items.forEach(function (it) { document.getElementById(pre + it[0]).addEventListener('input', calc); });
+  a.addEventListener('change', calc); c.addEventListener('change', calc);
+  calc();
 })();
 </script>
 </section>

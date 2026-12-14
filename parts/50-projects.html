@@ -150,6 +150,144 @@
     <span class="bn">LED কোন পা কোনটা ভুলে গেলে মাল্টিমিটারের ডায়োড মোডে লাল প্রোব এক পায়ে, কালো আরেক পায়ে দাও — LED হালকা জ্বললে লাল প্রোবের পা-ই অ্যানোড (+)। পা কেটে ফেলা LED-এও এভাবে চেনা যায়।</span><span class="en">Forgot which leg is which? Put the multimeter in diode mode, red probe on one leg, black on the other — if the LED glows faintly, the leg under the red probe is the anode (+). Works even on LEDs with trimmed legs.</span>
   </div>
 
+  <h3>🔎 <span class="bn">LED-এর + আর − চেনার ৩টি উপায়</span><span class="en">3 ways to spot the LED's + and −</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 520 280" role="img" aria-label="Close-up of a 5mm LED: long leg and small post are the anode, short leg, flat rim and big anvil are the cathode">
+      <path d="M80,175 V70 A50,50 0 0 1 180,70 V175 Z" fill="#fecaca" stroke="#ef4444" stroke-width="2"/>
+      <rect x="70" y="175" width="112" height="12" fill="#fca5a5" stroke="#ef4444" stroke-width="2"/>
+      <rect x="98" y="112" width="12" height="63" fill="#94a3b8"/>
+      <rect x="98" y="112" width="20" height="8" fill="#94a3b8"/>
+      <polygon points="136,96 178,96 172,114 160,114 160,175 148,175 148,114 142,114" fill="#94a3b8"/>
+      <rect x="150" y="88" width="10" height="8" fill="#1f2937"/>
+      <path d="M155,88 Q130,66 112,112" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <line x1="104" y1="187" x2="104" y2="270" stroke="#94a3b8" stroke-width="5"/>
+      <line x1="154" y1="187" x2="154" y2="235" stroke="#94a3b8" stroke-width="5"/>
+      <line x1="80" y1="140" x2="96" y2="140" stroke="#0f172a" stroke-width="1"/>
+      <g font-size="13">
+        <text x="76" y="144" text-anchor="end" fill="#dc2626">post = +</text>
+        <text x="190" y="110" fill="#111827">big anvil = −</text>
+        <text x="190" y="186" fill="#111827">flat rim = −</text>
+        <text x="164" y="232" fill="#111827">short leg = − (cathode)</text>
+        <text x="114" y="264" fill="#dc2626">long leg = + (anode)</text>
+      </g>
+      <text x="380" y="38" font-size="12" fill="#64748b" text-anchor="middle">top view</text>
+      <path d="M424,76.3 A50,50 0 1 0 424,123.7 Z" fill="#fca5a5" stroke="#ef4444" stroke-width="2"/>
+      <circle cx="380" cy="100" r="34" fill="#fecaca"/>
+      <text x="432" y="104" font-size="13" fill="#111827">flat = −</text>
+      <line x1="350" y1="215" x2="390" y2="215" stroke="#334155" stroke-width="3"/>
+      <polygon points="390,200 390,230 416,215" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="416" y1="200" x2="416" y2="230" stroke="#334155" stroke-width="3"/>
+      <line x1="416" y1="215" x2="456" y2="215" stroke="#334155" stroke-width="3"/>
+      <text x="352" y="204" font-size="13" fill="#dc2626">A +</text>
+      <text x="430" y="204" font-size="13" fill="#111827">K −</text>
+      <text x="403" y="252" font-size="12" fill="#64748b" text-anchor="middle">symbol: triangle → bar</text>
+    </svg>
+    <div class="caption"><span class="bn">① লম্বা পা = +, খাটো পা = −। ② নিচের কিনারার (রিম) চ্যাপ্টা দিক = −। ③ আলোর দিকে ধরে ভেতরে তাকাও: ছোট খুঁটি = +, বড় "নেহাই" (anvil) আকৃতির টুকরো = −। বেশিরভাগ LED-এ এটা সত্যি, তবে কিছু ব্র্যান্ডে ভেতরটা উল্টো — তাই ① আর ② আগে দেখো।</span><span class="en">① Long leg = +, short leg = −. ② The flat side of the bottom rim = −. ③ Hold it up to the light and look inside: the small post = +, the big "anvil"-shaped piece = −. True for most LEDs, but a few brands are built the other way round — so check ① and ② first.</span></div>
+  </div>
+
+  <h3>🧮 <span class="bn">তিন রকম সাপ্লাই — তিনটি হিসাব</span><span class="en">Three supplies — three worked examples</span></h3>
+  <p><span class="bn">ধাপগুলো সবসময় একই: ① রেজিস্টরের ভাগের ভোল্ট = সাপ্লাই − Vf। ② R = সেই ভোল্ট ÷ কারেন্ট (অ্যাম্পিয়ারে: 10 mA = 0.010 A)। ③ কাছের স্ট্যান্ডার্ড মান নাও — একটু বড়টা নিরাপদ। ④ রেজিস্টরের তাপ P = ভোল্ট × কারেন্ট; ২৫০ mW (¼W)-এর কম হলে সাধারণ রেজিস্টরই যথেষ্ট।</span><span class="en">The steps are always the same: ① volts left for the resistor = supply − Vf. ② R = those volts ÷ current (in amps: 10 mA = 0.010 A). ③ Pick a nearby standard value — the next bigger one is safer. ④ Resistor heat P = volts × current; under 250 mW (¼W) means an ordinary resistor is fine.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সাপ্লাই</span><span class="en">Supply</span></th><th>LED (Vf)</th><th><span class="bn">লক্ষ্য</span><span class="en">Target</span></th><th>R = (V − Vf) ÷ I</th><th><span class="bn">যেটা লাগাবে</span><span class="en">Fit this</span></th><th><span class="bn">আসল কারেন্ট</span><span class="en">Actual current</span></th><th><span class="bn">রেজিস্টরে তাপ</span><span class="en">Resistor heat</span></th></tr>
+    <tr><td><span class="bn">9V ব্যাটারি</span><span class="en">9V battery</span></td><td><span class="bn">লাল (2.0V)</span><span class="en">Red (2.0V)</span></td><td>10 mA</td><td>7 ÷ 0.010 = 700Ω</td><td><span class="bn">680Ω বা 1kΩ</span><span class="en">680Ω or 1kΩ</span></td><td>10.3 / 7.0 mA</td><td>72 / 49 mW ✅</td></tr>
+    <tr><td><span class="bn">5V USB (ফোন চার্জার)</span><span class="en">5V USB (phone charger)</span></td><td><span class="bn">লাল (2.0V)</span><span class="en">Red (2.0V)</span></td><td>10 mA</td><td>3 ÷ 0.010 = 300Ω</td><td>330Ω</td><td>9.1 mA</td><td>27 mW ✅</td></tr>
+    <tr><td><span class="bn">5V USB (ফোন চার্জার)</span><span class="en">5V USB (phone charger)</span></td><td><span class="bn">সাদা/নীল (3.0V)</span><span class="en">White/blue (3.0V)</span></td><td>10 mA</td><td>2 ÷ 0.010 = 200Ω</td><td>220Ω</td><td>9.1 mA</td><td>18 mW ✅</td></tr>
+    <tr><td><span class="bn">3V কয়েন সেল (CR2032)</span><span class="en">3V coin cell (CR2032)</span></td><td><span class="bn">লাল (2.0V)</span><span class="en">Red (2.0V)</span></td><td>5 mA</td><td>1 ÷ 0.005 = 200Ω</td><td>220Ω</td><td>≈ 4.5 mA</td><td>4.5 mW ✅</td></tr>
+  </table></div>
+  <div class="box note"><b>ℹ️ <span class="bn">কয়েন সেলের বিশেষ কথা</span><span class="en">A note on coin cells</span></b>
+    <span class="bn">কয়েন সেল ছোট কারেন্ট (২–৫ mA) পছন্দ করে — বেশি টানলে ভোল্ট বসে যায় আর দ্রুত শেষ হয়, তাই লক্ষ্য ৫ mA রেখেছি। এর ভেতরের রেজিস্ট্যান্স (~১০–৩০Ω) নিজেই কিছুটা কারেন্ট আটকায় — এজন্যই সাদা/নীল LED (Vf ≈ 3V) কয়েন সেলে রেজিস্টর ছাড়াও অল্প জ্বলে। এটা শুধু কয়েন সেলের "কৌশল"; 9V বা USB-তে কখনোই রেজিস্টর বাদ দেবে না।</span><span class="en">Coin cells like small currents (2–5 mA) — draw more and the voltage sags and they die fast, so we aimed for 5 mA. Their own internal resistance (~10–30Ω) holds the current back a bit — that's why a white/blue LED (Vf ≈ 3V) glows on a coin cell even without a resistor. That's a coin-cell-only trick; never skip the resistor on 9V or USB.</span>
+  </div>
+  <div class="box warn"><b>💥 <span class="bn">রেজিস্টর ছাড়া 9V দিলে আসলে কী ঘটে?</span><span class="en">What really happens on 9V with no resistor?</span></b>
+    <span class="bn">9V ব্যাটারির ভেতরের রেজিস্ট্যান্স মাত্র ~২Ω, আর জ্বলন্ত LED-এর নিজের ~১০–১৫Ω। তাই কারেন্ট ≈ (9 − 2) ÷ (2 + 15) ≈ 0.4 A = ৪০০ mA — নিরাপদ সীমার (২০ mA) ২০ গুণ! চালের দানার চেয়ে ছোট চিপে তখন ~৩W তাপ (স্বাভাবিক অবস্থায় মাত্র ~০.০২W)। এক সেকেন্ডেরও কম সময়ে: চোখ-ধাঁধানো ঝলক → চিপ ফেটে যায় বা ভেতরের চুলের মতো সরু তার গলে যায় → চিরকালের অন্ধকার, কখনো "টিক" শব্দ আর পোড়া গন্ধ।</span><span class="en">A 9V battery's internal resistance is only ~2Ω, and a lit LED's own is ~10–15Ω. So current ≈ (9 − 2) ÷ (2 + 15) ≈ 0.4 A = 400 mA — 20 times the 20 mA safe limit! A chip smaller than a grain of rice now makes ~3W of heat (normally only ~0.02W). In under a second: a dazzling flash → the chip cracks or the hair-thin wire inside melts → dark forever, sometimes with a "tick" and a burnt smell.</span>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখি</span><span class="en">Measure it</span></h3>
+  <p><span class="bn">ভোল্ট মাপতে মিটার পার্টসের দুই পাশে ধরো (প্যারালালে)। কিন্তু কারেন্ট মাপতে মিটারকে পথের <b>ভেতরে</b> বসাতে হয় (সিরিজে) — যাতে সব কারেন্ট মিটারের ভেতর দিয়েই যায়।</span><span class="en">To measure volts, hold the meter across a part (in parallel). But to measure current, the meter must sit <b>inside</b> the path (in series) — so all the current flows through the meter.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 520 262" role="img" aria-label="Measuring LED current: the multimeter on DC 200mA is placed in the gap between the resistor and the LED, in series">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="460,178 460,150 420,150"/>
+        <line x1="370" y1="150" x2="320" y2="150"/>
+        <polyline points="250,150 80,150 80,165"/>
+        <polyline points="80,189 80,235 460,235 460,192"/>
+      </g>
+      <line x1="442" y1="178" x2="478" y2="178" stroke="#dc2626" stroke-width="4"/>
+      <line x1="450" y1="192" x2="470" y2="192" stroke="#111827" stroke-width="7"/>
+      <text x="484" y="183" font-size="14" fill="#dc2626">+</text>
+      <text x="414" y="200" font-size="14" fill="#0f172a">9V</text>
+      <rect x="370" y="140" width="50" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="380" y="133" font-size="13" fill="#0f172a">1kΩ</text>
+      <polygon points="68,165 92,165 80,189" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="68" y1="189" x2="92" y2="189" stroke="#334155" stroke-width="3"/>
+      <text x="100" y="184" font-size="13" fill="#0f172a">LED</text>
+      <rect x="215" y="8" width="140" height="104" rx="10" fill="#fbbf24" stroke="#334155" stroke-width="2"/>
+      <rect x="230" y="17" width="110" height="34" rx="4" fill="#d9f99d" stroke="#334155"/>
+      <text x="285" y="41" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">7.1 mA</text>
+      <circle cx="240" cy="68" r="10" fill="#1f2937"/>
+      <line x1="240" y1="68" x2="247" y2="61" stroke="#fff" stroke-width="2"/>
+      <text x="256" y="73" font-size="11" fill="#0f172a">DC 200mA</text>
+      <g font-size="10" fill="#0f172a" text-anchor="middle">
+        <text x="240" y="93">10A</text><text x="285" y="93">COM</text><text x="330" y="93">mA</text>
+      </g>
+      <circle cx="240" cy="102" r="5" fill="#94a3b8"/>
+      <circle cx="285" cy="102" r="5" fill="#111827"/>
+      <circle cx="330" cy="102" r="5" fill="#dc2626"/>
+      <path d="M285,106 C285,130 250,124 250,146" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M330,106 C330,128 320,126 320,146" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <circle cx="250" cy="150" r="4" fill="#111827"/>
+      <circle cx="320" cy="150" r="4" fill="#dc2626"/>
+      <text x="285" y="174" font-size="12" fill="#64748b" text-anchor="middle">loop opened here</text>
+      <text x="270" y="256" font-size="13" fill="#2563eb" text-anchor="middle">meter in SERIES: all the current must pass through it</text>
+    </svg>
+    <div class="caption"><span class="bn">রেজিস্টর আর LED-এর মাঝের জোড়া খুলে ফাঁক বানাও। লাল প্রোব রেজিস্টরের দিকে (+ দিক), কালো প্রোব LED-এর লম্বা পায়ে। সস্তা মিটারে mA সকেটের গায়ে প্রায়ই লেখা থাকে "VΩmA"।</span><span class="en">Open the joint between the resistor and the LED to make a gap. Red probe on the resistor side (the + side), black probe on the LED's long leg. On cheap meters the mA socket is often labelled "VΩmA".</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কী মাপবে</span><span class="en">What to measure</span></th><th><span class="bn">মিটার সেটিং</span><span class="en">Meter setting</span></th><th><span class="bn">প্রোব কোথায়</span><span class="en">Probes where</span></th><th><span class="bn">যা দেখা উচিত</span><span class="en">Expect</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td>DC 20V</td><td><span class="bn">ব্যাটারির দুই মাথায়</span><span class="en">Across the battery</span></td><td><span class="bn">নতুন 9–9.6V; 7V-এর নিচে = দুর্বল</span><span class="en">New 9–9.6V; under 7V = weak</span></td></tr>
+    <tr><td>LED</td><td>DC 20V</td><td><span class="bn">জ্বলন্ত LED-এর দুই পায়ে</span><span class="en">Across the lit LED</span></td><td><span class="bn">লাল: 1.8–2.1V</span><span class="en">Red: 1.8–2.1V</span></td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>DC 20V</td><td><span class="bn">1k-এর দুই পায়ে</span><span class="en">Across the 1k</span></td><td><span class="bn">≈ 7V (ব্যাটারি − LED)</span><span class="en">≈ 7V (battery − LED)</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট</span><span class="en">Current</span></td><td>DC 200mA</td><td><span class="bn">ফাঁকের মধ্যে, সিরিজে (ছবির মতো)</span><span class="en">In the gap, in series (as drawn)</span></td><td>≈ 6.5–7.5 mA</td></tr>
+  </table></div>
+  <p><span class="bn">মিলিয়ে দেখো: রেজিস্টরের ভোল্ট ÷ রেজিস্ট্যান্স = 7V ÷ 1000Ω = 7 mA — মিটারের কারেন্টের সাথে মিলে গেল! আর LED-এর ভোল্ট + রেজিস্টরের ভোল্ট = ব্যাটারির ভোল্ট। ওহমের সূত্র নিজের হাতে প্রমাণ করলে।</span><span class="en">Check it: resistor volts ÷ resistance = 7V ÷ 1000Ω = 7 mA — it matches the meter's current! And LED volts + resistor volts = battery volts. You just proved Ohm's law with your own hands.</span></p>
+  <div class="box warn"><b>⚠️ <span class="bn">মিটার বাঁচাও</span><span class="en">Save your meter</span></b>
+    <span class="bn">mA মোডে মিটারের ভেতরটা প্রায় একটা তারের মতো। তাই mA মোডে কখনো ব্যাটারির দুই মাথায় সরাসরি প্রোব ধরবে না — এটা শর্ট সার্কিট, মিটারের ভেতরের ফিউজ (বা মিটার) পুড়ে যাবে। কাজ শেষে লাল প্রোব আবার V সকেটে ফিরিয়ে দাও।</span><span class="en">In mA mode the meter is almost just a wire inside. So never put the probes straight across a battery in mA mode — that's a short circuit and blows the meter's internal fuse (or the meter). When done, move the red probe back to the V socket.</span>
+  </div>
+
+  <h3>🌈 <span class="bn">রং অনুযায়ী Vf — কোন LED কোন সাপ্লাইয়ে</span><span class="en">Vf by colour — which LED on which supply</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">রং</span><span class="en">Colour</span></th><th>Vf <span class="bn">(আনুমানিক)</span><span class="en">(approx)</span></th><th><span class="bn">3V (2×AA)-এ?</span><span class="en">On 3V (2×AA)?</span></th><th>9V (~10 mA)</th><th>5V USB (~10 mA)</th></tr>
+    <tr><td><span class="bn">লাল</span><span class="en">Red</span></td><td>1.8–2.2V</td><td>✅ 100Ω</td><td>680Ω–1kΩ</td><td>330Ω</td></tr>
+    <tr><td><span class="bn">হলুদ / কমলা</span><span class="en">Yellow / orange</span></td><td>2.0–2.2V</td><td>✅ 100Ω</td><td>680Ω</td><td>330Ω</td></tr>
+    <tr><td><span class="bn">পুরনো হালকা-সবুজ</span><span class="en">Old yellow-green</span></td><td>2.0–2.4V</td><td>✅ 68Ω</td><td>680Ω</td><td>270Ω</td></tr>
+    <tr><td><span class="bn">উজ্জ্বল সবুজ / নীল / সাদা</span><span class="en">Bright green / blue / white</span></td><td>2.8–3.4V</td><td><span class="bn">❌ প্রায় জ্বলে না</span><span class="en">❌ Barely glows</span></td><td>680Ω</td><td>220Ω</td></tr>
+    <tr><td><span class="bn">ইনফ্রারেড (IR, রিমোটের)</span><span class="en">Infrared (IR, remotes)</span></td><td>1.2–1.5V</td><td>✅ 150Ω</td><td>820Ω</td><td>390Ω</td></tr>
+  </table></div>
+  <p><span class="bn">IR LED-এর আলো চোখে দেখা যায় না — মোবাইলের ক্যামেরা দিয়ে তাকাও (প্রায়ই সামনের সেলফি ক্যামেরায় ভালো দেখা যায়), বেগুনি আভা দেখবে। একই রঙের LED-ও কোম্পানি ভেদে একটু আলাদা — তাই টেবিলটা শুরু করার মান, শেষ কথা নয়।</span><span class="en">IR light is invisible — look through a phone camera (the front selfie camera often shows it best) and you'll see a purple glow. Even same-colour LEDs differ a little between makers — so treat the table as starting values, not the final word.</span></p>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">বড় রেজিস্টর = বেশি উজ্জ্বল?</span><span class="en">Bigger resistor = brighter?</span></h4>
+      <p><span class="bn">উল্টো! বড় রেজিস্টর = সরু পাইপ = কম কারেন্ট = কম আলো। 9V-এ 1k দিলে ~৭ mA, 10k দিলে মাত্র ~০.৭ mA।</span><span class="en">The opposite! Bigger resistor = narrower pipe = less current = dimmer. On 9V, 1k gives ~7 mA, 10k only ~0.7 mA.</span></p></div>
+    <div class="card"><h4><span class="bn">রেজিস্টর কি + এর দিকেই বসাতে হয়?</span><span class="en">Must the resistor go on the + side?</span></h4>
+      <p><span class="bn">না। লুপে একটাই পথ, তাই কারেন্ট সব জায়গায় সমান। রেজিস্টর LED-এর আগে বা পরে — দুই ক্ষেত্রেই ঠিক ~৭ mA।</span><span class="en">No. There's only one path in the loop, so the current is the same everywhere. Resistor before or after the LED — the same ~7 mA either way.</span></p></div>
+    <div class="card"><h4><span class="bn">বেশি ভোল্ট মানেই বেশি উজ্জ্বল?</span><span class="en">More volts = more brightness?</span></h4>
+      <p><span class="bn">LED-এর উজ্জ্বলতা ঠিক করে <b>কারেন্ট</b>। মিটারে দেখবে, ম্লান বা উজ্জ্বল — লাল LED-এর গায়ে প্রায় সবসময় ~২V। রেজিস্টর বদলে কারেন্ট বদলাও, আলো বদলাবে।</span><span class="en">An LED's brightness is set by <b>current</b>. On the meter you'll see a red LED sits at ~2V whether dim or bright. Change the resistor to change the current — and the light changes.</span></p></div>
+    <div class="card"><h4><span class="bn">একটা 1.5V AA সেলে লাল LED জ্বলবে?</span><span class="en">Will one 1.5V AA cell light a red LED?</span></h4>
+      <p><span class="bn">না। 1.5V লাল LED-এর Vf (~১.৮V)-এর চেয়ে কম — একমুখী দরজাটা খোলেই না। কমপক্ষে ২টা সেল (3V) লাগবে।</span><span class="en">No. 1.5V is below a red LED's Vf (~1.8V) — the one-way door never opens. You need at least 2 cells (3V).</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">5V USB আর লাল LED। তোমার কাছে 10Ω, 330Ω আর 100kΩ আছে। কোনটা লাগাবে?</span><span class="en">5V USB and a red LED. You have 10Ω, 330Ω and 100kΩ. Which one do you fit?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">330Ω → (5 − 2) ÷ 330 ≈ 9 mA। 10Ω দিলে ~৩০০ mA (পুড়ে যাবে), 100k দিলে মাত্র ০.০৩ mA (দেখাই যাবে না)।</span><span class="en">330Ω → (5 − 2) ÷ 330 ≈ 9 mA. 10Ω gives ~300 mA (burns out), 100k only 0.03 mA (invisible).</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">9V + 2.2kΩ + লাল LED। কারেন্ট কত? জ্বলবে?</span><span class="en">9V + 2.2kΩ + red LED. What current? Will it glow?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">(9 − 2) ÷ 2200 ≈ 3.2 mA — একটু ম্লান, কিন্তু পরিষ্কার জ্বলবে। ব্যাটারিও অনেক দিন চলবে।</span><span class="en">(9 − 2) ÷ 2200 ≈ 3.2 mA — a bit dimmer, but clearly lit. And the battery lasts ages.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">কেউ LED-এর দুই পা সমান করে কেটে দিয়েছে। + কোনটা কীভাবে চিনবে?</span><span class="en">Someone trimmed both LED legs to the same length. How do you find the +?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">রিমের চ্যাপ্টা দিকের পা = −, অন্যটা +। ভেতরের বড় "নেহাই" সাধারণত −। নিশ্চিত হতে মিটারের ডায়োড মোড (উপরের প্রো টিপ)।</span><span class="en">The leg on the rim's flat side = −, the other is +. The big "anvil" inside is usually −. To be sure, use the meter's diode mode (pro tip above).</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">LED জ্বলছে না। মিটারে LED-এর দুই পায়ে 9V, আর রেজিস্টরে 0V। কী হয়েছে?</span><span class="en">The LED is dark. The meter reads 9V across the LED and 0V across the resistor. What's wrong?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">LED উল্টো (বা ভেতরে ভাঙা) — সে পথ আটকে রেখেছে। কারেন্ট নেই, তাই রেজিস্টরে কোনো ভোল্ট পড়ে না, আর পুরো 9V দেখা যায় বন্ধ "দরজার" দুই পাশে।</span><span class="en">The LED is backwards (or broken inside) — it's blocking the path. No current, so no volts drop on the resistor, and the whole 9V appears across the closed "door".</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">সার্কিট মানে একটা বন্ধ গোল পথ</span><span class="en">A circuit is a closed loop</span></li>
@@ -275,12 +413,212 @@
     <span class="bn">বাজারের ১২V LED স্ট্রিপে সাধারণত ৩টা LED সিরিজে + ১টা রেজিস্টর একটা গ্রুপ, আর এমন অনেক গ্রুপ প্যারালালে। তাই স্ট্রিপের এক অংশ (৩টা LED) একসাথে নিভে গেলে বুঝবেন ওই গ্রুপের একটা LED বা রেজিস্টর খারাপ — বাকিটা ঠিক।</span><span class="en">Common 12V LED strips use groups of 3 LEDs in series + 1 resistor, with many groups in parallel. So if one section of 3 LEDs goes dark together, one LED or resistor in that group failed — the rest is fine.</span>
   </div>
 
+  <h3>🪜 <span class="bn">সিরিজে কেন Vf যোগ হয় — ভোল্টের সিঁড়ি</span><span class="en">Why series adds up the Vf — the voltage staircase</span></h3>
+  <p><span class="bn">ব্যাটারির 9V-কে একটা সিঁড়ির উচ্চতা ভাবো। + থেকে − পর্যন্ত নামতে নামতে প্রতিটা পার্টস একেকটা ধাপ নেয়, আর সব ধাপ মিলে ঠিক 9V হতেই হবে। LED-এর ধাপ প্রায় স্থির (লাল ≈ 2V — এর কমে তার দরজা খোলে না)। যা বাকি থাকে সেটা রেজিস্টরের ভাগে, আর এই "বাকি" ভোল্টই কারেন্ট ঠিক করে: (9 − 2 − 2) ÷ 470 ≈ 10.6 mA।</span><span class="en">Think of the battery's 9V as the height of a staircase. Walking from + down to −, each part takes one step, and all the steps must add up to exactly 9V. An LED's step is almost fixed (red ≈ 2V — with less, its door won't open). Whatever is left goes to the resistor, and that "leftover" sets the current: (9 − 2 − 2) ÷ 470 ≈ 10.6 mA.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 480 250" role="img" aria-label="Voltage staircase along a series string: 9V at the battery plus, 470 ohm drops 5V, each LED drops 2V, ending at 0V">
+      <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4">
+        <line x1="50" y1="38" x2="470" y2="38"/><line x1="50" y1="128" x2="470" y2="128"/>
+        <line x1="50" y1="164" x2="470" y2="164"/><line x1="50" y1="200" x2="470" y2="200"/>
+      </g>
+      <polyline points="60,38 150,38 170,128 260,128 280,164 370,164 390,200 460,200" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+      <g font-size="12" fill="#64748b" text-anchor="end">
+        <text x="45" y="42">9V</text><text x="45" y="132">4V</text><text x="45" y="168">2V</text><text x="45" y="204">0V</text>
+      </g>
+      <g font-size="13" font-weight="700">
+        <text x="178" y="88" fill="#a16207">470Ω takes 5V</text>
+        <text x="288" y="151" fill="#dc2626">LED1 takes 2V</text>
+        <text x="398" y="188" fill="#dc2626">LED2 2V</text>
+      </g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="60" y="222">battery +</text><text x="160" y="222">470Ω</text><text x="270" y="222">LED1</text>
+        <text x="380" y="222">LED2</text><text x="455" y="222">−</text>
+      </g>
+      <text x="240" y="244" font-size="13" fill="#2563eb" text-anchor="middle">5V + 2V + 2V = 9V — the steps always add up to the battery</text>
+    </svg>
+    <div class="caption"><span class="bn">মিটারে মাপলে প্রায় এটাই পাবে: 470Ω-এ ~5V, প্রতিটা LED-এ ~1.9–2.0V, যোগফল = ব্যাটারি। নতুন ব্যাটারিতে (9.5V) বাড়তি ভোল্টটুকু রেজিস্টরের ভাগে যায়।</span><span class="en">Measure with a meter and you'll get almost exactly this: ~5V on the 470Ω, ~1.9–2.0V on each LED, total = battery. With a fresh battery (9.5V) the extra volts go to the resistor.</span></div>
+  </div>
+  <p><span class="bn"><b>বাকি ভোল্ট (হেডরুম) কম হলে কী হয়?</b> ব্যাটারি ধীরে ধীরে 9.5V থেকে 7.5V-এ নামে। দেখো কারেন্ট (মানে উজ্জ্বলতা) কতটা বদলায় — লাল LED, ~10 mA লক্ষ্য:</span><span class="en"><b>What if the leftover volts (headroom) are small?</b> A battery slowly drops from 9.5V to 7.5V. See how much the current (and so the brightness) changes — red LEDs, ~10 mA target:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সিরিজে LED</span><span class="en">LEDs in series</span></th><th><span class="bn">LED নেয়</span><span class="en">LEDs take</span></th><th><span class="bn">R-এর ভাগ (9V)</span><span class="en">Left for R (9V)</span></th><th>R</th><th><span class="bn">নতুন 9.5V</span><span class="en">Fresh 9.5V</span></th><th><span class="bn">দুর্বল 7.5V</span><span class="en">Tired 7.5V</span></th></tr>
+    <tr><td>1</td><td>2V</td><td>7V</td><td>680Ω</td><td>11.0 mA</td><td><span class="bn">8.1 mA — প্রায় একই</span><span class="en">8.1 mA — about the same</span></td></tr>
+    <tr><td>2</td><td>4V</td><td>5V</td><td>470Ω</td><td>11.7 mA</td><td>7.4 mA</td></tr>
+    <tr><td>3</td><td>6V</td><td>3V</td><td>330Ω</td><td>10.6 mA</td><td><span class="bn">4.5 mA — অনেক ম্লান</span><span class="en">4.5 mA — much dimmer</span></td></tr>
+    <tr><td>4</td><td>8V</td><td>1V</td><td>100Ω</td><td>15 mA</td><td><span class="bn">0 — অন্ধকার!</span><span class="en">0 — dark!</span></td></tr>
+  </table></div>
+  <p><span class="bn">নিয়ম: রেজিস্টরের জন্য অন্তত ১.৫–২V রাখো, তাহলে ব্যাটারি কমলেও আলো মোটামুটি স্থির থাকে। পুরো তত্ত্ব: <a href="#b-series" data-section="b-series">সিরিজ ও প্যারালাল</a>।</span><span class="en">Rule: leave at least 1.5–2V for the resistor, so the light stays fairly steady as the battery runs down. Full theory: <a href="#b-series" data-section="b-series">series &amp; parallel</a>.</span></p>
+
+  <h3>🐷 <span class="bn">একটা রেজিস্টর শেয়ার করলে — "কারেন্ট-লোভী" LED</span><span class="en">Sharing one resistor — the "current hog"</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 480 250" role="img" aria-label="Current hogging: two LEDs sharing one 470 ohm resistor split 14 mA and 1 mA; with their own 1k resistors each gets about 7 mA">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <line x1="30" y1="30" x2="200" y2="30"/><line x1="30" y1="200" x2="200" y2="200"/>
+        <line x1="115" y1="30" x2="115" y2="50"/><line x1="115" y1="90" x2="115" y2="110"/>
+        <polyline points="70,128 70,110 160,110 160,128"/><line x1="70" y1="152" x2="70" y2="200"/><line x1="160" y1="152" x2="160" y2="200"/>
+        <line x1="270" y1="30" x2="460" y2="30"/><line x1="270" y1="200" x2="460" y2="200"/>
+        <line x1="320" y1="30" x2="320" y2="50"/><line x1="320" y1="90" x2="320" y2="128"/><line x1="320" y1="152" x2="320" y2="200"/>
+        <line x1="420" y1="30" x2="420" y2="50"/><line x1="420" y1="90" x2="420" y2="128"/><line x1="420" y1="152" x2="420" y2="200"/>
+      </g>
+      <circle cx="70" cy="140" r="24" fill="#fde047" opacity="0.6"/>
+      <circle cx="320" cy="140" r="17" fill="#fde047" opacity="0.5"/><circle cx="420" cy="140" r="17" fill="#fde047" opacity="0.5"/>
+      <g fill="#e7d3a8" stroke="#334155" stroke-width="2">
+        <rect x="105" y="50" width="20" height="40"/><rect x="310" y="50" width="20" height="40"/><rect x="410" y="50" width="20" height="40"/>
+      </g>
+      <g fill="#ef4444" stroke="#334155" stroke-width="2">
+        <polygon points="58,128 82,128 70,152"/><polygon points="148,128 172,128 160,152"/>
+        <polygon points="308,128 332,128 320,152"/><polygon points="408,128 432,128 420,152"/>
+      </g>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="58" y1="152" x2="82" y2="152"/><line x1="148" y1="152" x2="172" y2="152"/>
+        <line x1="308" y1="152" x2="332" y2="152"/><line x1="408" y1="152" x2="432" y2="152"/>
+      </g>
+      <line x1="95" y1="165" x2="95" y2="190" stroke="#dc2626" stroke-width="6"/><polygon points="87,188 103,188 95,198" fill="#dc2626"/>
+      <line x1="185" y1="165" x2="185" y2="190" stroke="#dc2626" stroke-width="1.5"/><polygon points="181,188 189,188 185,195" fill="#dc2626"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="130" y="75">470Ω</text><text x="20" y="22">+9V</text><text x="270" y="22">+9V</text>
+        <text x="335" y="75">1k</text><text x="435" y="75">1k</text>
+        <text x="6" y="128">A 1.8V</text><text x="174" y="128">B 2.0V</text>
+        <text x="104" y="182" fill="#dc2626">≈14mA</text><text x="190" y="182" fill="#dc2626">≈1mA</text>
+        <text x="336" y="176">7.2mA</text><text x="436" y="176">7.0mA</text>
+      </g>
+      <text x="115" y="232" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">ONE shared R ✗</text>
+      <text x="370" y="232" font-size="14" font-weight="700" fill="#16a34a" text-anchor="middle">one R per LED ✓</text>
+    </svg>
+    <div class="caption"><span class="bn">বাম: একটা 470Ω শেয়ার করা। A-এর Vf মাত্র ০.২V কম, তাতেই সে ~১৪ mA নিয়ে নেয়, B পায় ~১ mA। ডান: প্রতিটার নিজের 1k — (9 − 1.8) ÷ 1000 = 7.2 mA আর (9 − 2.0) ÷ 1000 = 7.0 mA, প্রায় সমান। নিজের রেজিস্টর Vf-এর ছোট পার্থক্যটা "গিলে" ফেলে।</span><span class="en">Left: one shared 470Ω. A's Vf is just 0.2V lower, yet it grabs ~14 mA while B gets ~1 mA. Right: each has its own 1k — (9 − 1.8) ÷ 1000 = 7.2 mA and (9 − 2.0) ÷ 1000 = 7.0 mA, nearly equal. Its own resistor "swallows" the small Vf difference.</span></div>
+  </div>
+
+  <h3>📊 <span class="bn">তুলনা: উজ্জ্বলতা, কারেন্ট আর ব্যাটারির আয়ু</span><span class="en">Compare: brightness, current and battery life</span></h3>
+  <p><span class="bn">9V অ্যালকালাইন ব্যাটারি ≈ ৫০০ mAh (আনুমানিক)। কত ঘণ্টা চলবে ≈ ৫০০ ÷ মোট mA।</span><span class="en">A 9V alkaline battery ≈ 500 mAh (approx). Hours it lasts ≈ 500 ÷ total mA.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সাজানো</span><span class="en">Arrangement</span></th><th><span class="bn">রেজিস্টর</span><span class="en">Resistor(s)</span></th><th><span class="bn">প্রতি LED</span><span class="en">Per LED</span></th><th><span class="bn">ব্যাটারি থেকে</span><span class="en">From battery</span></th><th><span class="bn">উজ্জ্বলতা</span><span class="en">Brightness</span></th><th><span class="bn">≈ ঘণ্টা</span><span class="en">≈ hours</span></th></tr>
+    <tr><td><span class="bn">১টা LED</span><span class="en">1 LED</span></td><td>1k</td><td>7 mA</td><td>7 mA</td><td><span class="bn">স্বাভাবিক</span><span class="en">Normal</span></td><td>~70</td></tr>
+    <tr><td><span class="bn">২টা সিরিজে</span><span class="en">2 in series</span></td><td>470Ω</td><td>10.6 mA</td><td>10.6 mA</td><td><span class="bn">দুটোই উজ্জ্বল</span><span class="en">Both bright</span></td><td>~47</td></tr>
+    <tr><td><span class="bn">৩টা সিরিজে</span><span class="en">3 in series</span></td><td>220Ω</td><td>13.6 mA</td><td>13.6 mA</td><td><span class="bn">তিনটাই উজ্জ্বল</span><span class="en">All three bright</span></td><td>~37</td></tr>
+    <tr><td><span class="bn">২টা প্যারালালে</span><span class="en">2 in parallel</span></td><td><span class="bn">প্রতিটায় 1k</span><span class="en">1k each</span></td><td>7 mA</td><td>14 mA</td><td><span class="bn">স্বাভাবিক</span><span class="en">Normal</span></td><td>~36</td></tr>
+    <tr><td><span class="bn">৩টা প্যারালালে</span><span class="en">3 in parallel</span></td><td><span class="bn">প্রতিটায় 1k</span><span class="en">1k each</span></td><td>7 mA</td><td>21 mA</td><td><span class="bn">স্বাভাবিক</span><span class="en">Normal</span></td><td>~24</td></tr>
+    <tr><td><span class="bn">২টা প্যারালালে, একটা R শেয়ার</span><span class="en">2 in parallel, one shared R</span></td><td>470Ω</td><td>~14 / ~1 mA</td><td>~15 mA</td><td><span class="bn">❌ অসমান</span><span class="en">❌ Uneven</span></td><td>—</td></tr>
+  </table></div>
+  <p><span class="bn">শিক্ষা: সিরিজে একই কারেন্টে অনেকগুলো LED জ্বলে — ব্যাটারির জন্য সবচেয়ে সাশ্রয়ী। প্যারালালে প্রতিটা LED স্বাধীন (একটা নষ্ট হলেও বাকিরা জ্বলে), কিন্তু ব্যাটারি দ্রুত ফুরায়।</span><span class="en">Lesson: in series, the same current lights many LEDs — the most battery-friendly. In parallel, each LED is independent (one fails, the rest stay lit), but the battery empties faster.</span></p>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">সিরিজে প্রথম LED বেশি উজ্জ্বল?</span><span class="en">The first LED in series is brighter?</span></h4>
+      <p><span class="bn">না। কারেন্ট পথে কমে না — একই ১০.৬ mA প্রতিটা দিয়ে যায়। সামান্য পার্থক্য দেখলে সেটা LED-এর নিজের তৈরির পার্থক্য।</span><span class="en">No. Current doesn't shrink along the path — the same 10.6 mA flows through each. Any small difference is just how each LED was made.</span></p></div>
+    <div class="card"><h4><span class="bn">প্যারালালে ব্যাটারি কম খরচ?</span><span class="en">Parallel uses less battery?</span></h4>
+      <p><span class="bn">উল্টো। প্যারালালে প্রতিটা শাখার কারেন্ট যোগ হয়: ২ × ৭ = ১৪ mA। সিরিজে ২টা LED মাত্র ১০.৬ mA-তেই জ্বলে।</span><span class="en">The opposite. In parallel the branch currents add: 2 × 7 = 14 mA. In series, 2 LEDs shine on just 10.6 mA.</span></p></div>
+    <div class="card"><h4><span class="bn">সিরিজে প্রতিটা LED-এর আলাদা রেজিস্টর লাগে?</span><span class="en">Does each LED in series need its own resistor?</span></h4>
+      <p><span class="bn">না — একটা স্ট্রিংয়ে একটাই যথেষ্ট, কারণ সবার মধ্য দিয়ে একই কারেন্ট যায়। "প্রতিটায় নিজের রেজিস্টর" নিয়ম শুধু প্যারালালের জন্য।</span><span class="en">No — one per string is enough, because the same current goes through all of them. "One resistor each" is the rule for parallel only.</span></p></div>
+    <div class="card"><h4><span class="bn">সিরিজে লাল আর নীল মেশানো যায়?</span><span class="en">Can red and blue mix in series?</span></h4>
+      <p><span class="bn">হ্যাঁ! একই কারেন্ট যায়, শুধু Vf যোগ করো: 2 + 3 = 5V, বাকি 4V → 390Ω দিলে ≈ ১০ mA। (প্যারালালে একটা রেজিস্টর শেয়ার করে মেশালে নীলটা জ্বলবে না।)</span><span class="en">Yes! The same current flows; just add the Vfs: 2 + 3 = 5V, 4V left → 390Ω gives ≈ 10 mA. (Mixed in parallel on one shared resistor, the blue one won't light.)</span></p></div>
+  </div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত ২: LED স্ট্রিপের মতো — সিরিজ + প্যারালাল একসাথে</span><span class="en">Level up 2: like an LED strip — series and parallel together</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 460 250" role="img" aria-label="Two strings in parallel on 9V, each string is a 220 ohm resistor and three red LEDs in series">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="50,115 50,30 330,30"/><polyline points="50,131 50,225 330,225"/>
+        <line x1="170" y1="30" x2="170" y2="45"/><line x1="330" y1="30" x2="330" y2="45"/>
+        <line x1="170" y1="80" x2="170" y2="225"/><line x1="330" y1="80" x2="330" y2="225"/>
+      </g>
+      <line x1="32" y1="115" x2="68" y2="115" stroke="#dc2626" stroke-width="4"/>
+      <line x1="40" y1="131" x2="60" y2="131" stroke="#111827" stroke-width="7"/>
+      <text x="14" y="160" font-size="14" fill="#0f172a">9V</text>
+      <circle cx="170" cy="30" r="5" fill="#334155"/><circle cx="170" cy="225" r="5" fill="#334155"/>
+      <rect x="160" y="45" width="20" height="35" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <rect x="320" y="45" width="20" height="35" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <g fill="#ef4444" stroke="#334155" stroke-width="2">
+        <polygon points="158,95 182,95 170,115"/><polygon points="158,135 182,135 170,155"/><polygon points="158,175 182,175 170,195"/>
+        <polygon points="318,95 342,95 330,115"/><polygon points="318,135 342,135 330,155"/><polygon points="318,175 342,175 330,195"/>
+      </g>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="158" y1="115" x2="182" y2="115"/><line x1="158" y1="155" x2="182" y2="155"/><line x1="158" y1="195" x2="182" y2="195"/>
+        <line x1="318" y1="115" x2="342" y2="115"/><line x1="318" y1="155" x2="342" y2="155"/><line x1="318" y1="195" x2="342" y2="195"/>
+      </g>
+      <g font-size="12" fill="#0f172a">
+        <text x="120" y="67">220Ω</text><text x="280" y="67">220Ω</text>
+        <text x="190" y="150">3 × 2V = 6V</text>
+        <text x="96" y="176" fill="#2563eb">string 1</text><text x="96" y="192" fill="#2563eb">13.6 mA</text>
+        <text x="350" y="176" fill="#7c3aed">string 2</text><text x="350" y="192" fill="#7c3aed">13.6 mA</text>
+      </g>
+      <text x="250" y="245" font-size="13" fill="#0f172a" text-anchor="middle">battery gives 13.6 + 13.6 ≈ 27 mA</text>
+    </svg>
+    <div class="caption"><span class="bn">দুইটা স্ট্রিং, প্রতিটায় 220Ω + ৩টা লাল LED, পাশাপাশি 9V-এ। প্রতিটা স্ট্রিং: (9 − 6) ÷ 220 ≈ 13.6 mA। একটা LED খুললে শুধু সেই স্ট্রিং নেভে — ঠিক ১২V স্ট্রিপের একটা অংশের মতো (উপরের প্রো টিপ)।</span><span class="en">Two strings, each 220Ω + 3 red LEDs, side by side on 9V. Each string: (9 − 6) ÷ 220 ≈ 13.6 mA. Pull one LED out and only its string goes dark — exactly like one section of a 12V strip (pro tip above).</span></div>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">সিরিজ বনাম প্যারালাল ক্যালকুলেটর</span><span class="en">Series vs parallel calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">সাপ্লাই (V)</span><span class="en">Supply (V)</span> <input id="p-series-parallel-v" type="number" value="9" min="0" step="any"></label>
+      <label><span class="bn">প্রতি LED-এর Vf (V)</span><span class="en">Vf per LED (V)</span> <input id="p-series-parallel-vf" type="number" value="2" min="0" step="0.1"></label>
+      <label><span class="bn">কারেন্ট (mA)</span><span class="en">Current (mA)</span> <input id="p-series-parallel-ma" type="number" value="10" min="0" step="any"></label>
+      <label><span class="bn">LED কয়টা</span><span class="en">Number of LEDs</span> <input id="p-series-parallel-n" type="number" value="3" min="1" step="1"></label>
+    </div>
+    <div class="result" id="p-series-parallel-out">—</div>
+    <p><span class="bn">রেজিস্টর নেওয়া হয়েছে পরের বড় স্ট্যান্ডার্ড (E12) মান, তাই কারেন্ট লক্ষ্যের সমান বা একটু কম।</span><span class="en">The resistor is rounded up to the next standard (E12) value, so the current is at or just under your target.</span></p>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">12V অ্যাডাপ্টার আর লাল LED (2V)। রেজিস্টরের জন্য অন্তত 2V রেখে সিরিজে কয়টা LED দেওয়া যায়? রেজিস্টর কত (~১০ mA)?</span><span class="en">A 12V adapter and red LEDs (2V). Leaving at least 2V for the resistor, how many LEDs in series? Which resistor (~10 mA)?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">৫টা (৫ × ২ = ১০V), বাকি 2V → 2 ÷ 0.010 = 200Ω → 220Ω (≈ ৯ mA)।</span><span class="en">5 (5 × 2 = 10V), 2V left → 2 ÷ 0.010 = 200Ω → 220Ω (≈ 9 mA).</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">৩টা লাল LED সিরিজে + 220Ω, 9V-এ। একটা LED-এর দুই পা ভুল করে লেগে গেল (শর্ট)। কী হবে?</span><span class="en">3 red LEDs in series + 220Ω on 9V. One LED's legs accidentally touch (short). What happens?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">সেটা নিভে যাবে, বাকি দুটো আরও উজ্জ্বল: (9 − 4) ÷ 220 ≈ ২৩ mA (আগে ছিল ১৩.৬)। বেশিক্ষণ এভাবে চললে ওরাও ক্ষতিগ্রস্ত হতে পারে।</span><span class="en">It goes dark and the other two get brighter: (9 − 4) ÷ 220 ≈ 23 mA (was 13.6). Left like that for long, they can be damaged too.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">কোনটা 9V ব্যাটারি দ্রুত শেষ করবে: ৩টা LED সিরিজে (220Ω), নাকি ৩টা প্যারালালে (প্রতিটায় 1k)?</span><span class="en">Which empties a 9V battery faster: 3 LEDs in series (220Ω) or 3 in parallel (1k each)?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">প্যারালাল: ২১ mA, সিরিজে মাত্র ১৩.৬ mA। (~২৪ ঘণ্টা বনাম ~৩৭ ঘণ্টা)</span><span class="en">Parallel: 21 mA vs only 13.6 mA in series. (~24 hours vs ~37 hours)</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">সিরিজ: এক পথ, ভোল্ট ভাগ হয়, একটা খুললে সব বন্ধ</span><span class="en">Series: one path, voltage shared, one out = all out</span></li>
     <li><span class="bn">প্যারালাল: আলাদা পথ, কারেন্ট যোগ হয়, একটা খুললেও বাকিরা চলে</span><span class="en">Parallel: separate paths, currents add, one out = others still work</span></li>
     <li><span class="bn">প্যারালাল LED-এ প্রতিটার নিজের রেজিস্টর</span><span class="en">Parallel LEDs each need their own resistor</span></li>
   </ul>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('p-series-parallel-' + id); }
+    var E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+    function upE12(r) {
+      var dec = Math.pow(10, Math.floor(Math.log10(r)));
+      for (var i = 0; i < E12.length; i++) {
+        var v = parseFloat((E12[i] * dec).toPrecision(3));
+        if (v >= r * 0.999) return v;
+      }
+      return 10 * dec;
+    }
+    function ohm(r) { return r >= 1000 ? parseFloat((r / 1000).toPrecision(3)) + 'kΩ' : parseFloat(r.toPrecision(3)) + 'Ω'; }
+    function line(icon, bn, en) {
+      return '<p style="margin:4px 0">' + icon + ' <span class="bn">' + bn + '</span><span class="en">' + en + '</span></p>';
+    }
+    function calc() {
+      var v = +$('v').value, vf = +$('vf').value, ma = +$('ma').value, n = Math.round(+$('n').value), out = $('out');
+      if (!(v > 0 && vf > 0 && ma > 0 && n >= 1)) { out.textContent = '—'; return; }
+      var i = ma / 1000, html = '';
+      var head = v - n * vf;
+      if (head <= 0.05) {
+        var maxN = Math.max(0, Math.floor((v - 1.5) / vf));
+        html += line('❌', 'সিরিজ: ' + n + 'টা LED-এ ' + (n * vf).toFixed(1) + 'V লাগে, সাপ্লাই মাত্র ' + v + 'V — জ্বলবে না। ১.৫V বাকি রেখে সর্বোচ্চ ' + maxN + 'টা।',
+          'Series: ' + n + ' LEDs need ' + (n * vf).toFixed(1) + 'V but the supply is only ' + v + 'V — they won\'t light. Keeping 1.5V spare, max ' + maxN + '.');
+      } else {
+        var rs = upE12(head / i), is = head / rs, ps = head * is;
+        html += line('🔗', 'সিরিজ: একটাই ' + ohm(rs) + ' → ' + (is * 1000).toFixed(1) + ' mA, সাপ্লাই থেকে ' + (is * 1000).toFixed(1) + ' mA, রেজিস্টরে ' + (ps * 1000).toFixed(0) + ' mW তাপ, শক্তির ' + Math.round(100 * n * vf / v) + '% LED-এ।',
+          'Series: one ' + ohm(rs) + ' → ' + (is * 1000).toFixed(1) + ' mA, ' + (is * 1000).toFixed(1) + ' mA from the supply, ' + (ps * 1000).toFixed(0) + ' mW heat in the resistor, ' + Math.round(100 * n * vf / v) + '% of the power reaches the LEDs.');
+        if (head < 1.5) html += line('⚠️', 'বাকি ভোল্ট মাত্র ' + head.toFixed(1) + 'V — সাপ্লাই একটু কমলেই আলো অনেক কমবে।', 'Only ' + head.toFixed(1) + 'V headroom — the light will drop a lot if the supply sags.');
+        if (ps > 0.25) html += line('⚠️', '½W বা আরও বড় রেজিস্টর নাও।', 'Use a ½W or bigger resistor.');
+      }
+      if (v - vf <= 0.05) {
+        html += line('❌', 'প্যারালাল: সাপ্লাই অবশ্যই Vf-এর চেয়ে বেশি হতে হবে।', 'Parallel: the supply must be higher than Vf.');
+      } else {
+        var rp = upE12((v - vf) / i), ip = (v - vf) / rp, pp = (v - vf) * ip;
+        html += line('🔀', 'প্যারালাল: ' + n + 'টা ' + ohm(rp) + ' (প্রতিটায় একটা) → প্রতিটা ' + (ip * 1000).toFixed(1) + ' mA, সাপ্লাই থেকে ' + (n * ip * 1000).toFixed(1) + ' mA, রেজিস্টরে মোট ' + (n * pp * 1000).toFixed(0) + ' mW তাপ, শক্তির ' + Math.round(100 * vf / v) + '% LED-এ।',
+          'Parallel: ' + n + ' × ' + ohm(rp) + ' (one each) → ' + (ip * 1000).toFixed(1) + ' mA each, ' + (n * ip * 1000).toFixed(1) + ' mA from the supply, ' + (n * pp * 1000).toFixed(0) + ' mW heat in total, ' + Math.round(100 * vf / v) + '% of the power reaches the LEDs.');
+        if (pp > 0.25) html += line('⚠️', 'প্রতিটা রেজিস্টর ½W বা আরও বড় নাও।', 'Use ½W or bigger resistors.');
+      }
+      out.innerHTML = html;
+    }
+    ['v', 'vf', 'ma', 'n'].forEach(function (k) { $(k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ========== p-door-alarm ========== -->
@@ -747,6 +1085,143 @@
     <span class="bn">বাজারে TIP122 / BC517 নামে একটা প্যাকেজেই ডার্লিংটন ট্রানজিস্টর পাওয়া যায়। আর আধুনিক টাচ ল্যাম্পে TTP223 টাচ মডিউল (৳৩০–৫০) ব্যবহার হয় — সেটা প্লাস্টিক/কাঁচের ওপার থেকেও ছোঁয়া বুঝতে পারে (ক্যাপাসিটিভ সেন্সিং)।</span><span class="en">You can buy a Darlington in one package (TIP122 / BC517). Modern touch lamps use a TTP223 touch module (৳30–50) — it senses touch even through plastic or glass (capacitive sensing).</span>
   </div>
 
+  <h3>💧 <span class="bn">ত্বক কেন বিদ্যুৎ চলতে দেয়? শুকনো বনাম ভেজা</span><span class="en">Why does skin conduct? Dry vs wet</span></h3>
+  <p><span class="bn">শরীরের ভেতরটা লবণ-মেশানো পানির মতো — বেশ ভালো পরিবাহী। কিন্তু ত্বকের একদম বাইরের স্তর শুকনো মরা কোষ — দুর্বল পরিবাহী। ঘাম, পানি বা লবণ সেই স্তর ভিজিয়ে দিলে রেজিস্ট্যান্স অনেক কমে যায়। তাই ভেজা আঙুলে LED সহজে জ্বলে।</span><span class="en">Inside, your body is like salty water — a fairly good conductor. But the outermost layer of skin is dry dead cells — a poor conductor. Sweat, water or salt soak that layer and the resistance drops a lot. That's why a damp finger lights the LED more easily.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">আঙুল</span><span class="en">Finger</span></th><th><span class="bn">≈ রেজিস্ট্যান্স (দুই প্লেটের মাঝে)</span><span class="en">≈ Resistance (across the plates)</span></th><th><span class="bn">9V সরাসরি ছুঁলে কারেন্ট</span><span class="en">Current if touching 9V directly</span></th><th><span class="bn">টের পাবে?</span><span class="en">Can you feel it?</span></th></tr>
+    <tr><td><span class="bn">খুব শুকনো (শীতকাল)</span><span class="en">Very dry (winter)</span></td><td>2–10 MΩ</td><td>1–5 µA</td><td><span class="bn">না — LED হয়তো জ্বলবেই না</span><span class="en">No — the LED may not even light</span></td></tr>
+    <tr><td><span class="bn">সাধারণ শুকনো</span><span class="en">Normal dry</span></td><td>~1 MΩ</td><td>~9 µA</td><td><span class="bn">না</span><span class="en">No</span></td></tr>
+    <tr><td><span class="bn">একটু ঘামা / ভেজা</span><span class="en">Slightly sweaty / damp</span></td><td>~100 kΩ</td><td>~90 µA</td><td><span class="bn">না</span><span class="en">No</span></td></tr>
+    <tr><td><span class="bn">ভেজা, লবণাক্ত</span><span class="en">Wet, salty</span></td><td>~10 kΩ</td><td>~0.9 mA</td><td><span class="bn">প্রায় না (DC টের পেতে লাগে ~২–৫ mA)</span><span class="en">Hardly (DC needs ~2–5 mA to be felt)</span></td></tr>
+  </table></div>
+  <div class="figure">
+    <svg viewBox="0 0 540 200" role="img" aria-label="Current through the body on a log scale: 9V with a dry finger about 9 microamps, 9V with a wet finger about 0.9 mA, 220V mains about 150 mA, far beyond the 30 mA danger line">
+      <g font-size="11" text-anchor="middle">
+        <text x="345" y="16" fill="#b45309">1 mA: you just feel it</text>
+        <text x="400" y="32" fill="#ea580c">10 mA: can't let go</text>
+        <text x="426" y="48" fill="#dc2626">30 mA+: heart danger</text>
+      </g>
+      <rect x="180" y="71" width="52" height="18" rx="4" fill="#16a34a"/>
+      <rect x="180" y="106" width="162" height="18" rx="4" fill="#16a34a"/>
+      <rect x="180" y="141" width="285" height="18" rx="4" fill="#dc2626"/>
+      <g stroke-width="2" stroke-dasharray="5 4">
+        <line x1="345" y1="56" x2="345" y2="168" stroke="#f59e0b"/>
+        <line x1="400" y1="56" x2="400" y2="168" stroke="#ea580c"/>
+        <line x1="426" y1="56" x2="426" y2="168" stroke="#dc2626"/>
+      </g>
+      <g font-size="12" fill="#0f172a">
+        <text x="8" y="84">9V battery, dry finger</text>
+        <text x="8" y="119">9V battery, wet finger</text>
+        <text x="8" y="154">220V mains, any skin</text>
+        <text x="238" y="84" fill="#166534">≈ 9 µA</text>
+        <text x="350" y="119" fill="#166534">0.9 mA</text>
+        <text x="470" y="154" fill="#dc2626" font-weight="700">≈ 150 mA</text>
+      </g>
+      <line x1="180" y1="172" x2="510" y2="172" stroke="#334155" stroke-width="2"/>
+      <g font-size="10" fill="#64748b" text-anchor="middle">
+        <text x="180" y="188">1µA</text><text x="235" y="188">10µA</text><text x="290" y="188">100µA</text><text x="345" y="188">1mA</text>
+        <text x="400" y="188">10mA</text><text x="455" y="188">100mA</text><text x="510" y="188">1A</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">লগ স্কেল (প্রতি দাগে ১০ গুণ)। ৯V-এ কারেন্ট বিপদের রেখার অনেক নিচে। কিন্তু ২২০V-এর উঁচু ভোল্ট ত্বকের বাধা ভেঙে দেয়; শরীর তখন মাত্র ~১–২kΩ → ১১০–২২০ mA — হৃৎপিণ্ড থামিয়ে দিতে পারে। RCCB ৩০ mA-তেই লাইন কেটে দেয় জীবন বাঁচাতে। (সীমাগুলো ৫০Hz AC-র জন্য; ব্যাটারির DC আরও কম বিপজ্জনক।)</span><span class="en">Log scale (each mark = 10×). At 9V the current stays far below the danger lines. But 220V is high enough to break down the skin's barrier; the body is then only ~1–2kΩ → 110–220 mA — enough to stop the heart. An RCCB cuts the power at 30 mA to save lives. (Limits are for 50Hz AC; battery DC is even gentler.)</span></div>
+  </div>
+
+  <h3>🧮 <span class="bn">ডার্লিংটনের হিসাব — আসল সংখ্যায়</span><span class="en">Darlington maths — with real numbers</span></h3>
+  <p><span class="bn">মোট গেইন ≈ β১ × β২ = ২০০ × ২০০ = ৪০,০০০। আর সিগন্যালকে দুইটা বেস-ইমিটার জংশন পার হতে হয়, তাই Q1-এর বেসে অন্তত ~১.২V (০.৬ + ০.৬) লাগে। শুকনো আঙুল (1MΩ) দিয়ে ধাপে ধাপে:</span><span class="en">Total gain ≈ β1 × β2 = 200 × 200 = 40,000. And the signal must cross two base-emitter junctions, so Q1's base needs about 1.2V (0.6 + 0.6). Step by step for a dry finger (1MΩ):</span></p>
+  <ol class="steps">
+    <li><span class="bn">আঙুল + 10k আর 1M মিলে একটা ভোল্টেজ ডিভাইডার: 9 × 1M ÷ (1M + 1M + 10k) ≈ 4.5V — ১.২V-এর বেশি, তাই চালু হবে।</span><span class="en">Finger + 10k and the 1M form a voltage divider: 9 × 1M ÷ (1M + 1M + 10k) ≈ 4.5V — more than 1.2V, so it turns on.</span></li>
+    <li><span class="bn">বেসে কারেন্ট ≈ ৬.৫ µA (আঙুলের ~৭.৭ µA থেকে ~১.২ µA চলে যায় 1M দিয়ে)।</span><span class="en">Base current ≈ 6.5 µA (of the finger's ~7.7 µA, about 1.2 µA leaks away through the 1M).</span></li>
+    <li><span class="bn">ট্রানজিস্টর দুটো চালাতে পারে: ৬.৫ µA × ৪০,০০০ ≈ ২৬০ mA!</span><span class="en">The pair could pass: 6.5 µA × 40,000 ≈ 260 mA!</span></li>
+    <li><span class="bn">কিন্তু 1k আর LED-এর পথ দেয় মাত্র (9 − 2 − 0.8) ÷ 1000 ≈ ৬.২ mA। ট্রানজিস্টর পুরো চালু (স্যাচুরেটেড), LED পুরো উজ্জ্বল। (০.৮V কেন? ডার্লিংটন কখনো একদম ০V-এ নামে না, নিজের গায়ে ~০.৭–১V রেখে দেয়।)</span><span class="en">But the 1k + LED path allows only (9 − 2 − 0.8) ÷ 1000 ≈ 6.2 mA. The pair is fully ON (saturated) and the LED is at full brightness. (Why 0.8V? A Darlington never pulls all the way to 0V; it keeps ~0.7–1V across itself.)</span></li>
+  </ol>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সার্কিট</span><span class="en">Circuit</span></th><th><span class="bn">আঙুল</span><span class="en">Finger</span></th><th><span class="bn">বেস কারেন্ট</span><span class="en">Base current</span></th><th><span class="bn">× গেইন = চালাতে পারে</span><span class="en">× gain = could pass</span></th><th><span class="bn">LED আসলে পায়</span><span class="en">LED actually gets</span></th></tr>
+    <tr><td><span class="bn">১টা BC547</span><span class="en">1 BC547</span></td><td><span class="bn">শুকনো 1MΩ</span><span class="en">Dry 1MΩ</span></td><td>≈ 7.7 µA</td><td>× 200 = 1.5 mA</td><td><span class="bn">1.5 mA — ম্লান</span><span class="en">1.5 mA — dim</span></td></tr>
+    <tr><td><span class="bn">১টা BC547</span><span class="en">1 BC547</span></td><td><span class="bn">ভেজা 100kΩ</span><span class="en">Damp 100kΩ</span></td><td>≈ 76 µA</td><td>× 200 = 15 mA</td><td><span class="bn">≈ 6.8 mA — পুরো উজ্জ্বল</span><span class="en">≈ 6.8 mA — full</span></td></tr>
+    <tr><td><span class="bn">ডার্লিংটন</span><span class="en">Darlington</span></td><td><span class="bn">শুকনো 1MΩ</span><span class="en">Dry 1MΩ</span></td><td>≈ 6.5 µA</td><td>× 40,000 = 260 mA</td><td><span class="bn">≈ 6.2 mA — পুরো উজ্জ্বল</span><span class="en">≈ 6.2 mA — full</span></td></tr>
+    <tr><td><span class="bn">ডার্লিংটন</span><span class="en">Darlington</span></td><td><span class="bn">খুব শুকনো 10MΩ</span><span class="en">Very dry 10MΩ</span></td><td>0</td><td>—</td><td><span class="bn">বন্ধ: বেসে মাত্র 9 × 1M ÷ 11M ≈ 0.8V (১.২V-এর কম)</span><span class="en">OFF: the base only reaches 9 × 1M ÷ 11M ≈ 0.8V (under 1.2V)</span></td></tr>
+  </table></div>
+  <p><span class="bn">শিক্ষা: 1M পুল-ডাউনই ঠিক করে কত "শুকনো" আঙুল পর্যন্ত কাজ করবে — এখানে ~৬.৫MΩ পর্যন্ত। নিচের ক্যালকুলেটরে মান বদলে দেখো।</span><span class="en">Lesson: the 1M pull-down decides how "dry" a finger can be and still work — here up to ~6.5MΩ. Change the values in the calculator below.</span></p>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">টাচ সেন্সিটিভিটি ক্যালকুলেটর</span><span class="en">Touch sensitivity calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">ব্যাটারি (V)</span><span class="en">Battery (V)</span> <input id="p-touch-v" type="number" value="9" min="0" step="any"></label>
+      <label><span class="bn">আঙুল (MΩ)</span><span class="en">Finger (MΩ)</span> <input id="p-touch-rf" type="number" value="1" min="0" step="any"></label>
+      <label><span class="bn">পুল-ডাউন (MΩ)</span><span class="en">Pull-down (MΩ)</span> <input id="p-touch-rpd" type="number" value="1" min="0" step="any"></label>
+      <label><span class="bn">প্রতি ট্রানজিস্টরের গেইন β</span><span class="en">Gain β per transistor</span> <input id="p-touch-b" type="number" value="200" min="1" step="any"></label>
+      <label><span class="bn">ট্রানজিস্টর</span><span class="en">Transistors</span>
+        <select id="p-touch-n"><option value="2">2 — Darlington</option><option value="1">1 — single BC547</option></select></label>
+    </div>
+    <div class="result" id="p-touch-out">—</div>
+    <p><span class="bn">ধরে নেওয়া হয়েছে: প্লেটের সাথে 10k সিরিজে, লাল LED (2V) + 1k কালেক্টরে — এই পেজের সার্কিটের মতো।</span><span class="en">Assumes 10k in series with the plate and a red LED (2V) + 1k on the collector — just like this page's circuit.</span></p>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখি: তোমার আঙুলের রেজিস্ট্যান্স</span><span class="en">Measure it: your finger's resistance</span></h3>
+  <ol class="steps">
+    <li><span class="bn">মিটার Ω-তে, রেঞ্জ 2MΩ বা 20MΩ (অটো-রেঞ্জ মিটার নিজেই ঠিক করে)।</span><span class="en">Meter on Ω, range 2MΩ or 20MΩ (auto-ranging meters choose by themselves).</span></li>
+    <li><span class="bn">এক আঙুলের ডগা দিয়ে দুই প্রোবের মাথা একসাথে চেপে ধরো। অথবা ব্যাটারি খুলে নিয়ে প্লেট A আর B-তে প্রোব লাগাও, তারপর প্লেট ছোঁও।</span><span class="en">Press one fingertip on both probe tips at once. Or remove the battery, clip the probes to plates A and B, then touch the plates.</span></li>
+    <li><span class="bn">তিনবার মাপো: হালকা ছোঁয়া, জোরে চাপ, আর ভেজা কাপড়ে আঙুল মুছে।</span><span class="en">Measure three times: a light touch, a firm press, and after wiping the finger with a damp cloth.</span></li>
+  </ol>
+  <p><span class="bn">যা দেখার কথা: হালকা শুকনো ছোঁয়া ১–১০MΩ (বা OL), জোরে চাপ ~০.৫–২MΩ, ভেজা আঙুল ~৫০–৩০০kΩ। সংখ্যা লাফাবে আর ধীরে বদলাবে — ত্বক কোনো সুন্দর রেজিস্টর না! রিডিং যত কম, সার্কিটে LED তত সহজে জ্বলবে।</span><span class="en">What to expect: light dry touch 1–10MΩ (or OL), firm press ~0.5–2MΩ, damp finger ~50–300kΩ. The number jumps and drifts — skin is no neat resistor! The lower the reading, the more easily the LED lights in the circuit.</span></p>
+  <div class="box pro"><b>💡 <span class="bn">টেকনিশিয়ানের সাধারণ ভুল</span><span class="en">A common technician's mistake</span></b>
+    <span class="bn">বড় মানের রেজিস্টর (যেমন 1M) মাপার সময় দুই হাতের আঙুলে প্রোবের মাথা আর রেজিস্টরের পা চেপে ধরলে তোমার শরীর প্যারালালে আরেকটা পথ হয়ে যায় — রিডিং কম আসে। একটা মাথা ক্লিপে ধরো, বা রেজিস্টর টেবিলে রেখে মাপো।</span><span class="en">When measuring a big resistor (say 1M), if your fingers pinch the probe tips onto its legs, your body becomes a second path in parallel — the reading comes out low. Clip one end, or lay the resistor on the table to measure.</span>
+  </div>
+
+  <h3>⚖️ <span class="bn">আমাদের টাচ সুইচ বনাম TTP223 মডিউল</span><span class="en">Our touch switch vs the TTP223 module</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span class="bn">ডার্লিংটন (এই পেজ)</span><span class="en">Darlington (this page)</span></th><th><span class="bn">TTP223 (ক্যাপাসিটিভ)</span><span class="en">TTP223 (capacitive)</span></th></tr>
+    <tr><td><span class="bn">কীভাবে বোঝে</span><span class="en">How it senses</span></td><td><span class="bn">দুই প্লেটের মাঝে ত্বকের মধ্য দিয়ে ক্ষুদ্র কারেন্ট</span><span class="en">A tiny current through your skin across two plates</span></td><td><span class="bn">আঙুল কাছে এলে একটা প্যাডের ক্যাপাসিট্যান্স বদলায় — শরীর দিয়ে কারেন্ট যায় না</span><span class="en">Your finger changes one pad's capacitance — no current through you</span></td></tr>
+    <tr><td><span class="bn">প্লাস্টিক/কাচের ওপার থেকে</span><span class="en">Through plastic/glass</span></td><td><span class="bn">❌ খালি ধাতু ছুঁতে হয়</span><span class="en">❌ Must touch bare metal</span></td><td><span class="bn">✅ কয়েক মিমি পর্যন্ত</span><span class="en">✅ Up to a few mm</span></td></tr>
+    <tr><td><span class="bn">সাপ্লাই</span><span class="en">Supply</span></td><td>3–12V</td><td><span class="bn">শুধু 2.0–5.5V (9V-এ নষ্ট হবে!)</span><span class="en">2.0–5.5V only (9V kills it!)</span></td></tr>
+    <tr><td><span class="bn">আউটপুট</span><span class="en">Output</span></td><td><span class="bn">সরাসরি LED/বাজার, ~১০০ mA পর্যন্ত (BC547-এর সীমা)</span><span class="en">Drives an LED/buzzer directly, up to ~100 mA (BC547 limit)</span></td><td><span class="bn">লজিক সিগন্যাল: রেজিস্টরসহ LED, বা রিলে মডিউলের IN</span><span class="en">Logic signal: an LED with a resistor, or a relay module's IN</span></td></tr>
+    <tr><td><span class="bn">মোড</span><span class="en">Modes</span></td><td><span class="bn">শুধু মোমেন্টারি</span><span class="en">Momentary only</span></td><td><span class="bn">মোমেন্টারি বা টগল (জাম্পার B)</span><span class="en">Momentary or toggle (jumper B)</span></td></tr>
+    <tr><td><span class="bn">ভুল ট্রিগার</span><span class="en">False triggers</span></td><td><span class="bn">ভেজা/ময়লা প্লেট, হাম</span><span class="en">Damp/dirty plates, hum</span></td><td><span class="bn">প্যাডে পানির ফোঁটা; চালু করার মুহূর্তে প্যাড ছুঁয়ে থাকলে ভুল ক্যালিব্রেট হয়</span><span class="en">Water drops on the pad; touching it at power-on spoils its calibration</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></td><td><span class="bn">পার্টসে ~৳১০</span><span class="en">~৳10 in parts</span></td><td>৳30–60</td></tr>
+    <tr><td><span class="bn">কী শেখায়</span><span class="en">What you learn</span></td><td><span class="bn">ট্রানজিস্টর কীভাবে কারেন্ট বাড়ায়</span><span class="en">How transistors amplify</span></td><td><span class="bn">রেডিমেড মডিউল ব্যবহার — বিস্তারিত <a href="#m-touch" data-section="m-touch">টাচ মডিউল পেজে</a></span><span class="en">Using a ready-made module — details on the <a href="#m-touch" data-section="m-touch">touch module page</a></span></td></tr>
+  </table></div>
+
+  <h3>🔁 <span class="bn">ল্যাচিং আইডিয়া — একবার ছুঁলে চালু থাকে</span><span class="en">Latching idea — touch once, it stays ON</span></h3>
+  <p><span class="bn">আমাদের সার্কিট "মোমেন্টারি" — যতক্ষণ ছুঁয়ে আছ, ততক্ষণই আলো। বাতির সুইচের মতো কাজ করতে হলে সার্কিটকে অবস্থাটা <b>মনে রাখতে</b> হবে — একে বলে ল্যাচ (latch)।</span><span class="en">Our circuit is "momentary" — light only while you touch. To act like a lamp switch, the circuit must <b>remember</b> its state — that's called a latch.</span></p>
+  <div class="flow">
+    <div class="node in">👆 <span class="bn">ছোঁয়া</span><span class="en">Touch</span><small><span class="bn">এক মুহূর্ত</span><span class="en">a moment</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu">🧠 <span class="bn">ল্যাচ</span><span class="en">Latch</span><small><span class="bn">মনে রাখে</span><span class="en">remembers</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">💡 <span class="bn">LED জ্বলেই থাকে</span><span class="en">LED stays on</span><small><span class="bn">রিসেট না করা পর্যন্ত</span><span class="en">until reset</span></small></div>
+  </div>
+  <ul class="check">
+    <li><span class="bn"><b>সবচেয়ে সহজ:</b> TTP223 মডিউলের জাম্পার B সোল্ডারে জোড়া দাও = টগল মোড। প্রতি ছোঁয়ায় চালু ↔ বন্ধ। ৩–৫V-এ চালাও (২×AA বা USB), 9V না।</span><span class="en"><b>Easiest:</b> solder jumper B on a TTP223 module = toggle mode. Each tap flips ON ↔ OFF. Run it on 3–5V (2×AA or USB), not 9V.</span></li>
+    <li><span class="bn"><b>ছুঁলে চালু, বোতামে বন্ধ:</b> LED + 1k-এর জায়গায় +9V থেকে 10k পুল-আপ দাও, আর দুই কালেক্টরের জোড়া বিন্দু নিয়ে যাও 555-এর পিন ২-এ (বাইস্টেবল মোড: পিন ৬ → GND, পিন ৪ → 10k দিয়ে +9V)। ছুঁলে পিন ২ নিচে নামে → আউটপুট (পিন ৩ → 1k → LED) চালু হয়ে থাকে। পিন ৪ থেকে GND-এ একটা পুশ-বোতাম চাপলে বন্ধ। দেখো <a href="#c-ic555" data-section="c-ic555">555 পেজ</a>।</span><span class="en"><b>Touch ON, button OFF:</b> replace the LED + 1k with a 10k pull-up from +9V, and take the joined collectors to pin 2 of a 555 (bistable mode: pin 6 → GND, pin 4 → +9V through 10k). Touch → pin 2 is pulled low → the output (pin 3 → 1k → LED) switches ON and stays ON. A push-button from pin 4 to GND turns it OFF. See the <a href="#c-ic555" data-section="c-ic555">555 page</a>.</span></li>
+  </ul>
+  <div class="box danger"><b>⛔ <span class="bn">২২০V-এ কখনোই সরাসরি টাচ-সুইচ না</span><span class="en">Never a direct touch switch on 220V</span></b>
+    <span class="bn">এই সার্কিট কাজ করে তোমার শরীরের ভেতর দিয়ে কারেন্ট নিয়ে। প্লেটের সাথে কোনোভাবে ২২০V যুক্ত থাকলে সেই একই পথে ১০০ mA-এর বেশি যাবে — মৃত্যু হতে পারে। টাচে বাতি বা ফ্যান চালাতে চাইলে সার্টিফায়েড গ্লাস-টাচ ওয়াল সুইচ কিনে ইলেকট্রিশিয়ান দিয়ে লাগাও (দেখো <a href="#m-touch" data-section="m-touch">টাচ মডিউল পেজ</a>)। ছোটরা কখনো ২২০V-এ হাত দেবে না।</span><span class="en">This circuit works by passing current through your body. If 220V were connected to a plate in any way, over 100 mA would take that same path — it can kill. To control a lamp or fan by touch, buy a certified glass-touch wall switch and have an electrician fit it (see the <a href="#m-touch" data-section="m-touch">touch module page</a>). Kids never work on 220V.</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">কারেন্ট আমার শরীর দিয়ে যাচ্ছে — শক লাগবে?</span><span class="en">Current goes through me — will I get a shock?</span></h4>
+      <p><span class="bn">৯V-এ মাত্র ~৭ µA — টের পাওয়ার সীমার (~২ mA DC) প্রায় ৩০০ ভাগের ১ ভাগ। পুরো নিরাপদ — কিন্তু শুধুই এজন্য যে এটা ৯V ব্যাটারি।</span><span class="en">At 9V only ~7 µA — about 1/300 of what you could even feel (~2 mA DC). Totally safe — but only because it's a 9V battery.</span></p></div>
+    <div class="card"><h4><span class="bn">মোবাইলের টাচস্ক্রিনও কি এভাবে চলে?</span><span class="en">Does a phone touchscreen work like this?</span></h4>
+      <p><span class="bn">না — ফোন TTP223-এর মতো ক্যাপাসিটিভ: শরীর দিয়ে কারেন্টের পথ লাগে না, আঙুল কাছে আসায় শুধু ক্যাপাসিট্যান্স বদলায়। তাই মোটা শুকনো গ্লাভসে কাজ করে না, কিন্তু ভেজা সসেজ দিয়েও স্ক্রিন চলে!</span><span class="en">No — phones are capacitive like the TTP223: no current path through your body is needed; your finger just changes the capacitance by coming close. That's why thick dry gloves don't work, but a damp sausage does!</span></p></div>
+    <div class="card"><h4><span class="bn">একটা প্লেট ছুঁলেও LED কাঁপে কেন?</span><span class="en">Why does the LED flicker when I touch just one plate?</span></h4>
+      <p><span class="bn">তোমার শরীর একটা অ্যান্টেনা — ঘরের ওয়্যারিংয়ের ৫০Hz "হাম" ধরে ফেলে। ৪০,০০০ গুণ গেইনে এই সামান্য সিগন্যালেই LED মিটমিট করতে পারে, বিশেষ করে সকেটের কাছে। 1M এই হাম মাটিতে পাঠিয়ে দেয়।</span><span class="en">Your body is an antenna — it picks up the 50Hz "hum" from house wiring. With 40,000× gain even that tiny signal can make the LED flicker, especially near a socket. The 1M drains the hum away.</span></p></div>
+    <div class="card"><h4><span class="bn">আরও ট্রানজিস্টর মানে আরও ভালো?</span><span class="en">More transistors = better?</span></h4>
+      <p><span class="bn">না। ৩টা হলে গেইন ২০০ × ২০০ × ২০০ = ৮০ লাখ — তখন হাম, আর্দ্রতা আর ট্রানজিস্টরের নিজের লিকেজেই সারাক্ষণ জ্বলে থাকবে। যথেষ্ট গেইন ভালো, অতিরিক্ত না।</span><span class="en">No. With 3, gain = 200 × 200 × 200 = 8 million — hum, humidity and the transistors' own leakage would keep it on all the time. Enough gain is good; too much isn't.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">দুইটা ট্রানজিস্টর, প্রতিটার গেইন ১৫০। ডার্লিংটনের মোট গেইন কত?</span><span class="en">Two transistors, each with gain 150. What's the Darlington's total gain?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">১৫০ × ১৫০ = ২২,৫০০।</span><span class="en">150 × 150 = 22,500.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">আঙুল দিয়ে ৫ µA যায়, গেইন ৪০,০০০। 9V-এ 1k + লাল LED কত কারেন্ট পাবে?</span><span class="en">5 µA flows through the finger, gain 40,000. How much current do the 1k + red LED get on 9V?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">ট্রানজিস্টর ২০০ mA চালাতে পারত, কিন্তু 1k দেয় মাত্র ~৬ mA। রেজিস্টরই সিদ্ধান্ত নেয় — ট্রানজিস্টর শুধু পুরো চালু।</span><span class="en">The pair could pass 200 mA, but the 1k allows only ~6 mA. The resistor decides — the transistors are simply fully ON.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">২২০V, ভেজা হাত, শরীর ~১০০০Ω। কারেন্ট কত? ৩০ mA-এর সাথে তুলনা করো।</span><span class="en">220V, wet hands, body ~1000Ω. What current? Compare it with 30 mA.</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">২২০ ÷ ১০০০ = ০.২২ A = ২২০ mA — ৩০ mA-এর সাত গুণেরও বেশি। প্রাণঘাতী! এজন্যই টাচ প্লেট কখনো মেইনসের কাছে না।</span><span class="en">220 ÷ 1000 = 0.22 A = 220 mA — over seven times 30 mA. Deadly! That's why touch plates never go near mains.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">প্লেট দুটোর ফাঁক ২ মিমি বনাম ১০ মিমি — কোনটায় সহজে জ্বলবে? কেন?</span><span class="en">Plate gap 2 mm vs 10 mm — which triggers more easily? Why?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">২ মিমি। ত্বকের মধ্য দিয়ে পথ ছোট, তাই রেজিস্ট্যান্স কম, বেসে কারেন্ট বেশি।</span><span class="en">2 mm. The path through the skin is shorter, so resistance is lower and more base current flows.</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">ট্রানজিস্টর ছোট কারেন্ট দিয়ে বড় কারেন্ট নিয়ন্ত্রণ করে</span><span class="en">A transistor controls a big current with a small one</span></li>
@@ -754,6 +1229,40 @@
     <li><span class="bn">মানুষের ত্বকও (বড়) রেজিস্টর</span><span class="en">Human skin is a (big) resistor too</span></li>
     <li><span class="bn">পুল-ডাউন রেজিস্টর ভুয়া ট্রিগার আটকায়</span><span class="en">A pull-down resistor stops false triggering</span></li>
   </ul>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('p-touch-' + id); }
+    function amps(a) { return a >= 1 ? a.toFixed(1) + ' A' : a >= 1e-3 ? (a * 1e3).toFixed(a >= 0.1 ? 0 : 1) + ' mA' : (a * 1e6).toFixed(1) + ' µA'; }
+    function line(icon, bn, en, small) {
+      return '<p style="margin:4px 0' + (small ? ';font-size:14px;font-weight:400' : '') + '">' + icon + ' <span class="bn">' + bn + '</span><span class="en">' + en + '</span></p>';
+    }
+    function calc() {
+      var v = +$('v').value, rf = +$('rf').value * 1e6, rpd = +$('rpd').value * 1e6, b = +$('b').value, n = +$('n').value, out = $('out');
+      if (!(v > 0 && rf >= 0 && rpd > 0 && b > 0)) { out.textContent = '—'; return; }
+      var vbe = 0.6 * n, rs = rf + 10e3, gain = Math.pow(b, n);
+      var vth = v * rpd / (rpd + rs), rth = rpd * rs / (rpd + rs);
+      var ib = vth > vbe ? (vth - vbe) / rth : 0;
+      var imax = Math.max(0, (v - 2 - (n === 2 ? 0.8 : 0.2)) / 1000);
+      var ic = Math.min(ib * gain, imax);
+      var html;
+      if (ib <= 0) {
+        html = line('❌', 'বন্ধ — বেসে মাত্র ' + vth.toFixed(2) + 'V, লাগে ' + vbe.toFixed(1) + 'V।', 'OFF — the base only reaches ' + vth.toFixed(2) + 'V; it needs ' + vbe.toFixed(1) + 'V.');
+      } else if (imax <= 0) {
+        html = line('❌', 'ব্যাটারির ভোল্ট খুব কম — LED জ্বলবে না।', 'Battery voltage too low — the LED can\'t light.');
+      } else {
+        var verdict = ic >= 0.9 * imax ? ['✅', 'পুরো উজ্জ্বল', 'Full brightness'] : (ic >= 0.5e-3 ? ['🔅', 'হালকা জ্বলে', 'Dim glow'] : ['😶', 'প্রায় দেখাই যায় না', 'Barely visible']);
+        html = line(verdict[0], verdict[1] + ' — LED পায় ' + amps(ic) + ' (1k দিয়ে সর্বোচ্চ ' + amps(imax) + ')।', verdict[2] + ' — the LED gets ' + amps(ic) + ' (max ' + amps(imax) + ' through the 1k).') +
+          line('🔢', 'বেস কারেন্ট ' + amps(ib) + ' × গেইন ' + Math.round(gain).toLocaleString('en-US') + ' = চালাতে পারে ' + amps(ib * gain) + '।', 'Base current ' + amps(ib) + ' × gain ' + Math.round(gain).toLocaleString('en-US') + ' = could pass ' + amps(ib * gain) + '.', true);
+      }
+      var rmax = rpd * (v / vbe - 1) - 10e3;
+      if (rmax > 0) html += line('👆', 'এই পুল-ডাউনে ~' + (rmax / 1e6).toFixed(1) + 'MΩ পর্যন্ত শুকনো আঙুলে চালু হবে।', 'With this pull-down, fingers up to ~' + (rmax / 1e6).toFixed(1) + 'MΩ will switch it on.', true);
+      out.innerHTML = html;
+    }
+    ['v', 'rf', 'rpd', 'b'].forEach(function (k) { $(k).addEventListener('input', calc); });
+    $('n').addEventListener('change', calc);
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ========== p-continuity ========== -->
@@ -767,6 +1276,7 @@
       <span class="tag time"><span class="bn">⏱ ৩০ মিনিট</span><span class="en">30 min</span></span>
       <span class="tag cost"><span class="bn">৳ ১২০–২৫০ (আনুমানিক)</span><span class="en">~৳120–250</span></span>
       <span class="tag kids"><span class="bn">বয়স ৯+</span><span class="en">Age 9+</span></span>
+      <span class="tag mains"><span class="bn">২২০V জিনিস: শুধু প্লাগ খুলে</span><span class="en">220V items: unplugged only</span></span>
     </div>
   </div>
 
@@ -870,6 +1380,133 @@
   </ul>
   <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
     <span class="bn">বাসার ওয়্যারিং-এ কোন তার কোন সুইচের — খুঁজতে মেইন সুইচ বন্ধ করে, তারের এক প্রান্ত দুটো একসাথে পেঁচিয়ে রাখো, অন্য প্রান্তে কন্টিনিউটি টেস্ট করো। বিপ দিলে সেই জোড়াটাই! ইলেকট্রিশিয়ানরা এটাকে "রিং আউট" বলে। মনে রাখবে: এই টেস্টার LED/ডায়োডের মধ্য দিয়ে একদিকে বিপ দেবে, উল্টো দিকে দেবে না — ডায়োড চেনার মজার উপায়!</span><span class="en">To find which wire goes to which switch in house wiring: switch off the mains, twist two wires together at one end, and test continuity at the other end. Beep = that's the pair! Electricians call it "ringing out". Also: this tester beeps through a diode/LED one way but not the other — a fun way to identify diodes!</span>
+  </div>
+
+  <h3>🤔 <span class="bn">"কন্টিনিউটি" আসলে কী?</span><span class="en">What does "continuity" really mean?</span></h3>
+  <p><span class="bn">কন্টিনিউটি মানে "পথ অবিচ্ছিন্ন" — এক মাথা থেকে আরেক মাথা পর্যন্ত বাধাহীন রাস্তা। একটা সেতুর কথা ভাবো: সেতু পুরো থাকলে গাড়ি পার হয় (বিপ), মাঝে এক হাত ফাঁক থাকলেও কেউ পার হতে পারে না (চুপ)। কিন্তু সব রাস্তা সমান মসৃণ না — কিছু জিনিস পথ দেয়, আবার বাধাও দেয় (রেজিস্ট্যান্স)। তাই টেস্টারের উত্তর আসলে "কারেন্ট কতটা সহজে পার হতে পারে"।</span><span class="en">Continuity means "the path is unbroken" — a clear road from one end to the other. Think of a bridge: if it's whole, cars cross (beep); even a one-metre gap and nobody crosses (silent). But not every road is equally smooth — some things give a path but also resist (resistance). So the tester's answer is really "how easily can current get through?"</span></p>
+  <div class="figure">
+    <svg viewBox="0 24 540 256" role="img" aria-label="Resistance ladder on a log scale: wires and fuses under 0.5 ohm, torch bulb 1-5 ohm, earphone 16-32 ohm, cold 220V bulb 40-80 ohm, 1k resistor, salt water 1k-10k, dry fingers 100k-1M, plastic over 10M. Meter beeps below about 40 ohm">
+      <rect x="170" y="34" width="114" height="192" fill="#dcfce7"/>
+      <rect x="284" y="34" width="38" height="192" fill="#fef9c3"/>
+      <rect x="322" y="34" width="67" height="192" fill="#ffedd5"/>
+      <rect x="389" y="34" width="131" height="192" fill="#f1f5f9"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="8" y="54">wire / fuse / switch ON</text><text x="8" y="78">torch bulb</text>
+        <text x="8" y="102">earphone (via earbud)</text><text x="8" y="126">220V bulb, cold</text>
+        <text x="8" y="150">1kΩ resistor</text><text x="8" y="174">salt water</text>
+        <text x="8" y="198">dry fingers</text><text x="8" y="222">plastic, wood, air</text>
+      </g>
+      <g fill="#1d4ed8">
+        <rect x="170" y="44" width="31" height="12" rx="6"/><rect x="214" y="68" width="30" height="12" rx="6"/>
+        <rect x="266" y="92" width="14" height="12" rx="6"/><rect x="284" y="116" width="13" height="12" rx="6"/>
+        <rect x="340" y="140" width="10" height="12" rx="5"/><rect x="345" y="164" width="44" height="12" rx="6"/>
+        <rect x="432" y="188" width="44" height="12" rx="6"/><rect x="500" y="212" width="20" height="12" rx="6"/>
+      </g>
+      <g font-size="11" fill="#1e3a8a">
+        <text x="207" y="54">&lt; 0.5Ω</text><text x="250" y="78">1–5Ω</text><text x="286" y="102">16–32Ω</text>
+        <text x="303" y="126">40–80Ω</text><text x="356" y="150">1k</text><text x="395" y="174">1k–10k</text>
+        <text x="482" y="198">100k–1M</text><text x="494" y="222" text-anchor="end">over 10M (OL)</text>
+      </g>
+      <line x1="170" y1="232" x2="520" y2="232" stroke="#334155" stroke-width="2"/>
+      <g font-size="10" fill="#64748b" text-anchor="middle">
+        <text x="170" y="246">0.1Ω</text><text x="214" y="246">1Ω</text><text x="257" y="246">10Ω</text><text x="301" y="246">100Ω</text>
+        <text x="345" y="246">1k</text><text x="389" y="246">10k</text><text x="432" y="246">100k</text><text x="476" y="246">1M</text><text x="520" y="246">10M</text>
+      </g>
+      <g font-size="11" fill="#0f172a">
+        <rect x="10" y="258" width="12" height="12" fill="#dcfce7" stroke="#86efac"/><text x="27" y="268">meter beeps (≈ under 40Ω)</text>
+        <rect x="185" y="258" width="12" height="12" fill="#fef9c3" stroke="#fde047"/><text x="202" y="268">DIY buzzer still beeps</text>
+        <rect x="330" y="258" width="12" height="12" fill="#ffedd5" stroke="#fdba74"/><text x="347" y="268">only DIY LED glows</text>
+        <rect x="465" y="258" width="12" height="12" fill="#f1f5f9" stroke="#cbd5e1"/><text x="482" y="268">silent</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">আনুমানিক মান, লগ স্কেলে (প্রতি দাগে ১০ গুণ)। রঙের ঘর দেখায় কোন টেস্টার কতদূর পর্যন্ত সাড়া দেয়: সবুজ পর্যন্ত মিটারও বিপ দেয়; হলুদ পর্যন্ত আমাদের বাজার বাজে; কমলা পর্যন্ত শুধু LED হালকা জ্বলে; ধূসরে কিছুই না।</span><span class="en">Approximate values on a log scale (each mark = 10×). The coloured zones show how far each tester reaches: up to green even the meter beeps; up to yellow our buzzer still sounds; up to orange only the LED glows dimly; in grey, nothing.</span></div>
+  </div>
+
+  <h3>📋 <span class="bn">প্রত্যাশিত ফল — কী পেলে কী বুঝবে</span><span class="en">Expected results — what each reading means</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">জিনিস (প্লাগ খোলা!)</span><span class="en">Item (unplugged!)</span></th><th><span class="bn">ভালো হলে (DIY টেস্টার)</span><span class="en">If good (DIY tester)</span></th><th><span class="bn">মিটারের Ω মান</span><span class="en">Meter Ω reading</span></th><th><span class="bn">খারাপের লক্ষণ</span><span class="en">Bad sign</span></th></tr>
+    <tr><td><span class="bn">কাঁচের ফিউজ (১–৫A)</span><span class="en">Glass fuse (1–5A)</span></td><td><span class="bn">বিপ + উজ্জ্বল আলো</span><span class="en">Beep + bright light</span></td><td>0.1–0.5Ω</td><td><span class="bn">চুপ / OL = পুড়ে গেছে</span><span class="en">Silent / OL = blown</span></td></tr>
+    <tr><td><span class="bn">তার বা চার্জার ক্যাবলের একটা কোর (এক মাথা → অন্য মাথা)</span><span class="en">A wire, or one core of a charger cable (end to end)</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td><span class="bn">১Ω-এর কম</span><span class="en">Under 1Ω</span></td><td><span class="bn">চুপ, বা বাঁকালে বিপ কেটে যায় = ভেতরে ভাঙা</span><span class="en">Silent, or the beep cuts out when bent = broken inside</span></td></tr>
+    <tr><td><span class="bn">সুইচ</span><span class="en">Switch</span></td><td><span class="bn">অন = বিপ, অফ = চুপ</span><span class="en">ON = beep, OFF = silent</span></td><td><span class="bn">অন &lt; 0.5Ω, অফ OL</span><span class="en">ON &lt; 0.5Ω, OFF OL</span></td><td><span class="bn">দুই অবস্থায় একই ফল</span><span class="en">Same result in both positions</span></td></tr>
+    <tr><td><span class="bn">টর্চের ছোট বাল্ব</span><span class="en">Small torch bulb</span></td><td><span class="bn">বিপ</span><span class="en">Beep</span></td><td>1–5Ω</td><td><span class="bn">চুপ = ফিলামেন্ট ছেঁড়া</span><span class="en">Silent = filament broken</span></td></tr>
+    <tr><td><span class="bn">২২০V ফিলামেন্ট বাল্ব ৬০–১০০W (হোল্ডার থেকে খোলা, ঠান্ডা)</span><span class="en">220V filament bulb 60–100W (out of the holder, cold)</span></td><td><span class="bn">বিপ (একটু দুর্বল)</span><span class="en">Beep (a bit weaker)</span></td><td><span class="bn">40–80Ω — মিটার হয়তো বিপ দেবে না!</span><span class="en">40–80Ω — the meter may NOT beep!</span></td><td><span class="bn">OL = ফিলামেন্ট ছেঁড়া</span><span class="en">OL = filament broken</span></td></tr>
+    <tr><td><span class="bn">ইয়ারফোন (প্লাগের মাথা ↔ প্লাগের গ্রাউন্ড অংশ)</span><span class="en">Earphone (plug tip ↔ the plug's ground part)</span></td><td><span class="bn">বিপ + ইয়ারবাডে "টিক" শব্দ (কানের কাছে ধরো, ভেতরে না)</span><span class="en">Beep + a "click" in the earbud (hold it near your ear, not in it)</span></td><td><span class="bn">16–32Ω (ইয়ারবাডের স্পিকারসহ)</span><span class="en">16–32Ω (through the earbud's speaker)</span></td><td><span class="bn">চুপ = তার ছেঁড়া — প্রায়ই প্লাগের গোড়ায় বা যেখানে তার দুই ভাগ হয়েছে</span><span class="en">Silent = broken wire — usually at the plug or where the cable splits</span></td></tr>
+  </table></div>
+
+  <h3>🔊 <span class="bn">মিটার কেন শুধু ~৩০–৫০Ω-এর নিচে বিপ দেয়?</span><span class="en">Why does a meter beep only below ~30–50Ω?</span></h3>
+  <p><span class="bn">মিটারের কন্টিনিউটি মোড আসলে একটা ছোট ওহম-মিটার আর একজন "বিচারক"। মান একটা সীমার নিচে হলেই বিপ — বেশিরভাগ মিটারে সীমা ~৩০–৫০Ω (কোনো কোনোটায় ১০Ω-এরও কম; নিজের মিটারের ম্যানুয়াল দেখো)। সীমা কেন? সার্কিট বোর্ডে দুইটা বিন্দু যদি একটা 100Ω রেজিস্টর বা কয়েলের মধ্য দিয়ে জোড়া থাকে, সেটা "সরাসরি তার দিয়ে জোড়া" না — মিটার যেন বিপ দিয়ে ভুল না বোঝায়। বিপ মানে হওয়া উচিত "তারের মতো ভালো সংযোগ"।</span><span class="en">A meter's continuity mode is really a small ohm-meter plus a "judge". Below a limit, it beeps — on most meters about 30–50Ω (some under 10Ω; check your manual). Why a limit? On a circuit board, two points joined through a 100Ω resistor or a coil are not "directly wired" — the meter shouldn't fool you with a beep. A beep should mean "a wire-like connection".</span></p>
+  <p><span class="bn">আমাদের DIY টেস্টারে কোনো বিচারক নেই — যথেষ্ট কারেন্ট গেলেই সাড়া দেয়। তাই কয়েকশো Ω-এর পথেও বাজার বাজে, আর কয়েক kΩ-তেও LED হালকা জ্বলে। দুটোই কাজের: মিটার বলে "সত্যিই জোড়া কি?", DIY বলে "কোনো পথ আছে কি?"।</span><span class="en">Our DIY tester has no judge — it reacts whenever enough current flows. So the buzzer sounds even through a few hundred ohms, and the LED glows dimly through several kΩ. Both are useful: the meter asks "is it truly connected?", the DIY asks "is there any path at all?".</span></p>
+
+  <h3>⚖️ <span class="bn">LED, বাজার না মিটার — কোনটা কখন?</span><span class="en">LED, buzzer or meter — which, when?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span class="bn">শুধু LED</span><span class="en">LED only</span></th><th><span class="bn">বাজার</span><span class="en">Buzzer</span></th><th><span class="bn">মাল্টিমিটার 🔊</span><span class="en">Multimeter 🔊</span></th></tr>
+    <tr><td><span class="bn">কীভাবে জানায়</span><span class="en">Tells you by</span></td><td><span class="bn">আলো</span><span class="en">Light</span></td><td><span class="bn">শব্দ — চোখ প্রোবেই থাকে</span><span class="en">Sound — eyes stay on the probes</span></td><td><span class="bn">শব্দ + Ω সংখ্যা</span><span class="en">Sound + Ω number</span></td></tr>
+    <tr><td><span class="bn">আংশিক পথ (কিছুটা বাধা) ধরে?</span><span class="en">Shows partial paths?</span></td><td><span class="bn">হ্যাঁ, ম্লান আলোয় (~10kΩ পর্যন্ত)</span><span class="en">Yes, as a dim glow (to ~10kΩ)</span></td><td><span class="bn">না, ভালো পথ লাগে</span><span class="en">No, needs a good path</span></td><td><span class="bn">বিপ শুধু ~৩০–৫০Ω-এর নিচে; Ω মোডে আসল সংখ্যা</span><span class="en">Beeps only under ~30–50Ω; Ω mode shows the real number</span></td></tr>
+    <tr><td><span class="bn">জিনিসের মধ্য দিয়ে কারেন্ট</span><span class="en">Current through the item</span></td><td>~7–15 mA</td><td>~20–30 mA</td><td><span class="bn">~১ mA বা কম</span><span class="en">~1 mA or less</span></td></tr>
+    <tr><td><span class="bn">সবচেয়ে ভালো কোথায়</span><span class="en">Best for</span></td><td><span class="bn">শান্ত জায়গা, ছোটরা, পকেটে রাখা</span><span class="en">Quiet places, kids, pocket use</span></td><td><span class="bn">খাট/আলমারির পেছনে লম্বা তার</span><span class="en">Long cables behind furniture</span></td><td><span class="bn">সার্কিট বোর্ড, নিখুঁত কাজ</span><span class="en">Circuit boards, precise work</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></td><td>৳10–20</td><td>৳25–40</td><td>৳350+</td></tr>
+  </table></div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত ২: পকেট LED টেস্টার (৩V)</span><span class="en">Level up 2: pocket LED tester (3V)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 460 200" role="img" aria-label="Pocket LED continuity tester: two AA cells, red probe, item under test, black probe, 68 ohm resistor and LED back to the cells">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="50,70 50,40 150,40"/>
+        <polyline points="282,40 300,40"/><polyline points="350,40 410,40 410,75"/>
+        <polyline points="410,97 410,170 50,170 50,102"/>
+        <line x1="50" y1="80" x2="50" y2="92"/>
+      </g>
+      <line x1="32" y1="70" x2="68" y2="70" stroke="#dc2626" stroke-width="4"/>
+      <line x1="40" y1="80" x2="60" y2="80" stroke="#111827" stroke-width="7"/>
+      <line x1="32" y1="92" x2="68" y2="92" stroke="#dc2626" stroke-width="4"/>
+      <line x1="40" y1="102" x2="60" y2="102" stroke="#111827" stroke-width="7"/>
+      <text x="76" y="92" font-size="13" fill="#0f172a">2×AA = 3V</text>
+      <rect x="150" y="32" width="24" height="16" rx="3" fill="#dc2626"/>
+      <polygon points="174,34 174,46 188,40" fill="#94a3b8"/>
+      <rect x="192" y="20" width="48" height="40" rx="4" fill="#fef9c3" stroke="#a16207" stroke-dasharray="5 3"/>
+      <text x="198" y="44" font-size="11" fill="#713f12">item?</text>
+      <polygon points="258,34 258,46 244,40" fill="#94a3b8"/>
+      <rect x="258" y="32" width="24" height="16" rx="3" fill="#111827"/>
+      <rect x="300" y="30" width="50" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <text x="312" y="22" font-size="13" fill="#0f172a">68Ω</text>
+      <polygon points="398,75 422,75 410,97" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="398" y1="97" x2="422" y2="97" stroke="#334155" stroke-width="3"/>
+      <line x1="428" y1="78" x2="442" y2="68" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="430" y1="90" x2="444" y2="80" stroke="#f59e0b" stroke-width="2"/>
+      <text x="428" y="112" font-size="13" fill="#0f172a">LED</text>
+      <text x="140" y="74" font-size="12" fill="#dc2626">red probe</text>
+      <text x="244" y="74" font-size="12" fill="#111827">black probe</text>
+      <text x="230" y="192" font-size="13" fill="#2563eb" text-anchor="middle">max current (3 − 2) ÷ 68 ≈ 15 mA</text>
+    </svg>
+    <div class="caption"><span class="bn">২×AA + 68Ω + LED + দুই প্রোব — বাজার নেই, তাই একদম চুপচাপ, আর পুরনো মার্কার কলমের খোলে ভরে ফেলা যায়। লাল বা হলুদ LED নাও — নীল/সাদা 3V-এ ভালো জ্বলে না। LED-ও একমুখী, তাই এটা দিয়ে ডায়োডের দিকও চেনা যায়।</span><span class="en">2×AA + 68Ω + LED + two probes — no buzzer, so it's silent, and it fits inside an old marker-pen body. Use a red or yellow LED — blue/white won't glow well on 3V. The LED is one-way too, so it can also tell you which way a diode points.</span></div>
+  </div>
+
+  <div class="box danger"><b>⛔ <span class="bn">জীবন্ত (প্লাগে লাগানো) সার্কিটে কেন কখনোই না?</span><span class="en">Why never on a live (plugged-in) circuit?</span></b>
+    <span class="bn">টেস্টারের ভেতরে ছোট ৯V ব্যাটারি আর ছোট পার্টস। প্রোবে সকেটের ২২০V লাগলে বাজার-LED মুহূর্তে পুড়ে ফাটতে পারে, প্রোবের তার আর বাক্সও "জীবন্ত" হয়ে যায় — হাতে মারাত্মক শক লাগতে পারে। মাল্টিমিটারও কন্টিনিউটি বা Ω মোডে ২২০V পেলে ফিউজ বা ভেতরের সার্কিট পুড়ে যায়। নিয়ম: আগে দেয়াল থেকে প্লাগ খোলো — শুধু সুইচ অফ যথেষ্ট না। চার্জার, ফ্যানের রেগুলেটর বা ক্যাপাসিটর আছে এমন যন্ত্র খোলার পর কয়েক মিনিট অপেক্ষা করো — ক্যাপাসিটরে চার্জ থেকে যায়। ছোটরা ২২০V যন্ত্র খুলবে না — বড়দের সাথে, প্লাগ খোলা অবস্থায় শুধু আলাদা করা ফিউজ, তার বা বাল্ব টেস্ট করো।</span><span class="en">Inside the tester are a small 9V battery and small parts. If a probe touches the socket's 220V, the buzzer and LED can burn or burst instantly, and the probe leads and box become "live" — a dangerous shock. A multimeter in continuity or Ω mode also blows its fuse or circuit on 220V. Rule: pull the plug out of the wall first — just switching off isn't enough. With chargers, fan regulators or anything with capacitors, wait a few minutes after unplugging — capacitors can stay charged. Kids don't open 220V appliances — with an adult, unplugged, test only a removed fuse, wire or bulb.</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">বিপ মানেই জিনিসটা ভালো?</span><span class="en">A beep means the part is good?</span></h4>
+      <p><span class="bn">নির্ভর করে কী হওয়া উচিত তার উপর। ফিউজ বা তারে বিপ = ভালো। কিন্তু ট্রানজিস্টরের C–E বা ক্যাপাসিটরে একটানা বিপ = শর্ট = নষ্ট! আগে ভাবো: "এখানে কি জোড়া থাকার কথা?"</span><span class="en">It depends on what should happen. On a fuse or wire, beep = good. But a steady beep across a transistor's C–E or a capacitor = shorted = bad! First ask: "Should these two points be connected?"</span></p></div>
+    <div class="card"><h4><span class="bn">চুপ মানেই নষ্ট?</span><span class="en">Silence means broken?</span></h4>
+      <p><span class="bn">সবসময় না। ভালো ২২০V বাল্ব (ঠান্ডায় ~৬০Ω) বা লম্বা সরু তার মিটারের বিপ-সীমার উপরে থাকতে পারে। Ω মোডে গিয়ে সংখ্যাটা পড়ো।</span><span class="en">Not always. A good 220V bulb (~60Ω cold) or a long thin wire can sit above the meter's beep limit. Switch to Ω mode and read the number.</span></p></div>
+    <div class="card"><h4><span class="bn">বোর্ডে বসানো অবস্থায় টেস্ট ঠিক আসে?</span><span class="en">Is testing on the board reliable?</span></h4>
+      <p><span class="bn">ধোঁকা দিতে পারে — পাশের অন্য পার্টস দিয়ে প্যারালালে আরেকটা পথ থাকলে ভাঙা জিনিসেও বিপ আসে। নিশ্চিত হতে একটা পা ডিসোল্ডার করে তুলে মাপো।</span><span class="en">It can fool you — another part alongside can make a parallel path, so you get a beep even through a broken part. To be sure, desolder and lift one leg, then test.</span></p></div>
+    <div class="card"><h4><span class="bn">ক্যাপাসিটরে একবার বিপ দিয়ে থেমে গেল?</span><span class="en">A capacitor beeped once, then stopped?</span></h4>
+      <p><span class="bn">বড় ইলেকট্রোলাইটিকে এটাই স্বাভাবিক — টেস্টারের কারেন্টে চার্জ হয়ে যায়, তারপর আর কারেন্ট নেয় না। শর্ট না, বরং কাজ করছে এমন লক্ষণ। (টেস্টের আগে ক্যাপাসিটর ডিসচার্জ করে নিও।)</span><span class="en">Normal for a big electrolytic — it charges up from the tester's current, then stops taking current. That's not a short; it's a sign it works. (Discharge the capacitor before testing.)</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">চার্জার ক্যাবল শুধু এক জায়গায় বাঁকালে বিপ কেটে যায়। সমস্যা কী?</span><span class="en">A charger cable's beep cuts out only when bent at one spot. What's wrong?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">ঠিক ওই জায়গায় ভেতরের তার ভেঙে গেছে — বাঁকালে ভাঙা মাথা দুটো আলাদা হয়ে যায়।</span><span class="en">The wire inside is broken at exactly that spot — bending pulls the broken ends apart.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">একটা ডায়োডে টেস্টার এক দিকে বিপ দেয়, উল্টো দিকে না। বিপের সময় দাগওয়ালা মাথায় কোন প্রোব ছিল?</span><span class="en">The tester beeps through a diode one way only. When it beeped, which probe was on the striped end?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">কালো প্রোব। লাল প্রোব ব্যাটারির +, তাই সে অ্যানোডে থাকলে কারেন্ট চলে; দাগ = ক্যাথোড = কালো প্রোবের দিকে।</span><span class="en">The black probe. The red probe is battery +, so current flows when red is on the anode; stripe = cathode = black probe side.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">স্টোররুম থেকে পাওয়া ২২০V বাল্ব: DIY টেস্টার বাজে, মিটার বিপ দেয় না, Ω মোডে 65Ω। ভালো না খারাপ?</span><span class="en">A 220V bulb from the store-room: the DIY tester beeps, the meter doesn't, Ω mode reads 65Ω. Good or bad?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">ভালো! ঠান্ডা ফিলামেন্ট ~৪০–৮০Ω, যা মিটারের বিপ-সীমার উপরে। ছেঁড়া হলে OL দেখাত।</span><span class="en">Good! A cold filament is ~40–80Ω, above the meter's beep limit. A broken one would read OL.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">মাল্টিপ্লাগের ফিউজ টেস্ট করার আগে সবার প্রথমে কী করবে?</span><span class="en">Before testing the fuse in an extension board, what's the very first thing you do?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">দেয়ালের সকেট থেকে প্লাগ খুলে ফেলবে (শুধু সুইচ অফ না), বড়দের সাথে। তারপর ফিউজ বের করে টেস্ট।</span><span class="en">Pull its plug out of the wall socket (not just switch off), with an adult. Then take the fuse out and test it.</span></p></details></div>
   </div>
 
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
@@ -1019,6 +1656,166 @@
     <span class="bn">সেন্সরে সারাক্ষণ DC থাকলে পানিতে ইলেকট্রোলাইসিস হয়ে + দিকের তামা দ্রুত খেয়ে যায়। পেশাদার ডিজাইনে সেন্সরে শুধু মাপার মুহূর্তে বিদ্যুৎ দেওয়া হয় (যেমন আরডুইনো দিয়ে প্রতি ১০ সেকেন্ডে একবার), বা স্টেইনলেস স্টিল/নিকেল-প্লেটেড ট্র্যাক ব্যবহার হয়। টবের মাটির সেন্সরেও একই কথা।</span><span class="en">Constant DC on the sensor causes electrolysis — the + track's copper eats away quickly. Professional designs power the sensor only while measuring (e.g. once every 10 s from an Arduino), or use stainless-steel/nickel-plated tracks. Same for soil sensors.</span>
   </div>
 
+  <h3>💧 <span class="bn">পানি কীভাবে চিরুনিতে ব্রিজ বানায়</span><span class="en">How water bridges the comb</span></h3>
+  <p><span class="bn">যে ফোঁটা ট্র্যাক A-এর একটা আঙুল আর ট্র্যাক B-এর একটা আঙুল একসাথে ছোঁয়, সেটাই দুইয়ের মাঝে একটা রেজিস্টর। বেশি ফোঁটা = পাশাপাশি (প্যারালালে) বেশি রেজিস্টর = মোট রেজিস্ট্যান্স কম = বেসে বেশি কারেন্ট = জোরে বিপ। এজন্যই ট্র্যাক চিরুনির মতো: অনেক লম্বা কিনারা, তাই ফোঁটা যেখানেই পড়ুক A আর B জুড়ে যায়।</span><span class="en">A drop that touches a finger of track A and a finger of track B at the same time becomes a resistor between them. More drops = more resistors side by side (in parallel) = lower total resistance = more base current = louder beep. That's why the tracks are combs: lots of long edges, so wherever a drop lands it bridges A and B.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 480 220" role="img" aria-label="Each water drop that touches track A and track B is a resistor between them; two drops are two resistors in parallel">
+      <rect x="60" y="30" width="12" height="160" fill="#b45309"/>
+      <rect x="150" y="30" width="12" height="160" fill="#b45309"/>
+      <g fill="#38bdf8" opacity="0.8">
+        <ellipse cx="111" cy="70" rx="50" ry="15"/><ellipse cx="111" cy="125" rx="48" ry="13"/><ellipse cx="78" cy="170" rx="12" ry="9"/>
+      </g>
+      <g stroke="#1d4ed8" stroke-width="2">
+        <line x1="78" y1="70" x2="138" y2="70"/><line x1="78" y1="125" x2="138" y2="125"/>
+      </g>
+      <g fill="#1d4ed8"><polygon points="136,65 146,70 136,75"/><polygon points="136,120 146,125 136,130"/></g>
+      <g font-size="12" fill="#0f172a">
+        <text x="66" y="22" text-anchor="middle">A (+9V)</text><text x="156" y="22" text-anchor="middle">B (to base)</text>
+        <text x="168" y="74">drop 1</text><text x="168" y="129">drop 2</text><text x="94" y="174">no bridge</text>
+        <text x="228" y="104" text-anchor="middle">acts like</text>
+      </g>
+      <polygon points="214,114 242,114 242,108 254,118 242,128 242,122 214,122" fill="#64748b"/>
+      <g stroke="#b45309" stroke-width="4"><line x1="280" y1="40" x2="280" y2="185"/><line x1="440" y1="40" x2="440" y2="185"/></g>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="280" y1="70" x2="330" y2="70"/><line x1="390" y1="70" x2="440" y2="70"/>
+        <line x1="280" y1="125" x2="330" y2="125"/><line x1="390" y1="125" x2="440" y2="125"/>
+      </g>
+      <rect x="330" y="60" width="60" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <rect x="330" y="115" width="60" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <line x1="280" y1="165" x2="440" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="280" y="32">A</text><text x="440" y="32">B</text>
+        <text x="360" y="54">300k</text><text x="360" y="109">300k</text>
+        <text x="360" y="158" fill="#64748b">more drops = more paths</text>
+      </g>
+      <text x="360" y="208" font-size="13" fill="#2563eb" text-anchor="middle">300k ∥ 300k = 150k</text>
+    </svg>
+    <div class="caption"><span class="bn">এক ফোঁটা বৃষ্টির পানি ≈ 300k। দুই ফোঁটা প্যারালালে: 300k ∥ 300k = 150k। পুরো প্লেট ভিজে গেলে কয়েক kΩ। যে ফোঁটা শুধু এক ট্র্যাক ছোঁয়, সে কিছুই করে না।</span><span class="en">One raindrop ≈ 300k. Two drops in parallel: 300k ∥ 300k = 150k. A fully wet plate: a few kΩ. A drop touching only one track does nothing.</span></div>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখি: সেন্সরের রেজিস্ট্যান্স</span><span class="en">Measure it: the sensor's resistance</span></h3>
+  <p><span class="bn">সেন্সর সার্কিট থেকে খুলে নাও। মিটার Ω-তে (2MΩ রেঞ্জ), দুই ট্র্যাকে দুই প্রোব।</span><span class="en">Disconnect the sensor from the circuit. Meter on Ω (2MΩ range), one probe on each track.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সেন্সরের অবস্থা</span><span class="en">Sensor state</span></th><th><span class="bn">আনুমানিক রিডিং</span><span class="en">Approx. reading</span></th><th><span class="bn">অ্যালার্ম কী করে</span><span class="en">What the alarm does</span></th></tr>
+    <tr><td><span class="bn">শুকনো</span><span class="en">Dry</span></td><td><span class="bn">OL / "1" (2MΩ-এর বেশি)</span><span class="en">OL / "1" (over 2MΩ)</span></td><td><span class="bn">চুপ</span><span class="en">Silent</span></td></tr>
+    <tr><td><span class="bn">এক ফোঁটা বৃষ্টির পানি</span><span class="en">One drop of rainwater</span></td><td>≈ 100k–500k</td><td><span class="bn">LED জ্বলে, বাজার দুর্বল</span><span class="en">LED glows, buzzer weak</span></td></tr>
+    <tr><td><span class="bn">টানা বৃষ্টি, অনেক ফোঁটা</span><span class="en">Steady rain, many drops</span></td><td>≈ 10k–100k</td><td><span class="bn">জোরে বিপ</span><span class="en">Loud beep</span></td></tr>
+    <tr><td><span class="bn">কলের পানি</span><span class="en">Tap water</span></td><td>≈ 5k–50k</td><td><span class="bn">জোরে বিপ</span><span class="en">Loud beep</span></td></tr>
+    <tr><td><span class="bn">লবণ-পানি / ভেজা আঙুল</span><span class="en">Salty water / wet finger</span></td><td>≈ 1k–10k</td><td><span class="bn">জোরে বিপ</span><span class="en">Loud beep</span></td></tr>
+  </table></div>
+  <p><span class="bn">লক্ষ করো: তাকিয়ে থাকতে থাকতেই রিডিং ধীরে বাড়তে থাকে — মিটারের DC ট্র্যাকের গায়ে পাতলা গ্যাস/আয়নের স্তর জমায় (পোলারাইজেশন)। তাই প্রথম সংখ্যাটা লিখে রাখো।</span><span class="en">Notice: the reading creeps up while you watch — the meter's DC builds a thin layer of gas/ions on the tracks (polarisation). So write down the first number.</span></p>
+
+  <h3>🧮 <span class="bn">হিসাব: কতটা পানিতে বাজবে?</span><span class="en">Worked maths: how much water to beep?</span></h3>
+  <p><span class="bn">বেস থেকে GND-এ 470k, সিরিজে 1k, BC547-এর গেইন ≈ ২০০, আর অ্যাকটিভ বাজার জোরে বাজতে চায় ~২০–৩০ mA:</span><span class="en">With 470k from base to GND, 1k in series, BC547 gain ≈ 200, and an active buzzer that wants ~20–30 mA to sound loud:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সেন্সর R</span><span class="en">Sensor R</span></th><th><span class="bn">বেস কারেন্ট</span><span class="en">Base current</span></th><th><span class="bn">× ২০০ = চালাতে পারে</span><span class="en">× 200 = could pass</span></th><th><span class="bn">ফলাফল</span><span class="en">Result</span></th></tr>
+    <tr><td><span class="bn">∞ (শুকনো)</span><span class="en">∞ (dry)</span></td><td>0</td><td>0</td><td><span class="bn">চুপ</span><span class="en">Silent</span></td></tr>
+    <tr><td><span class="bn">300k (এক ফোঁটা)</span><span class="en">300k (one drop)</span></td><td>≈ 27 µA</td><td>≈ 5 mA</td><td><span class="bn">LED জ্বলে, বাজার প্রায় চুপ</span><span class="en">LED glows, buzzer nearly silent</span></td></tr>
+    <tr><td><span class="bn">50k (বৃষ্টি)</span><span class="en">50k (rain)</span></td><td>≈ 160 µA</td><td>≈ 33 mA</td><td><span class="bn">✅ জোরে বিপ</span><span class="en">✅ Loud beep</span></td></tr>
+    <tr><td><span class="bn">10k (ভেজা আঙুল)</span><span class="en">10k (wet finger)</span></td><td>≈ 760 µA</td><td><span class="bn">≈ 150 mA (পুরো চালু)</span><span class="en">≈ 150 mA (fully ON)</span></td><td><span class="bn">✅ জোরে বিপ</span><span class="en">✅ Loud beep</span></td></tr>
+  </table></div>
+  <p><span class="bn">শিক্ষা: এক ট্রানজিস্টরে জোরে বাজাতে সেন্সর ~৬০–৭০k-এর নিচে নামতে হয়। হালকা গুঁড়ি গুঁড়ি বৃষ্টিতে সেটা নাও হতে পারে — তখন দ্বিতীয় BC547 দিয়ে ডার্লিংটন (গেইন ~৪০,০০০) বানালে এক ফোঁটাতেই জোরে বাজবে।</span><span class="en">Lesson: with one transistor, the sensor must fall below about 60–70k for a loud beep. Light drizzle may not get there — add a second BC547 as a Darlington (gain ~40,000) and a single drop is enough.</span></p>
+
+  <h3>🧪 <span class="bn">ক্ষয় কেন হয় — আর শুধু পড়ার সময় পাওয়ার কেন</span><span class="en">Why corrosion happens — and why power the sensor only when reading</span></h3>
+  <p><span class="bn">দুই ধাতুর মাঝে পানির মধ্য দিয়ে কারেন্ট গেলে হয় ইলেকট্রোলাইসিস: + ট্র্যাক থেকে তামার কণা পানিতে গলে যায় (সবুজ-নীল দাগ পড়ে, ট্র্যাক পাতলা হয়), আর − ট্র্যাকে ছোট ছোট গ্যাসের বুদবুদ ওঠে। ক্ষতি নির্ভর করে কতক্ষণ কারেন্ট চলছে তার উপর। মজার কথা: কারেন্ট চলে শুধু সেন্সর ভেজা থাকলে — তাই সবচেয়ে খারাপ হলো বৃষ্টির পর ঘণ্টার পর ঘণ্টা ভেজা সেন্সরে পাওয়ার থাকা (বা টবের মাটির সেন্সর, যেটা সবসময় ভেজা)।</span><span class="en">When current flows through water between two metals you get electrolysis: copper from the + track dissolves into the water (green-blue stains, the track gets thinner), and tiny gas bubbles form on the − track. The damage depends on how long current flows. Interesting point: current only flows while the sensor is wet — so the worst case is a sensor left powered and wet for hours after rain (or a soil sensor that's always damp).</span></p>
+  <div class="box note"><b>📝 <span class="bn">উদাহরণ: শুধু পড়ার সময় পাওয়ার</span><span class="en">Worked example: power only while reading</span></b>
+    <span class="bn">সারাক্ষণ পাওয়ার দিলে ভেজা অবস্থায় দিনে ২৪ ঘণ্টাই ক্ষয়। আরডুইনো যদি প্রতি ১০ সেকেন্ডে মাত্র ১০ মিলিসেকেন্ড সেন্সর চালু রাখে, তাহলে সেন্সর চালু থাকে ০.১% সময় → ক্ষয় প্রায় ১০০০ ভাগ কম। এক মাসে নষ্ট হওয়া সেন্সর তখন বহু বছর চলে। LM393 মডিউল মাত্র কয়েক mA টানে, তাই আরডুইনোর একটা পিন থেকেই এর VCC দেওয়া যায়।</span><span class="en">Powered all the time, a wet sensor corrodes 24 hours a day. If an Arduino switches the sensor on for just 10 ms every 10 seconds, it's on 0.1% of the time → about 1000× less corrosion. A sensor that died in a month can then last for years. An LM393 module draws only a few mA, so an Arduino pin can supply its VCC.</span>
+  </div>
+  <pre class="code"><code><span class="f">digitalWrite</span>(SENSOR_PWR, HIGH);   <span class="c">// sensor ON (module VCC on this pin)</span>
+<span class="f">delay</span>(<span class="n">10</span>);                        <span class="c">// let it settle</span>
+<span class="k">bool</span> wet = (<span class="f">digitalRead</span>(DO_PIN) == LOW);
+<span class="f">digitalWrite</span>(SENSOR_PWR, LOW);    <span class="c">// sensor OFF: no current, no corrosion</span>
+<span class="f">digitalWrite</span>(BUZZER, wet);         <span class="c">// active buzzer ON while wet</span>
+<span class="f">delay</span>(<span class="n">10000</span>);                     <span class="c">// check again in 10 s</span></code></pre>
+
+  <h3>🚀 <span class="bn">আরও উন্নত ২: রেডিমেড LM393 রেইন মডিউল দিয়ে</span><span class="en">Level up 2: with a ready-made LM393 rain module</span></h3>
+  <p><span class="bn">মডিউলটা (FC-37/YL-83 প্লেট + LM393 বোর্ড, আনুমানিক ৳৮০–১৫০) সিদ্ধান্তটা নিজেই নেয়: এর কম্পারেটর প্লেটের ভোল্টেজকে নীল নবের সেটিংয়ের সাথে তুলনা করে পরিষ্কার একটা DO সিগন্যাল দেয় — ভিজলে LOW। আরডুইনো ছাড়া একটা BC557 (PNP) সেই LOW-কে বিপে বদলে দেয়। সেন্সর নিয়ে আরও: <a href="#c-sensors" data-section="c-sensors">সেন্সর পেজ</a>।</span><span class="en">The module (FC-37/YL-83 plate + LM393 board, approx ৳80–150) makes the decision for you: its comparator compares the plate's voltage with the blue knob's setting and gives a clean DO signal — LOW when wet. Without an Arduino, a BC557 (PNP) turns that LOW into a beep. More on sensors: <a href="#c-sensors" data-section="c-sensors">sensors page</a>.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 560 235" role="img" aria-label="LM393 rain module: plate to the module, module VCC to 5V, GND, DO through 1k to a BC557 PNP base, emitter to 5V, collector to the buzzer then GND">
+      <rect x="15" y="70" width="100" height="80" rx="4" fill="#15803d"/>
+      <g stroke="#b45309" stroke-width="3">
+        <line x1="25" y1="80" x2="105" y2="80"/><line x1="25" y1="140" x2="105" y2="140"/>
+        <line x1="30" y1="80" x2="30" y2="132"/><line x1="50" y1="80" x2="50" y2="132"/><line x1="70" y1="80" x2="70" y2="132"/><line x1="90" y1="80" x2="90" y2="132"/>
+        <line x1="40" y1="140" x2="40" y2="88"/><line x1="60" y1="140" x2="60" y2="88"/><line x1="80" y1="140" x2="80" y2="88"/><line x1="100" y1="140" x2="100" y2="88"/>
+      </g>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="105,80 140,80 140,95 175,95"/><polyline points="105,140 150,140 150,125 175,125"/>
+        <line x1="305" y1="78" x2="335" y2="78"/><line x1="305" y1="102" x2="335" y2="102"/><line x1="305" y1="150" x2="325" y2="150"/>
+        <line x1="305" y1="126" x2="370" y2="126"/><line x1="415" y1="126" x2="440" y2="126"/>
+        <polyline points="440,118 466,102 466,40"/><polyline points="440,134 466,150 466,165"/><line x1="466" y1="195" x2="466" y2="215"/>
+      </g>
+      <rect x="175" y="60" width="130" height="110" rx="6" fill="#1d4ed8"/>
+      <rect x="190" y="78" width="46" height="22" rx="2" fill="#1f2937"/>
+      <circle cx="261" cy="88" r="9" fill="#e2e8f0"/><line x1="255" y1="88" x2="267" y2="88" stroke="#334155" stroke-width="2"/>
+      <circle cx="200" cy="150" r="5" fill="#ef4444"/><circle cx="240" cy="150" r="5" fill="#22c55e"/>
+      <g font-size="10" fill="#fff">
+        <text x="213" y="93" text-anchor="middle">LM393</text><text x="261" y="112" text-anchor="middle">knob</text>
+        <text x="208" y="154">PWR</text><text x="248" y="154">DO</text>
+      </g>
+      <g font-size="11" fill="#fff" text-anchor="end">
+        <text x="300" y="82">VCC</text><text x="300" y="106">GND</text><text x="300" y="130">DO</text><text x="300" y="154">AO</text>
+      </g>
+      <circle cx="455" cy="126" r="24" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="440" y1="108" x2="440" y2="144" stroke="#334155" stroke-width="4"/>
+      <polygon points="447.8,113.2 456.7,112.4 452.5,105.6" fill="#334155"/>
+      <rect x="370" y="116" width="45" height="20" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <rect x="448" y="165" width="36" height="30" rx="4" fill="#1f2937"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="65" y="62" text-anchor="middle">rain plate</text><text x="65" y="168" text-anchor="middle">(outdoors)</text>
+        <text x="340" y="82" fill="#dc2626">+5V</text><text x="340" y="106">GND</text>
+        <text x="384" y="110">1k</text><text x="486" y="122">BC557</text><text x="486" y="137">(PNP)</text>
+        <text x="466" y="32" text-anchor="middle" fill="#dc2626">+5V</text><text x="466" y="229" text-anchor="middle">GND</text>
+        <text x="466" y="185" text-anchor="middle" fill="#fff">BZ</text><text x="488" y="172" fill="#dc2626">+</text>
+      </g>
+      <text x="310" y="141" font-size="10" fill="#1d4ed8">LOW = wet</text>
+      <text x="330" y="154" font-size="10" fill="#64748b">AO: not used</text>
+    </svg>
+    <div class="caption"><span class="bn">৫V (USB চার্জার বা ৩×AA)। শুকনো: DO HIGH → BC557 বন্ধ। ভিজলে: DO LOW → 1k দিয়ে বেস নিচে টানে → BC557 চালু → বাজার বাজে, মডিউলের DO-LED-ও জ্বলে। শুকনো অবস্থায় নব এমনভাবে ঘোরাও যাতে DO-LED ঠিক নিভে যায় — এটাই সবচেয়ে সংবেদনশীল সেটিং।</span><span class="en">5V (USB charger or 3×AA). Dry: DO HIGH → BC557 off. Wet: DO LOW → pulls the base down through 1k → BC557 on → buzzer sounds, and the module's DO-LED lights. With the plate dry, turn the knob until the DO-LED just goes off — that's the most sensitive setting.</span></div>
+  </div>
+
+  <h3>🏠 <span class="bn">বাস্তবে কোথায় কাজে লাগে</span><span class="en">Real uses</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ব্যবহার</span><span class="en">Use</span></th><th><span class="bn">সেন্সর কোথায়</span><span class="en">Where the sensor goes</span></th><th><span class="bn">টিপ</span><span class="en">Tip</span></th></tr>
+    <tr><td><span class="bn">ছাদে কাপড়, ধান, মরিচ শুকানো</span><span class="en">Clothes, paddy or chillies drying on the roof</span></td><td><span class="bn">ছাদের কিনারায়, খোলা আকাশের নিচে, ৩০–৪৫° হেলিয়ে</span><span class="en">At the roof edge, under open sky, tilted 30–45°</span></td><td><span class="bn">দুই-কোরের লম্বা তার দিয়ে বাজার ঘরে নামাও</span><span class="en">Run a long 2-core wire down; buzzer stays in the room</span></td></tr>
+    <tr><td><span class="bn">খোলা জানালা / স্কাইলাইট</span><span class="en">Open window / skylight</span></td><td><span class="bn">জানালার বাইরের কার্নিশে</span><span class="en">On the outside window ledge</span></td><td><span class="bn">ছোট প্লেট, একটু হেলানো</span><span class="en">Small plate, slightly tilted</span></td></tr>
+    <tr><td><span class="bn">ট্যাংক উপচে পড়া</span><span class="en">Tank overflow</span></td><td><span class="bn">ট্যাংকের মুখের কয়েক সেমি নিচে দুইটা স্টেইনলেস স্ক্রু (তামা না)</span><span class="en">Two stainless-steel screws a few cm below the tank's top (not copper)</span></td><td><span class="bn">খাবার পানি — তামা বা চিরুনি না; বড় ভার্সন <a href="#k-water-level" data-section="k-water-level">পানির লেভেল</a></span><span class="en">Drinking water — no copper comb; bigger version: <a href="#k-water-level" data-section="k-water-level">water level</a></span></td></tr>
+    <tr><td><span class="bn">নিচতলায় পানি ঢোকা (জলাবদ্ধতার মৌসুম)</span><span class="en">Ground-floor flooding (waterlogging season)</span></td><td><span class="bn">দরজা বা ড্রেনের কাছে মেঝেতে চিৎ করে রাখা</span><span class="en">Flat on the floor, face up, near the door or drain</span></td><td><span class="bn">রাতে ঘুমের মধ্যে আগেভাগে সতর্ক করে</span><span class="en">Early warning, even at night</span></td></tr>
+    <tr><td><span class="bn">AC-র পানি চুইয়ে পড়া / ফ্রিজের লিক</span><span class="en">AC drip / fridge leak</span></td><td><span class="bn">AC-র ইনডোর ইউনিটের নিচে বা ফ্রিজের পেছনে মেঝেতে</span><span class="en">On the floor under the AC indoor unit or behind the fridge</span></td><td><span class="bn">শুধু ৯V/৫V ব্যাটারি সার্কিট — ২২০V-এর তার থেকে দূরে</span><span class="en">Battery 9V/5V circuit only — keep clear of 220V wiring</span></td></tr>
+  </table></div>
+
+  <h3>☂️ <span class="bn">ইলেকট্রনিক্স শুকনো রাখার কৌশল</span><span class="en">Keeping the electronics dry</span></h3>
+  <ul class="check">
+    <li><span class="bn">বাইরে যাবে শুধু প্লেট। ব্যাটারি, ট্রানজিস্টর/মডিউল আর বাজার থাকবে ঘরে — বা ঢাকনাওয়ালা প্লাস্টিকের টিফিন বক্সে।</span><span class="en">Only the plate goes outside. Battery, transistor/module and buzzer stay indoors — or inside a lidded plastic lunch box.</span></li>
+    <li><span class="bn">"ড্রিপ লুপ": ঘরে ঢোকার আগে তারটা ছিদ্রের নিচে একটা U-এর মতো ঝুলিয়ে দাও — পানি U-এর নিচ থেকে টপকে পড়বে, তার বেয়ে ভেতরে ঢুকবে না।</span><span class="en">"Drip loop": before the cable enters, let it hang in a U below the hole — water drips off the bottom of the U instead of running along the wire inside.</span></li>
+    <li><span class="bn">প্লেটের তারের জোড়া হট গ্লু বা হিট-শ্রিঙ্ক দিয়ে ঢাকো — খোলা থাকবে শুধু চিরুনিটা।</span><span class="en">Seal the plate's wire joints with hot glue or heat-shrink — only the comb itself stays bare.</span></li>
+    <li><span class="bn">বাক্সের তার ঢোকার ছিদ্র নিচের দিকে রাখো; ভেতরে জুতার/ওষুধের বাক্সের এক প্যাকেট সিলিকা জেল দাও।</span><span class="en">Keep the box's cable hole facing down; drop in a sachet of silica gel from a shoe or medicine box.</span></li>
+    <li><span class="bn">১০–২০ মিটার লম্বা তার চলবে। ভুল বিপ এলে বেস থেকে GND-এ একটা 100nF ক্যাপাসিটর দাও — লম্বা তারে ধরা হাম কমে যাবে।</span><span class="en">A 10–20 m wire is fine. If you get false beeps, add a 100nF capacitor from the base to GND — it kills the hum the long wire picks up.</span></li>
+  </ul>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">বিশুদ্ধ পানিও কি বিদ্যুৎ চালায়?</span><span class="en">Does pure water conduct?</span></h4>
+      <p><span class="bn">প্রায় না! পাতিত (ডিস্টিলড) পানি খুব দুর্বল পরিবাহী — কারেন্ট চালায় পানিতে গলে থাকা লবণ। বৃষ্টির পানি প্রায় বিশুদ্ধ, তাই সেন্সরে বেশি গেইন লাগে। (শহরের বৃষ্টি ধুলা মিশে একটু ভালো চালায়।)</span><span class="en">Barely! Distilled water is a very poor conductor — it's the dissolved salts that carry current. Rainwater is nearly pure, so the sensor needs plenty of gain. (City rain picks up dust and conducts a little better.)</span></p></div>
+    <div class="card"><h4><span class="bn">গাড়ির অটো-ওয়াইপার কি এই চিরুনি দিয়ে চলে?</span><span class="en">Do cars' auto-wipers use this comb?</span></h4>
+      <p><span class="bn">না। গাড়িতে কাচের ভেতরে অদৃশ্য IR আলো পাঠানো হয়; কাচে ফোঁটা পড়লে কিছু আলো বাইরে বেরিয়ে যায়, ফেরত আসা আলো কমে → ওয়াইপার চালু। কোনো খোলা ধাতু নেই, তাই ক্ষয়ও নেই।</span><span class="en">No. Cars shine invisible IR light inside the windscreen glass; raindrops let some light escape, less comes back → wipers start. No bare metal, so no corrosion.</span></p></div>
+    <div class="card"><h4><span class="bn">সারাদিন চালু রাখলে ব্যাটারি শেষ?</span><span class="en">Left on all day, will the battery die?</span></h4>
+      <p><span class="bn">শুকনো অবস্থায় ট্রানজিস্টর বন্ধ, সার্কিট প্রায় কোনো কারেন্টই টানে না — 9V ব্যাটারি অপেক্ষায় কয়েক মাস টিকে যায়। ব্যাটারি খরচ হয় শুধু বাজার বাজার সময় (~২৫–৩৫ mA)।</span><span class="en">When dry the transistor is off and the circuit draws almost nothing — a 9V battery can wait for months. Power is only used while the buzzer sounds (~25–35 mA).</span></p></div>
+    <div class="card"><h4><span class="bn">বড় প্লেট মানেই ভালো?</span><span class="en">Is a bigger plate always better?</span></h4>
+      <p><span class="bn">বড় প্লেট প্রথম ফোঁটা আগে ধরে আর বেশি প্যারালাল পথ দেয় (জোরে সিগন্যাল) — কিন্তু শিশির-কুয়াশায় ভুল অ্যালার্মও বেশি দেয়। মাঝারি (~৫ × ৪ সেমি, FC-37-এর মতো) ভালো ভারসাম্য।</span><span class="en">A bigger plate catches the first drops sooner and gives more parallel paths (a stronger signal) — but also more false alarms from dew and fog. Medium (~5 × 4 cm, like the FC-37) is a good balance.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">বৃষ্টির পানি, কলের পানি আর লবণ-পানি — কোনটা সবচেয়ে ভালো বিদ্যুৎ চালায়?</span><span class="en">Rainwater, tap water and salt water — which conducts best?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">লবণ-পানি সবচেয়ে ভালো, তারপর কলের পানি, সবচেয়ে কম বৃষ্টির পানি — যত বেশি গলে থাকা লবণ, তত ভালো।</span><span class="en">Salt water is best, then tap water, and rainwater least — the more dissolved salt, the better.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">৩টা ফোঁটা, প্রতিটা 300k, একসাথে ট্র্যাক জুড়েছে। মোট রেজিস্ট্যান্স কত?</span><span class="en">3 drops of 300k each bridge the tracks together. Total resistance?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">সমান মানের রেজিস্টর প্যারালালে: 300k ÷ 3 = 100k।</span><span class="en">Equal resistors in parallel: 300k ÷ 3 = 100k.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">কয়েক সপ্তাহ পর কোন ট্র্যাকে আগে সবুজ দাগ পড়বে?</span><span class="en">After a few weeks, which track turns green first?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">+ ট্র্যাক — ইলেকট্রোলাইসিসে সেখান থেকেই তামা পানিতে গলে যায়।</span><span class="en">The + track — electrolysis dissolves copper from there.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">বৃষ্টি থেমে গেছে, কিন্তু অ্যালার্ম বেজেই চলেছে। দুইটা সমাধান বলো।</span><span class="en">The rain has stopped but the alarm keeps sounding. Give two fixes.</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">সেন্সর আরও হেলাও যাতে পানি গড়িয়ে যায়; আর একটা অফ সুইচ বা রিসেট বোতাম দাও (মডিউলে নব ঘুরিয়ে সেন্সিটিভিটিও একটু কমানো যায়)।</span><span class="en">Tilt the sensor more so water runs off; and add an OFF switch or reset button (on the module you can also turn the knob to reduce sensitivity a little).</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">অশুদ্ধ পানি বিদ্যুৎ চলতে দেয়</span><span class="en">Impure water conducts electricity</span></li>
@@ -1147,6 +1944,143 @@
     <span class="bn">নষ্ট খেলনা, পুরনো সিডি/ডিভিডি প্লেয়ার আর প্রিন্টার থেকে ভালো DC মোটর বিনা পয়সায় পাওয়া যায়। মোটরের গায়ে লেখা না থাকলে ৩V দিয়ে শুরু করো — গরম হলে বা পোড়া গন্ধ এলে ভোল্ট বেশি। মোটর চলার সময় মাল্টিমিটারে কারেন্ট মাপলে বুঝবে ব্যাটারি কত সময় চলবে: যেমন ২০০০ mAh ÷ ৪০০ mA ≈ ৫ ঘণ্টা।</span><span class="en">Broken toys, old CD/DVD players and printers give you good DC motors for free. If a motor isn't labelled, start with 3V — if it gets hot or smells burnt, that's too much. Measure the running current with a multimeter to estimate battery life: e.g. 2000 mAh ÷ 400 mA ≈ 5 hours.</span>
   </div>
 
+  <h3>🔄 <span class="bn">উল্টো ঘোরানো: তার অদলবদল, বা DPDT সুইচ</span><span class="en">Reversing: swap the wires, or use a DPDT switch</span></h3>
+  <p><span class="bn">DC মোটরে + আর − অদলবদল করলেই ঘোরার দিক উল্টে যায়। প্রতিবার তার খোলার বদলে একটা DPDT (দুই-পোল, দুই-দিক) সুইচ দিয়ে কাজটা এক টিপে করা যায় — এভাবেই খেলনা গাড়ি সামনে-পেছনে চলে।</span><span class="en">On a DC motor, swapping + and − reverses the spin. Instead of re-wiring each time, a DPDT (double-pole, double-throw) switch does it with one flick — that's how toy cars drive forward and back.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 480 250" role="img" aria-label="DPDT reversing switch: battery plus to top-left and, by a cross wire, bottom-right; minus to top-right and bottom-left; the two middle pins go to the motor">
+      <rect x="170" y="40" width="120" height="170" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <line x1="200" y1="70" x2="260" y2="180" stroke="#dc2626" stroke-width="2.5"/>
+      <line x1="260" y1="70" x2="200" y2="180" stroke="#111827" stroke-width="2.5"/>
+      <polyline points="420,100 420,20 200,20 200,63" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <polyline points="420,116 420,150 340,150 340,70 267,70" fill="none" stroke="#111827" stroke-width="3"/>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="193,125 100,125 100,129"/>
+        <polyline points="100,181 100,235 300,235 300,125 267,125"/>
+      </g>
+      <g fill="#b45309">
+        <circle cx="200" cy="70" r="7"/><circle cx="260" cy="70" r="7"/><circle cx="200" cy="125" r="7"/>
+        <circle cx="260" cy="125" r="7"/><circle cx="200" cy="180" r="7"/><circle cx="260" cy="180" r="7"/>
+      </g>
+      <line x1="402" y1="100" x2="438" y2="100" stroke="#dc2626" stroke-width="4"/>
+      <line x1="410" y1="116" x2="430" y2="116" stroke="#111827" stroke-width="7"/>
+      <circle cx="100" cy="155" r="26" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="91" y="161" font-size="18" font-weight="700">M</text>
+        <text x="444" y="98" fill="#dc2626">+</text><text x="444" y="124">3V</text>
+        <text x="230" y="34" text-anchor="middle" font-weight="700">DPDT</text>
+        <text x="230" y="58" text-anchor="middle" font-size="11">UP</text>
+        <text x="230" y="202" text-anchor="middle" font-size="11">DOWN</text>
+        <text x="320" y="196" font-size="12">UP = forward</text>
+        <text x="320" y="214" font-size="12">DOWN = reverse</text>
+        <text x="80" y="115" font-size="11" fill="#64748b">middle pins</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">মাঝের দুই পিন → মোটর। উপরের দুই পিনে ব্যাটারি (+ বামে, − ডানে)। নিচের দুই পিন কোনাকুনি (X) তারে উপরের সাথে জোড়া, তাই সেখানে + আর − জায়গা বদলায়। লিভার উপরে = সামনে, নিচে = পেছনে। মাঝখানে বন্ধ (ON-OFF-ON) সুইচ নিলে মাঝের অবস্থানে মোটর থামবে।</span><span class="en">Middle pins → motor. Battery on the top two pins (+ left, − right). The bottom pins are cross-wired (X) to the top ones, so there + and − change places. Lever up = forward, down = reverse. With a centre-off (ON-OFF-ON) switch, the middle position stops the motor.</span></div>
+  </div>
+
+  <h3>🌀 <span class="bn">ব্লেডের পিচ — বাতাস কোন দিকে যাবে</span><span class="en">Blade pitch — which way the air goes</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 480 210" role="img" aria-label="A tilted fan blade moving one way pushes air down; moving the other way, after swapping the wires, it pushes air up">
+      <line x1="240" y1="20" x2="240" y2="200" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="80" y1="115" x2="160" y2="85" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+      <line x1="320" y1="115" x2="400" y2="85" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+      <line x1="85" y1="60" x2="150" y2="60" stroke="#334155" stroke-width="3"/><polygon points="150,54 162,60 150,66" fill="#334155"/>
+      <line x1="395" y1="150" x2="330" y2="150" stroke="#334155" stroke-width="3"/><polygon points="330,144 318,150 330,156" fill="#334155"/>
+      <g stroke="#0ea5e9" stroke-width="3">
+        <line x1="95" y1="132" x2="95" y2="168"/><line x1="120" y1="126" x2="120" y2="168"/><line x1="145" y1="120" x2="145" y2="168"/>
+        <line x1="335" y1="96" x2="335" y2="44"/><line x1="360" y1="88" x2="360" y2="44"/><line x1="385" y1="80" x2="385" y2="44"/>
+      </g>
+      <g fill="#0ea5e9">
+        <polygon points="89,166 101,166 95,178"/><polygon points="114,166 126,166 120,178"/><polygon points="139,166 151,166 145,178"/>
+        <polygon points="329,46 341,46 335,34"/><polygon points="354,46 366,46 360,34"/><polygon points="379,46 391,46 385,34"/>
+      </g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="120" y="46">blade moves this way</text>
+        <text x="120" y="198" fill="#0369a1">air pushed down</text>
+        <text x="360" y="174">wires swapped: moves back</text>
+        <text x="360" y="24" fill="#0369a1">air pushed up</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ফ্যানের ব্লেড একটু কাত করা (পিচ) — হাতপাখার মতো বাতাস একদিকে ঠেলে। ঘোরার দিক উল্টালে বাতাসের দিকও উল্টে যায়। ব্লেড একদম সমান (০°) হলে ঘুরবে কিন্তু বাতাস প্রায় নড়বে না; বেশি পিচ = বেশি বাতাস, কিন্তু মোটরের উপর বেশি চাপ (বেশি কারেন্ট, ব্যাটারি দ্রুত শেষ)।</span><span class="en">Fan blades are slightly tilted (pitch) — like a hand fan, they push air one way. Reverse the spin and the airflow reverses too. Perfectly flat blades (0°) spin but move almost no air; more pitch = more air, but more load on the motor (more current, the battery drains faster).</span></div>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখি: মোটরের কারেন্ট</span><span class="en">Measure it: motor current</span></h3>
+  <div class="box warn"><b>⚠️ <span class="bn">10A সকেট ব্যবহার করো!</span><span class="en">Use the 10A socket!</span></b>
+    <span class="bn">"130" মোটর চলার সময় ০.৩–০.৫A আর চালুর মুহূর্তে ১–২A টানে — mA সকেটের (সাধারণত ২০০ mA) ফিউজ এক সেকেন্ডে উড়ে যাবে। লাল প্রোব 10A সকেটে, নব 10A (বা 20A) DC-তে, মিটার ব্যাটারির তারে সিরিজে।</span><span class="en">A "130" motor draws 0.3–0.5A running and 1–2A at the moment it starts — enough to blow the mA socket's fuse (usually 200 mA) in a second. Red probe in the 10A socket, dial on 10A (or 20A) DC, meter in series in the battery wire.</span>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কী মাপবে</span><span class="en">What to measure</span></th><th><span class="bn">মিটার</span><span class="en">Meter</span></th><th><span class="bn">যা দেখা উচিত (২×AA, ১৩০ মোটর)</span><span class="en">Expect (2×AA, 130 motor)</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি, সুইচ অফ</span><span class="en">Battery, switch off</span></td><td>DC 20V</td><td><span class="bn">3.0–3.2V (নতুন অ্যালকালাইন)</span><span class="en">3.0–3.2V (new alkaline)</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি, ফ্যান চলছে</span><span class="en">Battery, fan running</span></td><td>DC 20V</td><td><span class="bn">2.6–2.9V — লোডে ভোল্ট একটু বসে যায়</span><span class="en">2.6–2.9V — it dips under load</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট, প্রপেলার ছাড়া</span><span class="en">Current, no propeller</span></td><td>DC 10A</td><td>≈ 0.1–0.2 A</td></tr>
+    <tr><td><span class="bn">কারেন্ট, প্রপেলারসহ</span><span class="en">Current, with propeller</span></td><td>DC 10A</td><td>≈ 0.3–0.5 A</td></tr>
+    <tr><td><span class="bn">মোটরের কয়েল (ব্যাটারি খোলা)</span><span class="en">Motor coil (battery removed)</span></td><td>Ω 200</td><td><span class="bn">≈ 1–5Ω; শ্যাফট আস্তে ঘোরালে একটু লাফায় (ব্রাশ এক অংশ থেকে আরেক অংশে যায়)। OL = ব্রাশ/কয়েল ভাঙা, 0.0 = শর্ট।</span><span class="en">≈ 1–5Ω; it jumps a little as you turn the shaft slowly (brushes move between segments). OL = broken brush/coil, 0.0 = shorted.</span></td></tr>
+  </table></div>
+  <p><span class="bn"><b>চালুর মুহূর্তে এত কারেন্ট কেন?</b> থেমে থাকা মোটর শুধুই একটা তারের কয়েল: 3V ÷ ~১.৫Ω ≈ ২A! ঘুরতে শুরু করলে মোটর নিজেই জেনারেটরের মতো একটা উল্টো ভোল্টেজ বানায় (ফুঁ দেওয়ার পরীক্ষাটা মনে আছে?), যা ব্যাটারির ধাক্কার বেশিরভাগ কাটিয়ে দেয় — তাই কারেন্ট নেমে ~০.৩A হয়। প্রপেলার কোথাও আটকে গেলে কারেন্ট আবার ~২A-তে লাফায় আর মোটর গরম হয় — সাথে সাথে সুইচ বন্ধ করো।</span><span class="en"><b>Why so much current at start?</b> A stopped motor is just a coil of wire: 3V ÷ ~1.5Ω ≈ 2A! Once it spins, the motor acts as a generator too and makes its own "back-voltage" (remember the blowing experiment?), which cancels most of the battery's push — so the current falls to ~0.3A. If the propeller gets stuck, the current jumps back to ~2A and the motor heats up — switch off at once.</span></p>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: নয়েজ কানে শোনো</span><span class="en">Kids corner: hear the noise</span></b>
+    <span class="bn">একটা AM/MW রেডিও দুই স্টেশনের মাঝে টিউন করে ফ্যানের কাছে ধরো। 104 ক্যাপাসিটর ছাড়া "খরখর-ঝিঁঝিঁ" শব্দ শুনবে, যা স্পিডের সাথে বদলায় — এটাই ব্রাশের ছোট্ট স্পার্কের আওয়াজ! ক্যাপাসিটর লাগালে অনেক কমে যায়। পেশাদার কৌশল: আরও দুইটা 104 — প্রতিটা টার্মিনাল থেকে মোটরের ধাতব খোলে (RC গাড়িতে যেমন)।</span><span class="en">Tune an AM/MW radio between stations and hold it near the fan. Without the 104 capacitor you'll hear a crackly buzz that changes with speed — that's the brushes' tiny sparks! Fit the capacitor and it drops a lot. Pro trick: two more 104s — one from each terminal to the motor's metal can (as in RC cars).</span>
+  </div>
+
+  <h3>🔋 <span class="bn">ব্যাটারি কতক্ষণ চলবে? (mAh ÷ mA)</span><span class="en">How long will the battery last? (mAh ÷ mA)</span></h3>
+  <p><span class="bn">mAh মানে কত mA কত ঘণ্টা: ২০০০ mAh ≈ ২০০০ mA এক ঘণ্টা, বা ৪০০ mA পাঁচ ঘণ্টা। সিরিজে সেল (২×AA) ভোল্ট যোগ করে, mAh না — 3V-এ তখনো ২০০০ mAh। বাস্তবে ~৮০% ধরো: বেশি কারেন্টে সেলের ভোল্ট বসে যায়, আর অ্যালকালাইন AA ৪০০ mA-তে গায়ে লেখা mAh-এর অনেক কম দেয়।</span><span class="en">mAh means how many mA for how many hours: 2000 mAh ≈ 2000 mA for one hour, or 400 mA for five. Cells in series (2×AA) add volts, not mAh — still 2000 mAh at 3V. In real life count on ~80%: cells sag at high current, and alkaline AAs give far less than their label at 400 mA.</span></p>
+  <div class="tool">
+    <h4>🧮 <span class="bn">ফ্যানের ব্যাটারি-আয়ু ক্যালকুলেটর</span><span class="en">Fan battery-life calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">ব্যাটারি</span><span class="en">Battery</span>
+        <select id="p-mini-fan-bat">
+          <option value="1500">2×AA alkaline (~1500 mAh at fan current)</option>
+          <option value="2000" selected>2×AA NiMH rechargeable (2000 mAh)</option>
+          <option value="2600">18650 Li-ion, protected (2600 mAh)</option>
+          <option value="6000">Power bank 10000 mAh (≈ 6000 mAh at 5V)</option>
+          <option value="">Custom / নিজের মান</option>
+        </select></label>
+      <label><span class="bn">ক্ষমতা (mAh)</span><span class="en">Capacity (mAh)</span> <input id="p-mini-fan-cap" type="number" value="2000" min="0" step="any"></label>
+      <label><span class="bn">মোটরের কারেন্ট (mA)</span><span class="en">Motor current (mA)</span> <input id="p-mini-fan-ma" type="number" value="350" min="0" step="any"></label>
+      <label><span class="bn">ব্যবহারযোগ্য (%)</span><span class="en">Usable (%)</span> <input id="p-mini-fan-eff" type="number" value="80" min="1" max="100" step="any"></label>
+    </div>
+    <div class="result" id="p-mini-fan-out">—</div>
+  </div>
+
+  <h3>🐢 <span class="bn">স্পিড কমানো: রেজিস্টর বনাম PWM — সংখ্যায়</span><span class="en">Slowing it down: resistor vs PWM — in numbers</span></h3>
+  <p><span class="bn">ধরো ফ্যান 3V-এ ০.৩A টানে, আর আমরা প্রায় অর্ধেক স্পিড চাই। অর্ধেক স্পিডে ফ্যানের লোড অনেক কম, তাই মোটর পায় ~১.৫V আর টানে ~০.১৭A।</span><span class="en">Say the fan draws 0.3A at 3V and we want roughly half speed. At half speed a fan's load is much lighter, so the motor gets ~1.5V and draws ~0.17A.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th><span class="bn">সিরিজ রেজিস্টর</span><span class="en">Series resistor</span></th><th><span class="bn">PWM (555 + MOSFET বা রেডিমেড মডিউল)</span><span class="en">PWM (555 + MOSFET or a ready module)</span></th></tr>
+    <tr><td><span class="bn">কীভাবে</span><span class="en">How</span></td><td><span class="bn">রেজিস্টর ১.৫V "খেয়ে" ফেলে</span><span class="en">The resistor "eats" 1.5V</span></td><td><span class="bn">পুরো 3V সেকেন্ডে হাজারবার অন-অফ, অর্ধেক সময় অন</span><span class="en">Full 3V switched on-off thousands of times a second, on half the time</span></td></tr>
+    <tr><td><span class="bn">মান</span><span class="en">Value</span></td><td><span class="bn">1.5V ÷ 0.17A ≈ 9Ω → 10Ω, ½W বা 1W</span><span class="en">1.5V ÷ 0.17A ≈ 9Ω → 10Ω, ½W or 1W</span></td><td><span class="bn">ডিউটি সাইকেল ~৫০%</span><span class="en">Duty cycle ~50%</span></td></tr>
+    <tr><td><span class="bn">তাপে অপচয়</span><span class="en">Heat wasted</span></td><td><span class="bn">1.5V × 0.17A ≈ ০.২৫W — ব্যাটারির শক্তির প্রায় অর্ধেক!</span><span class="en">1.5V × 0.17A ≈ 0.25W — about half the battery's energy!</span></td><td><span class="bn">MOSFET-এ মাত্র কয়েক mW</span><span class="en">Only a few mW in the MOSFET</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি থেকে কারেন্ট</span><span class="en">Battery current</span></td><td>~0.17 A</td><td><span class="bn">গড়ে ~০.০৯A → প্রায় দ্বিগুণ সময় চলে</span><span class="en">~0.09 A average → runs about twice as long</span></td></tr>
+    <tr><td><span class="bn">কম স্পিডে চালু হওয়া</span><span class="en">Starting at low speed</span></td><td><span class="bn">দুর্বল — রেজিস্টর চালুর কারেন্টও আটকায়, মোটর হয়তো ঘুরতেই চাইবে না</span><span class="en">Weak — the resistor also limits the starting current; the motor may refuse to start</span></td><td><span class="bn">ভালো — প্রতিটা পালস পুরো ভোল্ট দেয়</span><span class="en">Good — every pulse gives full voltage</span></td></tr>
+  </table></div>
+  <p><span class="bn">রেডিমেড "PWM DC মোটর স্পিড কন্ট্রোলার" মডিউল (নবসহ, আনুমানিক ৳১০০–২০০) সবচেয়ে সহজ উপায় — সাপ্লাই রেঞ্জ দেখে কিনো (অনেকগুলো ৩V-এ চলে না, ৫V USB-তে চলে)।</span><span class="en">A ready-made "PWM DC motor speed controller" module (with a knob, approx ৳100–200) is the easiest route — check its supply range (many won't run on 3V but are fine on 5V USB).</span></p>
+
+  <div class="box warn"><b>🔌 <span class="bn">USB থেকে চালালে সাবধান</span><span class="en">Careful when running from USB</span></b>
+    <span class="bn">শুধু ফোনের চার্জার বা পাওয়ার ব্যাংক (৫V) — চার্জার কখনো খুলবে না, ভেতরে ২২০V। একটা পুরনো USB ক্যাবল কাটলে ভেতরে লাল = +5V, কালো = GND; সবুজ/সাদা হলো ডেটা — ছোট করে কেটে আলাদা টেপ দাও। লাল-কালো কখনো ছোঁয়াবে না — পাওয়ার ব্যাংক শর্টে ২–৩A ঠেলে দেয়, তার গরম হয়ে ইনসুলেশন গলে যায়। ৫V-এ ১৩০ মোটর দ্রুত ঘোরে আর ~০.৪–০.৬A টানে (চালুতে আরও বেশি); ল্যাপটপের USB পোর্ট দেয় ০.৫A — পোর্ট বন্ধ হয়ে যেতে পারে, তাই ১–২A চার্জার বা পাওয়ার ব্যাংক ভালো। চালুর ধাক্কায় পাওয়ার ব্যাংক রিসেট হলে ৫V-এর দুই প্রান্তে একটা 100µF ইলেকট্রোলাইটিক (দাগ − দিকে) দাও।</span><span class="en">Only a phone charger or power bank (5V) — never open the charger itself, there's 220V inside. Cut an old USB cable and inside you'll find red = +5V, black = GND; green/white are data — trim them short and tape each separately. Never let red and black touch — a power bank pushes 2–3A into a short and the wires get hot enough to melt their insulation. On 5V a 130 motor spins faster and draws ~0.4–0.6A (more at start); a laptop USB port gives 0.5A and may shut off, so a 1–2A charger or power bank is better. If the start-up surge resets the power bank, put a 100µF electrolytic across the 5V (stripe to −).</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">২টা AA সিরিজে = দ্বিগুণ সময়?</span><span class="en">2 AAs in series = twice the runtime?</span></h4>
+      <p><span class="bn">না। সিরিজে ভোল্ট দ্বিগুণ (3V), mAh একই থাকে। একই কারেন্টে সময়ও প্রায় একই — একটা সেলের mAh যতক্ষণ চলে।</span><span class="en">No. Series doubles the volts (3V); the mAh stays the same. At the same current the runtime is about the same — as long as one cell's mAh lasts.</span></p></div>
+    <div class="card"><h4><span class="bn">ফ্যান কি বাতাস ঠান্ডা করে?</span><span class="en">Does a fan cool the air?</span></h4>
+      <p><span class="bn">না! ফ্যান বাতাস ঠান্ডা করে না (মোটর বরং সামান্য গরমই যোগ করে)। চলমান বাতাস তোমার ত্বক থেকে তাপ আর ঘাম সরিয়ে নেয় — সেটাই ঠান্ডা লাগে। ফাঁকা ঘরে ফ্যান চালিয়ে রাখলে কিছুই ঠান্ডা হয় না।</span><span class="en">No! A fan doesn't cool the air (its motor even adds a little heat). Moving air carries heat and sweat away from your skin — that's what feels cool. A fan running in an empty room cools nothing.</span></p></div>
+    <div class="card"><h4><span class="bn">বেশি ভোল্ট মানে ভালো ফ্যান?</span><span class="en">More volts = a better fan?</span></h4>
+      <p><span class="bn">"130" মোটর ~৩–৬V-এর জন্য। 9V দিলে দ্রুত ঘুরবে, কিন্তু গরম হবে, ব্রাশ তাড়াতাড়ি ক্ষয় হবে, পুড়েও যেতে পারে। রেটিংয়ের মধ্যে থাকো।</span><span class="en">A "130" motor is made for ~3–6V. On 9V it spins faster but runs hot, wears its brushes quickly and may burn out. Stay within the rating.</span></p></div>
+    <div class="card"><h4><span class="bn">বড় প্রপেলার মানেই বেশি বাতাস?</span><span class="en">A bigger propeller = more air?</span></h4>
+      <p><span class="bn">একটা সীমা পর্যন্ত। বড় বা বেশি কাত ব্লেড মোটরকে ভারী করে: স্পিড কমে, কারেন্ট বাড়ে, ব্যাটারি দ্রুত ফুরায়, মোটর গরম হয়। মোটরের সাথে মানানসই প্রপেলার নাও।</span><span class="en">Up to a point. A bigger or steeper blade loads the motor: it slows down, draws more current, drains the battery faster and heats up. Match the propeller to the motor.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">২০০০ mAh ব্যাটারি, মোটর ২৫০ mA টানে। কত ঘণ্টা চলবে (৮০% ধরে)?</span><span class="en">A 2000 mAh battery and a motor drawing 250 mA. How many hours (counting 80%)?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">২০০০ × ০.৮ ÷ ২৫০ = ৬.৪ ঘণ্টা (প্রায় ৬ ঘণ্টা ২৪ মিনিট)।</span><span class="en">2000 × 0.8 ÷ 250 = 6.4 hours (about 6 h 24 min).</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">মোটরের তার অদলবদল করলে, আবার ব্যাটারি হোল্ডারও উল্টো করে দিলে। এখন কোন দিকে ঘুরবে?</span><span class="en">You swap the motor wires AND turn the battery holder around. Which way does it spin now?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">আগের দিকেই! দুইবার উল্টানো = কোনো পরিবর্তন নেই।</span><span class="en">The same way as before! Two reversals cancel out.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">মোটর কখন সবচেয়ে বেশি কারেন্ট টানে: চালুর মুহূর্তে, চলার সময়, নাকি প্রপেলার ছাড়া চলার সময়?</span><span class="en">When does a motor draw the most current: at the moment it starts, while running, or running without the propeller?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">চালুর মুহূর্তে (~২A) — তখনো ঘুরছে না, তাই উল্টো ভোল্টেজ নেই। সবচেয়ে কম প্রপেলার ছাড়া।</span><span class="en">At the moment it starts (~2A) — it isn't spinning yet, so there's no back-voltage. The least is without the propeller.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">10Ω রেজিস্টর দিয়ে স্পিড কমালে, আর PWM দিয়ে কমালে — কোনটায় ব্যাটারি বেশি চলবে?</span><span class="en">Slowing the fan with a 10Ω resistor vs with PWM — which makes the battery last longer?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">PWM — রেজিস্টর অর্ধেক শক্তি তাপে নষ্ট করে, PWM প্রায় কিছুই না। প্রায় দ্বিগুণ সময়।</span><span class="en">PWM — the resistor wastes about half the energy as heat, PWM almost none. Nearly twice as long.</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">মোটর বিদ্যুৎকে ঘূর্ণনে রূপান্তর করে</span><span class="en">A motor turns electricity into rotation</span></li>
@@ -1154,4 +2088,22 @@
     <li><span class="bn">0.1µF ক্যাপাসিটর মোটরের নয়েজ কমায়</span><span class="en">A 0.1µF capacitor suppresses motor noise</span></li>
     <li><span class="bn">সিরিজ পট দিয়ে স্পিড কন্ট্রোল অপচয়ী — PWM ভালো</span><span class="en">Series-pot speed control is wasteful — PWM is better</span></li>
   </ul>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById('p-mini-fan-' + id); }
+    function calc() {
+      var cap = +$('cap').value, ma = +$('ma').value, eff = +$('eff').value, out = $('out');
+      if (!(cap > 0 && ma > 0 && eff > 0)) { out.textContent = '—'; return; }
+      var h = cap * (Math.min(eff, 100) / 100) / ma, hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+      if (mm === 60) { hh++; mm = 0; }
+      out.innerHTML = '<p style="margin:0">⏱ <span class="bn">≈ ' + hh + ' ঘণ্টা ' + mm + ' মিনিট</span><span class="en">≈ ' + hh + ' h ' + mm + ' min</span></p>' +
+        '<p style="margin:4px 0 0;font-size:14px;font-weight:400"><span class="bn">হিসাব: ' + cap + ' mAh × ' + eff + '% ÷ ' + ma + ' mA = ' + h.toFixed(2) + ' ঘণ্টা</span>' +
+        '<span class="en">Maths: ' + cap + ' mAh × ' + eff + '% ÷ ' + ma + ' mA = ' + h.toFixed(2) + ' h</span></p>';
+    }
+    $('bat').addEventListener('change', function () { if (this.value) { $('cap').value = this.value; } calc(); });
+    $('cap').addEventListener('input', function () { $('bat').value = ''; calc(); });
+    ['ma', 'eff'].forEach(function (k) { $(k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
 </section>

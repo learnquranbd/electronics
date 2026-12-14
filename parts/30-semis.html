@@ -2795,6 +2795,180 @@
     <p><span class="bn">কন্টাক্ট দিকের তারে 220V থাকে। কাজের আগে মেইন বন্ধ করুন, খোলা মডিউলের নিচে আঙুল দেবেন না, বোর্ড প্লাস্টিক বক্সে রাখুন। ছোটরা শুধু ব্যাটারি দিকের অংশ নিয়ে কাজ করবে — 220V অংশ অবশ্যই বড়দের তত্ত্বাবধানে।</span><span class="en">The contact-side wires carry 220V. Switch off the mains before working, keep fingers off the underside of bare modules, and house the board in a plastic box. Kids work on the battery side only — the 220V side strictly with an adult.</span></p>
   </div>
 
+  <h3>🤲 <span class="bn">উপমা: ছোট হাত, বড় সুইচ</span><span class="en">Analogy: a small hand, a big switch</span></h3>
+  <p><span class="bn">ভাবো, কারখানার ভারী লিভার-সুইচ টানার শক্তি তোমার নেই। তুমি শুধু একটা ছোট বোতাম চাপো — আর একজন শক্তিশালী পালোয়ান (চুম্বক) লিভারটা টেনে দেয়। তোমার হাত আর বড় সুইচের মধ্যে কোনো তার নেই, তাই বড় সুইচের ২২০V তোমার কাছে আসতে পারে না। রিলেতে ~০.৩৫W দিয়ে ২২০০W পর্যন্ত লোড চালু-বন্ধ হয় — প্রায় ৬০০০ গুণ!</span><span class="en">Imagine you're not strong enough to pull a factory's heavy lever switch. You just press a small button — and a strong helper (the magnet) pulls the lever for you. There's no wire between your hand and the big switch, so its 220V can never reach you. A relay lets ~0.35W switch up to 2200W — about 6000 times more!</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Analogy: a finger presses a small 5V button, the coil's magnetic pull closes a big 220V lever switch that runs a pump">
+      <rect x="10" y="10" width="300" height="230" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="330" y="10" width="300" height="230" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+      <g font-size="14" font-weight="700" text-anchor="middle"><text x="160" y="32" fill="#1d4ed8">CONTROL SIDE · 5V</text><text x="480" y="32" fill="#dc2626">LOAD SIDE · 220V</text></g>
+      <g fill="none" stroke="#334155" stroke-width="3"><polyline points="110,110 40,110 40,150"/><polyline points="40,160 40,200 230,200 230,180"/><polyline points="150,110 230,110 230,130"/></g>
+      <line x1="26" y1="150" x2="54" y2="150" stroke="#dc2626" stroke-width="4"/><line x1="32" y1="160" x2="48" y2="160" stroke="#111827" stroke-width="6"/>
+      <text x="60" y="160" font-size="14" fill="#0f172a">5V</text>
+      <g fill="#fff" stroke="#0f172a" stroke-width="2"><circle cx="110" cy="110" r="4"/><circle cx="150" cy="110" r="4"/></g>
+      <line x1="106" y1="106" x2="154" y2="106" stroke="#dc2626" stroke-width="4"/><line x1="130" y1="94" x2="130" y2="106" stroke="#334155" stroke-width="3"/>
+      <rect x="118" y="86" width="24" height="8" rx="2" fill="#dc2626"/>
+      <rect x="100" y="42" width="60" height="30" rx="12" fill="#fcd9b6" stroke="#b45309" stroke-width="2"/>
+      <rect x="124" y="62" width="12" height="26" rx="6" fill="#fcd9b6" stroke="#b45309" stroke-width="2"/>
+      <text x="170" y="62" font-size="13" fill="#0f172a">small push</text>
+      <rect x="218" y="130" width="24" height="50" rx="3" fill="#b45309"/>
+      <g stroke="#fde047" stroke-width="2"><line x1="218" y1="142" x2="242" y2="142"/><line x1="218" y1="155" x2="242" y2="155"/><line x1="218" y1="168" x2="242" y2="168"/></g>
+      <text x="200" y="192" font-size="13" fill="#0f172a" text-anchor="end">coil</text>
+      <g fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M250 138 q14 17 0 34"/><path d="M260 132 q20 23 0 46"/></g>
+      <line x1="262" y1="155" x2="446" y2="155" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+      <polygon points="270,155 282,149 282,161" fill="#1d4ed8"/>
+      <g font-size="13" fill="#1d4ed8"><text x="345" y="120">magnetic pull,</text><text x="345" y="138">no wire between!</text></g>
+      <polyline points="345,70 527,70 527,112" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <text x="345" y="62" font-size="13" fill="#dc2626">L</text>
+      <rect x="518" y="112" width="18" height="10" fill="#d97706"/>
+      <line x1="420" y1="170" x2="522" y2="124" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="420" cy="170" r="7" fill="#0f172a"/>
+      <polyline points="420,170 420,205 555,205" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <circle cx="580" cy="205" r="24" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+      <text x="580" y="210" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">PUMP</text>
+      <polyline points="580,181 580,150 612,150 612,70" fill="none" stroke="#111827" stroke-width="3"/>
+      <text x="606" y="62" font-size="13" fill="#111827">N</text>
+      <g font-size="13" font-weight="700"><text x="20" y="230" fill="#1d4ed8">5V × 0.07A ≈ 0.35W</text><text x="340" y="230" fill="#dc2626">220V × 10A = 2200W</text></g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে নিরাপদ 5V দিক — আঙুলের ছোট চাপ কয়েলকে চুম্বক বানায়। ডানে ২২০V দিক — চুম্বকের টানে ভারী লিভার নেমে কন্টাক্ট জোড়া লাগে, পাম্প চলে। দুই দিকের মধ্যে শুধু চুম্বকের টান, কোনো তার নেই।</span><span class="en">Left: the safe 5V side — a small finger press turns the coil into a magnet. Right: the 220V side — the magnet's pull swings the heavy lever onto its contact and the pump runs. Only magnetic pull links the two sides — no wire.</span></div>
+  </div>
+
+  <h4>🔊 <span class="bn">ক্লিক শব্দ কী বলে?</span><span class="en">What the click tells you</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">শুনছেন / দেখছেন</span><span class="en">You hear / see</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th><th><span class="bn">এরপর চেক</span><span class="en">Check next</span></th></tr>
+    <tr><td><span class="bn">চালুতে "ক্লিক", বন্ধে "খট"</span><span class="en">"Click" on, "clack" off</span></td><td><span class="bn">কয়েল ও বাহু ঠিক আছে</span><span class="en">Coil and arm are fine</span></td><td><span class="bn">লোড না চললে: NO/NC ভুল, বা কন্টাক্ট পোড়া</span><span class="en">Load still dead: NO/NC mix-up, or burnt contacts</span></td></tr>
+    <tr><td><span class="bn">কোনো শব্দ নেই</span><span class="en">No sound at all</span></td><td><span class="bn">কয়েলে যথেষ্ট ভোল্ট যাচ্ছে না</span><span class="en">The coil isn't getting enough volts</span></td><td><span class="bn">কয়েলের দুই পায়ে DC ভোল্ট মাপুন; সিগন্যাল/অ্যাকটিভ-লো দেখুন</span><span class="en">Measure DC volts across the coil; check the signal / active-low</span></td></tr>
+    <tr><td><span class="bn">ঝিরঝির শব্দ (বারবার ক্লিক)</span><span class="en">Buzzing (rapid clicking)</span></td><td><span class="bn">কয়েলের ভোল্ট টানার সীমার কাছাকাছি ওঠানামা করছে</span><span class="en">Coil voltage hovers near the pull-in limit</span></td><td><span class="bn">দুর্বল সাপ্লাই/ব্যাটারি, লুজ তার; লোডে ভোল্ট মাপুন</span><span class="en">Weak supply/battery, loose wire; measure under load</span></td></tr>
+    <tr><td><span class="bn">ক্লিকের সাথে বড় স্পার্ক, পোড়া গন্ধ</span><span class="en">Big spark and burning smell with each click</span></td><td><span class="bn">কন্টাক্টে লোড বেশি (বিশেষত মোটর)</span><span class="en">Contacts overloaded (motors especially)</span></td><td><span class="bn">বড় রিলে বা কন্টাক্টর দিন</span><span class="en">Use a bigger relay or a contactor</span></td></tr>
+  </table></div>
+
+  <h3>🏷️ <span class="bn">কয়েল রেটিং বনাম কন্টাক্ট রেটিং</span><span class="en">Coil rating vs contact rating</span></h3>
+  <p><span class="bn">রিলের গায়ে দুই রকম সংখ্যা থাকে — একটা বলে কয়েলকে কী খাওয়াতে হবে, অন্যটা বলে কন্টাক্ট কতটা বোঝা সইতে পারে। দুটো গুলিয়ে ফেলাই সবচেয়ে কমন ভুল। নীল <b>SRD-05VDC-SL-C</b> পড়ি:</span><span class="en">A relay carries two kinds of numbers — one says what to feed the coil, the other says how much load the contacts can carry. Mixing them up is the most common mistake. Let's read the blue <b>SRD-05VDC-SL-C</b>:</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লেখা</span><span class="en">Marking</span></th><th><span class="bn">মানে</span><span class="en">Meaning</span></th><th><span class="bn">কোন দিক</span><span class="en">Which side</span></th></tr>
+    <tr><td>05VDC</td><td><span class="bn">কয়েল চলে 5V DC-তে</span><span class="en">Coil runs on 5V DC</span></td><td><span class="bn">কয়েল</span><span class="en">Coil</span></td></tr>
+    <tr><td>L</td><td><span class="bn">কয়েল পাওয়ার 0.36W → 5V-এ ~72mA, ~70Ω</span><span class="en">Coil power 0.36W → ~72mA, ~70Ω at 5V</span></td><td><span class="bn">কয়েল</span><span class="en">Coil</span></td></tr>
+    <tr><td>C</td><td><span class="bn">চেঞ্জওভার: COM + NO + NC</span><span class="en">Changeover: COM + NO + NC</span></td><td><span class="bn">কন্টাক্ট</span><span class="en">Contacts</span></td></tr>
+    <tr><td>10A 250VAC</td><td><span class="bn">AC-তে সর্বোচ্চ 250V, 10A (বাতির মতো রেজিস্টিভ লোড)</span><span class="en">AC: up to 250V, 10A (resistive loads like lamps)</span></td><td><span class="bn">কন্টাক্ট</span><span class="en">Contacts</span></td></tr>
+    <tr><td>10A 30VDC</td><td><span class="bn">DC-তে মাত্র 30V পর্যন্ত!</span><span class="en">DC: only up to 30V!</span></td><td><span class="bn">কন্টাক্ট</span><span class="en">Contacts</span></td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h4>🧲 <span class="bn">কখন টানে, কখন ছাড়ে</span><span class="en">When it pulls in, when it lets go</span></h4>
+      <p><span class="bn">ডেটাশিট: রেটেড ভোল্টের <b>৭৫%-এ অবশ্যই টানবে</b> (5V রিলে → 3.75V), আর <b>১০%-এর নিচে অবশ্যই ছাড়বে</b> (0.5V)। তাই 5V কয়েল 4.5V-এ ঠিক চলে, কিন্তু 3.3V-এ টানার নিশ্চয়তা নেই — ESP32-এর 3.3V দিয়ে কয়েল চালাবেন না, কয়েল 5V-এই রাখুন।</span><span class="en">Datasheet: it <b>must pull in at 75%</b> of rated voltage (5V relay → 3.75V) and <b>must release below 10%</b> (0.5V). So a 5V coil works fine at 4.5V, but 3.3V is not guaranteed to pull it in — never power the coil from an ESP32's 3.3V; keep the coil on 5V.</span></p></div>
+    <div class="card"><h4>⚡ <span class="bn">AC-তে 250V, DC-তে মাত্র 30V কেন?</span><span class="en">Why 250V AC but only 30V DC?</span></h4>
+      <p><span class="bn">লোড চলা অবস্থায় কন্টাক্ট খুললে মাঝে একটা আগুনের ফুলকি (আর্ক) জ্বলে। AC সেকেন্ডে ১০০ বার শূন্যে নামে (৫০Hz), তাই আর্ক ১০ms-এর মধ্যে নিজেই নিভে যায়। DC কখনো শূন্যে নামে না — আর্ক জ্বলতেই থাকে, কন্টাক্ট গলে যায়। তাই 48V সোলার বা ব্যাটারি লাইনে এই রিলে নয় — DC-রেটেড কন্টাক্টর/ব্রেকার বা MOSFET।</span><span class="en">Opening the contacts under load strikes a spark (arc) between them. AC passes through zero 100 times a second (50Hz), so the arc dies by itself within 10ms. DC never passes zero — the arc keeps burning and melts the contacts. So no SRD relay on 48V solar or battery lines — use a DC-rated contactor/breaker or a MOSFET.</span></p></div>
+  </div>
+
+  <h3>🧮 <span class="bn">বেস রেজিস্টর — আরও দুটো উদাহরণ</span><span class="en">Base resistor — two more examples</span></h3>
+  <p><span class="bn">উপরের ছবির BC547 ড্রাইভারের পুরো হিসাব <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর পেজে</a> (5V রিলে, আরডুইনো → 560Ω)। একই নিয়ম: কয়েল কারেন্ট ÷ 110 (hFE) × 10 = বেস কারেন্ট; Rb = (পিন ভোল্ট − 0.7) ÷ বেস কারেন্ট, তারপর নিচের স্ট্যান্ডার্ড মান।</span><span class="en">The full maths for the BC547 driver above is on the <a href="#c-transistor" data-section="c-transistor">transistor page</a> (5V relay, Arduino → 560Ω). Same rule: coil current ÷ 110 (hFE) × 10 = base current; Rb = (pin volts − 0.7) ÷ base current, then round down to a standard value.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">অবস্থা</span><span class="en">Case</span></th><th><span class="bn">কয়েল কারেন্ট</span><span class="en">Coil current</span></th><th><span class="bn">বেস কারেন্ট</span><span class="en">Base current</span></th><th>Rb</th><th><span class="bn">পিন কারেন্ট</span><span class="en">Pin current</span></th></tr>
+    <tr><td><span class="bn">12V রিলে (400Ω), আরডুইনো 5V পিন</span><span class="en">12V relay (400Ω), Arduino 5V pin</span></td><td>12 ÷ 400 = 30mA</td><td>≈ 2.7mA</td><td><span class="bn">4.3 ÷ 2.7mA ≈ 1.6k → <b>1.5kΩ</b> (ছবির 1k-ও চলে)</span><span class="en">4.3 ÷ 2.7mA ≈ 1.6k → <b>1.5kΩ</b> (the 1k in the drawing also works)</span></td><td>≈ 2.9mA ✅</td></tr>
+    <tr><td><span class="bn">5V রিলে (70Ω, কয়েল 5V-এ), ESP32 3.3V পিন</span><span class="en">5V relay (70Ω, coil on 5V), ESP32 3.3V pin</span></td><td>5 ÷ 70 ≈ 71mA</td><td>≈ 6.5mA</td><td>2.6 ÷ 6.5mA ≈ 400Ω → <b>390Ω</b></td><td>≈ 6.7mA ✅</td></tr>
+  </table></div>
+
+  <h3>🔦 <span class="bn">অপটো মডিউলের ভেতর: অ্যাকটিভ-লো আর JD-VCC</span><span class="en">Inside an opto module: active-low and JD-VCC</span></h3>
+  <p><span class="bn">বাজারের মডিউলে IN পিন সরাসরি ট্রানজিস্টরে যায় না — যায় অপটোকাপলারের LED-এর নিচের পায়ে, আর LED-এর উপরের পা VCC-তে। তাই IN = LOW হলে LED দিয়ে কারেন্ট বয়, ভেতরে আলো জ্বলে → রিলে চালু। IN = HIGH হলে LED-এর দুই পাশে প্রায় সমান ভোল্ট, কারেন্ট নেই → বন্ধ। এটাই <b>অ্যাকটিভ-লো</b>।</span><span class="en">On a market module the IN pin doesn't go straight to a transistor — it goes to the bottom leg of the optocoupler's LED, whose top leg sits on VCC. So IN = LOW lets current flow through the LED, light shines inside → relay ON. IN = HIGH puts nearly equal volts on both sides of the LED, no current → OFF. That's <b>active-low</b>.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 640 280" role="img" aria-label="Opto relay module: VCC through 1k and the opto LED to IN; light crosses the gap to a phototransistor that drives transistor Q and the coil from JD-VCC; jumper links VCC and JD-VCC">
+      <rect x="10" y="40" width="300" height="210" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="330" y="40" width="300" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="320" y1="40" x2="320" y2="250" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+      <g font-size="14" font-weight="700" text-anchor="middle"><text x="160" y="20" fill="#1d4ed8">ARDUINO SIDE</text><text x="480" y="20" fill="#0f172a">RELAY SIDE</text></g>
+      <g fill="none" stroke="#334155" stroke-width="3"><polyline points="66,90 110,90"/><polyline points="154,90 230,90 230,118"/><polyline points="230,140 230,190 66,190"/></g>
+      <polyline points="90,90 90,60 300,60" fill="none" stroke="#334155" stroke-width="2"/>
+      <rect x="300" y="53" width="40" height="14" rx="2" fill="#111827"/>
+      <polyline points="340,60 380,60 380,70" fill="none" stroke="#334155" stroke-width="2"/>
+      <text x="300" y="84" font-size="12" text-anchor="end" fill="#0f172a">jumper</text>
+      <rect x="110" y="82" width="44" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+      <text x="132" y="78" font-size="12" text-anchor="middle">1k</text>
+      <g fill="#fff" stroke="#0f172a" stroke-width="2"><circle cx="62" cy="90" r="4"/><circle cx="62" cy="190" r="4"/><circle cx="560" cy="70" r="4"/><circle cx="560" cy="230" r="4"/></g>
+      <g font-size="14" font-weight="700"><text x="20" y="95">VCC</text><text x="20" y="195">IN</text><text x="568" y="75">JD-VCC</text><text x="568" y="235">GND</text></g>
+      <rect x="205" y="108" width="190" height="44" rx="6" fill="none" stroke="#64748b" stroke-width="2"/>
+      <polygon points="220,118 240,118 230,136" fill="#ef4444"/><line x1="220" y1="138" x2="240" y2="138" stroke="#0f172a" stroke-width="3"/>
+      <g stroke="#f59e0b" stroke-width="2"><line x1="250" y1="122" x2="290" y2="122"/><line x1="250" y1="134" x2="290" y2="134"/></g>
+      <g fill="#f59e0b"><polygon points="298,122 288,117 288,127"/><polygon points="298,134 288,129 288,139"/></g>
+      <text x="300" y="168" font-size="12" text-anchor="end" fill="#334155">PC817 opto</text>
+      <line x1="364" y1="114" x2="364" y2="146" stroke="#0f172a" stroke-width="4"/>
+      <polyline points="364,120 380,112 380,70 560,70" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <polyline points="364,140 380,148 380,200 420,200" fill="none" stroke="#334155" stroke-width="2"/>
+      <rect x="420" y="193" width="28" height="14" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+      <line x1="448" y1="200" x2="462" y2="200" stroke="#334155" stroke-width="2"/>
+      <circle cx="480" cy="200" r="18" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <text x="480" y="205" font-size="13" font-weight="700" text-anchor="middle">Q</text>
+      <g fill="none" stroke="#334155" stroke-width="2"><polyline points="480,70 480,95"/><polyline points="480,155 480,182"/><polyline points="480,218 480,230 560,230"/><polyline points="480,85 530,85 530,104"/><polyline points="530,128 530,165 480,165"/></g>
+      <rect x="468" y="95" width="24" height="60" rx="3" fill="#b45309"/>
+      <text x="460" y="130" font-size="12" text-anchor="end">coil</text>
+      <polygon points="520,128 540,128 530,110" fill="#334155"/><line x1="520" y1="108" x2="540" y2="108" stroke="#334155" stroke-width="3"/>
+      <g font-size="12"><text x="20" y="222" fill="#16a34a">IN LOW → LED lit → relay ON</text><text x="20" y="240" fill="#334155">IN HIGH → no current → OFF</text></g>
+      <text x="320" y="272" font-size="13" text-anchor="middle" fill="#0f172a">full isolation: jumper OFF + separate 5V on JD-VCC/GND</text>
+    </svg>
+    <div class="caption"><span class="bn">বাঁ দিক থেকে ডান দিকে শুধু আলো যায় (অপটোকাপলার)। জাম্পার লাগানো = দুই দিকেই আরডুইনোর 5V (সহজ, কিন্তু আইসোলেশন নেই)। জাম্পার খুলে রিলে দিকে আলাদা 5V দিলে আরডুইনো শুধু VCC আর IN দেয় — রিলের ঝাঁকুনি আর নয়েজ আরডুইনোতে পৌঁছায় না। ওয়্যারিং ধাপ: <a href="#m-relay" data-section="m-relay">রিলে মডিউল পেজ</a>।</span><span class="en">Only light crosses from left to right (the optocoupler). Jumper on = both sides share the Arduino's 5V (easy, but no isolation). Jumper off with a separate 5V on the relay side, the Arduino gives only VCC and IN — relay kicks and noise can't reach it. Wiring steps: <a href="#m-relay" data-section="m-relay">relay module page</a>.</span></div>
+  </div>
+
+  <h3>🧭 <span class="bn">কোন লোডে কী দিয়ে সুইচ করবেন?</span><span class="en">Which switch for which load?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লোড</span><span class="en">Load</span></th><th><span class="bn">কারেন্ট (আনুমানিক)</span><span class="en">Current (approx)</span></th><th><span class="bn">নিন</span><span class="en">Use</span></th><th><span class="bn">কেন</span><span class="en">Why</span></th></tr>
+    <tr><td><span class="bn">LED বাল্ব/টিউব, সিলিং ফ্যান</span><span class="en">LED bulb/tube, ceiling fan</span></td><td>0.05–0.4A</td><td><span class="bn">10A রিলে / মডিউল ✅</span><span class="en">10A relay / module ✅</span></td><td><span class="bn">ছোট লোড, অনেক সময় বাকি থাকে</span><span class="en">Small load, plenty of margin</span></td></tr>
+    <tr><td><span class="bn">2kW গিজার / ওয়াটার হিটার</span><span class="en">2kW geyser / water heater</span></td><td>~9A</td><td><span class="bn">30A রিলে/কন্টাক্টর, বা SSR-40DA + হিটসিংক</span><span class="en">30A relay/contactor, or SSR-40DA + heatsink</span></td><td><span class="bn">9A হলো 10A-এর একদম কিনারে — কন্টাক্ট গরম হয়</span><span class="en">9A is right at the 10A edge — contacts run hot</span></td></tr>
+    <tr><td><span class="bn">1HP পানির পাম্প</span><span class="en">1HP water pump</span></td><td><span class="bn">চলায় ~৫A, স্টার্টে ২৫A+</span><span class="en">~5A running, 25A+ at start</span></td><td><span class="bn">রিলে → কন্টাক্টরের কয়েল → পাম্প</span><span class="en">Relay → contactor coil → pump</span></td><td><span class="bn">স্টার্টের ঝাঁকুনিতে 10A কন্টাক্ট জোড়া লেগে যায়</span><span class="en">The start surge welds 10A contacts</span></td></tr>
+    <tr><td><span class="bn">এসি (১–১.৫ টন)</span><span class="en">Air conditioner (1–1.5 ton)</span></td><td><span class="bn">চলায় ৫–৯A, কম্প্রেসর স্টার্টে অনেক বেশি</span><span class="en">5–9A running, far more at compressor start</span></td><td><span class="bn">এসির নিজের কন্টাক্টর; মডিউল নয়</span><span class="en">The AC's own contactor; never a module</span></td><td><span class="bn">মোটর লোড, ভারী স্টার্ট</span><span class="en">Motor load, heavy start</span></td></tr>
+    <tr><td><span class="bn">12V DC মোটর, LED স্ট্রিপ</span><span class="en">12V DC motor, LED strip</span></td><td>1–5A DC</td><td><span class="bn">রিলে চলে (≤30V DC); গতি/ডিম লাগলে <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a></span><span class="en">Relay is OK (≤30V DC); for speed/dimming use a <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a></span></td><td><span class="bn">রিলে PWM পারে না</span><span class="en">Relays can't do PWM</span></td></tr>
+    <tr><td><span class="bn">48V সোলার/ব্যাটারি লাইন</span><span class="en">48V solar/battery line</span></td><td>10A+ DC</td><td><span class="bn">DC-রেটেড কন্টাক্টর/ব্রেকার</span><span class="en">DC-rated contactor/breaker</span></td><td><span class="bn">SRD-এর DC সীমা মাত্র 30V</span><span class="en">The SRD's DC limit is only 30V</span></td></tr>
+  </table></div>
+  <div class="box danger"><b>⚡ <span class="bn">পাম্প, গিজার, এসি — ইলেকট্রিশিয়ানের কাজ</span><span class="en">Pumps, geysers, ACs — an electrician's job</span></b>
+    <p><span class="bn">এই লোডগুলোতে ২২০V আর বড় কারেন্ট। কাজের আগে MCB বন্ধ করে টেস্টারে নিশ্চিত হোন, লোড অনুযায়ী তার ও MCB দিন (যেমন 2kW গিজারে 2.5mm² তার, 16A MCB), সব কিছু বক্সে বন্ধ রাখুন। ছোটরা ২২০V অংশ কখনো ছোঁবে না — শুধু বড়দের সাথে, দূর থেকে দেখবে।</span><span class="en">These loads mean 220V and big currents. Switch off the MCB and confirm with a tester before work, size the wire and MCB for the load (e.g. 2.5mm² wire and a 16A MCB for a 2kW geyser), and keep everything closed in a box. Kids never touch the 220V part — they only watch, from a distance, with an adult.</span></p>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">"5V রিলে মানে শুধু 5V সুইচ করে"</span><span class="en">"A 5V relay can only switch 5V"</span></h4>
+      <p><span class="bn">না। 5V হলো কয়েলের খাবার। কন্টাক্ট আলাদা — 250V AC বা 30V DC পর্যন্ত, 10A।</span><span class="en">No. 5V is what the coil eats. The contacts are separate — up to 250V AC or 30V DC, 10A.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"ক্লিক হয়েছে, তাই লোড বিদ্যুৎ পাচ্ছে"</span><span class="en">"It clicked, so the load has power"</span></h4>
+      <p><span class="bn">ক্লিক শুধু প্রমাণ করে বাহু নড়েছে। লোড NC-তে লাগানো, কন্টাক্ট পোড়া বা তার ঢিলা হতে পারে। বিদ্যুৎ বন্ধ করে COM–NO কন্টিনিউটি দেখুন।</span><span class="en">A click only proves the arm moved. The load may be on NC, the contacts burnt or a wire loose. With power off, check COM–NO continuity.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"250V লেখা, তাই 48V সোলার DC-ও পারবে"</span><span class="en">"It says 250V, so 48V solar DC is fine"</span></h4>
+      <p><span class="bn">না। ওটা AC রেটিং। DC-তে আর্ক নেভে না — এই রিলের DC সীমা 30V। DC-রেটেড কন্টাক্টর নিন।</span><span class="en">No. That's the AC rating. On DC the arc doesn't go out — this relay's DC limit is 30V. Use a DC-rated contactor.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"ESP32-এর 3.3V দিয়ে যেকোনো 5V মডিউল চলবে"</span><span class="en">"Any 5V module works from an ESP32's 3.3V"</span></h4>
+      <p><span class="bn">সবসময় না। VCC 5V আর IN HIGH 3.3V হলে LED-এ তখনও ~১.৭V থাকে — কিছু মডিউল পুরো বন্ধ হয় না। "3.3V compatible"/H-L জাম্পার মডিউল নিন, বা একটা ছোট ট্রানজিস্টর দিয়ে IN-কে GND করুন। আগে বেঞ্চে টেস্ট।</span><span class="en">Not always. With VCC at 5V and IN HIGH at 3.3V, ~1.7V still sits across the LED — some modules never fully switch off. Pick a "3.3V compatible"/H-L jumper module, or pull IN to GND with a small transistor. Bench-test first.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"চালু রিলে কোনো বিদ্যুৎ খরচ করে না"</span><span class="en">"An ON relay uses no power"</span></h4>
+      <p><span class="bn">করে — কয়েল সারাক্ষণ ~০.৩৬W (5V-এ ~৭১mA)। ব্যাটারি প্রজেক্টে 2000mAh ব্যাটারি একা কয়েলেই ~১ দিনে শেষ! সেখানে ল্যাচিং রিলে বা MOSFET নিন।</span><span class="en">It does — the coil draws ~0.36W all the time (~71mA at 5V). In a battery project, the coil alone drains a 2000mAh battery in about a day! Use a latching relay or a MOSFET there.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"লোড সবসময় NO-তেই লাগাতে হয়"</span><span class="en">"The load always goes on NO"</span></h4>
+      <p><span class="bn">কন্ট্রোলার বন্ধ/নষ্ট হলে কী হওয়া উচিত, সেটা ভেবে বাছুন। পাম্প, হিটার → NO (কন্ট্রোল গেলে বন্ধ, নিরাপদ)। ইমার্জেন্সি বাতি → NC (মেইন গেলে কয়েল ছাড়ে, বাতি জ্বলে)।</span><span class="en">Choose by what should happen if the controller dies. Pump, heater → NO (off when control is lost, safe). Emergency light → NC (mains fails, coil releases, light comes on).</span></p></div>
+  </div>
+
+  <h3>🧪 <span class="bn">নিজে করে দেখি: লাল-সবুজ ক্লিক টেস্ট</span><span class="en">Try it yourself: the red-green click test</span></h3>
+  <p><span class="bn">শুধু ব্যাটারি দিয়ে, ২২০V ছাড়া — একদম নিরাপদ। লাগবে: 5V রিলে মডিউল (আনুমানিক ৳৮০–১২০), ৩টা AA সেল (4.5V), পুশ বাটন, লাল ও সবুজ LED, দুটো 220Ω রেজিস্টর, জাম্পার তার।</span><span class="en">Battery only, no 220V — completely safe. You need: a 5V relay module (approx ৳80–120), 3 × AA cells (4.5V), a push button, a red and a green LED, two 220Ω resistors, jumper wires.</span></p>
+  <ol class="steps">
+    <li><span class="bn">মডিউলের VCC → ব্যাটারি +, GND → ব্যাটারি −। IN → বাটন → GND। (H/L জাম্পার থাকলে L-এ রাখো।)</span><span class="en">Module VCC → battery +, GND → battery −. IN → button → GND. (If there's an H/L jumper, set it to L.)</span></li>
+    <li><span class="bn">ব্যাটারি + → COM। NC → 220Ω → লাল LED → ব্যাটারি −। NO → 220Ω → সবুজ LED → ব্যাটারি −।</span><span class="en">Battery + → COM. NC → 220Ω → red LED → battery −. NO → 220Ω → green LED → battery −.</span></li>
+    <li><span class="bn">বাটন না চেপে: লাল জ্বলছে (COM–NC জোড়া)। চাপো: "ক্লিক" — লাল নিভে সবুজ জ্বলে! আঙুল রিলের উপর রাখলে কাঁপুনি টের পাবে।</span><span class="en">Button released: red is lit (COM–NC joined). Press: "click" — red goes out, green lights! Rest a fingertip on the relay and feel the snap.</span></li>
+    <li><span class="bn">এবার একটা সেল সরিয়ে ২টা AA (3V) দাও। মডিউলের LED জ্বলে কিন্তু ক্লিক নাও হতে পারে — কয়েল ৭৫%-এর (3.75V) কম পাচ্ছে, তাই বাহু টানতে পারছে না।</span><span class="en">Now remove one cell and use 2 × AA (3V). The module LED may light but there may be no click — the coil gets less than 75% (3.75V), so it can't pull the arm.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">রিলে কয়েল ও ড্রাইভার ক্যালকুলেটর</span><span class="en">Relay coil &amp; driver calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">কয়েল ভোল্ট (V)</span><span class="en">Coil voltage (V)</span><input id="c-relay-cv" type="number" value="5" step="0.5"></label>
+      <label><span class="bn">কয়েল রেজিস্ট্যান্স (Ω, মাপা)</span><span class="en">Coil resistance (Ω, measured)</span><input id="c-relay-cr" type="number" value="70" step="1"></label>
+      <label><span class="bn">পিনের ভোল্ট (V)</span><span class="en">Pin voltage (V)</span><input id="c-relay-dv" type="number" value="5" step="0.1"></label>
+      <label><span class="bn">রিলে কয়টা</span><span class="en">Number of relays</span><input id="c-relay-n" type="number" value="1" min="1" step="1"></label>
+      <button id="c-relay-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="c-relay-out"></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">রিলে বন্ধ থাকলে কোন দুটো টার্মিনাল জোড়া থাকে?</span><span class="en">With the relay off, which two terminals are joined?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">COM আর NC। চালু হলে COM আর NO।</span><span class="en">COM and NC. When on, COM and NO.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">5V রিলের কয়েল মিটারে 70Ω। কত mA টানে?</span><span class="en">A 5V relay coil reads 70Ω. How many mA does it draw?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">5 ÷ 70 ≈ 0.071A = ৭১mA — আরডুইনো পিনের (২০mA) চেয়ে অনেক বেশি!</span><span class="en">5 ÷ 70 ≈ 0.071A = 71mA — far more than an Arduino pin's 20mA!</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">মেইন গেলে ইমার্জেন্সি বাতি জ্বলবে। বাতি NO-তে লাগাবে না NC-তে?</span><span class="en">An emergency light must come on when the mains fails. NO or NC?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">NC। মেইন থাকলে কয়েল চালু, NC খোলা। মেইন গেলে কয়েল ছাড়ে, NC জোড়া লাগে — বাতি জ্বলে।</span><span class="en">NC. With mains present the coil is on and NC is open. Mains fails, the coil lets go, NC closes — the light comes on.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">রাতে বাতি চালু রাখতে একটা 5V রিলে সারারাত (১০ ঘণ্টা) চালু থাকে। কয়েল কত mAh খরচ করল?</span><span class="en">A 5V relay stays on all night (10 hours) to keep a light on. How many mAh did its coil use?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">~৭১mA × ১০ ঘণ্টা ≈ ৭১০mAh — একটা ছোট পাওয়ার ব্যাংকের অনেকটা! ব্যাটারিতে চললে ল্যাচিং রিলে ভালো।</span><span class="en">~71mA × 10 h ≈ 710mAh — a big chunk of a small power bank! On batteries a latching relay is better.</span></p></details></div>
+  </div>
+
   <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
     <ul>
       <li><span class="bn">আরডুইনো পিন সর্বোচ্চ ~২০–৪০mA দেয়, অথচ 5V রিলে কয়েল ~৭০mA টানে — তাই কখনো পিন থেকে সরাসরি কয়েল চালাবেন না, ট্রানজিস্টর বা মডিউল ব্যবহার করুন।</span><span class="en">An Arduino pin gives ~20–40mA max but a 5V relay coil draws ~70mA — never drive a coil straight from a pin; use a transistor or a module.</span></li>
@@ -2807,4 +2981,47 @@
   <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার — নিজের ইলেকট্রোম্যাগনেট</span><span class="en">Kids corner — your own electromagnet</span></b>
     <p><span class="bn">একটা বড় লোহার পেরেকে এনামেল (সরু তামার) তার ৫০–১০০ প্যাঁচ দাও। তারের দুই মাথার রং ঘষে তুলে একটা ১.৫V AA ব্যাটারিতে কয়েক সেকেন্ডের জন্য ছোঁয়াও — পেরেক এখন আলপিন তুলতে পারে! এটাই রিলের হৃদয়। (বেশিক্ষণ ধরে রেখো না, ব্যাটারি গরম হয়।)</span><span class="en">Wrap 50–100 turns of thin enamelled copper wire around a big iron nail. Scrape the coating off the ends and touch them to a 1.5V AA battery for a few seconds — the nail now picks up pins! That's the heart of a relay. (Don't hold it long — the battery gets hot.)</span></p>
   </div>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function line(bn, en) { return '<p style="margin:4px 0"><span class="bn">' + bn + '</span><span class="en">' + en + '</span></p>'; }
+    function fmtR(x) { return x >= 1000 ? (x / 1000).toFixed(x >= 10000 ? 0 : 1) + 'kΩ' : Math.round(x) + 'Ω'; }
+    function calc() {
+      var cv = parseFloat($('c-relay-cv').value);
+      var cr = parseFloat($('c-relay-cr').value);
+      var dv = parseFloat($('c-relay-dv').value);
+      var n = Math.round(parseFloat($('c-relay-n').value));
+      var out = $('c-relay-out');
+      if (!(cv > 0 && cr > 0 && dv > 0.7 && n >= 1)) {
+        out.innerHTML = line('⚠️ সঠিক সংখ্যা দিন (পিনের ভোল্ট 0.7V-এর বেশি)', '⚠️ Enter valid numbers (pin voltage above 0.7V)');
+        return;
+      }
+      var ic = cv / cr * 1000, pw = cv * cv / cr;
+      var ib = ic / 110 * 10;
+      var rb = (dv - 0.7) / ib * 1000;
+      var e12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+      var dec = Math.pow(10, Math.floor(Math.log10(rb))), std = e12[0] * dec;
+      for (var i = e12.length - 1; i >= 0; i--) { if (e12[i] * dec <= rb * 1.0001) { std = e12[i] * dec; break; } }
+      var pin = (dv - 0.7) / std * 1000;
+      var tr = ic <= 80 ? ['BC547 ✅ (সর্বোচ্চ 100mA)', 'BC547 ✅ (100mA max)']
+        : ic <= 500 ? ['BC337 / 2N2222 / S8050 (BC547 নয়)', 'BC337 / 2N2222 / S8050 (not BC547)']
+        : ['লজিক-লেভেল MOSFET (AO3400 / IRLZ44N)', 'Logic-level MOSFET (AO3400 / IRLZ44N)'];
+      var total = n * ic;
+      var html =
+        line('🧲 কয়েল কারেন্ট ≈ ' + ic.toFixed(0) + ' mA, পাওয়ার ≈ ' + pw.toFixed(2) + ' W · নিশ্চিত টানে ' + (cv * 0.75).toFixed(2) + ' V বা বেশিতে, ছাড়ে ' + (cv * 0.1).toFixed(2) + ' V-এর নিচে',
+             '🧲 Coil current ≈ ' + ic.toFixed(0) + ' mA, power ≈ ' + pw.toFixed(2) + ' W · sure to pull in at ' + (cv * 0.75).toFixed(2) + ' V or more, releases below ' + (cv * 0.1).toFixed(2) + ' V') +
+        line('🔌 বেস রেজিস্টর ≈ ' + fmtR(rb) + ' → <b>' + fmtR(std) + '</b> · পিন কারেন্ট ≈ ' + pin.toFixed(1) + ' mA' + (pin > 20 ? ' ⚠️ ২০mA-এর বেশি' : ' ✅'),
+             '🔌 Base resistor ≈ ' + fmtR(rb) + ' → <b>' + fmtR(std) + '</b> · pin current ≈ ' + pin.toFixed(1) + ' mA' + (pin > 20 ? ' ⚠️ over 20mA' : ' ✅')) +
+        line('🔧 ট্রানজিস্টর: ' + tr[0] + ' · কয়েলের পাশে 1N4007 (দাগ + এর দিকে)', '🔧 Transistor: ' + tr[1] + ' · 1N4007 across the coil (band to +)');
+      if (n > 1 || total > 200) {
+        html += line('⚡ ' + n + 'টা রিলে একসাথে ≈ ' + total.toFixed(0) + ' mA' + (total > 200 ? ' — আরডুইনোর 5V থেকে নয়, আলাদা সাপ্লাই (JD-VCC) দিন' : ' — ঠিক আছে'),
+                     '⚡ ' + n + ' relays together ≈ ' + total.toFixed(0) + ' mA' + (total > 200 ? ' — not from the Arduino 5V; use a separate supply (JD-VCC)' : ' — OK'));
+      }
+      out.innerHTML = html;
+    }
+    $('c-relay-go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+
 </section>

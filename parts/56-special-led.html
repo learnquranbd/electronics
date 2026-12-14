@@ -1,0 +1,1050 @@
+<section class="page" id="s-led-driver">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">বিশেষ: SMPS, LED ড্রাইভার ও মজার প্রজেক্ট</span><span class="en">Special: SMPS, LED drivers &amp; fun projects</span></div>
+    <h2>🔌 <span class="bn">LED-এর ড্রাইভার কেন লাগে</span><span class="en">Why LEDs need a driver</span></h2>
+    <p class="lead"><span class="bn">LED ভোল্টেজে নয়, কারেন্টে চলে — আর তার ভোল্টেজ-কারেন্টের সম্পর্ক খুব "খাড়া"। তাই প্রতিটা LED-এর সামনে একজন পাহারাদার লাগে যে কারেন্ট বেঁধে দেয় — সেটাই ড্রাইভার। এই পাতায় সবচেয়ে সহজ রেজিস্টর থেকে ফ্লাডলাইটের আইসোলেটেড ড্রাইভার পর্যন্ত পুরো সিঁড়িটা ধাপে ধাপে দেখব।</span><span class="en">An LED runs on current, not voltage — and its voltage–current relationship is very "steep". So every LED needs a guard in front that fixes the current — that's the driver. On this page we climb the whole ladder, step by step, from a simple resistor to the isolated driver in a floodlight.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag mains"><span class="bn">⚡ ২২০V অংশ — বড়দের সাথে</span><span class="en">220V parts — adults only</span></span>
+      <span class="tag time"><span class="bn">২৫ মিনিট পড়া</span><span class="en">25 min read</span></span>
+      <span class="tag kids"><span class="bn">১০+ (তত্ত্ব ও ক্যামেরা টেস্ট)</span><span class="en">10+ (theory &amp; camera test)</span></span>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">২২০V সতর্কতা</span><span class="en">220V warning</span></b>
+    <ul>
+      <li><span class="bn">এখানে বাল্ব ও ফ্লাডলাইটের ড্রাইভার কীভাবে কাজ করে তা বোঝানো হয়েছে — শেখার জন্য। অনেক ড্রাইভারে কোনো আইসোলেশন নেই: চালু অবস্থায় বোর্ড, LED, এমনকি অ্যালুমিনিয়াম প্লেটও মেইনের সাথে যুক্ত।</span><span class="en">This page explains how bulb and floodlight drivers work — for understanding. Many drivers have no isolation: while on, the board, the LEDs, even the aluminium plate are tied to mains.</span></li>
+      <li><span class="bn">আগে প্লাগ খুলুন, অপেক্ষা করুন, বড় ক্যাপাসিটর 10k–100kΩ রেজিস্টর দিয়ে ডিসচার্জ করে মিটারে &lt;5V দেখুন — তারপর ছোঁবেন। জ্বলন্ত বাল্ব কখনো খুলবেন না।</span><span class="en">Unplug first, wait, discharge the big capacitor with a 10k–100kΩ resistor and confirm &lt;5V on the meter — only then touch. Never open a lit bulb.</span></li>
+      <li><span class="bn">শিশুরা পড়ে শিখবে, কিন্তু বড়দের ছাড়া ২২০V ড্রাইভার খুলবে বা টেস্ট করবে না। হাতে-কলমে করতে চাইলে নিরাপদ ৩.৭–২৪V সার্কিট: <a href="#s-led-circuits" data-section="s-led-circuits">নিজে বানাই LED ড্রাইভার</a>।</span><span class="en">Kids: read and learn, but never open or test a 220V driver without an adult. For hands-on work use the safe 3.7–24V circuits: <a href="#s-led-circuits" data-section="s-led-circuits">DIY LED driver circuits</a>.</span></li>
+    </ul>
+  </div>
+
+  <div class="flow">
+    <div class="node in"><span class="bn">শক্তির উৎস</span><span class="en">Power source</span><small>220V AC · 12V · USB 5V · Li-ion 3.7V</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">ড্রাইভার</span><span class="en">Driver</span><small><span class="bn">কারেন্ট বেঁধে দেয়</span><span class="en">fixes the current</span></small></div>
+    <div class="arrow">→</div>
+    <div class="node out">LED<small><span class="bn">যেমন ঠিক 300mA</span><span class="en">e.g. exactly 300mA</span></small></div>
+  </div>
+
+  <h3>🔍 <span class="bn">ড্রাইভার আসলে কী?</span><span class="en">What is a driver, really?</span></h3>
+  <p><span class="bn">ড্রাইভার মানে এমন যেকোনো সার্কিট যা ঠিক করে দেয় LED কতটা কারেন্ট পাবে। সবচেয়ে সহজ ড্রাইভার একটা রেজিস্টর; সবচেয়ে ভালোটা একটা ছোট IC যা সেকেন্ডে হাজার হাজার বার কারেন্ট মেপে ঠিক রাখে। LED-এর মৌলিক বিষয় (রং, Vf, রেজিস্টর হিসাব) আছে <a href="#c-led" data-section="c-led">LED</a> পাতায়; নষ্ট ড্রাইভার সারাতে দেখুন <a href="#f-led-driver" data-section="f-led-driver">LED ড্রাইভার মেরামত</a> ও <a href="#f-ledbulb" data-section="f-ledbulb">LED বাল্ব মেরামত</a>। এখানে আমরা বুঝব <b>কেন</b> লাগে আর <b>কোনটা কখন</b>।</span><span class="en">A driver is any circuit that decides how much current the LED gets. The simplest driver is one resistor; the best is a small IC that measures and corrects the current thousands of times a second. LED basics (colours, Vf, resistor maths) are on the <a href="#c-led" data-section="c-led">LED</a> page; to repair dead drivers see <a href="#f-led-driver" data-section="f-led-driver">LED driver repair</a> and <a href="#f-ledbulb" data-section="f-ledbulb">LED bulb repair</a>. Here we learn <b>why</b> a driver is needed and <b>which one when</b>.</span></p>
+
+  <h3>📈 <span class="bn">খাড়া পাহাড়: LED-এর V–I গ্রাফ</span><span class="en">The steep hill: an LED's V–I curve</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 380 250" role="img" aria-label="1W white LED current versus voltage: 3.0V gives 160mA, 3.2V gives 350mA, 3.4V gives 600mA">
+        <rect x="50" y="30" width="310" height="110" fill="#fee2e2"/>
+        <rect x="50" y="140" width="310" height="70" fill="#dcfce7"/>
+        <path d="M50 210 H360 M50 210 V25" stroke="#334155" stroke-width="2"/>
+        <polyline points="50,210 100,209 150,202 175,192 200,178 225,160 250,140 275,116 300,90 325,60 340,42" fill="none" stroke="#ef4444" stroke-width="3"/>
+        <circle cx="200" cy="178" r="4" fill="#0f172a"/><circle cx="250" cy="140" r="5" fill="#15803d"/><circle cx="300" cy="90" r="5" fill="#dc2626"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="56" y="20">I (mA)</text>
+          <text x="372" y="214" text-anchor="end">V</text>
+          <text x="100" y="228" text-anchor="middle">2.6V</text><text x="200" y="228" text-anchor="middle">3.0V</text><text x="300" y="228" text-anchor="middle">3.4V</text>
+          <text x="44" y="144" text-anchor="end">350</text><text x="44" y="74" text-anchor="end">700</text>
+          <text x="210" y="194">3.0V → 160mA</text>
+          <text x="258" y="154" fill="#15803d">3.2V → 350mA</text>
+          <text x="292" y="84" text-anchor="end" fill="#dc2626">3.4V → 600mA!</text>
+          <text x="58" y="56" fill="#dc2626">overheat zone</text>
+          <text x="58" y="104">+0.2V ≈ 1.7×</text><text x="58" y="120">the current</text>
+          <text x="58" y="166" fill="#15803d">safe zone</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">একটা 1W সাদা LED-এর আনুমানিক গ্রাফ: 3.0V-এ 160mA, 3.2V-এ 350mA (রেটেড), 3.4V-এ 600mA। মাত্র 0.2V বাড়তেই কারেন্ট প্রায় দ্বিগুণ!</span><span class="en">Approximate curve of a 1W white LED: 160mA at 3.0V, 350mA (rated) at 3.2V, 600mA at 3.4V. Just 0.2V more and the current almost doubles!</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 380 250" role="img" aria-label="Door analogy: at 2.6V the door is shut, at 3.0V it opens a crack, at 3.4V it flies wide open and a crowd rushes through">
+        <g stroke="#334155" stroke-width="3" fill="#fef9c3">
+          <rect x="27" y="45" width="80" height="140"/><rect x="150" y="45" width="80" height="140"/><rect x="273" y="45" width="80" height="140"/>
+        </g>
+        <rect x="27" y="45" width="80" height="140" fill="#b45309"/>
+        <circle cx="97" cy="118" r="4" fill="#fde047"/>
+        <polygon points="150,45 205,52 205,178 150,185" fill="#b45309"/>
+        <polygon points="273,45 293,58 293,172 273,185" fill="#b45309"/>
+        <g fill="#1d4ed8">
+          <circle cx="217" cy="100" r="5"/><circle cx="217" cy="135" r="5"/>
+          <circle cx="308" cy="78" r="5"/><circle cx="330" cy="92" r="5"/><circle cx="310" cy="112" r="5"/><circle cx="338" cy="122" r="5"/><circle cx="318" cy="142" r="5"/><circle cx="336" cy="160" r="5"/><circle cx="306" cy="164" r="5"/>
+        </g>
+        <g font-size="13" fill="#0f172a" text-anchor="middle">
+          <text x="67" y="32" font-weight="700">2.6V</text><text x="190" y="32" font-weight="700">3.0V</text><text x="313" y="32" font-weight="700">3.4V</text>
+          <text x="67" y="206">closed</text><text x="67" y="224">~0 mA</text>
+          <text x="190" y="206">a crack</text><text x="190" y="224">160 mA</text>
+          <text x="313" y="206" fill="#dc2626">wide open!</text><text x="313" y="224" fill="#dc2626">600 mA</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">LED যেন স্প্রিং-লাগানো ভারী দরজা: কম ধাক্কায় (2.6V) বন্ধ, একটু বেশিতে (3.0V) ফাঁক, আর সামান্য আরেকটু (3.4V) দিলেই হাট করে খুলে ভিড় ঢুকে পড়ে। দরজায় একজন দারোয়ান (ড্রাইভার) চাই যে গুনে গুনে ঢোকায়।</span><span class="en">An LED is like a heavy spring-loaded door: a weak push (2.6V) and it stays shut, a bit more (3.0V) and it opens a crack, a tiny bit more (3.4V) and it flies open and the crowd rushes in. The door needs a gatekeeper (the driver) who lets people in one by one.</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>⛰️ <span class="bn">খাড়া ঢালে গাড়ি থামানো</span><span class="en">Parking on a steep slope</span></h4>
+      <p><span class="bn">গ্রাফটা দেখতে একটা খাড়া পাহাড়ের মতো। নিচে (2.6V) দাঁড়ালে কিছুই হয় না; কিন্তু ঢালে প্রতিটা ছোট্ট পা (0.1V) মানে কারেন্টে বিশাল লাফ। খাড়া ঢালে শুধু "ঠিক জায়গায় দাঁড়াব" ভেবে গাড়ি রাখা যায় না — হ্যান্ডব্রেক লাগে। LED-এর হ্যান্ডব্রেক হলো ড্রাইভার।</span><span class="en">The curve looks like a steep hill. At the bottom (2.6V) nothing happens; but on the slope every tiny step (0.1V) means a huge jump in current. You can't park on a steep slope just by "stopping at the right spot" — you need a handbrake. The LED's handbrake is the driver.</span></p></div>
+    <div class="card"><h4>🎲 <span class="bn">প্রতিটা LED একটু আলাদা</span><span class="en">Every LED is a little different</span></h4>
+      <p><span class="bn">একই প্যাকেটের দুটো 1W LED: একটা 3.1V-এ 350mA নেয়, আরেকটা 3.3V-এ। দুটোকেই ঠিক 3.2V দিলে প্রথমটা পায় ~470mA (গরম হয়ে মরবে), দ্বিতীয়টা ~250mA (কম আলো)। তাই LED-এর বেলায় আমরা ভোল্ট ঠিক করি না — <b>কারেন্ট</b> ঠিক করি, ভোল্ট যা লাগে LED নিজে নেয়।</span><span class="en">Two 1W LEDs from the same packet: one reaches 350mA at 3.1V, the other at 3.3V. Give both exactly 3.2V and the first gets ~470mA (overheats and dies), the second ~250mA (dim). So for LEDs we never set the voltage — we set the <b>current</b>, and the LED takes whatever voltage it needs.</span></p></div>
+  </div>
+
+  <h3>🔥 <span class="bn">থার্মাল রানঅ্যাওয়ে: গরম LED নিজেই নিজেকে মারে</span><span class="en">Thermal runaway: a hot LED kills itself</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 420 225" role="img" aria-label="Thermal runaway loop at a fixed voltage: more current makes the LED hotter, a hotter LED has lower Vf, lower Vf gives even more current">
+        <rect x="140" y="12" width="140" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <rect x="262" y="150" width="148" height="44" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="10" y="150" width="148" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <g fill="none" stroke="#dc2626" stroke-width="3">
+          <path d="M282 36 Q338 46 336 140"/><path d="M262 172 H168"/><path d="M84 150 Q80 46 130 36"/>
+        </g>
+        <g fill="#dc2626"><polygon points="330,138 342,138 336,150"/><polygon points="170,166 170,178 158,172"/><polygon points="128,30 128,42 140,36"/></g>
+        <g font-size="13" fill="#0f172a" text-anchor="middle">
+          <text x="210" y="39" font-weight="700">current goes UP</text>
+          <text x="336" y="177" font-weight="700">LED gets hotter</text>
+          <text x="84" y="177" font-weight="700">Vf drops a little</text>
+          <text x="210" y="96">at a FIXED voltage</text><text x="210" y="114">the loop speeds up</text>
+          <text x="210" y="132" fill="#dc2626" font-weight="700">→ LED burns</text>
+          <text x="210" y="214">≈ −2 mV per °C per LED</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">স্থির ভোল্টে এই চক্র নিজে নিজে জোরালো হয় — একে থার্মাল রানঅ্যাওয়ে বলে। ছোট 20mA LED-এ তাপ কম বলে টের পাওয়া যায় না; 1W+ পাওয়ার LED কয়েক মিনিটেই মরতে পারে।</span><span class="en">At a fixed voltage this loop feeds itself — that's thermal runaway. Small 20mA LEDs make too little heat to notice; a 1W+ power LED can die within minutes.</span></div>
+    </div>
+    <div class="card">
+      <h4>🧮 <span class="bn">সংখ্যায় দেখি</span><span class="en">In numbers</span></h4>
+      <ol class="steps">
+        <li><span class="bn">একটা 1W LED-কে সরাসরি স্থির 3.2V দিলাম → ঠান্ডা অবস্থায় 350mA।</span><span class="en">A 1W LED is fed a fixed 3.2V directly → 350mA while cold.</span></li>
+        <li><span class="bn">চিপ 50°C গরম হলো → Vf কমে ≈ 50 × 2mV = 0.1V।</span><span class="en">The chip warms by 50°C → Vf falls by ≈ 50 × 2mV = 0.1V.</span></li>
+        <li><span class="bn">একই 3.2V এখন LED-এর কাছে ঠান্ডা অবস্থার 3.3V-এর সমান → ≈ 470mA → আরও গরম → আরও কারেন্ট…</span><span class="en">The same 3.2V now acts like 3.3V on a cold LED → ≈ 470mA → hotter → more current…</span></li>
+        <li><span class="bn">কনস্ট্যান্ট-কারেন্ট ড্রাইভার Vf কমলে নিজের ভোল্টও কমিয়ে দেয় — কারেন্ট 350mA-ই থাকে, চক্র ভেঙে যায়।</span><span class="en">A constant-current driver lowers its own voltage when Vf drops — the current stays at 350mA and the loop is broken.</span></li>
+      </ol>
+      <p><span class="bn">সিরিজ রেজিস্টরও চক্রটা দুর্বল করে (কারেন্ট বাড়লে রেজিস্টরে ভোল্ট বেশি পড়ে) — তাই ছোট LED-এ, যথেষ্ট বাড়তি ভোল্ট থাকলে, রেজিস্টরই যথেষ্ট।</span><span class="en">A series resistor also weakens the loop (more current → more drop across the resistor) — that's why a resistor is enough for small LEDs when there is enough spare voltage.</span></p>
+    </div>
+  </div>
+
+  <h3>⚖️ <span class="bn">কনস্ট্যান্ট ভোল্টেজ বনাম কনস্ট্যান্ট কারেন্ট</span><span class="en">Constant voltage vs constant current</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Water analogy: constant voltage is a tank at a fixed height where the pipe decides the flow; constant current is a pump with a flow meter that adjusts its pressure to keep the flow fixed">
+      <path d="M320 14 V240" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="32" y="70" width="86" height="98" fill="#93c5fd"/>
+      <rect x="30" y="50" width="90" height="120" fill="none" stroke="#334155" stroke-width="3"/>
+      <path d="M24 70 H126" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/>
+      <path d="M120 155 H300 M410 120 H620" stroke="#93c5fd" stroke-width="12"/>
+      <rect x="160" y="147" width="30" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+      <rect x="220" y="143" width="60" height="24" fill="#fef9c3" stroke="#b45309" stroke-width="2"/>
+      <circle cx="380" cy="120" r="30" fill="#e5e7eb" stroke="#334155" stroke-width="3"/>
+      <path d="M380 98 V142 M358 120 H402 M365 105 L395 135 M395 105 L365 135" stroke="#64748b" stroke-width="2"/>
+      <circle cx="470" cy="120" r="18" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <path d="M470 120 L480 108" stroke="#dc2626" stroke-width="2"/>
+      <rect x="540" y="108" width="60" height="24" fill="#fef9c3" stroke="#b45309" stroke-width="2"/>
+      <path d="M470 138 V150 H400" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="392,150 400,146 400,154" fill="#16a34a"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="20" y="24" font-size="14" font-weight="700">CONSTANT VOLTAGE (CV)</text>
+        <text x="130" y="66">level fixed = 12V</text>
+        <text x="175" y="140" text-anchor="middle">R</text>
+        <text x="250" y="160" text-anchor="middle">LEDs</text>
+        <text x="30" y="196">flow is set by the pipe:</text>
+        <text x="30" y="214">the narrow part (R) decides</text>
+        <text x="30" y="234" fill="#dc2626">no R → flood → LED dies</text>
+        <text x="340" y="24" font-size="14" font-weight="700">CONSTANT CURRENT (CC)</text>
+        <text x="470" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">350 mA</text>
+        <text x="470" y="92" text-anchor="middle">flow meter</text>
+        <text x="570" y="125" text-anchor="middle">LEDs</text>
+        <text x="380" y="168" text-anchor="middle">pump</text>
+        <text x="340" y="196">pump pressure (V) self-adjusts</text>
+        <text x="340" y="214">to keep the flow at 350mA</text>
+        <text x="340" y="234" fill="#15803d">any LED → same safe flow</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে CV: ট্যাংকের পানির উচ্চতা (ভোল্ট) স্থির, কতটা পানি যাবে তা ঠিক করে পাইপের সরু অংশ (রেজিস্টর)। ডানে CC: পাম্পের সাথে একটা ফ্লো-মিটার — প্রবাহ (কারেন্ট) স্থির রাখতে পাম্প নিজেই চাপ (ভোল্ট) বাড়ায়-কমায়।</span><span class="en">Left, CV: the water height (voltage) in the tank is fixed, and the narrow part of the pipe (the resistor) decides how much flows. Right, CC: a pump with a flow meter — the pump raises or lowers its pressure (voltage) by itself to keep the flow (current) fixed.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>🔋 <span class="bn">কনস্ট্যান্ট ভোল্টেজ (CV)</span><span class="en">Constant voltage (CV)</span></h4>
+      <p><span class="bn">ভোল্ট স্থির, লোড যত চায় তত কারেন্ট দেয় (সর্বোচ্চ সীমা পর্যন্ত)। উদাহরণ: 12V অ্যাডাপ্টার, ব্যাটারি, USB চার্জার, <a href="#m-12v-supply" data-section="m-12v-supply">12V SMPS</a>। লেবেল: "12V 2A"।</span><span class="en">Voltage fixed; gives whatever current the load asks for (up to a limit). Examples: 12V adapter, battery, USB charger, <a href="#m-12v-supply" data-section="m-12v-supply">12V SMPS</a>. Label: "12V 2A".</span></p></div>
+    <div class="card"><h4>🎯 <span class="bn">কনস্ট্যান্ট কারেন্ট (CC)</span><span class="en">Constant current (CC)</span></h4>
+      <p><span class="bn">কারেন্ট স্থির, ভোল্ট একটা রেঞ্জের মধ্যে নিজে বদলায়। উদাহরণ: বাক্স-LED ড্রাইভার, PT4115 মডিউল, CC মোডে <a href="#m-dcdc" data-section="m-dcdc">XL4015</a>। লেবেল: "300mA, DC 24–42V"। মেরামতের সময় লেবেল মেলানো: <a href="#f-led-driver" data-section="f-led-driver">LED ড্রাইভার মেরামত</a>।</span><span class="en">Current fixed; the voltage moves by itself within a range. Examples: boxed LED drivers, PT4115 modules, an <a href="#m-dcdc" data-section="m-dcdc">XL4015</a> in CC mode. Label: "300mA, DC 24–42V". Matching labels during repair: <a href="#f-led-driver" data-section="f-led-driver">LED driver repair</a>.</span></p></div>
+  </div>
+  <div class="box tip"><b>✅ <span class="bn">এক লাইনের নিয়ম</span><span class="en">One-line rule</span></b>
+    <p><span class="bn">LED-এর সাথে নিজের রেজিস্টর বা ড্রাইভার আগেই লাগানো (LED স্ট্রিপ, 12V প্লেট, USB ল্যাম্প) → <b>CV</b> সাপ্লাই। খালি LED চিপ (1W/3W স্টার, COB, ফ্লাডলাইটের প্লেট) → <b>CC</b> ড্রাইভার।</span><span class="en">LED already has its own resistor or driver on board (LED strip, 12V plate, USB lamp) → <b>CV</b> supply. Bare LED chip (1W/3W star, COB, floodlight plate) → <b>CC</b> driver.</span></p>
+  </div>
+
+  <h3>🪜 <span class="bn">ড্রাইভারের সিঁড়ি: সবচেয়ে সহজ থেকে সেরা</span><span class="en">The driver ladder: from simplest to best</span></h3>
+  <p><span class="bn">নিচের ছয়টা ধাপে প্রতিটা আগেরটার একটা সমস্যা সমাধান করে — কিন্তু দাম ও জটিলতা বাড়ে। ধাপ ১, ২, ৫ (DC মডিউল) নিরাপদ লো-ভোল্টেজ; ধাপ ৩, ৪, ৬ সরাসরি ২২০V।</span><span class="en">Each of the six rungs below fixes a problem of the one before — but cost and complexity go up. Rungs 1, 2 and 5 (DC module) are safe low voltage; rungs 3, 4 and 6 run straight off 220V.</span></p>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 300 140" role="img" aria-label="Rung 1: 12V supply, 150 ohm resistor and three white LEDs in series to ground">
+        <path d="M30 55 H70 M110 55 H140 M154 55 H170 M184 55 H200 M214 55 H270 V115 H30" fill="none" stroke="#334155" stroke-width="3"/>
+        <rect x="70" y="47" width="40" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="140,46 140,64 154,55"/><polygon points="170,46 170,64 184,55"/><polygon points="200,46 200,64 214,55"/></g>
+        <path d="M154 46 V64 M184 46 V64 M214 46 V64" stroke="#0f172a" stroke-width="2.5"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="10" y="20" font-weight="700">1. Series resistor</text>
+          <text x="10" y="44" fill="#dc2626">+12V</text>
+          <text x="90" y="40" text-anchor="middle">150Ω</text>
+          <text x="177" y="40" text-anchor="middle">3 × 3.0V</text>
+          <text x="150" y="92" text-anchor="middle">I = 3V ÷ 150Ω = 20mA</text>
+          <text x="30" y="134">GND</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>১. সিরিজ রেজিস্টর</b> — ✅ ৳১-এর সমাধান, কোনো ফ্লিকার নেই; ইন্ডিকেটর LED আর 12V স্ট্রিপের ভেতরে এটাই। ❌ রেজিস্টরে শক্তি নষ্ট; সাপ্লাই (যেমন চার্জ হতে থাকা ব্যাটারি 14.4V) বা Vf বদলালে কারেন্টও বদলায়।</span><span class="en"><b>1. Series resistor</b> — ✅ a ৳1 solution, no flicker; it's what sits inside indicator LEDs and 12V strips. ❌ wastes power in the resistor; the current changes whenever the supply (e.g. a charging battery at 14.4V) or Vf changes.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 140" role="img" aria-label="Rung 2: LM317 with resistor between OUT and ADJ feeding two LEDs as a constant-current source">
+        <path d="M20 57 H50" stroke="#dc2626" stroke-width="3"/>
+        <rect x="50" y="40" width="64" height="34" rx="4" fill="#1f2937"/>
+        <path d="M114 57 H124 M158 57 H180 M194 57 H210 M224 57 H270 V118 H20 M82 74 V95 H170 V57" fill="none" stroke="#334155" stroke-width="3"/>
+        <rect x="124" y="49" width="34" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="180,48 180,66 194,57"/><polygon points="210,48 210,66 224,57"/></g>
+        <path d="M194 48 V66 M224 48 V66" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="170" cy="57" r="4" fill="#334155"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="10" y="20" font-weight="700">2. Linear CC (LM317)</text>
+          <text x="10" y="50" fill="#dc2626">+V</text>
+          <text x="82" y="62" text-anchor="middle" fill="#fff" font-size="12">LM317</text>
+          <text x="141" y="43" text-anchor="middle">R</text>
+          <text x="141" y="86" text-anchor="middle" font-size="11">1.25V</text>
+          <text x="202" y="40" text-anchor="middle">2 LEDs</text>
+          <text x="20" y="136">GND</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>২. লিনিয়ার কনস্ট্যান্ট-কারেন্ট</b> (ট্রানজিস্টর বা LM317, R = 1.25 ÷ I) — ✅ সাপ্লাই বা তাপ বদলালেও কারেন্ট স্থির, ফ্লিকার বা নয়েজ নেই, সস্তা। ❌ বাড়তি ভোল্ট পুরোটাই তাপ (LM317 নিজে ~3V+ খায়), পার্থক্য বেশি হলে হিটসিংক লাগে। বানানোর নিয়ম: <a href="#s-led-circuits" data-section="s-led-circuits">নিজে বানাই LED ড্রাইভার</a>।</span><span class="en"><b>2. Linear constant current</b> (transistor or LM317, R = 1.25 ÷ I) — ✅ current stays fixed even if supply or temperature changes, no flicker or noise, cheap. ❌ all the spare voltage becomes heat (the LM317 itself eats ~3V+); big differences need a heatsink. How to build: <a href="#s-led-circuits" data-section="s-led-circuits">DIY LED driver circuits</a>.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 165" role="img" aria-label="Rung 3: capacitor dropper on 220V, fuse resistor, X2 capacitor with bleeder, bridge, filter capacitor and LED string; the whole board is live">
+        <rect x="4" y="22" width="292" height="124" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M22 46 H36 M60 46 H78 M86 46 H112" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <rect x="36" y="39" width="24" height="14" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+        <path d="M78 34 V58 M86 34 V58" stroke="#334155" stroke-width="3"/>
+        <path d="M70 46 V66 H72 M94 66 H100 V46" fill="none" stroke="#334155" stroke-width="2"/>
+        <rect x="72" y="60" width="22" height="12" fill="#e7d3a8" stroke="#0f172a" stroke-width="1.5"/>
+        <path d="M22 128 H112" stroke="#111827" stroke-width="3"/>
+        <rect x="112" y="36" width="46" height="102" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <path d="M158 50 H245 V58 M245 72 V80 M245 94 V102 M245 116 V124 H158 M195 50 V82 M195 90 V124" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M185 82 H205 M185 90 H205" stroke="#1d4ed8" stroke-width="4"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="236,58 254,58 245,72"/><polygon points="236,80 254,80 245,94"/><polygon points="236,102 254,102 245,116"/></g>
+        <path d="M236 72 H254 M236 94 H254 M236 116 H254" stroke="#0f172a" stroke-width="2.5"/>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <text x="10" y="16" text-anchor="start" font-size="13" font-weight="700">3. Capacitor dropper (220V)</text>
+          <text x="13" y="50" font-size="13" fill="#dc2626">L</text><text x="13" y="132" font-size="13">N</text>
+          <text x="48" y="66">R</text><text x="100" y="39">X2</text><text x="83" y="84">1M</text>
+          <text x="135" y="92" font-size="12">BR</text><text x="215" y="90">C</text>
+          <text x="150" y="160" font-size="12" font-weight="700" fill="#dc2626">whole board is LIVE</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>৩. ক্যাপাসিটর ড্রপার</b> (মেইন, নন-আইসোলেটেড) — ✅ খুব সস্তা ও ছোট; X2 ক্যাপ রেজিস্টরের মতো কারেন্ট আটকায় কিন্তু গরম হয় না (প্রতি 1µF-এ মোটামুটি 50–70mA)। ❌ কারেন্ট নিয়ন্ত্রিত নয় — মেইন 180V হলে আলো কম, 250V বা স্পাইকে LED মরে; 100Hz ফ্লিকার; <b>পুরো বোর্ড মেইনের সাথে যুক্ত</b>।</span><span class="en"><b>3. Capacitor dropper</b> (mains, non-isolated) — ✅ very cheap and tiny; the X2 cap limits current like a resistor but doesn't heat up (roughly 50–70mA per 1µF). ❌ current is not regulated — at 180V mains it's dim, at 250V or on spikes LEDs die; 100Hz flicker; <b>the whole board sits at mains potential</b>.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 165" role="img" aria-label="Rung 4: 220V bridge, optional capacitor, long LED string and a linear constant-current IC with sense resistor; non-isolated">
+        <rect x="4" y="22" width="292" height="124" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M14 60 H40" stroke="#dc2626" stroke-width="3"/><path d="M14 110 H40" stroke="#111827" stroke-width="3"/>
+        <rect x="40" y="40" width="34" height="94" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <path d="M74 50 H130 M144 50 H160 M174 50 H190 M204 50 H212 M234 50 H257 V72 M257 98 V128 M74 128 H284 V118 M274 85 H284 V100 M98 50 V84 M98 92 V128" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M88 84 H108 M88 92 H108" stroke="#1d4ed8" stroke-width="4"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="130,41 130,59 144,50"/><polygon points="160,41 160,59 174,50"/><polygon points="190,41 190,59 204,50"/></g>
+        <path d="M144 41 V59 M174 41 V59 M204 41 V59" stroke="#0f172a" stroke-width="2.5"/>
+        <rect x="240" y="72" width="34" height="26" rx="3" fill="#1f2937"/>
+        <rect x="279" y="100" width="10" height="18" fill="#e7d3a8" stroke="#0f172a" stroke-width="1.5"/>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <text x="10" y="16" text-anchor="start" font-size="13" font-weight="700">4. Linear CC IC (cheap bulbs)</text>
+          <text x="223" y="54" font-size="14">···</text>
+          <text x="168" y="36">LED string ≈ 220–260V</text>
+          <text x="57" y="92">BR</text><text x="23" y="53" font-size="10" fill="#dc2626">220V</text><text x="113" y="94">C</text>
+          <text x="257" y="89" fill="#fff">IC</text><text x="236" y="114" text-anchor="end" font-size="10">SM2082-type</text>
+          <text x="276" y="124" text-anchor="end">Rs</text>
+          <text x="150" y="160" font-size="12" font-weight="700" fill="#dc2626">non-isolated: LEDs are LIVE</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>৪. লিনিয়ার CC IC</b> (SM2082 / BP5131 ধরনের, সস্তা বাল্বে) — ✅ কয়েল নেই, যন্ত্রাংশ কম, ছোট একটা রেজিস্টর (Rs) দিয়ে কারেন্ট ঠিক থাকে, মেইন একটু ওঠানামায় আলো স্থির। ❌ লম্বা LED মালার ভোল্ট মেইনের চূড়ার কাছাকাছি রাখতে হয়, তাই লো-ভোল্টেজে (180V) আলো কমে বা কাঁপে; বাড়তি ভোল্ট IC-তে তাপ; ক্যাপ ছোট হলে 100Hz ফ্লিকার; নন-আইসোলেটেড।</span><span class="en"><b>4. Linear CC IC</b> (SM2082 / BP5131-type, in cheap bulbs) — ✅ no coil, few parts, one small resistor (Rs) sets the current, light stays steady with small mains swings. ❌ the long LED string must sit close to the mains peak, so at low mains (180V) it dims or flickers; extra voltage heats the IC; 100Hz flicker if the cap is small; non-isolated.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Rung 5: PT4115-type buck constant-current driver: 12V, sense resistor, LEDs, inductor, switching IC and Schottky diode">
+        <path d="M20 40 H250" stroke="#dc2626" stroke-width="3"/>
+        <path d="M60 40 V50 M60 70 V78 M60 92 V100 M60 114 V130 H80 M140 130 H196 M180 130 V104 M180 90 V40 M250 40 V112 M228 148 V168" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M20 168 H280" stroke="#111827" stroke-width="3"/>
+        <rect x="54" y="50" width="12" height="20" fill="#e7d3a8" stroke="#0f172a" stroke-width="1.5"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="51,78 69,78 60,92"/><polygon points="51,100 69,100 60,114"/></g>
+        <path d="M51 92 H69 M51 114 H69 M171 90 H189" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M80 130 q7.5 -14 15 0 q7.5 -14 15 0 q7.5 -14 15 0 q7.5 -14 15 0" fill="none" stroke="#b45309" stroke-width="3"/>
+        <polygon points="171,104 189,104 180,90" fill="#0f172a"/>
+        <circle cx="180" cy="130" r="4" fill="#334155"/>
+        <rect x="196" y="112" width="64" height="36" rx="4" fill="#1f2937"/>
+        <g font-size="11" fill="#0f172a">
+          <text x="10" y="16" font-size="13" font-weight="700">5. Switching buck CC</text>
+          <text x="10" y="32" font-size="12" fill="#dc2626">+12V</text>
+          <text x="48" y="64" text-anchor="end">Rs</text><text x="46" y="100" text-anchor="end">LEDs</text>
+          <text x="110" y="152" text-anchor="middle">L 47µH</text><text x="194" y="84">SS34</text>
+          <text x="228" y="134" text-anchor="middle" fill="#fff">PT4115</text>
+          <text x="20" y="162">GND</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>৫. সুইচিং বাক CC</b> (PT4115 ধরনের) — ✅ কয়েলে শক্তি জমিয়ে-ছেড়ে কাজ করে, দক্ষতা 85–95%, তাপ কম, I = 0.1V ÷ Rs। DC মডিউল (6–30V) নিরাপদ; ভালো বাল্ব ও টিউবে একই ধারণার মেইন-বাক IC থাকে। ❌ দাম ও যন্ত্রাংশ বেশি; শুধু ভোল্ট কমাতে পারে (সাপ্লাই &gt; LED ভোল্ট + ~2V); মেইন-বাক বাল্বে LED প্লেট তবুও লাইভ।</span><span class="en"><b>5. Switching buck CC</b> (PT4115-type) — ✅ stores and releases energy in a coil, 85–95% efficient, little heat, I = 0.1V ÷ Rs. The DC module (6–30V) is safe; better bulbs and tubes use a mains buck IC built on the same idea. ❌ costs more, more parts; can only step down (supply &gt; LED voltage + ~2V); in a mains-buck bulb the LED plate is still live.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 300 165" role="img" aria-label="Rung 6: isolated flyback driver: 220V side and LED side separated by a transformer and an optocoupler across the isolation gap">
+        <rect x="8" y="36" width="84" height="70" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <rect x="196" y="36" width="96" height="70" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <path d="M92 46 H112 M92 96 H112 M158 46 H196 M158 96 H196" stroke="#334155" stroke-width="3"/>
+        <path d="M112 46 q10 6.25 0 12.5 q10 6.25 0 12.5 q10 6.25 0 12.5 q10 6.25 0 12.5 M158 46 q-10 6.25 0 12.5 q-10 6.25 0 12.5 q-10 6.25 0 12.5 q-10 6.25 0 12.5" fill="none" stroke="#b45309" stroke-width="3"/>
+        <path d="M132 40 V102 M138 40 V102" stroke="#334155" stroke-width="2"/>
+        <path d="M244 106 V124 H152 M118 124 H50 V106" fill="none" stroke="#16a34a" stroke-width="2"/>
+        <path d="M135 28 V148" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="118" y="114" width="34" height="20" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <g font-size="11" fill="#0f172a" text-anchor="middle">
+          <text x="10" y="16" text-anchor="start" font-size="13" font-weight="700">6. Isolated flyback CC</text>
+          <text x="50" y="60" font-size="12" font-weight="700">220V side</text><text x="50" y="78" font-size="10">bridge, C, IC</text><text x="50" y="96" font-size="10" fill="#dc2626">(live)</text>
+          <text x="244" y="60" font-size="12" font-weight="700">LED side</text><text x="244" y="78" font-size="10">diode, C, LEDs</text><text x="244" y="96" font-size="10" fill="#15803d">(isolated)</text>
+          <text x="135" y="128" font-size="10">opto</text>
+          <text x="135" y="160" fill="#dc2626">isolation gap</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn"><b>৬. আইসোলেটেড ফ্লাইব্যাক CC</b> (ফ্লাডলাইট, প্যানেল) — ✅ ট্রান্সফরমার মেইন আর LED-কে আলাদা রাখে, অপটোকাপলার দিয়ে ফিডব্যাক; সবচেয়ে নিরাপদ, ফ্লিকার কম, বড় ওয়াটে উপযুক্ত। ❌ দাম ও যন্ত্রাংশ বেশি — ভেতরটা ছোট একটা <a href="#s-smps-types" data-section="s-smps-types">ফ্লাইব্যাক SMPS</a>; মেরামত: <a href="#f-led-driver" data-section="f-led-driver">LED ড্রাইভার মেরামত</a>।</span><span class="en"><b>6. Isolated flyback CC</b> (floodlights, panels) — ✅ a transformer keeps mains and LEDs apart, feedback goes through an optocoupler; safest, low flicker, good for high watts. ❌ more parts, higher cost — inside it's a small <a href="#s-smps-types" data-section="s-smps-types">flyback SMPS</a>; repair: <a href="#f-led-driver" data-section="f-led-driver">LED driver repair</a>.</span></div>
+    </div>
+  </div>
+
+  <div class="box danger"><b>⚡ <span class="bn">"নন-আইসোলেটেড" মানে কী?</span><span class="en">What does "non-isolated" mean?</span></b>
+    <p><span class="bn">মেইন আর LED-এর মাঝে কোনো ট্রান্সফরমার নেই (ধাপ ৩, ৪ ও মেইন-বাক বাল্ব)। মিটারে LED-এর দুই মাথায় হয়তো 60–250V DC দেখাবে, কিন্তু প্রতিটা বিন্দু একই সাথে মেইনের ফেজ/নিউট্রালের সাথে যুক্ত — যেকোনো জায়গা ছুঁয়ে শরীর দিয়ে মাটিতে কারেন্ট যাবে = শক। প্লাগ খুলে, ক্যাপ ডিসচার্জ করে কাজ; প্লেট হাতে ধরে কখনো টেস্ট নয়। শিশুরা কখনো নয়।</span><span class="en">There is no transformer between mains and the LEDs (rungs 3, 4 and mains-buck bulbs). The meter may show 60–250V DC across the LEDs, but every point is also tied to mains live/neutral — touch any point and current flows through your body to earth = shock. Work only unplugged with the cap discharged; never test with the plate in your hand. Kids: never.</span></p>
+  </div>
+
+  <h3>📊 <span class="bn">তুলনা: কোন ড্রাইভার কেমন</span><span class="en">Comparison: how the drivers stack up</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">দক্ষতা</span><span class="en">Efficiency</span></th><th><span class="bn">ফ্লিকার</span><span class="en">Flicker</span></th><th><span class="bn">নিরাপত্তা / আইসোলেশন</span><span class="en">Safety / isolation</span></th><th><span class="bn">দাম (আনুমানিক)</span><span class="en">Cost (approx)</span></th><th><span class="bn">বাংলাদেশের ঘরে কোথায়</span><span class="en">Where in BD homes</span></th></tr>
+    <tr><td><span class="bn">১. সিরিজ রেজিস্টর</span><span class="en">1. Series resistor</span></td><td><span class="bn">40–85% (বাড়তি ভোল্টের উপর নির্ভর)</span><span class="en">40–85% (depends on spare voltage)</span></td><td><span class="bn">নেই (DC-তে)</span><span class="en">none (on DC)</span></td><td><span class="bn">✅ লো-ভোল্টেজ DC</span><span class="en">✅ low-voltage DC</span></td><td>৳1–5</td><td><span class="bn">12V স্ট্রিপ ও প্লেট, ইন্ডিকেটর, খেলনা</span><span class="en">12V strips &amp; plates, indicators, toys</span></td></tr>
+    <tr><td><span class="bn">২. লিনিয়ার CC</span><span class="en">2. Linear CC</span></td><td>50–90%</td><td><span class="bn">নেই</span><span class="en">none</span></td><td><span class="bn">✅ লো-ভোল্টেজ DC</span><span class="en">✅ low-voltage DC</span></td><td>৳20–60</td><td><span class="bn">টর্চ, সাইকেল লাইট, DIY ল্যাম্প</span><span class="en">torches, bike lights, DIY lamps</span></td></tr>
+    <tr><td><span class="bn">৩. ক্যাপাসিটর ড্রপার</span><span class="en">3. Capacitor dropper</span></td><td><span class="bn">85–90%, কিন্তু নিয়ন্ত্রণহীন</span><span class="en">85–90%, but unregulated</span></td><td><span class="bn">মাঝারি–বেশি (100Hz)</span><span class="en">medium–high (100Hz)</span></td><td><span class="bn">❌ নন-আইসোলেটেড, সব লাইভ</span><span class="en">❌ non-isolated, all live</span></td><td><span class="bn">৳10–20 (বোর্ড)</span><span class="en">৳10–20 (board)</span></td><td><span class="bn">৳60–120-এর বাল্ব, নাইট ল্যাম্প</span><span class="en">৳60–120 bulbs, night lamps</span></td></tr>
+    <tr><td><span class="bn">৪. লিনিয়ার CC IC</span><span class="en">4. Linear CC IC</span></td><td><span class="bn">75–90% (স্বাভাবিক মেইনে)</span><span class="en">75–90% (at normal mains)</span></td><td><span class="bn">মাঝারি–বেশি, ক্যাপ বড় না হলে</span><span class="en">medium–high unless the cap is big</span></td><td><span class="bn">❌ নন-আইসোলেটেড</span><span class="en">❌ non-isolated</span></td><td>৳15–30</td><td><span class="bn">বেশিরভাগ ৳100–250-এর বাল্ব, টিউব, সিলিং লাইট</span><span class="en">most ৳100–250 bulbs, tubes, ceiling lights</span></td></tr>
+    <tr><td><span class="bn">৫. সুইচিং বাক CC</span><span class="en">5. Switching buck CC</span></td><td>85–95%</td><td><span class="bn">কম</span><span class="en">low</span></td><td><span class="bn">DC মডিউল ✅; মেইন-বাক ❌ নন-আইসোলেটেড</span><span class="en">DC module ✅; mains buck ❌ non-isolated</span></td><td><span class="bn">৳50–150 (মডিউল)</span><span class="en">৳50–150 (module)</span></td><td><span class="bn">ভালো বাল্ব/টিউব, গাড়ি-বাইকের LED, সোলার লাইট</span><span class="en">better bulbs/tubes, car &amp; bike LEDs, solar lights</span></td></tr>
+    <tr><td><span class="bn">৬. আইসোলেটেড ফ্লাইব্যাক</span><span class="en">6. Isolated flyback</span></td><td>80–90%</td><td><span class="bn">কম</span><span class="en">low</span></td><td><span class="bn">✅ আইসোলেটেড (সবচেয়ে নিরাপদ)</span><span class="en">✅ isolated (safest)</span></td><td>৳250–900</td><td><span class="bn">ফ্লাডলাইট, প্যানেল, স্ট্রিট লাইট, ব্র্যান্ডের ডাউনলাইট</span><span class="en">floodlights, panels, street lights, branded downlights</span></td></tr>
+  </table></div>
+
+  <h3>🏷️ <span class="bn">ড্রাইভারের লেবেল পড়া: "(8-12)×1W, 300mA, 24–42V"</span><span class="en">Reading a driver label: "(8-12)×1W, 300mA, 24–42V"</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 520 190" role="img" aria-label="Example LED driver label with four numbered fields: input range, LED count, output voltage window and fixed current">
+        <rect x="10" y="10" width="300" height="170" rx="10" fill="#e5e7eb" stroke="#334155" stroke-width="3"/>
+        <g font-size="14" fill="#0f172a">
+          <text x="160" y="40" text-anchor="middle" font-size="16" font-weight="700">LED DRIVER  12W</text>
+          <text x="28" y="72">Input: AC 85-265V 50/60Hz</text>
+          <text x="28" y="102">Output: (8-12)x1W</text>
+          <text x="28" y="132">DC 24-42V</text><text x="170" y="132">300mA</text>
+          <text x="28" y="162" font-size="12">Isolated · ta 45°C</text>
+        </g>
+        <g fill="#1d4ed8"><circle cx="290" cy="67" r="10"/><circle cx="290" cy="97" r="10"/><circle cx="125" cy="127" r="10"/><circle cx="232" cy="127" r="10"/></g>
+        <g font-size="12" fill="#fff" text-anchor="middle" font-weight="700"><text x="290" y="71">1</text><text x="290" y="101">2</text><text x="125" y="131">3</text><text x="232" y="131">4</text></g>
+        <g font-size="12" fill="#0f172a">
+          <text x="330" y="72">1 = mains input range</text>
+          <text x="330" y="102">2 = 8–12 × 1W LEDs, series</text>
+          <text x="330" y="132">3 = output voltage window</text>
+          <text x="330" y="162">4 = fixed output current</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">একটা সাধারণ বাক্স-ড্রাইভারের লেবেল (উদাহরণ)। ① কোন মেইনে চলে, ② কয়টা LED সিরিজে, ③ কোন ভোল্ট-জানালার মধ্যে নিজে ভোল্ট ঠিক করে, ④ কারেন্ট কত — এটাই সবচেয়ে জরুরি।</span><span class="en">A typical boxed driver label (example). ① which mains it accepts, ② how many LEDs in series, ③ the voltage window it adjusts within, ④ the current — the most important number.</span></div>
+    </div>
+    <div class="card">
+      <h4>🧮 <span class="bn">উদাহরণ: কোন প্লেট মিলবে?</span><span class="en">Worked example: which plate matches?</span></h4>
+      <p><span class="bn">1W সাদা LED 300mA-এ ≈ 3.0–3.4V। তাই 8 × 3.0 = 24V থেকে 12 × 3.5 = 42V — লেবেলের জানালাটা এভাবেই এসেছে।</span><span class="en">A 1W white LED at 300mA ≈ 3.0–3.4V. So 8 × 3.0 = 24V up to 12 × 3.5 = 42V — that's where the window on the label comes from.</span></p>
+      <ul>
+        <li><span class="bn">✅ 10টা LED × 3.2V = 32V → জানালার ভেতরে। শক্তি = 32V × 0.3A = 9.6W।</span><span class="en">✅ 10 LEDs × 3.2V = 32V → inside the window. Power = 32V × 0.3A = 9.6W.</span></li>
+        <li><span class="bn">❌ 6টা LED = 19.2V &lt; 24V → জানালার নিচে: ড্রাইভার ঠিকমতো চলে না, মিটমিট করে বা প্রোটেকশনে যায়।</span><span class="en">❌ 6 LEDs = 19.2V &lt; 24V → below the window: the driver can't regulate properly, blinks or goes into protection.</span></li>
+        <li><span class="bn">❌ 14টা LED = 44.8V &gt; 42V → ড্রাইভার 300mA ঠেলতে পারে না: কম আলো, কাঁপুনি।</span><span class="en">❌ 14 LEDs = 44.8V &gt; 42V → the driver can't push 300mA: dim, flickering.</span></li>
+        <li><span class="bn">✅ LED রেটিং 350mA, ড্রাইভার 300mA → ঠান্ডা, দীর্ঘ আয়ু। ❌ 450mA ড্রাইভার 350mA LED-এ → পুড়বে।</span><span class="en">✅ LEDs rated 350mA on a 300mA driver → cooler, longer life. ❌ A 450mA driver on 350mA LEDs → they burn.</span></li>
+        <li><span class="bn">❌ দুটো মালা প্যারালালে এক ড্রাইভারে নয় — লেবেলে "×2 strings" না লেখা থাকলে। কেন, দেখুন <a href="#s-led-circuits" data-section="s-led-circuits">সিরিজ বনাম প্যারালাল</a>।</span><span class="en">❌ Never two strings in parallel on one driver — unless the label says "×2 strings". Why: see <a href="#s-led-circuits" data-section="s-led-circuits">series vs parallel</a>.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🎚️ <span class="bn">ডিমিং: PWM বনাম অ্যানালগ</span><span class="en">Dimming: PWM vs analog</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 520 230" role="img" aria-label="Three light waveforms: PWM at 25 percent switches fully on and off fast, analog at 25 percent is a steady lower level, a cheap bulb dips 100 times a second">
+      <path d="M100 132 H500 M100 202 H500" stroke="#cbd5e1" stroke-width="1.5"/>
+      <path d="M100 100 H500" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M100 62 V30 H120 V62 H180 V30 H200 V62 H260 V30 H280 V62 H340 V30 H360 V62 H420 V30 H440 V62 H500" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <path d="M100 124 H500" stroke="#15803d" stroke-width="3"/>
+      <path d="M100 202 Q120 140 140 202 Q160 140 180 202 Q200 140 220 202 Q240 140 260 202 Q280 140 300 202 Q320 140 340 202 Q360 140 380 202 Q400 140 420 202 Q440 140 460 202 Q480 140 500 202" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="10" y="46" font-weight="700">PWM 25%</text><text x="10" y="62" font-size="11">on/off fast</text>
+        <text x="10" y="116" font-weight="700">Analog 25%</text><text x="10" y="132" font-size="11">less current</text>
+        <text x="10" y="186" font-weight="700">Cheap bulb</text><text x="10" y="202" font-size="11">100 Hz dips</text>
+        <text x="300" y="20" text-anchor="middle" font-size="11">1–20 kHz: the eye sees steady light</text>
+        <text x="300" y="116" text-anchor="middle" font-size="11">steady, just dimmer</text>
+        <text x="300" y="160" text-anchor="middle" font-size="11" fill="#dc2626">phone camera shows dark bands</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">নীল: PWM — LED পুরো চালু-বন্ধ হয় খুব দ্রুত, যতটুকু সময় চালু ততটুকু আলো। সবুজ: অ্যানালগ — কারেন্ট কমিয়ে দেওয়া, আলো স্থির। লাল: সস্তা বাল্ব — 50Hz মেইন রেক্টিফাই হয়ে সেকেন্ডে 100 বার আলো কমে-বাড়ে।</span><span class="en">Blue: PWM — the LED switches fully on and off very fast; the on-time sets the brightness. Green: analog — the current is simply reduced, light stays steady. Red: a cheap bulb — rectified 50Hz mains makes the light dip 100 times a second.</span></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>⚡ PWM</h4>
+      <p><span class="bn">MOSFET দিয়ে LED দ্রুত চালু-বন্ধ। ২৫% সময় চালু = ~২৫% আলো। রং বদলায় না, কম আলোতেও ঠিক কাজ করে। Arduino, 555, PT4115-এর DIM পিন এটাই করে। দেখুন <a href="#s-fun-breathing" data-section="s-fun-breathing">শ্বাস নেওয়া LED</a>।</span><span class="en">A MOSFET switches the LED on and off fast. On 25% of the time = ~25% light. Colour doesn't shift and it works well even very dim. Arduino, a 555 and the PT4115's DIM pin all do this. See the <a href="#s-fun-breathing" data-section="s-fun-breathing">breathing LED</a>.</span></p></div>
+    <div class="card"><h4>🎛️ <span class="bn">অ্যানালগ</span><span class="en">Analog</span></h4>
+      <p><span class="bn">কারেন্টই কমানো (যেমন Rs বড় করা বা পট ঘোরানো)। কোনো ফ্লিকার নেই — ক্যামেরা ও চোখের জন্য সবচেয়ে আরামদায়ক। তবে খুব কম কারেন্টে সাদা LED-এর রং একটু বদলায়, আর অনেক ড্রাইভার খুব নিচে নামতে পারে না।</span><span class="en">Reduce the current itself (e.g. a bigger Rs or a pot). No flicker at all — kindest to eyes and cameras. But at very low current white LEDs shift colour slightly, and many drivers can't go very low.</span></p></div>
+    <div class="card"><h4>📱 <span class="bn">ক্যামেরায় কেন কাঁপে?</span><span class="en">Why the camera shows flicker</span></h4>
+      <p><span class="bn">ব্রিজ রেক্টিফায়ার 50Hz-কে সেকেন্ডে 100টা "ঢেউ" বানায়। ভালো ড্রাইভার বড় ক্যাপ বা CC IC দিয়ে ঢেউ মসৃণ করে; সস্তাটা করে না। চোখ 100Hz ধরতে পারে না, কিন্তু মোবাইলের ক্যামেরা লাইন ধরে ছবি তোলে — তাই কালো দাগ দৌড়ায়। দীর্ঘক্ষণে চোখ ক্লান্ত, মাথাব্যথাও হতে পারে।</span><span class="en">A bridge rectifier turns 50Hz into 100 "humps" a second. A good driver smooths them with a big cap or a CC IC; a cheap one doesn't. Eyes can't follow 100Hz, but a phone camera scans line by line — so dark bands roll across. Over long hours it can tire the eyes or cause headaches.</span></p></div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">সাধারণ LED বাল্ব ডিম করবেন না</span><span class="en">Don't dim an ordinary LED bulb</span></b>
+    <p><span class="bn">ফ্যানের রেগুলেটর বা পুরনো বাল্বের ডিমার দিয়ে সাধারণ LED বাল্ব/টিউব চালালে ঝিকমিক করে, গুনগুন শব্দ হয় আর ড্রাইভার দ্রুত নষ্ট হয়। ডিম করতে চাইলে "Dimmable" লেখা বাল্ব আর তার সাথে মানানসই LED ডিমার কিনুন (২২০V কাজ — বড়দের/ইলেকট্রিশিয়ানের)।</span><span class="en">Running an ordinary LED bulb or tube on a fan regulator or an old lamp dimmer causes flicker, buzzing and early driver failure. To dim, buy bulbs marked "Dimmable" plus a matching LED dimmer (220V work — for adults/electricians).</span></p>
+  </div>
+
+  <h3>📏 <span class="bn">LED স্ট্রিপ (CV) বনাম COB/পাওয়ার LED (CC)</span><span class="en">LED strips (CV) vs COB / power LEDs (CC)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 620 200" role="img" aria-label="Left: a 12V LED strip segment with three LEDs and one resistor, fed from a constant-voltage adapter. Right: a COB LED with no resistor, fed from a constant-current driver">
+      <path d="M310 20 V190" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="20" y="50" width="270" height="36" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="24" y="54" width="12" height="10" fill="#b45309"/><rect x="24" y="72" width="12" height="10" fill="#b45309"/>
+      <g fill="#fde047" stroke="#b45309" stroke-width="2"><rect x="50" y="60" width="16" height="16"/><rect x="90" y="60" width="16" height="16"/><rect x="130" y="60" width="16" height="16"/><rect x="226" y="60" width="16" height="16"/><rect x="262" y="60" width="16" height="16"/></g>
+      <rect x="168" y="63" width="22" height="10" fill="#e7d3a8" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M210 44 V92" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="340" y="50" width="64" height="50" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <circle cx="372" cy="75" r="18" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+      <path d="M404 66 H480" stroke="#dc2626" stroke-width="3"/><path d="M404 84 H480" stroke="#111827" stroke-width="3"/>
+      <rect x="480" y="52" width="120" height="46" rx="6" fill="#1f2937"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="20" y="30" font-size="14" font-weight="700">12V strip = CV supply</text>
+        <text x="179" y="100" text-anchor="middle" font-size="11">R</text>
+        <text x="216" y="104" font-size="11">cut here</text>
+        <text x="20" y="130">3 LEDs + 1 R per segment</text>
+        <text x="20" y="150">24V strip: 6 LEDs + 1 R</text>
+        <text x="20" y="170" fill="#15803d">feed: 12V / 24V adapter</text>
+        <text x="330" y="30" font-size="14" font-weight="700">COB / power LED = CC driver</text>
+        <text x="540" y="72" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">CC driver</text>
+        <text x="540" y="89" text-anchor="middle" fill="#fff" font-size="11">300–900 mA</text>
+        <text x="330" y="130">no resistor inside</text>
+        <text x="330" y="150">needs fixed mA + heatsink</text>
+        <text x="330" y="170" fill="#dc2626">10W COB ≈ 9–12V, 900mA</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">স্ট্রিপের প্রতিটা অংশে নিজের রেজিস্টর আছে, তাই নির্দিষ্ট ভোল্টের CV অ্যাডাপ্টারই যথেষ্ট। COB বা স্টার-বোর্ডের পাওয়ার LED খালি চিপ — এর জন্য CC ড্রাইভার আর হিটসিংক বাধ্যতামূলক।</span><span class="en">Every strip segment has its own resistor, so a CV adapter of the right voltage is all it needs. A COB or star-board power LED is a bare chip — it must have a CC driver and a heatsink.</span></div>
+  </div>
+  <ul class="check">
+    <li><span class="bn">12V স্ট্রিপ → 12V অ্যাডাপ্টার; 24V স্ট্রিপ → 24V। 12V স্ট্রিপ 24V-এ দিলে মুহূর্তে পুড়বে; 24V স্ট্রিপ 12V-এ প্রায় জ্বলবেই না।</span><span class="en">12V strip → 12V adapter; 24V strip → 24V. A 12V strip on 24V burns instantly; a 24V strip on 12V barely lights.</span></li>
+    <li><span class="bn">একই ওয়াটে 24V স্ট্রিপ অর্ধেক কারেন্ট টানে → লম্বা দৈর্ঘ্যে শেষের দিকে আলো কম কমে, তার সরু হলেও চলে।</span><span class="en">For the same watts a 24V strip draws half the current → less dimming at the far end of long runs, and thinner wire is fine.</span></li>
+    <li><span class="bn">"12V COB" নামে গাড়ি/বাইকের কিছু মডিউলে বোর্ডেই রেজিস্টর বা ছোট ড্রাইভার থাকে — লেবেলে শুধু "12V" থাকলে CV, "300mA / 30–36V" থাকলে CC। সন্দেহ হলে লেবেল আর দোকানের স্পেক মিলিয়ে নিন।</span><span class="en">Some car/bike "12V COB" modules carry a resistor or tiny driver on board — a label with just "12V" means CV, "300mA / 30–36V" means CC. When unsure, check the label against the seller's spec.</span></li>
+    <li><span class="bn">স্ট্রিপের হিসাব (মিটার প্রতি ওয়াট, অ্যাডাপ্টার সাইজ) আছে <a href="#c-led" data-section="c-led">LED</a> পাতায়।</span><span class="en">Strip maths (watts per metre, adapter sizing) is on the <a href="#c-led" data-section="c-led">LED</a> page.</span></li>
+  </ul>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">"ড্রাইভার 300mA, LED 350mA রেটেড — চলবে?"</span><span class="en">"Driver says 300mA, my LEDs are rated 350mA — OK?"</span></h4>
+      <p><span class="bn">হ্যাঁ, বরং ভালো: আলো সামান্য কম, LED অনেক ঠান্ডা, আয়ু বেশি। উল্টোটা (450mA ড্রাইভার, 350mA LED) চলবে না — LED পুড়বে।</span><span class="en">Yes, even better: slightly less light, much cooler LEDs, longer life. The reverse (450mA driver, 350mA LEDs) is not OK — the LEDs burn.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"বেশি ওয়াটের ড্রাইভার মানে বেশি আলো?"</span><span class="en">"A higher-watt driver means more light?"</span></h4>
+      <p><span class="bn">না। CC ড্রাইভারে আলো ঠিক করে mA। ওয়াট শুধু সর্বোচ্চ সীমা: "300mA, 24–42V" ড্রাইভার 10টা LED-এ দেয় 9.6W, 12টায় প্রায় 12W।</span><span class="en">No. In a CC driver the mA decides the light. Watts are only the upper limit: a "300mA, 24–42V" driver gives 9.6W into 10 LEDs and about 12W into 12.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"প্লেটে মাত্র 60V DC — ছুঁলে কিছু হবে না?"</span><span class="en">"The plate only shows 60V DC — safe to touch?"</span></h4>
+      <p><span class="bn">নন-আইসোলেটেড ড্রাইভারে একদম না! মিটার শুধু দুই মাথার পার্থক্য দেখায়; পুরো প্লেট মেইনের সাথে যুক্ত — শরীর দিয়ে মাটিতে কারেন্ট যাবে। শুধু "Isolated" লেখা ড্রাইভারের আউটপুট মেইন থেকে আলাদা (তবু 60V-এর উপরে সাবধান)।</span><span class="en">Absolutely not on a non-isolated driver! The meter only shows the difference between the two ends; the whole plate is tied to mains — current flows through you to earth. Only drivers marked "Isolated" have an output separated from mains (still be careful above 60V).</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"LED ছাড়া ড্রাইভার চালিয়ে টেস্ট করি?"</span><span class="en">"Can I power a driver with no LEDs to test it?"</span></h4>
+      <p><span class="bn">অনেক CC ড্রাইভার খোলা অবস্থায় সর্বোচ্চ ভোল্টে উঠে যায় (যেমন 70–80V), আউটপুট ক্যাপ চার্জ হয়ে থাকে। তারপর চালু অবস্থায় LED জুড়লে সেই চার্জ এক ধাক্কায় LED-এ যায় — LED মরতে পারে। নিয়ম: আগে LED জুড়ুন, তারপর পাওয়ার।</span><span class="en">Many CC drivers rise to their maximum voltage when open (e.g. 70–80V) and the output cap stays charged. Connect LEDs while it's on and that charge slams into them — they may die. Rule: connect the LEDs first, then power up.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"12V অ্যাডাপ্টারে সরাসরি 1W LED?"</span><span class="en">"A 1W LED straight on a 12V adapter?"</span></h4>
+      <p><span class="bn">না — 12V অ্যাডাপ্টার CV, আর 1W LED চায় ~3.2V-এ 300mA। লাগানো মাত্র পুড়বে। CC সার্কিট বা মডিউল লাগবে (<a href="#s-led-circuits" data-section="s-led-circuits">নিজে বানাই</a>)। 12V স্ট্রিপ চলে কারণ ওর ভেতরে রেজিস্টর আছে।</span><span class="en">No — a 12V adapter is CV, and a 1W LED wants 300mA at ~3.2V. It burns the moment you connect it. You need a CC circuit or module (<a href="#s-led-circuits" data-section="s-led-circuits">build one</a>). A 12V strip works because it has resistors inside.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"Vf তো 3V — তাহলে 3V ব্যাটারি সরাসরি?"</span><span class="en">"Vf is 3V — so just a 3V battery directly?"</span></h4>
+      <p><span class="bn">কয়েন সেলে (CR2032) ছোট LED চলে কারণ সেলের ভেতরের রেজিস্ট্যান্স বেশি — ওটাই "লুকানো রেজিস্টর"। কিন্তু নতুন দুটো AA (~3.2V) বা Li-ion (4.2V) সরাসরি দিলে কারেন্ট অনিয়ন্ত্রিত — খাড়া পাহাড় মনে আছে তো?</span><span class="en">A coin cell (CR2032) can run a small LED because its internal resistance is high — that's a "hidden resistor". But two fresh AAs (~3.2V) or a Li-ion (4.2V) connected directly give uncontrolled current — remember the steep hill?</span></p></div>
+  </div>
+
+  <h3>🧮 <span class="bn">ক্যালকুলেটর: রেজিস্টর, দক্ষতা ও কোন ড্রাইভার</span><span class="en">Calculator: resistor, efficiency &amp; which driver</span></h3>
+  <p><span class="bn">LED-এর Vf, সিরিজে কয়টা, কত কারেন্ট আর সাপ্লাই দিন — রেজিস্টরের মান ও ওয়াট, দক্ষতা আর কোন ধরনের ড্রাইভার মানাবে তার পরামর্শ পাবেন। ব্যাটারি হলে তার সর্বোচ্চ ভোল্ট দিন (12V লেড-অ্যাসিড চার্জের সময় 14.4V)।</span><span class="en">Enter the LED's Vf, how many in series, the current and the supply — you get the resistor value and wattage, the efficiency, and a hint on which driver type fits. For a battery, enter its highest voltage (a 12V lead-acid reaches 14.4V while charging).</span></p>
+  <div class="tool">
+    <h4>🧮 <span class="bn">LED রেজিস্টর, দক্ষতা ও ড্রাইভার পরামর্শ</span><span class="en">LED resistor, efficiency &amp; driver hint</span></h4>
+    <div class="row">
+      <label><span class="bn">LED ধরন</span><span class="en">LED type</span>
+        <select id="s-led-driver-preset">
+          <option value="3.0|20" selected>5mm white / সাদা (3.0V, 20mA)</option>
+          <option value="2.0|20">5mm red / লাল (2.0V, 20mA)</option>
+          <option value="3.1|60">2835 SMD (3.1V, 60mA)</option>
+          <option value="3.2|300">1W power LED (3.2V, 300mA)</option>
+          <option value="3.4|700">3W power LED (3.4V, 700mA)</option>
+          <option value="">Custom / নিজের মান</option>
+        </select>
+      </label>
+      <label><span class="bn">প্রতি LED-এর Vf (V)</span><span class="en">Vf per LED (V)</span><input id="s-led-driver-vf" type="number" value="3.0" step="0.1" min="0.5"></label>
+      <label><span class="bn">সিরিজে কয়টা</span><span class="en">LEDs in series</span><input id="s-led-driver-n" type="number" value="3" step="1" min="1"></label>
+      <label><span class="bn">কারেন্ট (mA)</span><span class="en">Current (mA)</span><input id="s-led-driver-i" type="number" value="20" step="1" min="1"></label>
+      <label><span class="bn">সাপ্লাই (V)</span><span class="en">Supply (V)</span><input id="s-led-driver-vs" type="number" value="12" step="0.1" min="1"></label>
+      <button id="s-led-driver-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="s-led-driver-out"></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">বাল্ব বা ড্রাইভার কেনার সময় "Isolated", "PF &gt; 0.9", "Flicker-free" লেখা খুঁজুন — দাম একটু বেশি, নিরাপত্তা ও আয়ু অনেক বেশি।</span><span class="en">When buying bulbs or drivers look for "Isolated", "PF &gt; 0.9", "Flicker-free" — a little more money, much more safety and life.</span></li>
+      <li><span class="bn">LED মরে মূলত তাপে। কারেন্ট রেটিং-এর 70–85%-এ চালালে আলো সামান্য কমে, কিন্তু আয়ু অনেক বাড়ে।</span><span class="en">LEDs die mostly from heat. Running at 70–85% of the rated current costs a little light but adds a lot of life.</span></li>
+      <li><span class="bn">বদলি ড্রাইভার মেলাতে তিনটা জিনিস: mA একই বা কম, আপনার LED মালার ভোল্ট লেবেলের জানালার ভেতরে, আর সম্ভব হলে Isolated।</span><span class="en">Matching a replacement driver takes three checks: same or lower mA, your LED string voltage inside the label's window, and Isolated if possible.</span></li>
+      <li><span class="bn">লো-ভোল্টেজ সার্কিটে কারেন্ট মাপার সহজ উপায়: সেন্স রেজিস্টরের দুই পাশে ভোল্ট মাপুন, I = V ÷ R।</span><span class="en">Easiest way to read current in a low-voltage circuit: measure the volts across the sense resistor, I = V ÷ R.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: ফ্লিকার গোয়েন্দা</span><span class="en">Kids corner: flicker detective</span></b>
+    <p><span class="bn">মোবাইলের ক্যামেরা চালু করো (স্লো-মোশন হলে আরও ভালো) আর ঘরের জ্বলন্ত বাল্ব বা টিউবের দিকে ধরো — ছুঁতে বা খুলতে হবে না। স্ক্রিনে কালো দাগ দৌড়ালে ভেতরে সস্তা ড্রাইভার (100Hz); আলো স্থির থাকলে ভালো ড্রাইভার। বাসার সব লাইট পরীক্ষা করে একটা তালিকা বানাও! মনে রেখো: LED একটা পেটুক বাচ্চার মতো — যত দেবে তত খাবে; ড্রাইভার হলো আম্মু, যে মেপে মেপে খাওয়ায়।</span><span class="en">Open your phone camera (slow-motion is even better) and point it at a lit bulb or tube at home — no touching, no opening. Dark bands rolling across the screen mean a cheap driver inside (100Hz); steady light means a good one. Check every light in the house and make a list! Remember: an LED is like a greedy kid — it eats as much as you give it; the driver is the parent who serves exactly the right amount.</span></p>
+  </div>
+
+  <script>
+  (function () {
+    var P = 's-led-driver-';
+    function el(id) { return document.getElementById(P + id); }
+    var E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+    function upE12(r) {
+      var dec = Math.pow(10, Math.floor(Math.log10(r)));
+      for (var k = 0; k < E12.length; k++) { if (E12[k] * dec >= r * 0.999) { return E12[k] * dec; } }
+      return 10 * dec;
+    }
+    function fmtR(x, p) {
+      if (x >= 1000) { return parseFloat((x / 1000).toPrecision(p)) + 'kΩ'; }
+      return parseFloat(x.toPrecision(p)) + 'Ω';
+    }
+    function rating(pw) {
+      var w = [[0.25, '¼W'], [0.5, '½W'], [1, '1W'], [2, '2W'], [3, '3W'], [5, '5W'], [10, '10W']];
+      for (var k = 0; k < w.length; k++) { if (pw * 2 <= w[k][0]) { return w[k][1]; } }
+      return null;
+    }
+    function both(bn, en) { return '<span class="hint"><span class="bn">' + bn + '</span><span class="en">' + en + '</span></span>'; }
+    function calc() {
+      var vf = parseFloat(el('vf').value), n = parseInt(el('n').value, 10);
+      var ma = parseFloat(el('i').value), vs = parseFloat(el('vs').value), out = el('out');
+      if (!(vf > 0) || !(n >= 1) || !(ma > 0) || !(vs > 0)) {
+        out.innerHTML = '⚠️ ' + both('সব ঘরে সঠিক সংখ্যা দিন', 'Enter valid numbers in every box');
+        return;
+      }
+      var i = ma / 1000, vl = n * vf, head = vs - vl, lines = [];
+      lines.push(both('LED মালা', 'LED string') + ': ' + n + ' × ' + vf + 'V = <b>' + vl.toFixed(1) + 'V</b> · ' + (vl * i).toFixed(2) + 'W');
+      if (vs > 60) {
+        lines.push('⚡ ' + both('এটা মেইনের মতো উঁচু ভোল্টেজ — রেজিস্টরের কাজ নয়! তৈরি CC ড্রাইভার নিন (আইসোলেটেড ফ্লাইব্যাক সবচেয়ে নিরাপদ)। ২২০V নিয়ে শিশুরা একা কাজ করবে না।', 'That is mains-level voltage — not a resistor job! Use a ready-made CC driver (isolated flyback is safest). Kids never work on 220V alone.'));
+        out.innerHTML = lines.join('<br>');
+        return;
+      }
+      if (head <= 0) {
+        lines.push('❌ ' + both('সাপ্লাই কম — সিরিজে কম LED দিন, বা বুস্ট CC ড্রাইভার নিন।', 'Supply too low — use fewer LEDs in series, or a boost CC driver.'));
+        out.innerHTML = lines.join('<br>');
+        return;
+      }
+      var r = head / i, rs = upE12(r), ia = head / rs, pr = head * ia, eff = vl / vs * 100, rt = rating(pr);
+      var nmax = Math.max(1, Math.floor(0.8 * vs / vf));
+      lines.push(both('রেজিস্টর', 'Resistor') + ': ' + '(' + vs + ' − ' + vl.toFixed(1) + ')V ÷ ' + ma + 'mA ≈ ' + fmtR(r, 3) + ' → <b>' + fmtR(rs, 2) + '</b> (E12) → I ≈ ' + (ia * 1000).toFixed(0) + 'mA');
+      lines.push(both('রেজিস্টরের তাপ', 'Resistor heat') + ': ' + pr.toFixed(2) + 'W → ' + (rt ? '<b>' + rt + '</b>' : both('খুব বেশি — রেজিস্টর চলবে না', 'too much — not a resistor job')));
+      lines.push(both('দক্ষতা', 'Efficiency') + ': ' + '<b>' + eff.toFixed(0) + '%</b> ' + both('(বাকিটা রেজিস্টরে তাপ)', '(the rest is heat in the resistor)'));
+      var hint;
+      if (head < 0.15 * vs) {
+        hint = '⚠️ ' + both('বাড়তি ভোল্ট খুব কম (&lt;15%) — সাপ্লাই বা Vf একটু বদলালেই কারেন্ট অনেক বদলাবে। একটা LED কমান, বা কনস্ট্যান্ট-কারেন্ট সার্কিট নিন (টু-ট্রানজিস্টর ~1V চায়)।', 'Very little spare voltage (&lt;15%) — a small change in supply or Vf swings the current a lot. Drop one LED, or use a constant-current circuit (two-transistor needs ~1V).');
+      } else if (i >= 0.15) {
+        if (eff < 70) {
+          hint = '💡 ' + both('পাওয়ার LED + কম দক্ষতা → সুইচিং বাক CC (PT4115 ধরনের) নিন — তাপ বাঁচবে।', 'Power LED + low efficiency → use a switching buck CC driver (PT4115-type) — it saves the heat.');
+        } else if (head >= 3.5) {
+          hint = '💡 ' + both('লিনিয়ার CC (LM317 বা টু-ট্রানজিস্টর) চলবে; বাক আরও একটু বাঁচাবে।', 'Linear CC (LM317 or two-transistor) is fine; a buck saves a little more.');
+        } else {
+          hint = '💡 ' + both('টু-ট্রানজিস্টর CC নিন (~1V লাগে) — LM317-এর ~3.5V বাড়তি লাগে, এখানে নেই।', 'Use a two-transistor CC (needs ~1V) — an LM317 needs ~3.5V spare, which is not there.');
+        }
+        hint += ' ' + both('পাওয়ার LED-এ শুধু রেজিস্টর ঝুঁকিপূর্ণ (তাপ, ব্যাটারির ভোল্ট বদলায়)।', 'A plain resistor is risky for power LEDs (heat, changing battery voltage).');
+      } else if (eff >= 50) {
+        hint = '✅ ' + both('ছোট LED, ভালো দক্ষতা → সাধারণ সিরিজ রেজিস্টরই যথেষ্ট (12V স্ট্রিপের মতো)।', 'Small LEDs, decent efficiency → a plain series resistor is fine (just like a 12V strip).');
+      } else {
+        hint = '💡 ' + both('রেজিস্টর চলবে, কিন্তু অর্ধেকের বেশি শক্তি তাপে যাচ্ছে — এক মালায় ' + nmax + 'টা পর্যন্ত LED সিরিজে দিন।', 'A resistor works, but over half the power is heat — put up to ' + nmax + ' LEDs in series per string.');
+      }
+      lines.push(hint);
+      out.innerHTML = lines.join('<br>');
+    }
+    el('preset').addEventListener('change', function () {
+      var v = el('preset').value;
+      if (v) { var p = v.split('|'); el('vf').value = p[0]; el('i').value = p[1]; }
+      calc();
+    });
+    ['vf', 'i'].forEach(function (k) { el(k).addEventListener('input', function () { el('preset').value = ''; calc(); }); });
+    ['n', 'vs'].forEach(function (k) { el(k).addEventListener('input', calc); });
+    el('go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+</section>
+
+<section class="page" id="s-led-circuits">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">বিশেষ: SMPS, LED ড্রাইভার ও মজার প্রজেক্ট</span><span class="en">Special: SMPS, LED drivers &amp; fun projects</span></div>
+    <h2>🛠️ <span class="bn">নিজে বানাই LED ড্রাইভার সার্কিট</span><span class="en">DIY LED driver circuits</span></h2>
+    <p class="lead"><span class="bn">নিরাপদ লো-ভোল্টেজে (৩.৭–২৪V) নিজের হাতে পাঁচটা LED ড্রাইভার বানাব — একটা রেজিস্টর দিয়ে শুরু, তারপর টু-ট্রানজিস্টর কনস্ট্যান্ট-কারেন্ট, LM317, বাক মডিউল আর PWM ডিমার। সাথে হিটসিংক, সিরিজ-প্যারালাল আর মিটারে কারেন্ট মাপা। কেন এসব লাগে, তা আগে পড়ুন: <a href="#s-led-driver" data-section="s-led-driver">LED-এর ড্রাইভার কেন লাগে</a>।</span><span class="en">At safe low voltage (3.7–24V) we build five LED drivers by hand — starting with one resistor, then a two-transistor constant-current source, an LM317, a buck module and a PWM dimmer. Plus heatsinks, series vs parallel, and measuring current with a meter. For the "why", read <a href="#s-led-driver" data-section="s-led-driver">Why LEDs need a driver</a> first.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">১–৩ ঘণ্টা</span><span class="en">1–3 hours</span></span>
+      <span class="tag cost"><span class="bn">আনুমানিক ৳৫০–৪০০</span><span class="en">approx ৳50–400</span></span>
+      <span class="tag kids"><span class="bn">১২+ বড়দের সাথে</span><span class="en">12+ with an adult</span></span>
+    </div>
+  </div>
+
+  <div class="box warn"><b>⚠️ <span class="bn">শুধু নিরাপদ লো-ভোল্টেজ</span><span class="en">Safe low voltage only</span></b>
+    <ul>
+      <li><span class="bn">এই পাতার সব সার্কিট ৩.৭–২৪V DC (Li-ion সেল, USB, 12V অ্যাডাপ্টার বা ব্যাটারি)। কখনো ২২০V-এ লাগাবেন না।</span><span class="en">Every circuit here runs on 3.7–24V DC (Li-ion cell, USB, 12V adapter or battery). Never connect them to 220V.</span></li>
+      <li><span class="bn">1W+ পাওয়ার LED চোখ ধাঁধানো উজ্জ্বল — সরাসরি তাকাবেন না, দেয়াল বা কাগজে আলো ফেলে দেখুন।</span><span class="en">1W+ power LEDs are dazzling — don't stare into them; shine them on a wall or paper instead.</span></li>
+      <li><span class="bn">রেজিস্টর, ট্রানজিস্টর, LM317 আর হিটসিংক গরম হয় — টাচ টেস্ট নিচের নিয়মে করুন।</span><span class="en">Resistors, transistors, the LM317 and heatsinks get hot — do the touch test the way shown below.</span></li>
+      <li><span class="bn">12V ব্যাটারি থেকে চালালে + তারে 1–3A ফিউজ দিন; Li-ion হলে প্রোটেকশনওয়ালা সেল বা <a href="#m-bms" data-section="m-bms">BMS</a>।</span><span class="en">On a 12V battery put a 1–3A fuse in the + wire; for Li-ion use a protected cell or a <a href="#m-bms" data-section="m-bms">BMS</a>.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧭 <span class="bn">কোন সার্কিট বেছে নেব?</span><span class="en">Which circuit should I pick?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সার্কিট</span><span class="en">Circuit</span></th><th><span class="bn">কারেন্ট</span><span class="en">Current</span></th><th><span class="bn">বাড়তি ভোল্ট লাগে</span><span class="en">Spare volts needed</span></th><th><span class="bn">দক্ষতা</span><span class="en">Efficiency</span></th><th><span class="bn">খরচ (আনুমানিক)</span><span class="en">Cost (approx)</span></th><th><span class="bn">কোথায় ভালো</span><span class="en">Best for</span></th></tr>
+    <tr><td><span class="bn">১. রেজিস্টর</span><span class="en">1. Resistor</span></td><td>5–30mA</td><td><span class="bn">সাপ্লাইয়ের ≥15–20%</span><span class="en">≥15–20% of supply</span></td><td>Vleds ÷ Vin</td><td>৳1–5</td><td><span class="bn">ইন্ডিকেটর, ছোট LED মালা</span><span class="en">indicators, small LED strings</span></td></tr>
+    <tr><td><span class="bn">২. টু-ট্রানজিস্টর</span><span class="en">2. Two-transistor</span></td><td>20mA–1A</td><td>~1–1.5V</td><td>Vleds ÷ Vin</td><td>৳20–80</td><td><span class="bn">USB/12V থেকে 1W LED, ব্যাটারি লাইট</span><span class="en">1W LEDs from USB/12V, battery lights</span></td></tr>
+    <tr><td><span class="bn">৩. LM317</span><span class="en">3. LM317</span></td><td>10mA–1.5A</td><td>~3–3.5V</td><td>Vleds ÷ Vin</td><td>৳30–50</td><td><span class="bn">বেঞ্চ টেস্ট, ১–২টা পাওয়ার LED</span><span class="en">bench tests, 1–2 power LEDs</span></td></tr>
+    <tr><td><span class="bn">৪. PT4115 বাক</span><span class="en">4. PT4115 buck</span></td><td>0.3–1.2A</td><td><span class="bn">≥ ~2V (ইনপুট 6–30V)</span><span class="en">≥ ~2V (input 6–30V)</span></td><td>85–95%</td><td>৳80–150</td><td><span class="bn">3W LED, ব্যাটারি টর্চ, সোলার লাইট</span><span class="en">3W LEDs, battery torches, solar lights</span></td></tr>
+    <tr><td><span class="bn">৫. PWM ডিমার</span><span class="en">5. PWM dimmer</span></td><td><span class="bn">যেকোনো (MOSFET)</span><span class="en">any (MOSFET)</span></td><td>~0</td><td><span class="bn">~98% (সুইচ)</span><span class="en">~98% (switch)</span></td><td>৳60–150</td><td><span class="bn">স্ট্রিপ বা ল্যাম্পের আলো কমানো-বাড়ানো</span><span class="en">dimming strips and lamps</span></td></tr>
+  </table></div>
+
+  <h3>1️⃣ <span class="bn">সার্কিট ১: রেজিস্টর + LED মালা (12V থেকে)</span><span class="en">Circuit 1: resistor + LED string (from 12V)</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 360 220" role="img" aria-label="12V supply with two parallel strings, each a 150 ohm resistor and three white LEDs in series">
+        <path d="M30 40 H300" stroke="#dc2626" stroke-width="3"/><path d="M30 195 H300" stroke="#111827" stroke-width="3"/>
+        <path d="M120 40 V52 M120 82 V92 M120 106 V118 M120 132 V144 M120 158 V195 M220 40 V52 M220 82 V92 M220 106 V118 M220 132 V144 M220 158 V195" stroke="#334155" stroke-width="3"/>
+        <g fill="#e7d3a8" stroke="#0f172a" stroke-width="2"><rect x="112" y="52" width="16" height="30"/><rect x="212" y="52" width="16" height="30"/></g>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5">
+          <polygon points="111,92 129,92 120,106"/><polygon points="111,118 129,118 120,132"/><polygon points="111,144 129,144 120,158"/>
+          <polygon points="211,92 229,92 220,106"/><polygon points="211,118 229,118 220,132"/><polygon points="211,144 229,144 220,158"/>
+        </g>
+        <path d="M111 106 H129 M111 132 H129 M111 158 H129 M211 106 H229 M211 132 H229 M211 158 H229" stroke="#0f172a" stroke-width="2.5"/>
+        <g fill="#334155"><circle cx="120" cy="40" r="4"/><circle cx="220" cy="40" r="4"/><circle cx="120" cy="195" r="4"/><circle cx="220" cy="195" r="4"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="30" y="30" fill="#dc2626">+12V</text><text x="30" y="214">GND</text>
+          <text x="136" y="72">150Ω</text><text x="236" y="72">150Ω</text>
+          <text x="236" y="130">3 × 3.0V ≈ 9V</text>
+          <text x="104" y="130" text-anchor="end" fill="#15803d">I = 20mA</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">প্রতিটা মালা = ১টা রেজিস্টর + ৩টা সাদা LED। আরও আলো চাইলে আরও মালা প্যারালালে — কিন্তু <b>প্রতিটার নিজের রেজিস্টর</b>। LED স্ট্রিপ ঠিক এভাবেই বানানো।</span><span class="en">Each string = 1 resistor + 3 white LEDs. For more light add more strings in parallel — but <b>each with its own resistor</b>. LED strips are built exactly like this.</span></div>
+    </div>
+    <div class="card">
+      <h4>🧮 <span class="bn">উদাহরণ হিসাব</span><span class="en">Worked example</span></h4>
+      <p><span class="bn">5mm সাদা LED ≈ 3.0V @ 20mA। ৩টা সিরিজে = 9V, রেজিস্টরের ভাগে থাকে 12 − 9 = 3V।</span><span class="en">5mm white LED ≈ 3.0V @ 20mA. Three in series = 9V, leaving 12 − 9 = 3V for the resistor.</span></p>
+      <p><code>R = 3V ÷ 0.020A = 150Ω</code> &nbsp; <code>P = 3V × 0.020A = 0.06W → ¼W</code></p>
+      <ul>
+        <li><span class="bn">❌ ৪টা LED: 12 − 12 = 0V — রেজিস্টরের জন্য কিছু নেই, কারেন্ট অনিশ্চিত।</span><span class="en">❌ 4 LEDs: 12 − 12 = 0V — nothing left for the resistor, current is unpredictable.</span></li>
+        <li><span class="bn">⚠️ ২টা LED: R = 6 ÷ 0.02 = 300 → 330Ω; চলবে, কিন্তু অর্ধেক শক্তি রেজিস্টরে তাপ।</span><span class="en">⚠️ 2 LEDs: R = 6 ÷ 0.02 = 300 → 330Ω; works, but half the power becomes heat in the resistor.</span></li>
+        <li><span class="bn">✅ ৩টাই সেরা: দক্ষতা 9 ÷ 12 = 75%, আর 25% বাড়তি ভোল্ট কারেন্টকে স্থির রাখে। হিসাব নিজে করতে: <a href="#s-led-driver" data-section="s-led-driver">ক্যালকুলেটর</a>।</span><span class="en">✅ Three is the sweet spot: 75% efficient (9 ÷ 12), and the 25% spare voltage keeps the current steady. Do your own maths: <a href="#s-led-driver" data-section="s-led-driver">calculator</a>.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="box warn"><b>🔋 <span class="bn">ব্যাটারিতে সাবধান</span><span class="en">Careful on a battery</span></b>
+    <p><span class="bn">12V লেড-অ্যাসিড চার্জের সময় 14.4V ওঠে: (14.4 − 9) ÷ 150 = 36mA — 20mA LED-এর জন্য অনেক বেশি! তাই রেজিস্টর হিসাব করুন সর্বোচ্চ ভোল্টে: (14.4 − 9) ÷ 0.02 = 270Ω। কিন্তু তখন 12V-এ মাত্র 3 ÷ 270 = 11mA (কম আলো)। এই ওঠানামা দূর করতেই নিচের কনস্ট্যান্ট-কারেন্ট সার্কিট।</span><span class="en">A 12V lead-acid battery reaches 14.4V while charging: (14.4 − 9) ÷ 150 = 36mA — far too much for a 20mA LED! So size the resistor at the highest voltage: (14.4 − 9) ÷ 0.02 = 270Ω. But then at 12V you get only 3 ÷ 270 = 11mA (dim). Removing this swing is exactly what the constant-current circuits below do.</span></p>
+  </div>
+
+  <h3>2️⃣ <span class="bn">সার্কিট ২: টু-ট্রানজিস্টর কনস্ট্যান্ট-কারেন্ট</span><span class="en">Circuit 2: two-transistor constant current</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 380 260" role="img" aria-label="Two-transistor current source: R1 drives Q2, LED in Q2 collector, sense resistor Rs under Q2, BC547 Q1 senses Rs and pulls Q2 base down">
+        <path d="M30 30 H330" stroke="#dc2626" stroke-width="3"/><path d="M30 230 H330" stroke="#111827" stroke-width="3"/>
+        <path d="M110 30 V50 M110 86 V120 H238 M252 30 V46 M252 60 V104 L238 114 M238 126 L252 136 V166 M252 200 V230 M198 158 H252 M198 152 L184 142 V120 M198 164 L184 174 V230" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M238 108 V132 M198 147 V169" stroke="#0f172a" stroke-width="4"/>
+        <circle cx="246" cy="120" r="20" fill="none" stroke="#334155" stroke-width="2"/><circle cx="190" cy="158" r="18" fill="none" stroke="#334155" stroke-width="2"/>
+        <g fill="#0f172a"><polygon points="252,136 244.3,134.8 248.3,129.1"/><polygon points="184,174 191.7,172.8 187.7,167.1"/></g>
+        <g fill="#e7d3a8" stroke="#0f172a" stroke-width="2"><rect x="102" y="50" width="16" height="36"/><rect x="244" y="166" width="16" height="34"/></g>
+        <polygon points="243,46 261,46 252,60" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/><path d="M243 60 H261" stroke="#0f172a" stroke-width="2.5"/>
+        <g fill="#334155"><circle cx="110" cy="30" r="4"/><circle cx="252" cy="30" r="4"/><circle cx="184" cy="120" r="4"/><circle cx="252" cy="158" r="4"/><circle cx="184" cy="230" r="4"/><circle cx="252" cy="230" r="4"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="30" y="22" fill="#dc2626">+5V … +24V</text><text x="30" y="250">GND</text>
+          <text x="96" y="72" text-anchor="end">R1</text>
+          <text x="268" y="58">1W LED</text>
+          <text x="272" y="116" font-weight="700">Q2</text><text x="272" y="132" font-size="11">BD139 / IRLZ44N</text>
+          <text x="160" y="190" text-anchor="end" font-weight="700">Q1</text><text x="160" y="206" text-anchor="end" font-size="11">BC547</text>
+          <text x="268" y="186">Rs</text><text x="268" y="202" font-size="12">= 0.6 ÷ I</text>
+          <text x="30" y="160" font-weight="700">I = 0.6V ÷ Rs</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">Q2 হলো কল, Rs হলো দাঁড়িপাল্লা, Q1 হলো দারোয়ান। LED উপরে (Q2-এর কালেক্টর/ড্রেনে), Rs নিচে GND-এর দিকে।</span><span class="en">Q2 is the tap, Rs is the scale, Q1 is the guard. The LED sits on top (in Q2's collector/drain), Rs below towards GND.</span></div>
+    </div>
+    <div class="card">
+      <h4>⚙️ <span class="bn">কীভাবে কাজ করে</span><span class="en">How it works</span></h4>
+      <ol class="steps">
+        <li><span class="bn">R1 Q2-এর বেস/গেটে ধাক্কা দেয় → Q2 চালু, LED-এর কারেন্ট Rs হয়ে GND-তে যায়।</span><span class="en">R1 pushes Q2's base/gate → Q2 turns on and the LED current flows through Rs to GND.</span></li>
+        <li><span class="bn">কারেন্ট বাড়লে Rs-এর উপর ভোল্টও বাড়ে (V = I × Rs)।</span><span class="en">As the current rises, so does the voltage across Rs (V = I × Rs).</span></li>
+        <li><span class="bn">সেই ভোল্ট ~0.6V ছুঁলেই Q1 (BC547) চালু হয়ে Q2-এর বেস/গেট নিচে টেনে নেয় → Q2 একটু বন্ধ হয়।</span><span class="en">When it reaches ~0.6V, Q1 (BC547) turns on and pulls Q2's base/gate down → Q2 closes a little.</span></li>
+        <li><span class="bn">ফল: Rs-এ সবসময় ~0.6V → I = 0.6 ÷ Rs, সাপ্লাই 5V হোক বা 12V। বাড়তি ভোল্ট Q2 তাপ হিসেবে খায়।</span><span class="en">Result: always ~0.6V across Rs → I = 0.6 ÷ Rs, whether the supply is 5V or 12V. Q2 eats the spare voltage as heat.</span></li>
+      </ol>
+      <p><span class="bn">পিন: BC547 = C-B-E (চ্যাপ্টা দিক সামনে), BD139 = E-C-B (লেখা দিক সামনে), IRLZ44N = G-D-S। বিস্তারিত: <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর</a>, <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>।</span><span class="en">Pins: BC547 = C-B-E (flat side facing you), BD139 = E-C-B (printed side facing you), IRLZ44N = G-D-S. More: <a href="#c-transistor" data-section="c-transistor">transistor</a>, <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a>.</span></p>
+    </div>
+  </div>
+  <div class="card">
+    <h4>🧮 <span class="bn">উদাহরণ: 1W সাদা LED, ~300mA</span><span class="en">Worked example: 1W white LED at ~300mA</span></h4>
+    <p><code>Rs = 0.6 ÷ 0.3 = 2.0Ω → E12 2.2Ω → I ≈ 0.6 ÷ 2.2 ≈ 270mA</code> &nbsp; <code>P(Rs) = 0.6 × 0.27 ≈ 0.16W → ½W</code></p>
+    <ul>
+      <li><span class="bn">✅ USB 5V থেকে ১টা LED (3.2V): Q2-এর তাপ = (5 − 3.2 − 0.6) × 0.27 ≈ 0.33W → BD139 হালকা গরম। দক্ষতা 3.2 ÷ 5 = 64%।</span><span class="en">✅ One LED (3.2V) from USB 5V: Q2 heat = (5 − 3.2 − 0.6) × 0.27 ≈ 0.33W → BD139 just warm. Efficiency 3.2 ÷ 5 = 64%.</span></li>
+      <li><span class="bn">✅ 12V থেকে ৩টা 1W সিরিজে (9.6V): Q2-এ (12 − 9.6 − 0.6) × 0.27 ≈ 0.49W; দক্ষতা 80%।</span><span class="en">✅ Three 1W in series (9.6V) from 12V: Q2 gets (12 − 9.6 − 0.6) × 0.27 ≈ 0.49W; efficiency 80%.</span></li>
+      <li><span class="bn">❌ 12V থেকে ১টা LED: Q2-এ ≈ 2.2W, দক্ষতা মাত্র 27% → বড় হিটসিংক লাগবে; ভালো হয় সার্কিট ৪ (বাক)।</span><span class="en">❌ One LED from 12V: ≈ 2.2W in Q2, only 27% efficient → needs a big heatsink; circuit 4 (buck) is better.</span></li>
+      <li><span class="bn">R1: BD139 হলে 470Ω (5V), 1kΩ (12V), 2.2kΩ ½W (24V); IRLZ44N হলে 10kΩ। 15V-এর বেশি সাপ্লাইয়ে গেট থেকে GND-তে একটা 12V জেনার দিন — IRLZ44N-এর গেট সর্বোচ্চ ±16V সহ্য করে।</span><span class="en">R1: for a BD139 470Ω (5V), 1kΩ (12V), 2.2kΩ ½W (24V); for an IRLZ44N 10kΩ. Above a 15V supply add a 12V Zener from gate to GND — the IRLZ44N gate only tolerates ±16V.</span></li>
+    </ul>
+  </div>
+
+  <h3>3️⃣ <span class="bn">সার্কিট ৩: LM317 কনস্ট্যান্ট-কারেন্ট</span><span class="en">Circuit 3: LM317 constant current</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 380 200" role="img" aria-label="LM317 constant-current source: input 12V, resistor between OUT and ADJ, ADJ node feeds two LEDs to ground">
+        <path d="M20 62 H90" stroke="#dc2626" stroke-width="3"/>
+        <rect x="90" y="44" width="80" height="40" rx="4" fill="#1f2937"/>
+        <path d="M170 62 H200 M250 62 H320 V74 M320 88 V100 M320 114 V170 M130 84 V120 H290 V62 M20 170 H340" fill="none" stroke="#334155" stroke-width="3"/>
+        <rect x="200" y="54" width="50" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+        <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="311,74 329,74 320,88"/><polygon points="311,100 329,100 320,114"/></g>
+        <path d="M311 88 H329 M311 114 H329" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="290" cy="62" r="4" fill="#334155"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="20" y="50" fill="#dc2626">+12V</text><text x="72" y="56" font-size="11">IN</text><text x="174" y="56" font-size="11">OUT</text>
+          <text x="130" y="69" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">LM317</text>
+          <text x="136" y="104" font-size="11">ADJ</text>
+          <text x="225" y="42" text-anchor="middle" font-size="12">R = 1.25 ÷ I</text>
+          <text x="225" y="86" text-anchor="middle" font-size="11">1.25V</text>
+          <text x="336" y="98">2 × 1W</text>
+          <text x="30" y="150" font-size="12">Vin ≥ Vleds + ~3.5V</text>
+          <text x="20" y="190">GND</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">LM317 সবসময় OUT আর ADJ-এর মাঝে 1.25V রাখে → R-এর মধ্য দিয়ে স্থির কারেন্ট, যা সোজা LED-এ যায়। ইনপুটে 0.1µF দিন (ছবিতে নেই)। পিন সামনে থেকে: ADJ-OUT-IN; ট্যাব = OUT। আরও: <a href="#c-regulator" data-section="c-regulator">রেগুলেটর</a>।</span><span class="en">The LM317 always holds 1.25V between OUT and ADJ → a fixed current through R, which goes straight into the LEDs. Add 0.1µF at the input (not shown). Pins from the front: ADJ-OUT-IN; tab = OUT. More: <a href="#c-regulator" data-section="c-regulator">regulators</a>.</span></div>
+    </div>
+    <div class="card">
+      <h4>🧮 <span class="bn">উদাহরণ: 12V থেকে ২টা 1W LED</span><span class="en">Worked example: two 1W LEDs from 12V</span></h4>
+      <p><code>R = 1.25 ÷ 0.3 = 4.17Ω → E12 3.9Ω (≈320mA) বা/or 4.7Ω (≈266mA)</code></p>
+      <ul>
+        <li><span class="bn">350mA রেটেড LED-এ 3.9Ω চলে। R-এর তাপ = 1.25 × 0.32 = 0.4W → 1W রেজিস্টর।</span><span class="en">3.9Ω is fine for 350mA-rated LEDs. R heat = 1.25 × 0.32 = 0.4W → 1W resistor.</span></li>
+        <li><span class="bn">সাপ্লাই যথেষ্ট? 6.4 + 1.25 + ~2 = 9.65V ≤ 12V ✅ (LM317 নিজে ~2V চায়, R নেয় 1.25V)।</span><span class="en">Enough supply? 6.4 + 1.25 + ~2 = 9.65V ≤ 12V ✅ (the LM317 itself needs ~2V, R takes 1.25V).</span></li>
+        <li><span class="bn">LM317-এর তাপ = (12 − 6.4 − 1.25) × 0.32 ≈ 1.4W → ছোট ক্লিপ হিটসিংক লাগবে। মোট নষ্ট (12 − 6.4) × 0.32 ≈ 1.8W, দক্ষতা ≈ 53%।</span><span class="en">LM317 heat = (12 − 6.4 − 1.25) × 0.32 ≈ 1.4W → needs a small clip-on heatsink. Total wasted (12 − 6.4) × 0.32 ≈ 1.8W, efficiency ≈ 53%.</span></li>
+        <li><span class="bn">❌ ৩টা LED (9.6V): 9.6 + 1.25 + 2 = 12.85V &gt; 12V — কারেন্ট ঠিক থাকবে না। সার্কিট ২ (~1V লাগে) বা ৪ নিন।</span><span class="en">❌ Three LEDs (9.6V): 9.6 + 1.25 + 2 = 12.85V &gt; 12V — it won't regulate. Use circuit 2 (needs ~1V) or 4.</span></li>
+        <li><span class="bn">ছোট LED-এ: 1.25 ÷ 68Ω ≈ 18mA — 7V থেকে 30V যেকোনো সাপ্লাইয়ে একই উজ্জ্বলতা।</span><span class="en">For small LEDs: 1.25 ÷ 68Ω ≈ 18mA — the same brightness on any supply from 7V to 30V.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>4️⃣ <span class="bn">সার্কিট ৪: PT4115 / বাক CC মডিউল — 3W ও 10W LED</span><span class="en">Circuit 4: PT4115 / buck CC module — 3W &amp; 10W LEDs</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 520 200" role="img" aria-label="12V adapter feeding a PT4115 constant-current module with IC, inductor and sense resistor, driving a 3W LED on a star board mounted on a finned heatsink; DIM pin for PWM">
+      <rect x="10" y="60" width="80" height="60" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <path d="M90 76 H150 M300 80 H430" stroke="#dc2626" stroke-width="3"/>
+      <path d="M90 104 H150 M300 106 H430" stroke="#111827" stroke-width="3"/>
+      <rect x="150" y="50" width="150" height="80" rx="6" fill="#15803d"/>
+      <rect x="165" y="74" width="34" height="26" rx="3" fill="#1f2937"/>
+      <circle cx="236" cy="88" r="17" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+      <rect x="268" y="70" width="18" height="10" fill="#e7d3a8" stroke="#0f172a" stroke-width="1"/>
+      <path d="M225 130 V160" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="462" cy="93" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <circle cx="470" cy="93" r="13" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+      <rect x="410" y="130" width="104" height="12" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <g fill="#94a3b8" stroke="#334155" stroke-width="1.5"><rect x="414" y="142" width="7" height="30"/><rect x="428" y="142" width="7" height="30"/><rect x="442" y="142" width="7" height="30"/><rect x="456" y="142" width="7" height="30"/><rect x="470" y="142" width="7" height="30"/><rect x="484" y="142" width="7" height="30"/><rect x="498" y="142" width="7" height="30"/></g>
+      <g font-size="11" fill="#0f172a" text-anchor="middle">
+        <text x="50" y="88" font-size="14" font-weight="700">12V</text><text x="50" y="105">adapter</text>
+        <text x="225" y="40" font-size="13" font-weight="700">PT4115 CC module</text>
+        <text x="182" y="92" fill="#fff">IC</text><text x="236" y="93" fill="#fff" font-size="12">L</text><text x="277" y="64" fill="#fff" font-size="10">Rs</text>
+        <text x="120" y="68">VIN+</text><text x="120" y="122">GND</text>
+        <text x="365" y="72">LED+</text><text x="365" y="122">LED−</text>
+        <text x="225" y="176">DIM (PWM)</text>
+        <text x="462" y="48" font-size="12">3W LED, 700mA</text>
+        <text x="462" y="192">heatsink + paste</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">তৈরি PT4115 মডিউল: ভেতরে IC, কয়েল, শটকি ডায়োড আর সেন্স রেজিস্টর। ইনপুটে 12V, আউটপুটে LED — মাঝখানে কিছু লাগে না। পুরো তত্ত্ব: <a href="#s-smps-types" data-section="s-smps-types">বাক কনভার্টার</a>।</span><span class="en">A ready PT4115 module: IC, coil, Schottky diode and sense resistor on board. 12V in, LED out — nothing else needed. The theory: <a href="#s-smps-types" data-section="s-smps-types">buck converter</a>.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>🎛️ <span class="bn">কারেন্ট সেট করা</span><span class="en">Setting the current</span></h4>
+      <p><span class="bn">I = 0.1V ÷ Rs: 0.33Ω ≈ 300mA, 0.15Ω ≈ 670mA, 0.1Ω = 1A (সর্বোচ্চ 1.2A)। তৈরি মডিউলে Rs আগে থেকেই বসানো ("R15" = 0.15Ω, "R10" = 0.1Ω) — কেনার সময় mA দেখে নিন। সাপ্লাই 6–30V, আর LED-এর ভোল্টের চেয়ে অন্তত ~2V বেশি। DIM পিন খোলা = পূর্ণ আলো; সেখানে PWM বা 0.5–2.5V DC দিলে আলো কমে।</span><span class="en">I = 0.1V ÷ Rs: 0.33Ω ≈ 300mA, 0.15Ω ≈ 670mA, 0.1Ω = 1A (max 1.2A). Ready modules come with Rs fitted ("R15" = 0.15Ω, "R10" = 0.1Ω) — check the mA when buying. Supply 6–30V, and at least ~2V above the LED voltage. DIM pin open = full light; PWM or 0.5–2.5V DC on it dims.</span></p></div>
+    <div class="card"><h4>⚖️ <span class="bn">12V থেকে 3W বনাম 10W</span><span class="en">3W vs 10W from 12V</span></h4>
+      <ul>
+        <li><span class="bn">✅ 3W LED (3.4V × 0.7A ≈ 2.4W): ইনপুট ≈ 2.4 ÷ 0.9 ≈ 2.7W → 12V থেকে মাত্র ~0.22A। LM317 হলে টানত 12V × 0.7A = 8.4W, তার ~6W তাপ!</span><span class="en">✅ 3W LED (3.4V × 0.7A ≈ 2.4W): input ≈ 2.4 ÷ 0.9 ≈ 2.7W → only ~0.22A from 12V. An LM317 would draw 12V × 0.7A = 8.4W, ~6W of it heat!</span></li>
+        <li><span class="bn">❌ 10W COB (9–12V, ~900mA): 12V থেকে বাক চলে না (~2V বাড়তি লাগে)। 19–24V অ্যাডাপ্টার + <a href="#m-dcdc" data-section="m-dcdc">XL4015 CC/CV</a> (CC 0.9A, CV ~12V), বা 12V থেকে "বুস্ট CC" মডিউল নিন।</span><span class="en">❌ 10W COB (9–12V, ~900mA): a buck can't do it from 12V (needs ~2V spare). Use a 19–24V adapter + <a href="#m-dcdc" data-section="m-dcdc">XL4015 CC/CV</a> (CC 0.9A, CV ~12V), or a "boost CC" module from 12V.</span></li>
+        <li><span class="bn">⚠️ ৩টা 3W সিরিজে (~10.2V) 12V থেকে টানাটানি — 15–24V সাপ্লাই দিন।</span><span class="en">⚠️ Three 3W in series (~10.2V) is too tight from 12V — give it 15–24V.</span></li>
+      </ul></div>
+  </div>
+  <div class="box tip"><b>🧊 <span class="bn">হিটসিংক ভুলবেন না</span><span class="en">Don't forget the heatsink</span></b>
+    <p><span class="bn">3W: অন্তত দেশলাই-বাক্স সাইজের ফিনওয়ালা হিটসিংক। 10W COB: পুরনো PC-র CPU কুলার বা ≥10×10cm ফিনওয়ালা হিটসিংক + থার্মাল পেস্ট। আর মডিউল চালু অবস্থায় LED জুড়বেন না — আউটপুট ক্যাপের ধাক্কায় LED মরতে পারে। বিস্তারিত নিচে।</span><span class="en">3W: a finned heatsink at least the size of a matchbox. 10W COB: an old PC CPU cooler or a ≥10×10cm finned heatsink + thermal paste. And never connect the LED while the module is powered — the output-cap surge can kill it. Details below.</span></p>
+  </div>
+
+  <h3>🧮 <span class="bn">ক্যালকুলেটর: কারেন্ট-সেট রেজিস্টর ও তাপ</span><span class="en">Calculator: current-set resistor &amp; heat</span></h3>
+  <div class="tool">
+    <h4>🧮 <span class="bn">LM317 / টু-ট্রানজিস্টর / PT4115</span><span class="en">LM317 / two-transistor / PT4115</span></h4>
+    <div class="row">
+      <label><span class="bn">সার্কিট</span><span class="en">Circuit</span>
+        <select id="s-led-circuits-type">
+          <option value="lm317" selected>LM317 (R = 1.25 ÷ I)</option>
+          <option value="tt">Two-transistor / টু-ট্রানজিস্টর (R = 0.6 ÷ I)</option>
+          <option value="pt">PT4115 buck (Rs = 0.1 ÷ I)</option>
+        </select>
+      </label>
+      <label><span class="bn">কারেন্ট (mA)</span><span class="en">Current (mA)</span><input id="s-led-circuits-i" type="number" value="300" step="10" min="1"></label>
+      <label><span class="bn">সাপ্লাই (V)</span><span class="en">Supply (V)</span><input id="s-led-circuits-vin" type="number" value="12" step="0.1" min="1"></label>
+      <label><span class="bn">প্রতি LED-এর Vf (V)</span><span class="en">Vf per LED (V)</span><input id="s-led-circuits-vf" type="number" value="3.2" step="0.1" min="0.5"></label>
+      <label><span class="bn">সিরিজে কয়টা</span><span class="en">LEDs in series</span><input id="s-led-circuits-n" type="number" value="2" step="1" min="1"></label>
+      <button id="s-led-circuits-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="s-led-circuits-out"></div>
+  </div>
+
+  <h3>5️⃣ <span class="bn">সার্কিট ৫: PWM ডিমার (555 বা Arduino + লজিক-লেভেল MOSFET)</span><span class="en">Circuit 5: PWM dimmer (555 or Arduino + logic-level MOSFET)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 460 260" role="img" aria-label="PWM dimmer: a 555 or Arduino PWM source drives an IRLZ44N MOSFET gate through 100 ohms with a 10k pull-down; the MOSFET switches the negative side of a 12V LED strip">
+      <path d="M20 40 H400" stroke="#dc2626" stroke-width="3"/><path d="M20 230 H400" stroke="#111827" stroke-width="3"/>
+      <rect x="30" y="120" width="150" height="66" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <path d="M160 40 V120 M105 186 V230 M180 170 H222 M258 170 H318 M280 170 V180 M280 206 V230 M350 40 V60 M326 145 H350 V110 M326 175 H350 V230 M326 160 H350 V175" fill="none" stroke="#334155" stroke-width="3"/>
+      <path d="M40 100 V70 H60 V100 H90 V70 H110 V100 H140" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+      <g fill="#e7d3a8" stroke="#0f172a" stroke-width="2"><rect x="222" y="162" width="36" height="16"/><rect x="274" y="180" width="12" height="26"/></g>
+      <path d="M318 142 V178 M326 138 V150 M326 154 V166 M326 170 V182" stroke="#0f172a" stroke-width="3"/>
+      <polygon points="328,160 337,155 337,165" fill="#0f172a"/>
+      <rect x="328" y="60" width="44" height="50" fill="#fef9c3" stroke="#b45309" stroke-width="2"/>
+      <g fill="#fde047" stroke="#b45309" stroke-width="1.5"><rect x="333" y="68" width="12" height="12"/><rect x="355" y="68" width="12" height="12"/></g>
+      <rect x="340" y="88" width="20" height="9" fill="#e7d3a8" stroke="#0f172a" stroke-width="1"/>
+      <g fill="#334155"><circle cx="280" cy="170" r="4"/><circle cx="160" cy="40" r="4"/><circle cx="350" cy="40" r="4"/><circle cx="105" cy="230" r="4"/><circle cx="280" cy="230" r="4"/></g>
+      <g font-size="12" fill="#0f172a">
+        <text x="20" y="30" font-size="13" fill="#dc2626">+12V</text><text x="20" y="250" font-size="13">GND</text>
+        <text x="105" y="144" text-anchor="middle" font-size="13" font-weight="700">PWM source</text>
+        <text x="105" y="162" text-anchor="middle">555 + pot, or</text><text x="105" y="179" text-anchor="middle">Arduino pin 9</text>
+        <text x="166" y="100" font-size="11">Vcc ≤ 15V</text>
+        <text x="40" y="62">duty = brightness</text>
+        <text x="240" y="156" text-anchor="middle">100Ω</text><text x="292" y="198">10k</text>
+        <text x="322" y="88" text-anchor="end">12V LED strip</text>
+        <text x="358" y="204">IRLZ44N</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">MOSFET স্ট্রিপের − দিক GND-এর সাথে খুব দ্রুত জোড়ে-খোলে ("লো-সাইড সুইচ")। পুরো চালু বা পুরো বন্ধ — তাই MOSFET প্রায় ঠান্ডা থাকে। 10k গেটকে বন্ধ রাখে যখন কন্ট্রোলার বন্ধ বা রিসেটে।</span><span class="en">The MOSFET connects and disconnects the strip's − side to GND very fast (a "low-side switch"). It's either fully on or fully off — so it stays nearly cold. The 10k keeps the gate off while the controller is off or resetting.</span></div>
+  </div>
+    <div class="card"><h4>🕰️ <span class="bn">555 দিয়ে</span><span class="en">With a 555</span></h4>
+      <ul>
+        <li><span class="bn">R1 1kΩ (Vcc থেকে পিন 7), 100kΩ পট (মাঝের পা পিন 7-এ), পটের দুই প্রান্ত থেকে দুটো 1N4148 পিন 2/6-এর দিকে (একটা চার্জের পথে, একটা উল্টো দিকে ডিসচার্জের পথে), C = 10nF।</span><span class="en">R1 1kΩ (Vcc to pin 7), a 100kΩ pot (wiper to pin 7), two 1N4148s from the pot's ends to pins 2/6 (one in the charge path, one reversed in the discharge path), C = 10nF.</span></li>
+        <li><span class="bn">f ≈ 1.44 ÷ ((1k + 100k) × 10nF) ≈ 1.4kHz। পট ঘোরালে ফ্রিকোয়েন্সি প্রায় একই থাকে, শুধু ডিউটি ~1% থেকে ~99%।</span><span class="en">f ≈ 1.44 ÷ ((1k + 100k) × 10nF) ≈ 1.4kHz. Turning the pot keeps the frequency about the same and only moves the duty from ~1% to ~99%.</span></li>
+        <li><span class="bn">পিন 3 → 100Ω → গেট। 555 চলে 4.5–15V; 24V স্ট্রিপ হলে 555-কে আলাদা 7812 দিয়ে খাওয়ান। আরও: <a href="#c-ic555" data-section="c-ic555">555 IC</a>।</span><span class="en">Pin 3 → 100Ω → gate. The 555 runs on 4.5–15V; for a 24V strip feed the 555 from its own 7812. More: <a href="#c-ic555" data-section="c-ic555">555 IC</a>.</span></li>
+      </ul></div>
+    <div class="card"><h4>🤖 <span class="bn">Arduino দিয়ে</span><span class="en">With an Arduino</span></h4>
+<pre class="code"><code><span class="c">// pot on A0, gate (via 100Ω) on pin 9</span>
+<span class="k">void</span> <span class="f">setup</span>() { <span class="f">pinMode</span>(<span class="n">9</span>, OUTPUT); }
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">int</span> v = <span class="f">analogRead</span>(A0);   <span class="c">// 0..1023</span>
+  <span class="f">analogWrite</span>(<span class="n">9</span>, v / <span class="n">4</span>);     <span class="c">// 0..255 = 0..100% duty</span>
+}</code></pre>
+      <p><span class="bn">পিন 9 ≈ 490Hz, পিন 5/6 ≈ 980Hz — চোখে ঠিক, ক্যামেরায় দাগ দেখা যেতে পারে। Arduino-র GND আর 12V-এর GND এক করুন। শ্বাস নেওয়ার মতো ধীরে জ্বলা-নেভা: <a href="#s-fun-breathing" data-section="s-fun-breathing">ব্রিদিং LED</a>।</span><span class="en">Pin 9 ≈ 490Hz, pins 5/6 ≈ 980Hz — fine for eyes, a camera may show bands. Join the Arduino GND to the 12V GND. For slow "breathing" fades see the <a href="#s-fun-breathing" data-section="s-fun-breathing">breathing LED</a>.</span></p></div>
+  <div class="box note"><b>ℹ️ <span class="bn">CC ড্রাইভার ডিম করতে</span><span class="en">Dimming a CC driver</span></b>
+    <p><span class="bn">PT4115 মডিউলের আউটপুট কাটবেন না — তার DIM পিনে PWM দিন। সার্কিট ২ বা ৩ ডিম করতে একই MOSFET LED মালার নিচে সিরিজে বসান। লজিক-লেভেল MOSFET (IRLZ44N, AO3400) নিন — IRFZ44N পুরো চালু হতে 10V চায়, 5V Arduino-তে গরম হবে।</span><span class="en">Don't chop a PT4115 module's output — feed PWM into its DIM pin. To dim circuit 2 or 3, put the same MOSFET in series under the LED string. Use a logic-level MOSFET (IRLZ44N, AO3400) — an IRFZ44N needs 10V to turn fully on and runs hot from a 5V Arduino.</span></p>
+  </div>
+
+  <h3>🔥 <span class="bn">পাওয়ার LED-এর হিটসিংক</span><span class="en">Heat-sinking power LEDs</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 480 225" role="img" aria-label="Cross-section: LED on an aluminium star board, thin thermal paste, finned heatsink; heat flows down and out into the air">
+        <path d="M215 60 A25 25 0 0 1 265 60 Z" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+        <rect x="150" y="60" width="180" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <rect x="150" y="74" width="180" height="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+        <rect x="110" y="79" width="260" height="18" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+        <g fill="#94a3b8" stroke="#334155" stroke-width="1.5"><rect x="116" y="97" width="10" height="66"/><rect x="140" y="97" width="10" height="66"/><rect x="164" y="97" width="10" height="66"/><rect x="188" y="97" width="10" height="66"/><rect x="212" y="97" width="10" height="66"/><rect x="236" y="97" width="10" height="66"/><rect x="260" y="97" width="10" height="66"/><rect x="284" y="97" width="10" height="66"/><rect x="308" y="97" width="10" height="66"/><rect x="332" y="97" width="10" height="66"/><rect x="356" y="97" width="10" height="66"/></g>
+        <path d="M240 66 V178" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <path d="M158 170 V188 M206 170 V188 M278 170 V188 M326 170 V188" stroke="#f97316" stroke-width="2.5"/>
+        <g fill="#f97316"><polygon points="153,186 163,186 158,195"/><polygon points="201,186 211,186 206,195"/><polygon points="273,186 283,186 278,195"/><polygon points="321,186 331,186 326,195"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="272" y="40">LED (hot spot)</text>
+          <text x="340" y="66">aluminium star board</text>
+          <text x="380" y="88">thermal paste</text>
+          <text x="378" y="140">finned heatsink</text>
+          <text x="240" y="216" text-anchor="middle" fill="#ea580c">heat → air</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">তাপের রাস্তা: চিপ → অ্যালুমিনিয়াম স্টার বোর্ড → পাতলা থার্মাল পেস্ট → হিটসিংক → বাতাস। যেকোনো জায়গায় ফাঁক বা বাতাস আটকালে চিপ গরম হয়, আলো কমে, আয়ু কমে।</span><span class="en">The heat path: chip → aluminium star board → thin thermal paste → heatsink → air. A gap or trapped air anywhere and the chip runs hot, light drops and life shortens.</span></div>
+    </div>
+    <div class="card">
+      <h4>🧊 <span class="bn">ঠিকভাবে লাগানো</span><span class="en">Mounting it right</span></h4>
+      <ul class="check">
+        <li><span class="bn">1W+ LED সবসময় অ্যালুমিনিয়াম স্টার বোর্ডে (20mm MCPCB) কিনুন — খালি চিপ সোল্ডার করা কঠিন।</span><span class="en">Always buy 1W+ LEDs on an aluminium star board (20mm MCPCB) — bare chips are hard to solder.</span></li>
+        <li><span class="bn">স্টার আর হিটসিংকের মাঝে চালের দানার মতো অল্প থার্মাল পেস্ট, তারপর স্ক্রু দিয়ে চেপে লাগান। হট গ্লু বা সুপার গ্লু নয় — ওরা তাপ আটকায়।</span><span class="en">A rice-grain of thermal paste between star and heatsink, then screw it down firmly. No hot glue or super glue — they block heat.</span></li>
+        <li><span class="bn">আন্দাজ: 1W → 5×5cm অ্যালুমিনিয়াম পাত; 3W → ছোট ফিনওয়ালা হিটসিংক; 10W → CPU কুলার বা বড় ফিন।</span><span class="en">Rough sizing: 1W → a 5×5cm aluminium plate; 3W → a small finned heatsink; 10W → a CPU cooler or large fins.</span></li>
+        <li><span class="bn">বন্ধ বাক্সের ভেতরে হিটসিংক রাখলে তাপ বের হয় না — হিটসিংককে বাইরের বাতাস ছুঁতে দিন।</span><span class="en">A heatsink sealed inside a box can't shed heat — let it reach outside air.</span></li>
+      </ul>
+      <p><span class="bn">👆 <b>টাচ টেস্ট:</b> 15–20 মিনিট চালিয়ে হিটসিংকে হাত রাখুন। আরামে ধরে রাখা যায় (≈50°C-এর নিচে) = ঠিক আছে। ৫ সেকেন্ডও আঙুল রাখা যায় না (≈60°C+) = হিটসিংক বড় করুন বা কারেন্ট কমান।</span><span class="en">👆 <b>Touch test:</b> run it 15–20 minutes, then rest your hand on the heatsink. Comfortable to hold (below ≈50°C) = fine. Can't keep a finger on it for 5 seconds (≈60°C+) = bigger heatsink or less current.</span></p>
+    </div>
+  </div>
+
+  <h3>🔗 <span class="bn">পাওয়ার LED: সিরিজ না প্যারালাল?</span><span class="en">Power LEDs: series or parallel?</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 600 220" role="img" aria-label="Left: three LEDs in series on a 350mA constant-current driver all get 350mA. Right: two LEDs in parallel on a 700mA driver share unequally, 480mA and 220mA">
+      <path d="M300 14 V210" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="20" y="80" width="70" height="60" rx="6" fill="#1f2937"/><rect x="320" y="80" width="70" height="60" rx="6" fill="#1f2937"/>
+      <path d="M90 95 H110 V60 H130 M144 60 H165 M179 60 H200 M214 60 H250 V170 H55 V140" fill="none" stroke="#334155" stroke-width="3"/>
+      <path d="M390 95 H420 V55 H450 M420 95 V125 H450 M464 55 H590 V170 H355 V140 M464 125 H590" fill="none" stroke="#334155" stroke-width="3"/>
+      <g fill="#ef4444" stroke="#0f172a" stroke-width="1.5"><polygon points="130,51 130,69 144,60"/><polygon points="165,51 165,69 179,60"/><polygon points="200,51 200,69 214,60"/><polygon points="450,46 450,64 464,55"/><polygon points="450,116 450,134 464,125"/></g>
+      <path d="M144 51 V69 M179 51 V69 M214 51 V69 M464 46 V64 M464 116 V134" stroke="#0f172a" stroke-width="2.5"/>
+      <g fill="#334155"><circle cx="420" cy="95" r="4"/><circle cx="590" cy="125" r="4"/></g>
+      <g font-size="13" fill="#0f172a">
+        <text x="20" y="22" font-size="14" font-weight="700" fill="#15803d">Series = same current</text>
+        <text x="320" y="22" font-size="14" font-weight="700" fill="#dc2626">Parallel, no balancing</text>
+        <text x="55" y="106" text-anchor="middle" fill="#fff" font-weight="700">CC</text><text x="55" y="124" text-anchor="middle" fill="#fff" font-size="11">350mA</text>
+        <text x="355" y="106" text-anchor="middle" fill="#fff" font-weight="700">CC</text><text x="355" y="124" text-anchor="middle" fill="#fff" font-size="11">700mA</text>
+        <text x="150" y="196" text-anchor="middle" fill="#15803d" font-size="12">350 mA through every LED</text>
+        <text x="470" y="40" fill="#dc2626" font-size="12">Vf 3.1V → 480mA</text>
+        <text x="470" y="152" fill="#1d4ed8" font-size="12">Vf 3.3V → 220mA</text>
+        <text x="455" y="196" text-anchor="middle" fill="#dc2626" font-size="12">one opens → the other gets 700mA!</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সিরিজে একই পথ, তাই একই কারেন্ট — ড্রাইভার যা দেয় সবাই ঠিক তা-ই পায়। প্যারালালে কম Vf-ওয়ালা LED বেশি টেনে নেয়।</span><span class="en">In series there is one path, so one current — every LED gets exactly what the driver gives. In parallel the LED with the lower Vf grabs more.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">প্যারালালে সমস্যা কোথায়?</span><span class="en">What goes wrong in parallel?</span></h4>
+      <p><span class="bn">দুটো 1W LED প্যারালালে একটা 700mA ড্রাইভারে। একটার Vf 3.1V, অন্যটার 3.3V — কম Vf-ওয়ালাটা বেশি টানে (যেমন 480 বনাম 220mA), গরম হয়ে তার Vf আরও কমে, আরও টানে… তারপর সে খুলে গেলে বাকিটা পুরো 700mA পায় — সেটাও মরে। চেইন রিঅ্যাকশন!</span><span class="en">Two 1W LEDs in parallel on a 700mA driver. One has Vf 3.1V, the other 3.3V — the lower one grabs more (say 480 vs 220mA), heats up, its Vf drops further, it grabs even more… then it fails open and the survivor gets the full 700mA — and dies too. A chain reaction!</span></p></div>
+    <div class="card"><h4>✅ <span class="bn">ভালো উপায়</span><span class="en">Good ways</span></h4>
+      <ul>
+        <li><span class="bn">সব LED এক সিরিজ মালায়, একটা CC ড্রাইভারে — সবচেয়ে ভালো।</span><span class="en">All LEDs in one series string on one CC driver — the best.</span></li>
+        <li><span class="bn">প্যারালাল লাগলে প্রতিটা মালায় নিজের ছোট রেজিস্টর (1W LED-এ 1–2Ω, ~0.3–0.7V ফেলে) — ভাগ প্রায় সমান হয়।</span><span class="en">If you must go parallel, give each string its own small resistor (1–2Ω for 1W LEDs, dropping ~0.3–0.7V) — the sharing evens out.</span></li>
+        <li><span class="bn">অথবা প্রতিটা মালার নিজের CC সার্কিট (সার্কিট ২ খুব সস্তা!)।</span><span class="en">Or give each string its own CC circuit (circuit 2 is very cheap!).</span></li>
+        <li><span class="bn">10W/20W COB-এর ভেতরে কারখানায় মেলানো LED আছে — বাইরে থেকে দুটো COB প্যারালাল করবেন না। মূল ধারণা: <a href="#p-series-parallel" data-section="p-series-parallel">সিরিজ ও প্যারালাল প্রজেক্ট</a>।</span><span class="en">10W/20W COBs contain factory-matched LEDs — don't parallel two COBs yourself. The basics: <a href="#p-series-parallel" data-section="p-series-parallel">series &amp; parallel project</a>.</span></li>
+      </ul></div>
+  </div>
+
+  <h3>🧰 <span class="bn">যন্ত্রাংশ ও আনুমানিক দাম</span><span class="en">Parts &amp; approx. prices</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">যন্ত্রাংশ</span><span class="en">Part</span></th><th><span class="bn">মান / ধরন</span><span class="en">Value / type</span></th><th><span class="bn">কোন সার্কিটে</span><span class="en">Circuit</span></th><th><span class="bn">দাম (আনুমানিক)</span><span class="en">Price (approx)</span></th></tr>
+    <tr><td><span class="bn">5mm সাদা LED</span><span class="en">5mm white LED</span></td><td>3.0V, 20mA</td><td>1</td><td><span class="bn">৳2–3 প্রতিটা</span><span class="en">৳2–3 each</span></td></tr>
+    <tr><td><span class="bn">1W পাওয়ার LED (স্টার বোর্ডে)</span><span class="en">1W power LED (on star)</span></td><td>3.0–3.4V, 350mA</td><td>2, 3</td><td>৳20–35</td></tr>
+    <tr><td><span class="bn">3W পাওয়ার LED (স্টার বোর্ডে)</span><span class="en">3W power LED (on star)</span></td><td>3.2–3.6V, 700mA</td><td>4</td><td>৳40–70</td></tr>
+    <tr><td>10W COB LED</td><td>9–12V, ~900mA</td><td>4</td><td>৳60–120</td></tr>
+    <tr><td>BC547 + BD139</td><td>NPN</td><td>2</td><td>৳3 + ৳12</td></tr>
+    <tr><td>IRLZ44N</td><td><span class="bn">লজিক-লেভেল MOSFET</span><span class="en">logic-level MOSFET</span></td><td>2, 5</td><td><span class="bn">৳40–70 (নকল সাবধান)</span><span class="en">৳40–70 (beware fakes)</span></td></tr>
+    <tr><td>LM317T</td><td>TO-220</td><td>3</td><td>৳20–30</td></tr>
+    <tr><td><span class="bn">রেজিস্টর ¼W / 1–2W</span><span class="en">Resistors ¼W / 1–2W</span></td><td>E12</td><td><span class="bn">সব</span><span class="en">all</span></td><td>৳1 / ৳3–8</td></tr>
+    <tr><td><span class="bn">PT4115 LED ড্রাইভার মডিউল</span><span class="en">PT4115 LED driver module</span></td><td>6–30V, ≤1.2A</td><td>4</td><td>৳80–150</td></tr>
+    <tr><td><span class="bn">XL4015 CC/CV মডিউল</span><span class="en">XL4015 CC/CV module</span></td><td><span class="bn">5A বাক</span><span class="en">5A buck</span></td><td><span class="bn">4 (10W COB)</span><span class="en">4 (10W COB)</span></td><td>৳200–300</td></tr>
+    <tr><td><span class="bn">NE555 + 100k পট + 2×1N4148</span><span class="en">NE555 + 100k pot + 2×1N4148</span></td><td>PWM</td><td>5</td><td>৳30–50</td></tr>
+    <tr><td><span class="bn">হিটসিংক / পুরনো CPU কুলার</span><span class="en">Heatsink / old CPU cooler</span></td><td><span class="bn">অ্যালুমিনিয়াম</span><span class="en">aluminium</span></td><td>2–4</td><td>৳30–100 / ৳150–300</td></tr>
+    <tr><td><span class="bn">থার্মাল পেস্ট (ছোট টিউব)</span><span class="en">Thermal paste (small tube)</span></td><td>—</td><td>2–4</td><td>৳40–100</td></tr>
+    <tr><td><span class="bn">12V 2A অ্যাডাপ্টার</span><span class="en">12V 2A adapter</span></td><td>CV</td><td><span class="bn">সাপ্লাই</span><span class="en">supply</span></td><td>৳250–400</td></tr>
+  </table></div>
+
+  <h3>🧪 <span class="bn">নিজে করে দেখি: মিটারে LED-এর কারেন্ট মাপা</span><span class="en">Try it yourself: measure LED current with a meter</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 420 190" role="img" aria-label="9V battery, 470 ohm resistor, multimeter in series on the mA range with red lead towards plus and black lead towards the LED, red LED back to battery minus">
+        <path d="M40 96 V40 H90 M330 84 V150 H40 V106" fill="none" stroke="#334155" stroke-width="3"/>
+        <path d="M140 40 H198" stroke="#dc2626" stroke-width="3"/><path d="M242 40 H330 V70" fill="none" stroke="#111827" stroke-width="3"/>
+        <path d="M26 96 H54" stroke="#0f172a" stroke-width="3"/><path d="M33 106 H47" stroke="#0f172a" stroke-width="6"/>
+        <rect x="90" y="32" width="50" height="16" fill="#e7d3a8" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="220" cy="40" r="22" fill="#fde047" stroke="#334155" stroke-width="3"/>
+        <polygon points="321,70 339,70 330,84" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/><path d="M321 84 H339" stroke="#0f172a" stroke-width="2.5"/>
+        <g font-size="12" fill="#0f172a">
+          <text x="220" y="45" text-anchor="middle" font-size="14" font-weight="700">mA</text>
+          <text x="62" y="106" font-size="13">9V</text>
+          <text x="115" y="26" text-anchor="middle">470Ω</text>
+          <text x="150" y="78" text-anchor="middle" fill="#dc2626">red: mA jack</text>
+          <text x="285" y="78" text-anchor="middle">black: COM</text>
+          <text x="220" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">expect ≈ 15 mA</text>
+          <text x="346" y="82">red LED</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">কারেন্ট মাপতে মিটারকে সার্কিটের <b>পথের মধ্যে</b> (সিরিজে) বসাতে হয় — যেন পানির পাইপে মিটার লাগানো। হিসাব: (9 − 2) ÷ 470 ≈ 15mA।</span><span class="en">To measure current the meter must sit <b>in the path</b> (in series) — like a meter fitted into a water pipe. Expected: (9 − 2) ÷ 470 ≈ 15mA.</span></div>
+    </div>
+    <div class="card">
+      <ol class="steps">
+        <li><span class="bn">সার্কিট বানান (ছবির মতো, বা সার্কিট ১/২), হিসাবের কারেন্ট লিখে রাখুন।</span><span class="en">Build the circuit (as pictured, or circuit 1/2) and write down the expected current.</span></li>
+        <li><span class="bn">মিটারের কালো তার COM-এ, লাল তার <b>mA</b> সকেটে (সাধারণত 200mA পর্যন্ত); পাওয়ার LED হলে <b>10A</b> সকেটে। ডায়াল DC কারেন্ট (A⎓) রেঞ্জে।</span><span class="en">Black lead in COM, red lead in the <b>mA</b> socket (usually up to 200mA); for power LEDs use the <b>10A</b> socket. Dial on DC current (A⎓).</span></li>
+        <li><span class="bn">পাওয়ার বন্ধ করে এক জায়গায় সার্কিট খুলুন (যেমন রেজিস্টর আর LED-এর মাঝে), মিটারকে সেই ফাঁকে বসান: লাল + এর দিকে, কালো LED-এর দিকে।</span><span class="en">With power off, open the circuit at one point (e.g. between resistor and LED) and bridge the gap with the meter: red towards +, black towards the LED.</span></li>
+        <li><span class="bn">পাওয়ার দিন, পড়ুন। হিসাবের ±10%-এর মধ্যে হলে সার্কিট ঠিক আছে।</span><span class="en">Power on and read. Within ±10% of your calculation = the circuit is right.</span></li>
+        <li><span class="bn">শেষে পাওয়ার বন্ধ, মিটার সরিয়ে সার্কিট জোড়া দিন — আর লাল তার আবার V সকেটে ফেরত দিন!</span><span class="en">Finally power off, remove the meter, close the circuit — and move the red lead back to the V socket!</span></li>
+      </ol>
+      <p><span class="bn">💡 সহজ বিকল্প: সার্কিট না খুলে Rs-এর দুই পাশে ভোল্ট মাপুন — 0.6V ÷ 2.2Ω ≈ 270mA। মিটারের ব্যবহার: <a href="#e-multimeter" data-section="e-multimeter">মাল্টিমিটার</a>।</span><span class="en">💡 Easier option: without opening anything, measure the volts across Rs — 0.6V ÷ 2.2Ω ≈ 270mA. Meter basics: <a href="#e-multimeter" data-section="e-multimeter">multimeter</a>.</span></p>
+    </div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">মিটার বাঁচান</span><span class="en">Save your meter</span></b>
+    <p><span class="bn">কারেন্ট মোডে থাকা মিটার কখনো ব্যাটারি বা অ্যাডাপ্টারের দুই প্রান্তে সরাসরি ধরবেন না — মিটারের ভেতর দিয়ে শর্ট সার্কিট, ফিউজ বা মিটার নষ্ট। লাল তার mA সকেটে রেখে ভুলে ভোল্ট মাপতে গেলেও একই কাণ্ড। 10A সকেটে বড় কারেন্ট ১০ সেকেন্ডের বেশি নয়।</span><span class="en">Never put a meter in current mode straight across a battery or adapter — it's a short circuit through the meter, and the fuse or meter dies. Forgetting the red lead in the mA socket and then measuring volts does the same. Keep high currents on the 10A socket under 10 seconds.</span></p>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক / সমাধান</span><span class="en">Check / fix</span></th></tr>
+    <tr><td><span class="bn">LED জ্বলে না</span><span class="en">LED doesn't light</span></td><td><span class="bn">LED উল্টো; LM317 পিন ভুল (ADJ-OUT-IN); BD139/IRLZ44N পিন ভুল; খোলা জোড়া</span><span class="en">LED reversed; LM317 pins wrong (ADJ-OUT-IN); BD139/IRLZ44N pins wrong; open joint</span></td><td><span class="bn">পিনআউট মিলান; ডায়োড মোডে LED টেস্ট; সোল্ডার আবার দিন</span><span class="en">Check pinouts; diode-test the LED; reflow the joints</span></td></tr>
+    <tr><td><span class="bn">আলো কম</span><span class="en">LED dim</span></td><td><span class="bn">Rs বড়; বাড়তি ভোল্ট কম (LM317 ড্রপআউট, দুর্বল ব্যাটারি); সরু তার/ব্রেডবোর্ড</span><span class="en">Rs too big; too little spare voltage (LM317 dropout, weak battery); thin wires/breadboard</span></td><td><span class="bn">Rs-এ ভোল্ট মাপুন: ~0.6V / 1.25V / 0.1V হওয়া উচিত; লোডসহ সাপ্লাই মাপুন</span><span class="en">Measure V across Rs: should be ~0.6V / 1.25V / 0.1V; measure the supply under load</span></td></tr>
+    <tr><td><span class="bn">রেজিস্টর/ট্রানজিস্টর খুব গরম</span><span class="en">Resistor/transistor very hot</span></td><td><span class="bn">(Vin − Vleds) অনেক বেশি; রেজিস্টরের ওয়াট কম</span><span class="en">(Vin − Vleds) too large; resistor wattage too low</span></td><td><span class="bn">P = V × I হিসাব; সিরিজে LED বাড়ান, সাপ্লাই কমান, বড় ওয়াট বা বাক নিন</span><span class="en">Work out P = V × I; add LEDs in series, lower the supply, use a bigger W or a buck</span></td></tr>
+    <tr><td><span class="bn">ফ্লিকার/কাঁপুনি</span><span class="en">Flicker</span></td><td><span class="bn">ব্রেডবোর্ডের ঢিলা জোড়; PWM ফ্রিকোয়েন্সি কম; PT4115-এর ইনপুট LED ভোল্টের খুব কাছে; দুর্বল অ্যাডাপ্টার</span><span class="en">Loose breadboard contacts; PWM frequency too low; PT4115 input too close to LED voltage; weak adapter</span></td><td><span class="bn">তার নেড়ে দেখুন; ফ্রিকোয়েন্সি বাড়ান; সার্কিটের কাছে 100µF দিন; বড় সাপ্লাই</span><span class="en">Wiggle test; raise the frequency; add 100µF near the circuit; bigger supply</span></td></tr>
+    <tr><td><span class="bn">LED তাড়াতাড়ি মরে</span><span class="en">LED dies quickly</span></td><td><span class="bn">হিটসিংক নেই; কারেন্ট বেশি (Rs ভুল, যেমন 2.2-এর জায়গায় 0.22Ω); চালু অবস্থায় জোড়া; প্যারালাল ব্যালান্স ছাড়া</span><span class="en">No heatsink; current too high (wrong Rs, e.g. 0.22 instead of 2.2Ω); hot-plugged; parallel without balancing</span></td><td><span class="bn">আগে ডামি লোডে কারেন্ট মাপুন; হিটসিংক + পেস্ট; সব সিরিজে</span><span class="en">Measure current on a dummy load first; heatsink + paste; go all-series</span></td></tr>
+    <tr><td><span class="bn">গরম হলে কারেন্ট একটু কমে (সার্কিট ২)</span><span class="en">Current drops a bit when warm (circuit 2)</span></td><td><span class="bn">স্বাভাবিক: গরমে Q1-এর 0.6V প্রতি °C-এ ~2mV কমে</span><span class="en">Normal: Q1's 0.6V falls ~2mV per °C as it warms</span></td><td><span class="bn">Q1-কে Q2/হিটসিংক থেকে দূরে রাখুন — এটা আসলে নিরাপদ দিকের আচরণ</span><span class="en">Keep Q1 away from Q2/the heatsink — this is actually the safe direction</span></td></tr>
+    <tr><td><span class="bn">PWM-এ MOSFET গরম</span><span class="en">MOSFET hot in PWM</span></td><td><span class="bn">লজিক-লেভেল নয় (IRFZ44N) 5V-এ; 10k পুল-ডাউন নেই; নকল MOSFET</span><span class="en">Not logic-level (IRFZ44N) on 5V; no 10k pull-down; fake MOSFET</span></td><td><span class="bn">IRLZ44N নিন; গেট-সোর্স ভোল্ট মাপুন</span><span class="en">Use an IRLZ44N; measure gate-source voltage</span></td></tr>
+  </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">"0.6 আর 1.25 কোথা থেকে এল?"</span><span class="en">"Where do 0.6 and 1.25 come from?"</span></h4>
+      <p><span class="bn">0.6V হলো BC547-এর বেস-এমিটারের "দরজা খোলার" ভোল্ট — Rs-এ 0.6V হলেই সে জাগে। 1.25V হলো LM317-এর ভেতরের রেফারেন্স। দুই ক্ষেত্রেই: R-এর উপর স্থির ভোল্ট → R দিয়ে স্থির কারেন্ট (I = V ÷ R, ওহমের সূত্র!)।</span><span class="en">0.6V is the BC547's base-emitter "door-opening" voltage — it wakes up when Rs reaches 0.6V. 1.25V is the LM317's internal reference. Either way: a fixed voltage across R → a fixed current through R (I = V ÷ R, Ohm's law!).</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"সাপ্লাই বাড়ালে আলো বাড়বে?"</span><span class="en">"Will a higher supply make it brighter?"</span></h4>
+      <p><span class="bn">কনস্ট্যান্ট-কারেন্ট সার্কিটে না — শুধু বাড়তি তাপ (লিনিয়ার) বা প্রায় কিছুই না (বাক)। শুধু-রেজিস্টর সার্কিটে হ্যাঁ — আর সেটাই বিপদ।</span><span class="en">Not with a constant-current circuit — just more heat (linear) or almost no change (buck). With a resistor-only circuit, yes — and that's the danger.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"IRFZ44N আর IRLZ44N কি একই?"</span><span class="en">"Are IRFZ44N and IRLZ44N the same?"</span></h4>
+      <p><span class="bn">না। "L" = লজিক-লেভেল: 4–5V গেটেই পুরো চালু। IRFZ44N পুরো চালু হতে ~10V চায় — Arduino-র 5V-এ আধা-চালু থেকে গরম হয়। 5V/3.3V কন্ট্রোলারে সবসময় লজিক-লেভেল MOSFET।</span><span class="en">No. "L" = logic level: fully on with a 4–5V gate. The IRFZ44N needs ~10V to turn fully on — on an Arduino's 5V it sits half-on and heats up. With 5V/3.3V controllers always use a logic-level MOSFET.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"রেজিস্টর বা LM317 কি − দিকেও বসে?"</span><span class="en">"Can the resistor or LM317 go on the − side?"</span></h4>
+      <p><span class="bn">সিরিজ রেজিস্টর যেকোনো দিকে বসে। LM317 + R একটা দুই-প্রান্তের "কারেন্ট লিমিটার" — LED-এর উপরে বা নিচে দুই জায়গাতেই চলে, শুধু IN থাকবে + এর দিকে। টু-ট্রানজিস্টর সার্কিট যেভাবে আঁকা (LED-এর নিচে) সেভাবেই।</span><span class="en">A series resistor can go either side. LM317 + R is a two-terminal "current limiter" — it works above or below the LEDs, as long as IN faces +. The two-transistor circuit goes exactly as drawn (below the LED).</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"টেস্টের জন্য হিটসিংক ছাড়া চালাই?"</span><span class="en">"Can I test without a heatsink?"</span></h4>
+      <p><span class="bn">1W LED কয়েক সেকেন্ড চলবে, কিন্তু পূর্ণ কারেন্টে আধা মিনিটেই চিপ খুব গরম। টেস্ট করুন কম কারেন্টে (যেমন 100mA) বা আগে হিটসিংকে বসিয়ে। 3W/10W কখনো হিটসিংক ছাড়া নয়।</span><span class="en">A 1W LED survives a few seconds, but at full current the chip is very hot within half a minute. Test at low current (e.g. 100mA) or mount it first. Never run 3W/10W without a heatsink.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"ব্রেডবোর্ডে পাওয়ার LED চলবে?"</span><span class="en">"Is a breadboard OK for power LEDs?"</span></h4>
+      <p><span class="bn">300mA পর্যন্ত ছোট টেস্ট চলে, কিন্তু ব্রেডবোর্ডের ক্লিপ ঢিলা হয়ে গরম হয় আর আলো কাঁপে। স্থায়ী কাজে সোল্ডার করুন বা স্ক্রু টার্মিনাল ব্যবহার করুন।</span><span class="en">Short tests up to ~300mA are fine, but breadboard clips loosen, warm up and cause flicker. For anything permanent, solder it or use screw terminals.</span></p></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
+    <ul>
+      <li><span class="bn">নতুন সার্কিটে দামি LED-এর আগে "ডামি লোড" দিন — যেমন ৪টা 1N4007 সিরিজে (~3–3.4V, একটা সাদা LED-এর মতো) — আর কারেন্ট মেপে নিন।</span><span class="en">Before a pricey LED, try a "dummy load" — e.g. four 1N4007s in series (~3–3.4V, like one white LED) — and measure the current.</span></li>
+      <li><span class="bn">কারেন্ট দেখার সবচেয়ে সহজ উপায়: Rs-এর দুই পাশে ভোল্ট মাপুন → I = V ÷ Rs।</span><span class="en">Quickest way to see the current: measure the volts across Rs → I = V ÷ Rs.</span></li>
+      <li><span class="bn">ব্যাটারি লাইটে দক্ষতাই সব — সাপ্লাই LED-এর ভোল্টের চেয়ে অনেক বেশি হলে বাক মডিউল নিন।</span><span class="en">In battery lights efficiency is everything — when the supply is far above the LED voltage, use a buck module.</span></li>
+      <li><span class="bn">LED-কে রেটিং-এর 70–85% কারেন্টে চালান — আলো সামান্য কম, আয়ু অনেক বেশি। পুরো প্রজেক্ট আইডিয়া: <a href="#s-fun-usb-lamp" data-section="s-fun-usb-lamp">USB LED ল্যাম্প</a>, <a href="#s-fun-joule-thief" data-section="s-fun-joule-thief">জুল থিফ</a>।</span><span class="en">Run LEDs at 70–85% of their rated current — a little less light, a lot more life. Full project ideas: <a href="#s-fun-usb-lamp" data-section="s-fun-usb-lamp">USB LED lamp</a>, <a href="#s-fun-joule-thief" data-section="s-fun-joule-thief">Joule thief</a>.</span></li>
+    </ul>
+  </div>
+
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: "কখনো-বেশি-না" LED টেস্টার</span><span class="en">Kids corner: the "never-too-much" LED tester</span></b>
+    <p><span class="bn">৯V ব্যাটারি → LM317-এর IN; OUT আর ADJ-এর মাঝে 68Ω; ADJ থেকে যেকোনো 5mm LED → ব্যাটারির −। এবার লাল, নীল, সাদা — যেকোনো LED লাগাও, মিটার প্রায় একই ~18mA দেখাবে! কারণ LM317 নিজে ভোল্ট বদলে কারেন্ট ঠিক রাখে। (সোল্ডারিং বড়দের সাহায্যে করো।)</span><span class="en">9V battery → LM317 IN; 68Ω between OUT and ADJ; from ADJ any 5mm LED → battery −. Now plug in red, blue, white — any LED — and the meter shows about the same ~18mA every time! The LM317 changes its voltage by itself to hold the current. (Do the soldering with an adult.)</span></p>
+  </div>
+
+  <script>
+  (function () {
+    var P = 's-led-circuits-';
+    function el(id) { return document.getElementById(P + id); }
+    var E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+    var REF = { lm317: 1.25, tt: 0.6, pt: 0.1 };
+    var OVER = { lm317: 2.0, tt: 0.8, pt: 1.9 };
+    function decade(r) { return Math.pow(10, Math.floor(Math.log10(r))); }
+    function nearE12(r) {
+      var d = decade(r), best = d, bd = 1e9;
+      for (var k = 0; k < E12.length; k++) {
+        var c = E12[k] * d, x = Math.abs(Math.log(c / r));
+        if (x < bd) { bd = x; best = c; }
+      }
+      return best;
+    }
+    function upE12(r) {
+      var d = decade(r);
+      for (var k = 0; k < E12.length; k++) { if (E12[k] * d >= r * 0.999) { return E12[k] * d; } }
+      return 10 * d;
+    }
+    function fmtR(x) { return parseFloat(x.toPrecision(3)) + 'Ω'; }
+    function both(bn, en) { return '<span class="hint"><span class="bn">' + bn + '</span><span class="en">' + en + '</span></span>'; }
+    function rating(pw) {
+      var w = [[0.25, '¼W'], [0.5, '½W'], [1, '1W'], [2, '2W'], [3, '3W'], [5, '5W'], [10, '10W']];
+      for (var k = 0; k < w.length; k++) { if (pw * 2 <= w[k][0]) { return w[k][1]; } }
+      return '10W+';
+    }
+    function sink(pw) {
+      if (pw < 0.5) { return both('হিটসিংক লাগবে না (হালকা গরম)', 'no heatsink needed (just warm)'); }
+      if (pw < 1.5) { return both('ছোট ক্লিপ-অন হিটসিংক', 'small clip-on heatsink'); }
+      if (pw < 5) { return both('বড় ফিনওয়ালা হিটসিংক', 'large finned heatsink'); }
+      return both('অনেক তাপ — বাক (PT4115) নিন', 'too much heat — use a buck (PT4115)');
+    }
+    function calc() {
+      var t = el('type').value, ma = parseFloat(el('i').value), vin = parseFloat(el('vin').value);
+      var vf = parseFloat(el('vf').value), n = parseInt(el('n').value, 10), out = el('out');
+      if (!(ma > 0) || !(vin > 0) || !(vf > 0) || !(n >= 1)) {
+        out.innerHTML = '⚠️ ' + both('সব ঘরে সঠিক সংখ্যা দিন', 'Enter valid numbers in every box');
+        return;
+      }
+      var i = ma / 1000, vref = REF[t], vl = n * vf, lines = [];
+      var r = vref / i, rn = nearE12(r), inear = vref / rn, pr = vref * inear;
+      lines.push('R = ' + vref + 'V ÷ ' + ma + 'mA = ' + fmtR(r) + ' → ' + both('নিকটতম E12', 'nearest E12') + ': ' + '<b>' + fmtR(rn) + '</b> → I ≈ <b>' + (inear * 1000).toFixed(0) + 'mA</b>');
+      if (inear > i * 1.05) {
+        var ru = upE12(r), pct = ((inear / i - 1) * 100).toFixed(0);
+        lines.push('⚠️ ' + both('এটা লক্ষ্যের চেয়ে ' + pct + '% বেশি। LED-এর সর্বোচ্চ সীমায় থাকলে পরের বড় মান নিন', 'That is ' + pct + '% above target. If that is the LED limit, take the next higher value') + ': ' + '<b>' + fmtR(ru) + '</b> → ' + (vref / ru * 1000).toFixed(0) + 'mA');
+      }
+      lines.push(both('রেজিস্টরের তাপ', 'Resistor heat') + ': ' + vref + 'V × ' + (inear * 1000).toFixed(0) + 'mA ≈ ' + pr.toFixed(2) + 'W → <b>' + rating(pr) + '</b>');
+      var need = vl + vref + OVER[t];
+      if (t === 'pt') { need = Math.max(6, need); }
+      lines.push(both('LED মালা', 'LED string') + ': ' + n + ' × ' + vf + 'V = ' + vl.toFixed(1) + 'V · ' + both('দরকারি সাপ্লাই', 'supply needed') + ' ≥ ' + need.toFixed(1) + 'V');
+      if (vin < need) {
+        lines.push('❌ ' + both('সাপ্লাই কম — কারেন্ট ঠিক থাকবে না। LED কমান বা সাপ্লাই বাড়ান' + (t === 'lm317' ? ' (অথবা টু-ট্রানজিস্টর নিন, ~1V লাগে)' : '') + '।', 'Supply too low — the current will not regulate. Use fewer LEDs or a higher supply' + (t === 'lm317' ? ' (or the two-transistor circuit, needs only ~1V)' : '') + '.'));
+      } else if (t === 'pt') {
+        var pled = vl * inear, pin = pled / 0.9;
+        lines.push(both('বাক: LED পায়', 'Buck: LEDs get') + ' ' + pled.toFixed(2) + 'W · ' + both('ইনপুট', 'input') + ' ≈ ' + pin.toFixed(2) + 'W (' + (pin / vin * 1000).toFixed(0) + 'mA @ ' + vin + 'V) · ' + both('মডিউলে তাপ', 'module heat') + ' ≈ ' + (pin - pled).toFixed(2) + 'W · ' + both('দক্ষতা ~90%', 'efficiency ~90%'));
+      } else {
+        var pdev = (vin - vl - vref) * inear, ptot = (vin - vl) * inear, name = t === 'lm317' ? 'LM317' : 'Q2';
+        lines.push(both(name + '-এর তাপ ', name + ' heat ') + '(' + vin + ' − ' + vl.toFixed(1) + ' − ' + vref + ') × ' + inear.toFixed(3) + 'A ≈ <b>' + pdev.toFixed(2) + 'W</b> → ' + sink(pdev));
+        lines.push(both('মোট তাপ', 'Total heat') + ' ' + '(Vin − Vleds) × I = (' + vin + ' − ' + vl.toFixed(1) + ') × ' + inear.toFixed(3) + 'A ≈ ' + ptot.toFixed(2) + 'W · ' + both('দক্ষতা', 'efficiency') + ' ' + '<b>' + (vl / vin * 100).toFixed(0) + '%</b>');
+      }
+      if (t === 'lm317' && i > 1.5) { lines.push('⚠️ ' + both('LM317 সর্বোচ্চ 1.5A', 'LM317 maximum is 1.5A')); }
+      if (t === 'lm317' && i < 0.01) { lines.push('⚠️ ' + both('~10mA-এর নিচে LM317 ঠিকমতো নিয়ন্ত্রণ নাও করতে পারে', 'Below ~10mA an LM317 may not regulate')); }
+      if (t === 'lm317' && vin - vl > 40) { lines.push('⚠️ ' + both('LM317-এর উপর 40V-এর বেশি নয়', 'No more than 40V across an LM317')); }
+      if (t === 'tt' && i > 1) { lines.push('⚠️ ' + both('1A-এর বেশি হলে Q2 হিসেবে হিটসিংকে IRLZ44N নিন', 'Above 1A use an IRLZ44N on a heatsink for Q2')); }
+      if (t === 'pt' && i > 1.2) { lines.push('⚠️ ' + both('PT4115 সর্বোচ্চ 1.2A', 'PT4115 maximum is 1.2A')); }
+      if (t === 'pt' && vin > 30) { lines.push('⚠️ ' + both('PT4115-এর ইনপুট সর্বোচ্চ 30V', 'PT4115 input maximum is 30V')); }
+      out.innerHTML = lines.join('<br>');
+    }
+    ['type', 'i', 'vin', 'vf', 'n'].forEach(function (k) { el(k).addEventListener('input', calc); el(k).addEventListener('change', calc); });
+    el('go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+</section>

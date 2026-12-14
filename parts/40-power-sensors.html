@@ -166,6 +166,123 @@
     <span class="bn">ব্যাটারি সাধারণ ময়লার সাথে আগুনে বা পানিতে ফেলবেন না। আলাদা প্যাকেটে জমিয়ে রিসাইক্লিং দোকান বা ব্যাটারি দোকানে দিন (লেড-অ্যাসিড ব্যাটারি দোকানে এক্সচেঞ্জ-এ দাম পাওয়া যায়)। লিথিয়াম সেলের টার্মিনালে টেপ লাগিয়ে রাখুন।</span><span class="en">Don't throw batteries in fire, water or general rubbish. Collect separately and give to a recycler/battery shop (lead-acid batteries get exchange value at shops). Tape the terminals of lithium cells.</span>
   </div>
 
+  <h3>⚡ <span class="bn">mAh বনাম Wh — আসল শক্তি কত?</span><span class="en">mAh vs Wh — how much energy really?</span></h3>
+  <p><span class="bn">mAh বলে কত কারেন্ট কতক্ষণ — কিন্তু কোন ভোল্টে, তা বলে না। আসল জমানো শক্তি মাপতে লাগে <b>Wh (ওয়াট-আওয়ার) = V × Ah</b>। একই "10000mAh" লেখা — 3.7V সেলে 37Wh, অথচ 12V ব্যাটারিতে 120Wh, তিন গুণেরও বেশি! পানির উপমায়: mAh = ট্যাংকে কত পানি, V = ট্যাংক কত উঁচুতে; Wh = দুটো মিলিয়ে আসল কাজের ক্ষমতা।</span><span class="en">mAh tells how much current for how long — but not at what voltage. To measure the real stored energy you need <b>Wh (watt-hours) = V × Ah</b>. The same "10000mAh" is 37Wh in a 3.7V cell but 120Wh in a 12V battery — more than three times! In the water analogy: mAh = how much water, V = how high the tank sits; Wh = the two together, the real ability to do work.</span></p>
+  <div class="card">
+    <h4>🧮 <span class="bn">উদাহরণ: 10000mAh পাওয়ার ব্যাংক ফোন কতবার চার্জ দেবে?</span><span class="en">Worked example: how many phone charges from a 10000mAh power bank?</span></h4>
+    <ol class="steps">
+      <li><span class="bn">গায়ের 10000mAh লেখা ভিতরের সেলের 3.7V ধরে: 10 × 3.7 = <b>37Wh</b>।</span><span class="en">The printed 10000mAh is at the inner cells' 3.7V: 10 × 3.7 = <b>37Wh</b>.</span></li>
+      <li><span class="bn">USB-র 5V বানাতে (বুস্ট) ~১৫% নষ্ট: 37 × 0.85 ≈ 31.5Wh → 5V-এ মাত্র ≈ <b>6300mAh</b>। (অনেক প্যাকে "Rated capacity 6000mAh" লেখা থাকে — এটাই সৎ সংখ্যা।)</span><span class="en">Boosting to USB 5V loses ~15%: 37 × 0.85 ≈ 31.5Wh → only ≈ <b>6300mAh</b> at 5V. (Many packs print "Rated capacity 6000mAh" — that's the honest number.)</span></li>
+      <li><span class="bn">ফোনের 5000mAh × 3.85V ≈ 19.3Wh; ফোনের চার্জিংয়েও ~১৫% নষ্ট: 31.5 × 0.85 ≈ 26.8Wh → 26.8 ÷ 19.3 ≈ <b>১.৪ বার</b> — দুইবার নয়!</span><span class="en">The phone's 5000mAh × 3.85V ≈ 19.3Wh; the phone's own charging loses ~15% too: 31.5 × 0.85 ≈ 26.8Wh → 26.8 ÷ 19.3 ≈ <b>1.4 charges</b> — not two!</span></li>
+    </ol>
+    <p><span class="bn">তুলনা: বাসার 12V 100Ah IPS ব্যাটারি = 1200Wh ≈ এমন ৩২টা পাওয়ার ব্যাংক। ✈️ বিমানে পাওয়ার ব্যাংক শুধু হাতের ব্যাগে; 100Wh পর্যন্ত চলে (20000mAh × 3.7V = 74Wh ✅), 100–160Wh হলে এয়ারলাইনের অনুমতি লাগে।</span><span class="en">Compare: a home 12V 100Ah IPS battery = 1200Wh ≈ 32 such power banks. ✈️ On a plane, power banks go in hand luggage only; up to 100Wh is allowed (20000mAh × 3.7V = 74Wh ✅), 100–160Wh needs airline approval.</span></p>
+  </div>
+
+  <h3>🚰 <span class="bn">C-রেট: কল কত বড় করে খুলছি?</span><span class="en">C-rate: how wide is the tap?</span></h3>
+  <p><span class="bn">C-রেট বলে ক্যাপাসিটির তুলনায় কত দ্রুত কারেন্ট নিচ্ছি (বা চার্জে দিচ্ছি)। <b>1C</b> = যে কারেন্টে পুরো ব্যাটারি ১ ঘণ্টায় খালি হয়। 2500mAh সেলে 1C = 2.5A, 0.5C = 1.25A (২ ঘণ্টা), 2C = 5A (৩০ মিনিট)। সীমার বেশি C-তে টানলে ব্যাটারি গরম হয়, ভোল্ট ঝপ করে নামে, আয়ু কমে।</span><span class="en">C-rate tells how fast you draw (or charge) compared with the capacity. <b>1C</b> = the current that empties the whole battery in 1 hour. For a 2500mAh cell, 1C = 2.5A, 0.5C = 1.25A (2 hours), 2C = 5A (30 minutes). Pull more C than it's made for and the battery heats up, its voltage sags and its life shortens.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 620 220" role="img" aria-label="Three equal tanks with small, medium and big taps: 0.5C empties in 2 hours, 1C in 1 hour, 2C in 30 minutes">
+      <text x="310" y="16" text-anchor="middle" font-size="14" fill="#334155">same 2500mAh tank — only the tap size changes</text>
+      <g fill="#93c5fd"><rect x="40" y="60" width="110" height="100"/><rect x="240" y="60" width="110" height="100"/><rect x="440" y="60" width="110" height="100"/></g>
+      <g fill="none" stroke="#334155" stroke-width="3"><path d="M40 50 V160 H150 V50"/><path d="M240 50 V160 H350 V50"/><path d="M440 50 V160 H550 V50"/></g>
+      <g fill="#94a3b8"><rect x="150" y="144" width="30" height="12"/><rect x="350" y="144" width="30" height="12"/><rect x="550" y="144" width="30" height="12"/></g>
+      <g fill="#1d4ed8"><rect x="174" y="156" width="4" height="48"/><rect x="370" y="156" width="8" height="48"/><rect x="562" y="156" width="16" height="48"/></g>
+      <g fill="#1d4ed8" opacity="0.5"><ellipse cx="176" cy="206" rx="12" ry="4"/><ellipse cx="374" cy="206" rx="16" ry="5"/><ellipse cx="570" cy="206" rx="24" ry="6"/></g>
+      <g font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="95" y="40">0.5C = 1.25A</text><text x="295" y="40">1C = 2.5A</text><text x="495" y="40">2C = 5A</text></g>
+      <g font-size="13" fill="#0f172a" text-anchor="middle"><text x="95" y="114">2500mAh</text><text x="295" y="114">2500mAh</text><text x="495" y="114">2500mAh</text></g>
+      <g font-size="14" fill="#0f172a" text-anchor="middle"><text x="95" y="186">empties in 2 h</text><text x="295" y="186">in 1 h</text><text x="495" y="186">in 30 min</text></g>
+    </svg>
+    <div class="caption"><span class="bn">ট্যাংক একই, শুধু কল (কারেন্ট) বড়-ছোট। বড় কল = দ্রুত খালি = বেশি C। প্রতিটা ব্যাটারির একটা নিরাপদ "সর্বোচ্চ কল" আছে — নিচের টেবিল দেখুন।</span><span class="en">Same tank, only the tap (current) changes. Bigger tap = empties faster = higher C. Every battery has a safe "biggest tap" — see the table below.</span></div>
+  </div>
+  <p><span class="bn">উদাহরণ: রোবট গাড়ির দুই মোটর স্টার্টে মিলে 3A টানে, ব্যাটারি 2500mAh 18650 → 3 ÷ 2.5 = 1.2C ✅। ড্রোন 1300mAh ব্যাটারি থেকে 30A টানে → 23C — শুধু হাই-C LiPo পারে, সাধারণ সেল গরম হয়ে ফুলে যাবে। IPS ব্যাটারির গায়ে "C20" মানে 100Ah পাওয়া যায় 5A করে ২০ ঘণ্টা টানলে; জোরে টানলে কম পাবেন।</span><span class="en">Example: a robot car's two motors pull 3A together at start, battery is a 2500mAh 18650 → 3 ÷ 2.5 = 1.2C ✅. A drone pulls 30A from 1300mAh → 23C — only a high-C LiPo can, an ordinary cell would overheat and swell. "C20" on an IPS battery means you get 100Ah only when drawing 5A for 20 hours; draw harder and you get less.</span></p>
+
+  <h3>🧪 <span class="bn">কেমিস্ট্রি তুলনা — ভোল্টের বাইরে</span><span class="en">Chemistry compared — beyond voltage</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধরন</span><span class="en">Type</span></th><th><span class="bn">নমিনাল V (পূর্ণ / খালি)</span><span class="en">Nominal V (full / empty)</span></th><th>Wh/kg</th><th><span class="bn">চার্জ সাইকেল</span><span class="en">Cycles</span></th><th><span class="bn">আরামদায়ক ডিসচার্জ</span><span class="en">Comfortable discharge</span></th><th><span class="bn">দুর্বলতা</span><span class="en">Weak spot</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">অ্যালকালাইন AA</span><span class="en">Alkaline AA</span></td><td>1.5V (1.6 / 1.0)</td><td>100–150</td><td><span class="bn">১ (একবার)</span><span class="en">1 (single use)</span></td><td>≤0.2C (~0.5A)</td><td><span class="bn">লিক করে, বেশি কারেন্টে দ্রুত শেষ</span><span class="en">Leaks; dies fast at high current</span></td><td><span class="bn">৩০–১০০ / টি</span><span class="en">30–100 each</span></td></tr>
+    <tr><td>NiMH AA</td><td>1.2V (1.4 / 1.0)</td><td>60–100</td><td>500–1000</td><td>~1C</td><td><span class="bn">নিজে নিজে চার্জ কমে (LSD টাইপ ভালো)</span><span class="en">Self-discharges (LSD type is better)</span></td><td><span class="bn">১৫০–৩৫০ / টি</span><span class="en">150–350 each</span></td></tr>
+    <tr><td><span class="bn">লেড-অ্যাসিড 12V</span><span class="en">Lead-acid 12V</span></td><td><span class="bn">2V/সেল × 6</span><span class="en">2V/cell × 6</span></td><td>30–40</td><td><span class="bn">৩০০–১২০০ (ধরন ও গভীরতা অনুযায়ী)</span><span class="en">300–1200 (type &amp; depth)</span></td><td>0.05–0.2C</td><td><span class="bn">ভারী; খালি ফেলে রাখলে সালফেশন</span><span class="en">Heavy; sulphates if left flat</span></td><td><span class="bn">১২,০০০–২২,০০০ (100Ah)</span><span class="en">12,000–22,000 (100Ah)</span></td></tr>
+    <tr><td>Li-ion 18650</td><td>3.6–3.7V (4.2 / 3.0)</td><td>200–260</td><td>300–1000</td><td><span class="bn">1–3C (হাই-ড্রেন ~8C)</span><span class="en">1–3C (high-drain ~8C)</span></td><td><span class="bn">অপব্যবহারে আগুন; BMS লাগে</span><span class="en">Fire if abused; needs a BMS</span></td><td><span class="bn">৩০০–৬০০ / আসল সেল</span><span class="en">300–600 per genuine cell</span></td></tr>
+    <tr><td>LiFePO4</td><td>3.2V (3.65 / 2.5)</td><td>90–160</td><td>2000–6000</td><td>1–3C</td><td><span class="bn">দাম বেশি; আলাদা চার্জার ভোল্ট</span><span class="en">Costly; needs its own charge voltage</span></td><td><span class="bn">৩৫,০০০–৬০,০০০ (12V 100Ah)</span><span class="en">35,000–60,000 (12V 100Ah)</span></td></tr>
+  </table></div>
+  <p><span class="bn">LiFePO4 অনেক নিরাপদ (সহজে আগুন ধরে না) আর ১০ গুণ বেশি সাইকেল চলে — তাই সোলার আর আধুনিক IPS-এ লেড-অ্যাসিডের জায়গা নিচ্ছে। 4 সেল সিরিজে = 12.8V, লেড-অ্যাসিডের প্রায় সমান।</span><span class="en">LiFePO4 is much safer (hard to set on fire) and lasts up to 10× more cycles — that's why it is replacing lead-acid in solar and modern IPS. 4 cells in series = 12.8V, close to lead-acid.</span></p>
+
+  <h3>🥛 <span class="bn">চার্জ হয় কীভাবে? গ্লাসে পানি ভরার মতো</span><span class="en">How charging works: like filling a glass</span></h3>
+  <p><span class="bn">লিথিয়াম চার্জ হয় দুই ধাপে। <b>CC (কনস্ট্যান্ট কারেন্ট)</b>: কল পুরো খুলে দ্রুত ভরা — কারেন্ট স্থির, ভোল্ট বাড়তে থাকে। ভোল্ট 4.2V ছুঁলে <b>CV (কনস্ট্যান্ট ভোল্টেজ)</b>: কানার কাছে এসে আস্তে আস্তে ঢালা — ভোল্ট 4.2V-এ স্থির, কারেন্ট কমতে থাকে। কারেন্ট ~0.1C-এ নামলে চার্জ শেষ। মোবাইল "দ্রুত ৮০%, তারপর ধীরে" — এজন্যই।</span><span class="en">Lithium charges in two stages. <b>CC (constant current)</b>: tap fully open, filling fast — current stays fixed while the voltage climbs. When it reaches 4.2V, <b>CV (constant voltage)</b>: near the brim you pour slowly — voltage held at 4.2V while the current falls. When the current drops to ~0.1C, charging is done. That's why phones go "fast to 80%, then slow".</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Filling a glass fast then slowly, next to a CC/CV graph of voltage and current over time">
+      <g fill="#94a3b8"><rect x="20" y="26" width="72" height="12"/><rect x="170" y="26" width="72" height="12"/></g>
+      <rect x="80" y="38" width="12" height="104" fill="#1d4ed8"/>
+      <g fill="#1d4ed8"><circle cx="236" cy="50" r="3"/><circle cx="236" cy="64" r="3"/></g>
+      <g fill="#93c5fd"><polygon points="47,140 123,140 118,190 52,190"/><polygon points="191,88 279,88 268,190 202,190"/></g>
+      <g fill="none" stroke="#334155" stroke-width="3"><polyline points="40,80 52,190 118,190 130,80"/><polyline points="190,80 202,190 268,190 280,80"/></g>
+      <g font-size="14" text-anchor="middle"><text x="85" y="210" font-weight="700" fill="#1d4ed8">1. CC: full flow</text><text x="85" y="228" fill="#0f172a">fast to ~80%</text>
+        <text x="235" y="210" font-weight="700" fill="#16a34a">2. CV: slow drip</text><text x="235" y="228" fill="#0f172a">gently to full</text></g>
+      <g stroke="#334155" stroke-width="2"><line x1="360" y1="30" x2="360" y2="190"/><line x1="360" y1="190" x2="625" y2="190"/></g>
+      <line x1="460" y1="30" x2="460" y2="190" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M360 130 C390 100, 430 75, 460 62 H620" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M360 95 H460 C495 150, 540 172, 600 178" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <line x1="600" y1="170" x2="600" y2="190" stroke="#0f172a" stroke-width="2"/>
+      <g font-size="13" text-anchor="end"><text x="354" y="66" fill="#dc2626">4.2V</text><text x="354" y="99" fill="#1d4ed8">1A</text></g>
+      <g font-size="14" font-weight="700" text-anchor="middle"><text x="410" y="26" fill="#1d4ed8">CC</text><text x="540" y="26" fill="#16a34a">CV</text></g>
+      <g font-size="13"><text x="530" y="56" fill="#dc2626">voltage</text><text x="555" y="148" fill="#1d4ed8">current</text><text x="470" y="208" fill="#0f172a">time →</text><text x="625" y="208" fill="#0f172a" text-anchor="end">stop</text></g>
+    </svg>
+    <div class="caption"><span class="bn">বাঁয়ে উপমা, ডানে আসল গ্রাফ (একটা সেল, 1A চার্জার)। লাল = ভোল্ট, নীল = কারেন্ট। TP4056 আর মোবাইল চার্জার এভাবেই কাজ করে। বিস্তারিত ও মাল্টি-সেল চার্জিং: <a href="#m-bms" data-section="m-bms">BMS পেজ</a>।</span><span class="en">Analogy on the left, the real graph on the right (one cell, 1A charger). Red = voltage, blue = current. TP4056 modules and phone chargers work exactly like this. Details and multi-cell charging: <a href="#m-bms" data-section="m-bms">BMS page</a>.</span></div>
+  </div>
+  <ul class="check">
+    <li><span class="bn"><b>লেড-অ্যাসিড (IPS):</b> তিন ধাপ — বাল্ক (CC) → অ্যাবজর্পশন ~14.4V → ফ্লোট ~13.6V (ভরা ব্যাটারিকে হালকা চাপে ধরে রাখা)।</span><span class="en"><b>Lead-acid (IPS):</b> three stages — bulk (CC) → absorption ~14.4V → float ~13.6V (holding a full battery topped up gently).</span></li>
+    <li><span class="bn"><b>NiMH:</b> CV ধাপ নেই — স্মার্ট চার্জার ভোল্টের ছোট পতন (−ΔV) বা তাপ দেখে থামে। সস্তা টাইমার চার্জারে দিনের পর দিন ফেলে রাখবেন না।</span><span class="en"><b>NiMH:</b> no CV stage — a smart charger stops on a small voltage dip (−ΔV) or temperature rise. Don't leave cells for days in a cheap timer charger.</span></li>
+    <li><span class="bn"><b>চার্জের গতি:</b> Li-ion সাধারণত 0.5C (সর্বোচ্চ ~1C), লেড-অ্যাসিড 0.1–0.2C (100Ah-এ 10–20A)।</span><span class="en"><b>Charge speed:</b> Li-ion usually 0.5C (max ~1C), lead-acid 0.1–0.2C (10–20A for 100Ah).</span></li>
+  </ul>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">"৳১২০-তে 9900mAh 18650 — দারুণ দাম!"</span><span class="en">"A 9900mAh 18650 for ৳120 — what a deal!"</span></h4>
+      <p><span class="bn">নকল। আসল 18650 সর্বোচ্চ ~৩৫০০mAh। ওজন মাপুন: আসল সেল ~৪৫–৫০ গ্রাম; নকল ২০–৩৫ গ্রাম, ভিতরে অনেক সময় ছোট সেল আর বালি! Samsung, LG, Molicel, Panasonic — বিশ্বস্ত দোকান থেকে, ৳৩০০+।</span><span class="en">Fake. A real 18650 tops out around ~3500mAh. Weigh it: a genuine cell is ~45–50g; fakes are 20–35g, sometimes a small cell plus sand inside! Buy Samsung, LG, Molicel or Panasonic from a trusted shop, ৳300+.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"10000mAh পাওয়ার ব্যাংক = 5000mAh ফোন ২ বার"</span><span class="en">"10000mAh power bank = two charges of a 5000mAh phone"</span></h4>
+      <p><span class="bn">না, প্রায় ১.৪ বার। গায়ের mAh 3.7V-এ লেখা, USB 5V-এ রূপান্তরে আর ফোনের চার্জিংয়ে ক্ষতি হয় (উপরের উদাহরণ)।</span><span class="en">No, about 1.4. The printed mAh is at 3.7V, and converting to USB 5V plus the phone's own charging both lose energy (see the example above).</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"IPS ব্যাটারির পানি কমলে কলের পানি বা এসিড দিই"</span><span class="en">"When the IPS battery is low, top up with tap water or acid"</span></h4>
+      <p><span class="bn">কখনো না। শুধু <b>ডিস্টিল্ড (ব্যাটারি) পানি</b>, দাগ পর্যন্ত। কলের পানির খনিজ প্লেট নষ্ট করে; এসিড দিলে ঘনত্ব বেড়ে প্লেট ক্ষয় হয়। গ্লাভস ও চশমা পরুন।</span><span class="en">Never. Only <b>distilled (battery) water</b>, up to the mark. Minerals in tap water ruin the plates; extra acid makes it too strong and eats them. Wear gloves and glasses.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"2A চার্জার 1A-র যন্ত্রে জোর করে 2A ঢুকিয়ে নষ্ট করবে"</span><span class="en">"A 2A charger forces 2A into a 1A device and kills it"</span></h4>
+      <p><span class="bn">না। চার্জারের A মানে "সর্বোচ্চ কত দিতে পারে" — যন্ত্র যতটুকু দরকার ততটুকুই নেয়। শুধু <b>ভোল্ট</b> মিলতে হবে (5V যন্ত্রে 12V অ্যাডাপ্টার নয়!)।</span><span class="en">No. A charger's A rating is "the most it can give" — the device takes only what it needs. Only the <b>voltage</b> must match (no 12V adapter on a 5V device!).</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"লিথিয়াম ব্যাটারি ০% পর্যন্ত চালিয়ে তারপর চার্জ দিতে হয়"</span><span class="en">"Run lithium down to 0% before charging"</span></h4>
+      <p><span class="bn">এটা পুরোনো NiCd-এর "মেমরি" যুগের নিয়ম। লিথিয়ামে মেমরি নেই — বরং ২০–৮০%-এর মধ্যে ঘন ঘন চার্জই আয়ু বাড়ায়। প্রথমবার ১২ ঘণ্টা চার্জও লাগে না।</span><span class="en">That's an old NiCd "memory" rule. Lithium has no memory — frequent top-ups between 20–80% actually extend its life. No 12-hour first charge is needed either.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"মরা ব্যাটারি ফ্রিজে রাখলে জেগে ওঠে"</span><span class="en">"A dead battery revives in the fridge"</span></h4>
+      <p><span class="bn">না। ঠান্ডায় শুধু নিজে নিজে চার্জ কমার গতি কমে; মরা ব্যাটারি মরাই থাকে। বের করার পর জমা পানি (কনডেনসেশন) টার্মিনালে জং ধরায়। শুকনো, ছায়াযুক্ত ঘরের তাপমাত্রাই যথেষ্ট।</span><span class="en">No. Cold only slows self-discharge; a dead battery stays dead. When taken out, condensation rusts the terminals. A dry, shaded room is enough.</span></p></div>
+  </div>
+
+  <h3>🧪 <span class="bn">নিজে করে দেখি: ব্যাটারির আসল ক্যাপাসিটি মাপা</span><span class="en">Try it yourself: measure a battery's real capacity</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>পাওয়ার ব্যাংক (সহজ):</b> একটা USB মিটার (USB doctor, আনুমানিক ৳২৫০–৪০০) কিনে পাওয়ার ব্যাংক পুরো চার্জ করো।</span><span class="en"><b>Power bank (easy):</b> get a USB meter ("USB doctor", approx ৳250–400) and fully charge the power bank.</span></li>
+    <li><span class="bn">পাওয়ার ব্যাংক → USB মিটার → একটা USB লাইট বা ফ্যান। মিটারের mAh কাউন্টার শূন্য করে চালু রাখো, যতক্ষণ না পাওয়ার ব্যাংক নিজে বন্ধ হয়।</span><span class="en">Power bank → USB meter → a USB light or fan. Zero the meter's mAh counter and leave it running until the power bank switches itself off.</span></li>
+    <li><span class="bn">ফল মেলাও: 10000mAh লেখা ভালো প্যাক 5V-এ ~৬০০০–৬৫০০mAh দেখাবে। ৩০০০-এর কম? পুরোনো বা নকল।</span><span class="en">Check: a good pack labelled 10000mAh shows ~6000–6500mAh at 5V. Under 3000? Old or fake.</span></li>
+    <li><span class="bn"><b>18650 সেল (বড়দের সাথে):</b> TP4056-এ পুরো চার্জ (4.2V) → 10Ω 5W রেজিস্টর লাগাও (~0.37A) → প্রতি ৩০ মিনিটে ভোল্ট মাপো → 3.0V হলেই খুলে ফেলো। ক্যাপাসিটি ≈ 370mA × ঘণ্টা। 18650 ক্যাপাসিটি টেস্টার মডিউলও (আনুমানিক ৳৩০০–৫০০) একই কাজ নিজে করে। লেবেলের ৮০%+ = ভালো, ৬০%-এর কম = বদলান।</span><span class="en"><b>18650 cell (with an adult):</b> charge full on a TP4056 (4.2V) → connect a 10Ω 5W resistor (~0.37A) → measure the voltage every 30 minutes → disconnect as soon as it hits 3.0V. Capacity ≈ 370mA × hours. An 18650 capacity-tester module (approx ৳300–500) does the same job automatically. 80%+ of the label = good, under 60% = replace.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">পাওয়ার ব্যাংকের আসল হিসাব</span><span class="en">Power bank reality check</span></h4>
+    <div class="row">
+      <label><span class="bn">পাওয়ার ব্যাংক (mAh, গায়ের লেখা)</span><span class="en">Power bank (mAh, label)</span><input id="c-battery-pb-mah" type="number" value="10000" step="500"></label>
+      <label><span class="bn">সেলের ভোল্ট (V)</span><span class="en">Cell voltage (V)</span><input id="c-battery-pb-v" type="number" value="3.7" step="0.05"></label>
+      <label><span class="bn">দক্ষতা (%)</span><span class="en">Efficiency (%)</span><input id="c-battery-pb-eff" type="number" value="85" step="1"></label>
+      <label><span class="bn">ফোনের ব্যাটারি (mAh)</span><span class="en">Phone battery (mAh)</span><input id="c-battery-pb-phone" type="number" value="5000" step="100"></label>
+      <button id="c-battery-pb-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="c-battery-pb-out"></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">দুটো 1.5V AA সেল সিরিজে কত ভোল্ট? প্যারালালে কত?</span><span class="en">Two 1.5V AA cells in series — how many volts? In parallel?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">সিরিজে 3V; প্যারালালে 1.5V-ই, তবে দ্বিগুণ সময় চলে।</span><span class="en">Series: 3V; parallel: still 1.5V, but it lasts twice as long.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">কোনটায় বেশি শক্তি — 3.7V 3000mAh নাকি 1.2V 3000mAh?</span><span class="en">Which holds more energy — 3.7V 3000mAh or 1.2V 3000mAh?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">3.7V-রটা: 11.1Wh বনাম 3.6Wh — প্রায় ৩ গুণ!</span><span class="en">The 3.7V one: 11.1Wh vs 3.6Wh — about 3 times!</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">1000mAh সেলের 1C কারেন্ট কত? কতক্ষণে খালি হবে?</span><span class="en">What is 1C for a 1000mAh cell? How long until empty?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">1A, প্রায় ১ ঘণ্টায়।</span><span class="en">1A, in about 1 hour.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">একটা 9V ব্যাটারির ভিতরে কয়টা 1.5V সেল?</span><span class="en">How many 1.5V cells hide inside a 9V battery?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">৬টা, সিরিজে: 6 × 1.5 = 9V।</span><span class="en">6, in series: 6 × 1.5 = 9V.</span></p></details></div>
+  </div>
+
   <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
     <ul>
       <li><span class="bn">রিমোট বা ঘড়ি অনেক দিন না চালালে ব্যাটারি খুলে রাখুন — লিক করে বোর্ড নষ্ট করে।</span><span class="en">Remove batteries from devices not used for a long time — leaks ruin the board.</span></li>
@@ -197,6 +314,40 @@
     calc();
   })();
   </script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function line(bn, en) { return '<p style="margin:4px 0"><span class="bn">' + bn + '</span><span class="en">' + en + '</span></p>'; }
+    function calc() {
+      var mah = parseFloat($('c-battery-pb-mah').value);
+      var v = parseFloat($('c-battery-pb-v').value);
+      var eff = parseFloat($('c-battery-pb-eff').value) / 100;
+      var ph = parseFloat($('c-battery-pb-phone').value);
+      var out = $('c-battery-pb-out');
+      if (!(mah > 0 && v > 0 && eff > 0 && eff <= 1 && ph > 0)) {
+        out.innerHTML = line('⚠️ সঠিক সংখ্যা দিন (দক্ষতা ১–১০০%)', '⚠️ Enter valid numbers (efficiency 1–100%)');
+        return;
+      }
+      var wh = mah * v / 1000;
+      var usable = wh * eff;
+      var mah5 = usable / 5 * 1000;
+      var phWh = ph * 3.85 / 1000;
+      var charges = usable * 0.85 / phWh;
+      var air = wh <= 100 ? ['✅ বিমানে হাতের ব্যাগে চলবে (≤100Wh)', '✅ OK in airline hand luggage (≤100Wh)']
+        : wh <= 160 ? ['⚠️ ১০০–১৬০Wh: এয়ারলাইনের অনুমতি লাগবে', '⚠️ 100–160Wh: needs airline approval']
+        : ['❌ ১৬০Wh-এর বেশি: বিমানে নেওয়া যাবে না', '❌ Over 160Wh: not allowed on planes'];
+      out.innerHTML =
+        line('🔋 জমানো শক্তি ≈ ' + wh.toFixed(1) + ' Wh → USB 5V-এ ব্যবহারযোগ্য ≈ ' + Math.round(mah5) + ' mAh',
+             '🔋 Stored energy ≈ ' + wh.toFixed(1) + ' Wh → usable at USB 5V ≈ ' + Math.round(mah5) + ' mAh') +
+        line('📱 ' + ph + 'mAh ফোন ≈ ' + charges.toFixed(1) + ' বার পুরো চার্জ (ফোনের নিজের ১৫% ক্ষতিসহ)',
+             '📱 ' + ph + 'mAh phone ≈ ' + charges.toFixed(1) + ' full charges (including the phone\'s own 15% loss)') +
+        line(air[0], air[1]);
+    }
+    $('c-battery-pb-go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+
 </section>
 
 <!-- ===================== MOTOR ===================== -->
@@ -208,6 +359,7 @@
     <div class="tags">
       <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
       <span class="tag lvl2"><span class="bn">ফ্যান মোটর: মাঝারি</span><span class="en">Fan motor: intermediate</span></span>
+      <span class="tag mains"><span class="bn">২২০V মোটর — বড়দের সাথে</span><span class="en">220V motors — with an adult</span></span>
     </div>
   </div>
 
@@ -326,6 +478,177 @@
     <span class="bn">ফ্যান/পাম্প মোটর পরীক্ষার আগে সবসময় মেইন সুইচ বন্ধ করে তার খুলে নিন, আর ফ্যান ক্যাপাসিটরের দুই পা একটি রেজিস্টর/স্ক্রুড্রাইভার দিয়ে ডিসচার্জ করুন। ছোটরা একা এটা করবে না।</span><span class="en">Before testing a fan/pump motor, switch off the mains, disconnect the wires and discharge the fan capacitor across its two legs. Kids must not do this alone.</span>
   </div>
 
+  <h3>🚲 <span class="bn">উপমা: সাইকেলে চড়াই — গতি, জোর আর কারেন্ট</span><span class="en">Analogy: cycling uphill — speed, push and current</span></h3>
+  <p><span class="bn">মোটরকে ভাবো সাইকেল চালানো এক ছেলের মতো। সমান রাস্তায় (লোড নেই) সে জোরে ছোটে, হাঁপায় কম — মোটর তখন দ্রুত ঘোরে, কারেন্ট কম টানে। চড়াইয়ে (লোড বেশি) গতি কমে, হাঁপানো বাড়ে — কারেন্ট বাড়ে। দেয়ালে আটকে গেলে (<b>স্টল</b>) চাকা ঘোরে না, অথচ সে সর্বশক্তিতে প্যাডেল চাপছে — মোটর তখন সবচেয়ে বেশি কারেন্ট টানে, আর পুরোটাই গরম হয়।</span><span class="en">Think of a motor as a boy on a bicycle. On a flat road (no load) he goes fast and breathes easily — the motor spins fast and draws little current. Uphill (more load) he slows down and puffs harder — the current rises. Stuck against a wall (<b>stall</b>) the wheels don't turn, yet he pushes with all his strength — the motor draws its maximum current, and all of it becomes heat.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Bicycle analogy: flat road is no load, uphill is load, stuck at a wall is stall">
+      <defs>
+        <g id="c-motor-bike" fill="none" stroke="#334155" stroke-width="3">
+          <circle cx="-24" cy="0" r="14"/><circle cx="24" cy="0" r="14"/>
+          <polyline points="-24,0 -6,-22 18,-22 24,0"/><polyline points="-24,0 0,0 -6,-22"/>
+          <line x1="-6" y1="-22" x2="-2" y2="-46" stroke="#1d4ed8" stroke-width="4"/>
+          <line x1="-2" y1="-40" x2="18" y2="-26" stroke="#1d4ed8"/>
+          <circle cx="0" cy="-54" r="8" fill="#fde047"/>
+        </g>
+      </defs>
+      <line x1="10" y1="170" x2="200" y2="170" stroke="#334155" stroke-width="3"/>
+      <use href="#c-motor-bike" x="100" y="156"/>
+      <g stroke="#94a3b8" stroke-width="3"><line x1="30" y1="118" x2="56" y2="118"/><line x1="22" y1="132" x2="52" y2="132"/><line x1="30" y1="146" x2="56" y2="146"/></g>
+      <polygon points="230,180 430,120 430,180" fill="#e2e8f0"/>
+      <line x1="230" y1="180" x2="430" y2="120" stroke="#334155" stroke-width="3"/>
+      <use href="#c-motor-bike" transform="translate(326,137) rotate(-16.7)"/>
+      <line x1="450" y1="170" x2="600" y2="170" stroke="#334155" stroke-width="3"/>
+      <rect x="600" y="86" width="24" height="84" fill="#b45309"/>
+      <g stroke="#e7d3a8" stroke-width="2"><line x1="600" y1="107" x2="624" y2="107"/><line x1="600" y1="128" x2="624" y2="128"/><line x1="600" y1="149" x2="624" y2="149"/></g>
+      <use href="#c-motor-bike" x="562" y="156"/>
+      <text x="598" y="96" font-size="18" font-weight="700" fill="#dc2626" text-anchor="end">!!</text>
+      <g font-size="14" text-anchor="middle">
+        <text x="105" y="20" font-weight="700" fill="#0f172a">NO LOAD</text>
+        <text x="105" y="40" fill="#0f172a">fast · ~200 rpm</text>
+        <text x="105" y="58" fill="#16a34a">easy · ~0.15A</text>
+        <text x="330" y="20" font-weight="700" fill="#0f172a">UPHILL = LOAD</text>
+        <text x="330" y="40" fill="#0f172a">slower · ~150 rpm</text>
+        <text x="330" y="58" fill="#d97706">harder · ~0.3A</text>
+        <text x="545" y="20" font-weight="700" fill="#0f172a">STALL = STUCK</text>
+        <text x="545" y="40" fill="#0f172a">0 rpm · max push</text>
+        <text x="545" y="58" fill="#dc2626">~1.5A → all HEAT</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">লোড যত বেশি, গতি তত কম আর কারেন্ট তত বেশি। স্টলে গতি শূন্য কিন্তু কারেন্ট সর্বোচ্চ — কয়েক সেকেন্ডেই কয়েল গরম হয়ে পুড়তে পারে। (মান: 6V TT গিয়ার মোটর, আনুমানিক।)</span><span class="en">More load = less speed and more current. At stall the speed is zero but the current is at its maximum — the coil can overheat and burn within seconds. (Values: 6V TT gear motor, approximate.)</span></div>
+  </div>
+  <div class="box note"><b>🔁 <span class="bn">স্টলে কারেন্ট এত বেশি কেন?</span><span class="en">Why is stall current so big?</span></b>
+    <p><span class="bn">ঘোরার সময় মোটর নিজেও একটা ছোট জেনারেটর — উল্টো দিকে ভোল্ট তৈরি করে (<b>ব্যাক-EMF</b>), যা সাপ্লাইকে ঠেকিয়ে রাখে। আটকে গেলে ব্যাক-EMF শূন্য, তখন শুধু তারের রেজিস্ট্যান্স বাধা দেয়: <b>স্টল কারেন্ট ≈ V ÷ ওয়াইন্ডিং Ω</b>। উদাহরণ: মিটারে টার্মিনালে 4Ω পেলে, 6V এ স্টল ≈ 6 ÷ 4 = <b>1.5A</b> — অথচ চলার সময় টানে মাত্র ~0.2A। চালু করার মুহূর্তেও মোটর থেমে থাকে, তাই প্রতিবার স্টার্টে এই ঝাঁকুনি আসে।</span><span class="en">While spinning, a motor is also a small generator — it makes a reverse voltage (<b>back-EMF</b>) that holds back the supply. When stuck, back-EMF is zero and only the wire resistance limits the current: <b>stall current ≈ V ÷ winding Ω</b>. Example: the meter reads 4Ω across the terminals → at 6V, stall ≈ 6 ÷ 4 = <b>1.5A</b> — although it draws only ~0.2A while running. At the instant you switch on, the motor is also standing still, so every start brings this surge.</span></p>
+  </div>
+
+  <h3>🎛️ <span class="bn">মোটরের ড্রাইভার কেন লাগে?</span><span class="en">Why a motor needs a driver</span></h3>
+  <div class="flow">
+    <div class="node in"><span class="bn">আরডুইনো পিন</span><span class="en">Arduino pin</span><small>5V · ≤20mA</small></div>
+    <div class="arrow">→</div>
+    <div class="node cpu"><span class="bn">ড্রাইভার</span><span class="en">Driver</span><small>MOSFET · TB6612 · L298N</small></div>
+    <div class="arrow">→</div>
+    <div class="node out"><span class="bn">মোটর + আলাদা ব্যাটারি</span><span class="en">Motor + own battery</span><small>0.2A run · 1.5A stall</small></div>
+  </div>
+  <p><span class="bn"><a href="#c-arduino" data-section="c-arduino">আরডুইনো</a>র পিন নিরাপদে ~২০mA দেয় (একদম সর্বোচ্চ ৪০mA), আর ছোট খেলনা মোটরের স্টল কারেন্ট ~১A — ৫০ গুণ বেশি! তাই পিন শুধু "হুকুম" দেয়, ড্রাইভার আলাদা ব্যাটারি থেকে মোটরকে আসল কারেন্ট জোগায়। এক দিকে ঘোরাতে একটা লজিক-লেভেল <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a> (IRLZ44N, AO3400) + ফ্লাইব্যাক ডায়োডই যথেষ্ট; দুই দিকে ঘোরাতে লাগে <b>H-ব্রিজ</b>।</span><span class="en">An <a href="#c-arduino" data-section="c-arduino">Arduino</a> pin safely gives ~20mA (40mA absolute max), while a small toy motor's stall current is ~1A — 50 times more! So the pin only gives the "order", and the driver feeds the real current from a separate battery. For one direction a logic-level <a href="#c-mosfet" data-section="c-mosfet">MOSFET</a> (IRLZ44N, AO3400) plus a flyback diode is enough; for both directions you need an <b>H-bridge</b>.</span></p>
+
+  <h4>🔀 <span class="bn">H-ব্রিজ: তার না খুলেই দিক বদল</span><span class="en">H-bridge: reversing without touching the wires</span></h4>
+  <p><span class="bn">তার উল্টালে কয়েলে কারেন্ট উল্টো দিকে যায়, ফলে কয়েলের N আর S উল্টে যায় — স্থায়ী চুম্বকের ধাক্কাও তখন উল্টো দিকে লাগে, তাই মোটর উল্টো ঘোরে। H-ব্রিজের চারটা সুইচ (ট্রানজিস্টর বা MOSFET) এই "তার উল্টানো" কাজটাই ইলেকট্রনিকভাবে করে। L298N, L9110S, TB6612FNG — সবার ভিতরে এটাই।</span><span class="en">Swapping the wires sends the coil current the other way, so the coil's N and S swap — the fixed magnets now push the other way and the motor reverses. An H-bridge's four switches (transistors or MOSFETs) do this "wire swap" electronically. L298N, L9110S and TB6612FNG all have this inside.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 600 240" role="img" aria-label="H-bridge: four switches S1 to S4 around a motor; S1 and S4 closed drive it forward">
+      <line x1="40" y1="30" x2="320" y2="30" stroke="#dc2626" stroke-width="3"/>
+      <line x1="40" y1="210" x2="320" y2="210" stroke="#111827" stroke-width="3"/>
+      <text x="40" y="22" font-size="14" fill="#dc2626">+V (battery)</text>
+      <text x="40" y="230" font-size="14" fill="#111827">GND</text>
+      <g stroke="#334155" stroke-width="3">
+        <line x1="80" y1="30" x2="80" y2="60"/><line x1="80" y1="95" x2="80" y2="145"/><line x1="80" y1="180" x2="80" y2="210"/>
+        <line x1="300" y1="30" x2="300" y2="60"/><line x1="300" y1="95" x2="300" y2="145"/><line x1="300" y1="180" x2="300" y2="210"/>
+        <line x1="80" y1="120" x2="162" y2="120"/><line x1="218" y1="120" x2="300" y2="120"/>
+      </g>
+      <line x1="80" y1="60" x2="80" y2="95" stroke="#16a34a" stroke-width="5"/>
+      <line x1="300" y1="145" x2="300" y2="180" stroke="#16a34a" stroke-width="5"/>
+      <line x1="80" y1="145" x2="102" y2="174" stroke="#94a3b8" stroke-width="4"/>
+      <line x1="300" y1="60" x2="278" y2="89" stroke="#94a3b8" stroke-width="4"/>
+      <g fill="#fff" stroke="#0f172a" stroke-width="2">
+        <circle cx="80" cy="60" r="4"/><circle cx="80" cy="95" r="4"/><circle cx="80" cy="145" r="4"/><circle cx="80" cy="180" r="4"/>
+        <circle cx="300" cy="60" r="4"/><circle cx="300" cy="95" r="4"/><circle cx="300" cy="145" r="4"/><circle cx="300" cy="180" r="4"/>
+      </g>
+      <circle cx="190" cy="120" r="28" fill="#fff" stroke="#334155" stroke-width="3"/>
+      <text x="190" y="128" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">M</text>
+      <g stroke="#16a34a" stroke-width="3"><line x1="112" y1="106" x2="146" y2="106"/><line x1="234" y1="106" x2="268" y2="106"/></g>
+      <g fill="#16a34a"><polygon points="154,106 144,101 144,111"/><polygon points="276,106 266,101 266,111"/></g>
+      <text x="190" y="172" text-anchor="middle" font-size="13" fill="#16a34a">current →</text>
+      <g font-size="15" font-weight="700" fill="#0f172a"><text x="52" y="84">S1</text><text x="52" y="168">S2</text><text x="312" y="84">S3</text><text x="312" y="168">S4</text></g>
+      <g font-size="14">
+        <text x="360" y="52" fill="#16a34a" font-weight="700">S1 + S4 closed → forward</text>
+        <text x="360" y="80" fill="#1d4ed8" font-weight="700">S3 + S2 closed → reverse</text>
+        <text x="360" y="108" fill="#334155">all open → coasts to a stop</text>
+        <text x="360" y="136" fill="#334155">S2 + S4 closed → brake</text>
+        <text x="360" y="172" fill="#dc2626" font-weight="700">S1 + S2 together → SHORT!</text>
+        <text x="360" y="192" fill="#dc2626">(driver chips block this)</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সবুজ = বন্ধ (চালু) সুইচ। S1 আর S4 চালু হলে কারেন্ট মোটরে বাঁ থেকে ডানে যায়; S3 আর S2 চালু হলে ডান থেকে বাঁয়ে — দিক উল্টে যায়। একই পাশের উপর-নিচ দুটো সুইচ একসাথে চালু হলে ব্যাটারি সরাসরি শর্ট!</span><span class="en">Green = closed (on) switch. With S1 and S4 on, current flows left to right through the motor; with S3 and S2 on, right to left — the direction reverses. Turning on the top and bottom switch of the same side together shorts the battery!</span></div>
+  </div>
+
+  <h3>〰️ <span class="bn">PWM দিয়ে গতি নিয়ন্ত্রণ</span><span class="en">Speed control with PWM</span></h3>
+  <p><span class="bn">রেজিস্টর দিয়ে ভোল্ট কমিয়ে গতি কমালে শক্তি তাপে নষ্ট হয়, আর লোড এলেই মোটর থেমে যায়। ভালো উপায় <b>PWM</b>: পুরো ভোল্ট খুব দ্রুত চালু-বন্ধ করা (সেকেন্ডে শত-হাজার বার)। যত বেশি সময় চালু (ডিউটি %), গড় ভোল্ট তত বেশি, গতিও তত বেশি। ঘূর্ণায়মান রোটর ঝাঁকুনিগুলো মসৃণ করে দেয় — যেমন দোলনায় নিয়মিত ছোট ধাক্কা দিলে দোলনা মসৃণভাবেই দোলে।</span><span class="en">Dropping volts with a resistor wastes energy as heat, and the motor stalls as soon as load comes on. The better way is <b>PWM</b>: switch the full voltage on and off very fast (hundreds to thousands of times a second). The longer it is on (duty %), the higher the average voltage and the faster it spins. The spinning rotor smooths out the pulses — like regular small pushes keep a swing moving smoothly.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 640 225" role="img" aria-label="PWM at 25, 50 and 90 percent duty with the average voltage shown as a dashed line">
+      <text x="120" y="14" font-size="13" fill="#334155">6V supply, switched ~490 times a second</text>
+      <g fill="none" stroke="#1d4ed8" stroke-width="3">
+        <path d="M120 60 V25 h20 V60 h60 V25 h20 V60 h60 V25 h20 V60 h60 V25 h20 V60 h60 V25 h20 V60 h60"/>
+        <path d="M120 135 V100 h40 V135 h40 V100 h40 V135 h40 V100 h40 V135 h40 V100 h40 V135 h40 V100 h40 V135 h40"/>
+        <path d="M120 210 V175 h72 V210 h8 V175 h72 V210 h8 V175 h72 V210 h8 V175 h72 V210 h8 V175 h72 V210 h8"/>
+      </g>
+      <g stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"><line x1="120" y1="51" x2="520" y2="51"/><line x1="120" y1="117.5" x2="520" y2="117.5"/><line x1="120" y1="178.5" x2="520" y2="178.5"/></g>
+      <g font-size="15" font-weight="700" fill="#0f172a"><text x="10" y="44">25%</text><text x="10" y="119">50%</text><text x="10" y="194">90%</text></g>
+      <g font-size="12" fill="#334155"><text x="10" y="62">PWM 64</text><text x="10" y="137">PWM 128</text><text x="10" y="212">PWM 230</text></g>
+      <g font-size="14" fill="#dc2626"><text x="530" y="55">≈1.5V slow</text><text x="530" y="122">≈3V half</text><text x="530" y="183">≈5.4V fast</text></g>
+    </svg>
+    <div class="caption"><span class="bn">নীল = আসল পালস, লাল ড্যাশ = গড় ভোল্ট। আরডুইনোতে <code>analogWrite(pin, 0–255)</code>; Uno-র পিন 3, 9, 10, 11 এ ~490Hz, পিন 5, 6 এ ~980Hz — তাই মোটর হালকা "ঝিঁঝিঁ" শব্দ করতে পারে। PWM সবসময় MOSFET/ড্রাইভার দিয়ে, মোটরের পাশে ফ্লাইব্যাক ডায়োডসহ। ২২০V সিলিং ফ্যান এভাবে চলে না — তার জন্য রেগুলেটর (<a href="#f-fan" data-section="f-fan">ফ্যান পেজ</a>)।</span><span class="en">Blue = the real pulses, red dashes = average voltage. On Arduino use <code>analogWrite(pin, 0–255)</code>; Uno pins 3, 9, 10, 11 run at ~490Hz and pins 5, 6 at ~980Hz — so the motor may whine a little. Always PWM through a MOSFET/driver, with a flyback diode across the motor. A 220V ceiling fan is not run this way — it uses a regulator (<a href="#f-fan" data-section="f-fan">fan page</a>).</span></div>
+  </div>
+
+  <h3>🗂️ <span class="bn">কোন মোটর কীভাবে চালাবেন?</span><span class="en">Which motor, which driver?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মোটর</span><span class="en">Motor</span></th><th><span class="bn">কীভাবে নিয়ন্ত্রণ</span><span class="en">How it's controlled</span></th><th><span class="bn">যা লাগবে</span><span class="en">What you need</span></th><th><span class="bn">বাংলাদেশে উদাহরণ</span><span class="en">BD example</span></th><th><span class="bn">আনুমানিক ৳</span><span class="en">Approx ৳</span></th></tr>
+    <tr><td><span class="bn">ব্রাশড DC</span><span class="en">Brushed DC</span></td><td><span class="bn">ভোল্ট/PWM = গতি, পোলারিটি = দিক</span><span class="en">Volts/PWM = speed, polarity = direction</span></td><td><span class="bn">MOSFET বা H-ব্রিজ</span><span class="en">MOSFET or H-bridge</span></td><td><span class="bn">খেলনা গাড়ি, TT/BO মোটরের রোবট</span><span class="en">Toy car, TT/BO-motor robot</span></td><td>30–120</td></tr>
+    <tr><td>BLDC</td><td><span class="bn">ইলেকট্রনিক কমিউটেশন — ব্রাশ নেই</span><span class="en">Electronic commutation — no brushes</span></td><td><span class="bn">ভিতরে বা বাইরে ড্রাইভার/ESC</span><span class="en">Built-in or external driver/ESC</span></td><td><span class="bn">PC ফ্যান, BLDC সিলিং ফ্যান, ড্রোন, ইজিবাইক</span><span class="en">PC fan, BLDC ceiling fan, drone, e-rickshaw</span></td><td><span class="bn">১৫০ (PC ফ্যান) – ৭,০০০ (সিলিং)</span><span class="en">150 (PC fan) – 7,000 (ceiling)</span></td></tr>
+    <tr><td><span class="bn">স্টেপার</span><span class="en">Stepper</span></td><td><span class="bn">প্রতি পালসে এক ধাপ</span><span class="en">One step per pulse</span></td><td>ULN2003, A4988, TMC2209</td><td><span class="bn">3D প্রিন্টার, CNC, প্রিন্টার</span><span class="en">3D printer, CNC, printer</span></td><td><span class="bn">২০০ (28BYJ-48) – ১,৫০০ (NEMA17)</span><span class="en">200 (28BYJ-48) – 1,500 (NEMA17)</span></td></tr>
+    <tr><td><span class="bn">সার্ভো</span><span class="en">Servo</span></td><td><span class="bn">১–২ms পালস = কোণ</span><span class="en">1–2ms pulse = angle</span></td><td><span class="bn">শুধু সিগন্যাল পিন + আলাদা 5V</span><span class="en">Just a signal pin + separate 5V</span></td><td><span class="bn">RC গাড়ির স্টিয়ারিং, রোবট হাত</span><span class="en">RC car steering, robot arm</span></td><td><span class="bn">১৫০ (SG90) – ৫৫০ (MG996R)</span><span class="en">150 (SG90) – 550 (MG996R)</span></td></tr>
+    <tr><td><span class="bn">AC ইন্ডাকশন</span><span class="en">AC induction</span></td><td><span class="bn">২২০V; ক্যাপাসিটর দিয়ে স্টার্ট</span><span class="en">220V; capacitor start</span></td><td><span class="bn">রেগুলেটর / রিলে / কন্টাক্টর</span><span class="en">Regulator / relay / contactor</span></td><td><span class="bn">সিলিং ফ্যান, পাম্প, ওয়াশিং মেশিন</span><span class="en">Ceiling fan, pump, washing machine</span></td><td><span class="bn">৩,০০০–৫,০০০ (ফ্যান)</span><span class="en">3,000–5,000 (fan)</span></td></tr>
+    <tr><td><span class="bn">ইউনিভার্সাল (AC ব্রাশড)</span><span class="en">Universal (AC brushed)</span></td><td><span class="bn">২২০V; ট্রায়াক দিয়ে গতি</span><span class="en">220V; triac speed control</span></td><td><span class="bn">যন্ত্রের নিজস্ব সুইচ/নব</span><span class="en">The appliance's own switch/knob</span></td><td><span class="bn">ব্লেন্ডার, মিক্সার-গ্রাইন্ডার, ড্রিল</span><span class="en">Blender, mixer-grinder, drill</span></td><td>—</td></tr>
+  </table></div>
+  <p><span class="bn">ভিতরের অংশ (রোটর, স্টেটর, ব্রাশ) আর ২২০V মোটরের কয়েল টেস্ট: <a href="#c-motor-adv" data-section="c-motor-adv">মোটরের ভেতর</a>।</span><span class="en">Inside parts (rotor, stator, brushes) and coil tests for 220V motors: <a href="#c-motor-adv" data-section="c-motor-adv">Inside motors</a>.</span></p>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">"মোটর সরাসরি আরডুইনো পিনে লাগাই"</span><span class="en">"I'll wire the motor straight to an Arduino pin"</span></h4>
+      <p><span class="bn">না। পিন ~২০mA দেয়, মোটর চালুর মুহূর্তে ১A+ চায়। পিন পুড়বে, আর মোটরের স্পাইক আরডুইনো রিসেট বা নষ্ট করবে। ড্রাইভার + আলাদা ব্যাটারি + কমন GND।</span><span class="en">No. A pin gives ~20mA; the motor wants 1A+ at start. The pin burns, and motor spikes reset or kill the Arduino. Use a driver + separate battery + common GND.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"12V মোটরে 24V দিলে শুধু দ্বিগুণ জোরে ঘুরবে"</span><span class="en">"A 12V motor on 24V just spins twice as fast"</span></h4>
+      <p><span class="bn">গতি প্রায় দ্বিগুণ হয় ঠিকই, কিন্তু স্টল কারেন্টও দ্বিগুণ আর কয়েলের গরম প্রায় ৪ গুণ (I²R)। ব্রাশে স্পার্ক, বিয়ারিং ক্ষয় — অল্প দিনেই পুড়বে।</span><span class="en">Speed nearly doubles, yes — but stall current doubles too and coil heating goes up about 4× (I²R). Brushes spark, bearings wear — it burns out soon.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"PC ফ্যানের তার উল্টালে বাতাস উল্টো দিকে যাবে"</span><span class="en">"Swap a PC fan's wires to reverse the airflow"</span></h4>
+      <p><span class="bn">না। PC ফ্যান BLDC, ভিতরে নিজস্ব ড্রাইভার চিপ — উল্টো পোলারিটিতে চলবেই না, নষ্টও হতে পারে। বাতাস উল্টাতে ফ্যানটাই উল্টে বসান।</span><span class="en">No. A PC fan is BLDC with its own driver chip — reversed polarity it won't run, and may be damaged. To reverse the airflow, mount the fan the other way round.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"সিলিং ফ্যানের L আর N উল্টালে উল্টো ঘুরবে"</span><span class="en">"Swap a ceiling fan's L and N to reverse it"</span></h4>
+      <p><span class="bn">না। AC তে L-N উল্টালে কিছুই বদলায় না — দিক ঠিক হয় কোন ওয়াইন্ডিংয়ের সাথে ক্যাপাসিটর আছে তা দিয়ে। এটা ২২০V — নিজে পরীক্ষা নয়, মিস্ত্রি ডাকুন।</span><span class="en">No. On AC, swapping L and N changes nothing — the direction is set by which winding has the capacitor. This is 220V — don't experiment; call an electrician.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"9V ব্যাটারিই সবচেয়ে শক্তিশালী"</span><span class="en">"A 9V battery is the strongest"</span></h4>
+      <p><span class="bn">ভোল্ট বেশি, কিন্তু ভিতরে মাত্র ~৪০০–৫০০mAh আর কারেন্ট দিতে পারে খুব কম। খেলনা গাড়ি কয়েক মিনিটেই থেমে যায়। মোটরের জন্য ৪টা AA বা 18650 সেল নিন।</span><span class="en">More volts, but only ~400–500mAh inside and it can give very little current. A toy car stops within minutes. For motors use 4 × AA or 18650 cells.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">"মোটর গরম মানেই নষ্ট"</span><span class="en">"A warm motor is a faulty motor"</span></h4>
+      <p><span class="bn">চলার সময় হালকা গরম (৪০–৬০°C) স্বাভাবিক। ৫ সেকেন্ড হাত রাখা না গেলে, বা পোড়া গন্ধ পেলে — ওভারলোড, জ্যাম বা ভুল ভোল্টেজ। বন্ধ করে কারণ খুঁজুন।</span><span class="en">Warm (40–60°C) while running is normal. Too hot to keep a hand on for 5 seconds, or a burning smell — overload, jam or wrong voltage. Switch off and find the cause.</span></p></div>
+  </div>
+
+  <h3>🧪 <span class="bn">নিজে করে দেখি: চলার কারেন্ট বনাম স্টল কারেন্ট</span><span class="en">Try it yourself: running vs stall current</span></h3>
+  <ol class="steps">
+    <li><span class="bn">খেলনা মোটর, ২টা AA সেল (3V) আর মাল্টিমিটার নাও। মিটারের লাল প্রোব <b>10A</b> সকেটে, নব <b>DC 10A</b>-তে।</span><span class="en">Take a toy motor, 2 × AA cells (3V) and a multimeter. Red probe in the <b>10A</b> socket, dial on <b>DC 10A</b>.</span></li>
+    <li><span class="bn">ব্যাটারি → মিটার → মোটর → ব্যাটারি — এভাবে সিরিজে লাগাও। মোটর ঘুরছে, রিডিং লেখো (সাধারণত ০.১–০.৩A)।</span><span class="en">Wire battery → meter → motor → battery in series. The motor spins; note the reading (usually 0.1–0.3A).</span></li>
+    <li><span class="bn">শ্যাফটে আঙুল বা রাবার দিয়ে আলতো চাপ দাও — গতি কমছে, কারেন্ট বাড়ছে তো?</span><span class="en">Press gently on the shaft with a finger or an eraser — speed falls, current rises, right?</span></li>
+    <li><span class="bn">এবার শ্যাফট পুরো থামিয়ে <b>মাত্র ১ সেকেন্ড</b> ধরো — এটাই স্টল কারেন্ট (প্রায় ১–২A)। বেশিক্ষণ ধরবে না, মোটর গরম হয়।</span><span class="en">Now stop the shaft completely for <b>just 1 second</b> — that's the stall current (about 1–2A). Don't hold longer; the motor heats up.</span></li>
+    <li><span class="bn">শেষে লাল প্রোব আবার <b>V</b> সকেটে ফেরাও — নইলে পরের বার ভোল্ট মাপতে গিয়ে শর্ট হবে।</span><span class="en">Finally move the red probe back to the <b>V</b> socket — otherwise your next voltage measurement becomes a short circuit.</span></li>
+  </ol>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">মোটর রানটাইম ও ড্রাইভার বাছাই</span><span class="en">Motor runtime &amp; driver picker</span></h4>
+    <div class="row">
+      <label><span class="bn">মোটর কয়টা</span><span class="en">Number of motors</span><input id="c-motor-n" type="number" value="2" min="1" step="1"></label>
+      <label><span class="bn">চলার কারেন্ট, প্রতিটা (mA)</span><span class="en">Running current each (mA)</span><input id="c-motor-run" type="number" value="250" step="10"></label>
+      <label><span class="bn">স্টল কারেন্ট, প্রতিটা (mA)</span><span class="en">Stall current each (mA)</span><input id="c-motor-stall" type="number" value="1500" step="50"></label>
+      <label><span class="bn">ব্যাটারি (mAh)</span><span class="en">Battery (mAh)</span><input id="c-motor-mah" type="number" value="2500" step="100"></label>
+      <button id="c-motor-go"><span class="bn">হিসাব</span><span class="en">Calculate</span></button>
+    </div>
+    <div class="result" id="c-motor-out"></div>
+  </div>
+  <p><span class="bn">স্টল কারেন্ট না জানলে: মোটরের ভোল্ট ÷ টার্মিনালের Ω (মিটারে মাপা)। রানটাইমে ০.৭ গুণক ধরা হয়েছে (বাস্তব ক্ষতি)।</span><span class="en">Don't know the stall current? Motor volts ÷ terminal Ω (measured). Runtime uses a 0.7 factor (real-world losses).</span></p>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">তোমার রোবট গাড়ির বাঁ চাকা উল্টো দিকে ঘুরছে। কোড না ছুঁয়ে কীভাবে ঠিক করবে?</span><span class="en">Your robot car's left wheel spins backwards. How do you fix it without touching the code?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">ওই মোটরের দুই তার ড্রাইভারের স্ক্রু টার্মিনালে অদলবদল করে দাও।</span><span class="en">Swap that motor's two wires at the driver's screw terminal.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">6V মোটর, মিটারে ওয়াইন্ডিং 3Ω। চাকা আটকে গেলে কত কারেন্ট টানবে?</span><span class="en">A 6V motor reads 3Ω on the meter. How much current if the wheel gets stuck?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">6 ÷ 3 = 2A — তাই ড্রাইভার আর ব্যাটারিকে অন্তত 2A দিতে হবে।</span><span class="en">6 ÷ 3 = 2A — so the driver and battery must handle at least 2A.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">12V সাপ্লাই, PWM 50%। মোটর গড়ে কত ভোল্ট পাচ্ছে?</span><span class="en">12V supply, PWM at 50%. What average voltage does the motor get?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">প্রায় 6V — অর্ধেক সময় 12V, অর্ধেক সময় 0V।</span><span class="en">About 6V — 12V half the time, 0V the other half.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">H-ব্রিজের কোন দুটো সুইচ কখনো একসাথে চালু করা যাবে না?</span><span class="en">Which two H-bridge switches must never be on together?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">একই পাশের উপর আর নিচেরটা (S1+S2 বা S3+S4) — ব্যাটারি সরাসরি শর্ট হয়।</span><span class="en">The top and bottom of the same side (S1+S2 or S3+S4) — they short the battery directly.</span></p></details></div>
+  </div>
+
   <div class="box pro"><b>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></b>
     <ul>
       <li><span class="bn">ফ্যান ধীরে ঘুরলে ৮০% ক্ষেত্রে সমস্যা ক্যাপাসিটরে — একই µF ও ৪৪০V AC রেটিং-এর নতুন ক্যাপাসিটর দিন। বিস্তারিত: <a href="#f-fan" data-section="f-fan">ফ্যান মেরামত</a>।</span><span class="en">A slow fan is ~80% of the time a capacitor problem — replace with the same µF, 440V AC rating. More: <a href="#f-fan" data-section="f-fan">Fan repair</a>.</span></li>
@@ -338,6 +661,43 @@
   <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
     <span class="bn">পুরানো খেলনা গাড়ি থেকে মোটর খুলে একটি ১.৫V AA সেল লাগাও — ঘুরছে? এবার তার দুটো উল্টে দাও — উল্টো দিকে ঘুরছে! মজার ব্যাপার: মোটরের শ্যাফট হাত দিয়ে জোরে ঘোরালে এটা ছোট <b>জেনারেটর</b> হয়ে যায় — LED-এ লাগিয়ে দেখো একটু জ্বলে কি না।</span><span class="en">Take the motor out of an old toy car and connect a 1.5V AA cell — spinning? Now swap the wires — it spins the other way! Fun fact: spin the shaft fast by hand and the motor becomes a small <b>generator</b> — try it on an LED and see if it flickers.</span>
   </div>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function line(bn, en) { return '<p style="margin:4px 0"><span class="bn">' + bn + '</span><span class="en">' + en + '</span></p>'; }
+    function calc() {
+      var n = Math.round(parseFloat($('c-motor-n').value));
+      var run = parseFloat($('c-motor-run').value);
+      var stall = parseFloat($('c-motor-stall').value);
+      var mah = parseFloat($('c-motor-mah').value);
+      var out = $('c-motor-out');
+      if (!(n >= 1 && run > 0 && stall >= run && mah > 0)) {
+        out.innerHTML = line('⚠️ সঠিক সংখ্যা দিন (স্টল ≥ চলার কারেন্ট)', '⚠️ Enter valid numbers (stall ≥ running)');
+        return;
+      }
+      var total = n * run, surge = n * stall / 1000;
+      var h = mah * 0.7 / total, hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+      if (mm === 60) { hh += 1; mm = 0; }
+      var c = surge / (mah / 1000);
+      var s = stall / 1000, r = run / 1000, drv;
+      if (s <= 0.5) drv = ['BC337 / ULN2003 (এক দিকে) · L9110S (দুই দিকে)', 'BC337 / ULN2003 (one way) · L9110S (both ways)'];
+      else if (s <= 1.5 && r <= 0.8) drv = ['L9110S / DRV8833 (দুই দিকে) · AO3400 / IRLZ44N MOSFET (এক দিকে)', 'L9110S / DRV8833 (both ways) · AO3400 / IRLZ44N MOSFET (one way)'];
+      else if (s <= 3 && r <= 1.2) drv = ['TB6612FNG (১.২A, পিক ৩.২A) · IRLZ44N (এক দিকে)', 'TB6612FNG (1.2A, 3.2A peak) · IRLZ44N (one way)'];
+      else if (s <= 3 && r <= 2) drv = ['L298N + হিটসিংক (২A; ~২V নষ্ট হয়)', 'L298N + heatsink (2A; wastes ~2V)'];
+      else if (s <= 40 && r <= 15) drv = ['BTS7960 (৪৩A H-ব্রিজ) · IRLZ44N/IRF3205 (এক দিকে)', 'BTS7960 (43A H-bridge) · IRLZ44N/IRF3205 (one way)'];
+      else drv = ['বড় ESC / ইন্ডাস্ট্রিয়াল কন্ট্রোলার — প্রফেশনাল কাজ', 'Big ESC / industrial controller — professional job'];
+      out.innerHTML =
+        line('🔋 মোট চলার কারেন্ট ≈ ' + total + ' mA → চলবে ≈ ' + h.toFixed(1) + ' ঘণ্টা (' + hh + ' ঘণ্টা ' + mm + ' মিনিট)',
+             '🔋 Total running ≈ ' + total + ' mA → runs ≈ ' + h.toFixed(1) + ' h (' + hh + ' h ' + mm + ' min)') +
+        line('⚡ স্টার্টের ঝাঁকুনি ≈ ' + surge.toFixed(1) + ' A (ব্যাটারির ' + c.toFixed(1) + 'C)' + (c > 3 ? ' — সাধারণ সেলের জন্য ভারী, হাই-ড্রেন সেল নিন' : ' — ঠিক আছে'),
+             '⚡ Start-up surge ≈ ' + surge.toFixed(1) + ' A (' + c.toFixed(1) + 'C of the battery)' + (c > 3 ? ' — heavy for ordinary cells, use high-drain cells' : ' — OK')) +
+        line('🎛️ প্রতি মোটরে ড্রাইভার: ' + drv[0] + ' · আরডুইনো পিনে সরাসরি: ❌ কখনো না', '🎛️ Driver per motor: ' + drv[1] + ' · Straight from an Arduino pin: ❌ never');
+    }
+    $('c-motor-go').addEventListener('click', calc);
+    calc();
+  })();
+  </script>
+
 </section>
 
 <!-- ===================== BUZZER & SPEAKER ===================== -->

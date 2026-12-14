@@ -1,0 +1,939 @@
+<section class="page" id="s-fun-joule-thief">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">বিশেষ: SMPS, LED ড্রাইভার ও মজার প্রজেক্ট</span><span class="en">Special: SMPS, LED drivers &amp; fun projects</span></div>
+    <h2>🔋 <span class="bn">জুল থিফ: "মরা" ব্যাটারিতে LED</span><span class="en">Joule thief: LED from a "dead" cell</span></h2>
+    <p class="lead"><span class="bn">রিমোট বা দেয়ালঘড়ি থেকে বের করা "মরা" AA ব্যাটারি (০.৮–১.০V) দিয়েও সাদা LED জ্বালাও! একটা ফেরাইট রিং, দুইটা সরু তার আর একটা ট্রানজিস্টর — এটাই তোমার জীবনের প্রথম SMPS, একটা ছোট্ট বুস্ট কনভার্টার।</span><span class="en">Light a white LED even from a "dead" AA cell (0.8–1.0V) taken out of a remote or wall clock! One ferrite ring, two thin wires and one transistor — this is your very first SMPS, a tiny boost converter.</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১ ঘণ্টা</span><span class="en">1 hour</span></span>
+      <span class="tag cost"><span class="bn">৳ ৬০–২০০ (আনুমানিক)</span><span class="en">~৳60–200</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+</span><span class="en">Age 11+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">সাদা LED জ্বলতে প্রায় ৩V লাগে, কিন্তু একটা AA সেলে আছে মাত্র ১.৫V (মরা সেলে আরও কম)। আমরা ভোল্টেজ "বুস্ট" করে (বাড়িয়ে) LED জ্বালাব। দেখবে কয়েল (ইন্ডাক্টর) কীভাবে শক্তি জমিয়ে রেখে ঝটকা দিয়ে ছেড়ে দেয়, আর ট্রানজিস্টর কীভাবে সেকেন্ডে হাজার হাজার বার অন-অফ করে — ঠিক যেভাবে <a href="#s-smps-types" data-section="s-smps-types">বুস্ট কনভার্টার ও SMPS</a> কাজ করে।</span><span class="en">A white LED needs about 3V, but an AA cell gives only 1.5V (a dead one even less). We will "boost" (raise) the voltage to light the LED. You'll see how a coil (inductor) stores energy and releases it in a kick, and how a transistor switches on and off thousands of times a second — exactly how a <a href="#s-smps-types" data-section="s-smps-types">boost converter and SMPS</a> work.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">ফেরাইট রিং (টরয়েড)</span><span class="en">Ferrite ring (toroid)</span></td><td><span class="bn">বাইরের মাপ ~১০–২০ মিমি; বা পুরোনো USB/VGA কেবলের ফেরাইট বিড (বড়দের সাহায্যে কেটে বের করো)</span><span class="en">~10–20 mm outer size; or the ferrite bead from an old USB/VGA cable (cut out with an adult)</span></td><td>1</td><td><span class="bn">৳১০–৩০ (বা ফ্রি)</span><span class="en">৳10–30 (or free)</span></td></tr>
+    <tr><td><span class="bn">সরু তার</span><span class="en">Thin wire</span></td><td><span class="bn">দুই রঙের পাতলা ইনসুলেটেড তার (লাল + নীল), বা 0.2–0.4 মিমি এনামেল তার; প্রতিটা ~৪০ সেমি</span><span class="en">Two colours of thin insulated wire (red + blue), or 0.2–0.4 mm enamelled wire; ~40 cm each</span></td><td>2</td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর (NPN)</span><span class="en">Transistor (NPN)</span></td><td><span class="bn">BC547, বা 2N2222 / S8050 (বেশি উজ্জ্বল)</span><span class="en">BC547, or 2N2222 / S8050 (brighter)</span></td><td>1</td><td>৳3–10</td></tr>
+    <tr><td><span class="bn">রেজিস্টর</span><span class="en">Resistor</span></td><td>1kΩ <span class="bn">(বাদামি-কালো-লাল)</span><span class="en">(brown-black-red)</span></td><td>1</td><td>৳1</td></tr>
+    <tr><td>LED</td><td><span class="bn">সাদা বা নীল, 5mm</span><span class="en">White or blue, 5 mm</span></td><td>1</td><td>৳3–5</td></tr>
+    <tr><td><span class="bn">AA ব্যাটারি হোল্ডার</span><span class="en">AA cell holder</span></td><td><span class="bn">১ সেলের, তারসহ</span><span class="en">single cell, with wires</span></td><td>1</td><td>৳15–25</td></tr>
+    <tr><td><span class="bn">AA সেল</span><span class="en">AA cells</span></td><td><span class="bn">একটা নতুন + কয়েকটা "মরা" (রিমোট/ঘড়ি থেকে)</span><span class="en">One fresh + a few "dead" ones (from remotes/clocks)</span></td><td>—</td><td>৳0–40</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার, শিরিষ কাগজ</span><span class="en">Breadboard + jumpers, sandpaper</span></td><td><span class="bn">ছোট</span><span class="en">Mini</span></td><td>1</td><td>৳80–150</td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ <span class="bn">নিরাপত্তা</span><span class="en">Safety</span></b>
+    <ul>
+      <li><span class="bn">শুধু <b>একটা ১.৫V সেল</b> (AA/AAA, বা ১.২V রিচার্জেবল NiMH)। কখনো লিথিয়াম-আয়ন (3.7V, 18650, ফোনের ব্যাটারি) বা 9V দিও না — কয়েলের রেজিস্ট্যান্স প্রায় শূন্য, তাই অনেক কারেন্ট যাবে, LED আর ট্রানজিস্টর গরম হয়ে নষ্ট হবে; লিথিয়াম সেল শর্ট হলে আগুনও লাগতে পারে।</span><span class="en">Use only <b>one 1.5V cell</b> (AA/AAA, or a 1.2V NiMH rechargeable). Never a lithium-ion (3.7V, 18650, phone battery) or a 9V — the coil has almost zero resistance, so a big current flows, the LED and transistor overheat; a shorted lithium cell can even start a fire.</span></li>
+      <li><span class="bn">LED খুলে রেখে সার্কিট চালাবে না — কয়েলের "ঝটকা" যাওয়ার জায়গা না পেয়ে কয়েক দশ ভোল্টে উঠে ট্রানজিস্টর নষ্ট করে দেয়।</span><span class="en">Never run it with the LED removed — the coil's "kick" has nowhere to go, jumps to tens of volts and kills the transistor.</span></li>
+      <li><span class="bn">মরা সেল আগুনে বা পানিতে ফেলবে না। একটা কৌটায় জমিয়ে ই-বর্জ্য/ব্যাটারি সংগ্রহের দোকানে দাও। সেল লিক করে সাদা গুঁড়ো বের হলে খালি হাতে ধরবে না, পরে হাত ধুয়ে ফেলো।</span><span class="en">Never throw dead cells into fire or water. Collect them in a jar and hand them to an e-waste/battery collection shop. If a cell has leaked white powder, don't touch it bare-handed, and wash your hands afterwards.</span></li>
+    </ul>
+  </div>
+
+  <h3>📐 <span class="bn">কয়েল প্যাঁচানো, সার্কিট ডায়াগ্রাম ও ব্রেডবোর্ড</span><span class="en">Winding, circuit diagram &amp; breadboard</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 400 320" role="img" aria-label="Ferrite ring with a red and a blue wire wound together; red start and blue end are twisted together as the centre tap">
+        <circle cx="200" cy="135" r="69" fill="none" stroke="#475569" stroke-width="46"/>
+        <g stroke-width="4" stroke-linecap="round" fill="none">
+          <path stroke="#dc2626" d="M175,171 L146,212 M160,154 L116,176 M156,133 L106,130 M163,112 L120,85 M179,97 L154,53 M200,91 L200,41 M221,97 L246,53 M237,112 L280,85 M244,133 L294,130 M240,154 L284,176 M225,171 L254,212"/>
+          <path stroke="#2563eb" d="M171,168 L137,205 M158,149 L111,166 M157,127 L107,119 M166,107 L127,76 M184,94 L165,48 M205,91 L211,42 M226,99 L255,59 M240,116 L285,95 M244,138 L294,142 M237,159 L279,186 M221,174 L244,218"/>
+          <path stroke="#2563eb" d="M137,205 Q110,235 70,262"/>
+          <path stroke="#dc2626" d="M146,212 Q170,250 200,266"/>
+          <path stroke="#2563eb" d="M244,218 Q230,250 200,266"/>
+          <path stroke="#dc2626" d="M254,212 Q290,240 330,262"/>
+        </g>
+        <circle cx="200" cy="266" r="6" fill="#111827"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="128" y="20">both wires together, 10–20 turns</text>
+          <text x="10" y="282" fill="#2563eb">blue START</text>
+          <text x="10" y="298">→ 1kΩ → base</text>
+          <text x="300" y="282" fill="#dc2626">red END</text>
+          <text x="300" y="298">→ collector</text>
+          <text x="128" y="290" font-weight="700">red START + blue END</text>
+          <text x="140" y="308">= centre tap → + cell</text>
+        </g>
+        <g font-size="12" fill="#64748b">
+          <text x="40" y="215">start side</text><text x="300" y="215">end side</text>
+          <text x="172" y="140">ferrite</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">দুইটা তার পাশাপাশি ধরে একসাথে রিংয়ে প্যাঁচাও। তারপর <b>একটার শুরু (START) + অন্যটার শেষ (END)</b> পেঁচিয়ে জোড়া দাও — এটা "সেন্টার ট্যাপ", যায় সেলের + এ। কখনো শুরু-শুরু জোড়া দেবে না!</span><span class="en">Hold the two wires side by side and wind them onto the ring together. Then twist <b>the START of one with the END of the other</b> — this is the "centre tap", it goes to the cell's +. Never join start to start!</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 520 300" role="img" aria-label="Joule thief schematic: 1.5V cell, two coupled windings, 1k base resistor, NPN transistor and white LED from collector to ground">
+        <g stroke="#334155" stroke-width="3" fill="none">
+          <polyline points="60,140 60,40 310,40 310,60"/>
+          <polyline points="200,40 200,60"/>
+          <polyline points="200,124 200,140"/><polyline points="200,185 200,210 282,210"/>
+          <polyline points="310,124 310,186 284,200"/>
+          <polyline points="284,220 310,234 310,270"/>
+          <polyline points="310,150 420,150 420,175"/><line x1="420" y1="197" x2="420" y2="270"/>
+          <polyline points="60,154 60,270 420,270"/>
+        </g>
+        <path d="M200,60 a8,8 0 0 1 0,16 a8,8 0 0 1 0,16 a8,8 0 0 1 0,16 a8,8 0 0 1 0,16" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <path d="M310,60 a8,8 0 0 0 0,16 a8,8 0 0 0 0,16 a8,8 0 0 0 0,16 a8,8 0 0 0 0,16" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <g stroke="#475569" stroke-width="2" stroke-dasharray="5 4"><line x1="250" y1="58" x2="250" y2="126"/><line x1="258" y1="58" x2="258" y2="126"/></g>
+        <circle cx="190" cy="120" r="4" fill="#111827"/><circle cx="322" cy="62" r="4" fill="#111827"/>
+        <line x1="42" y1="140" x2="78" y2="140" stroke="#dc2626" stroke-width="4"/>
+        <line x1="50" y1="154" x2="70" y2="154" stroke="#111827" stroke-width="7"/>
+        <rect x="190" y="140" width="20" height="45" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+        <circle cx="294" cy="210" r="27" fill="none" stroke="#334155" stroke-width="2"/>
+        <line x1="282" y1="192" x2="282" y2="228" stroke="#334155" stroke-width="4"/>
+        <polygon points="310,234 296,232 302,222" fill="#334155"/>
+        <polygon points="408,175 432,175 420,197" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <line x1="408" y1="197" x2="432" y2="197" stroke="#334155" stroke-width="3"/>
+        <g stroke="#f59e0b" stroke-width="2"><line x1="438" y1="180" x2="454" y2="168"/><line x1="440" y1="192" x2="456" y2="180"/></g>
+        <circle cx="310" cy="150" r="5" fill="#334155"/><circle cx="200" cy="40" r="5" fill="#334155"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="20" y="136" fill="#dc2626">+</text><text x="20" y="162">−</text>
+          <text x="74" y="186">1.5V AA</text>
+          <text x="128" y="96" fill="#2563eb">L1 blue</text><text x="326" y="100" fill="#dc2626">L2 red</text>
+          <text x="214" y="30">one ferrite ring</text>
+          <text x="216" y="168">1kΩ</text>
+          <text x="240" y="203">B</text><text x="318" y="190">C</text><text x="318" y="252">E</text>
+          <text x="184" y="258">BC547 / 2N2222</text>
+          <text x="440" y="214">white LED</text>
+          <text x="352" y="142">kick &gt; 3V</text>
+          <text x="230" y="292">− (GND)</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">সার্কিট ডায়াগ্রাম। বিন্দু (•) = তারের শুরু। নীল কয়েল (L1) 1kΩ দিয়ে বেসে, লাল কয়েল (L2) কালেক্টরে; দুইটাই একই রিংয়ে। LED কালেক্টর থেকে − এ (লম্বা পা কালেক্টরে)।</span><span class="en">Schematic. Dot (•) = start of a wire. The blue winding (L1) feeds the base through 1kΩ, the red winding (L2) feeds the collector; both are on the same ring. The LED goes from collector to − (long leg on the collector).</span></div>
+    </div>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Breadboard layout of the joule thief: toroid on the left, transistor C-B-E, 1k resistor, LED to the minus rail, AA holder on the right">
+      <rect x="150" y="30" width="330" height="250" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="160" y="54" width="310" height="16" fill="#fee2e2"/><line x1="160" y1="50" x2="470" y2="50" stroke="#dc2626" stroke-width="2"/>
+      <rect x="160" y="242" width="310" height="16" fill="#e2e8f0"/><line x1="160" y1="262" x2="470" y2="262" stroke="#111827" stroke-width="2"/>
+      <path fill="#e2e8f0" d="M172,92 h16 v90 h-16z M202,92 h16 v90 h-16z M232,92 h16 v90 h-16z M262,92 h16 v90 h-16z M292,92 h16 v90 h-16z M322,92 h16 v90 h-16z M352,92 h16 v90 h-16z M382,92 h16 v90 h-16z M412,92 h16 v90 h-16z M442,92 h16 v90 h-16z"/>
+      <circle cx="75" cy="150" r="34" fill="none" stroke="#475569" stroke-width="24"/>
+      <g stroke-width="3" stroke-linecap="round" fill="none">
+        <path stroke="#dc2626" d="M75,128 V104 M97,150 H121 M75,172 V196 M53,150 H29 M91,134 l17,-17 M59,134 l-17,-17"/>
+        <path stroke="#2563eb" d="M81,128 l3,-24 M97,156 l24,4 M69,172 l-3,24 M53,144 l-24,-4 M95,138 l18,-14 M55,138 l-18,-14"/>
+        <path stroke="#dc2626" d="M68,104 Q100,58 186,62"/><path stroke="#2563eb" d="M76,104 Q108,64 190,64"/>
+        <path stroke="#2563eb" d="M100,166 Q170,118 240,118"/>
+        <path stroke="#dc2626" d="M90,180 Q200,190 300,154"/>
+        <path stroke="#111827" d="M360,172 V250"/>
+        <path stroke="#dc2626" stroke-width="4" d="M515,82 V62 H460"/><path stroke="#111827" stroke-width="4" d="M515,218 V250 H460"/>
+      </g>
+      <rect x="490" y="82" width="50" height="136" rx="6" fill="#1f2937"/><rect x="500" y="96" width="30" height="108" rx="4" fill="#f59e0b"/>
+      <text x="504" y="156" font-size="13" fill="#1f2937" font-weight="700">AA</text>
+      <path d="M240,100 H262 M318,100 H330" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="262" y="92" width="56" height="16" rx="6" fill="#e7d3a8" stroke="#a16207"/>
+      <rect x="290" y="112" width="80" height="22" rx="4" fill="#1f2937"/>
+      <path d="M300,134 v2 M330,134 v2 M360,134 v2" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="300" cy="136" r="3" fill="#334155"/><circle cx="330" cy="136" r="3" fill="#334155"/><circle cx="360" cy="136" r="3" fill="#334155"/>
+      <path d="M300,172 V200 M300,222 V250" stroke="#94a3b8" stroke-width="3" fill="none"/>
+      <circle cx="300" cy="211" r="11" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="164" y="46" fill="#dc2626">+ rail</text><text x="164" y="276">− rail</text>
+        <text x="376" y="128">BC547</text>
+        <g fill="#fff"><text x="296" y="128">C</text><text x="326" y="128">B</text><text x="356" y="128">E</text></g>
+        <text x="262" y="88">1kΩ</text>
+        <text x="180" y="215">LED long leg ↑</text>
+        <text x="8" y="30">red START + blue END</text><text x="8" y="46">→ + rail</text>
+        <text x="174" y="140" fill="#2563eb">blue START</text>
+        <text x="380" y="160" fill="#dc2626">red END → C</text>
+        <text x="380" y="230">E → − rail</text>
+        <text x="490" y="76" fill="#dc2626">+</text><text x="490" y="236">−</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">ব্রেডবোর্ডে: প্রতিটা ধূসর খাড়া সারি ভেতরে জোড়া। BC547-এর চ্যাপ্টা দিক তোমার দিকে — বাম থেকে C, B, E। (2N2222/S8050 প্লাস্টিকে সাধারণত E, B, C — উল্টো! ডেটাশিট দেখে নাও।)</span><span class="en">On the breadboard every grey vertical strip is connected inside. BC547 flat face towards you — left to right C, B, E. (A plastic 2N2222/S8050 is usually E, B, C — the reverse! Check the datasheet.)</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">দুইটা তার ~৪০ সেমি করে কাটো (লাল ও নীল)। এনামেল তার হলে প্রতিটা মাথার ~১ সেমি শিরিষ কাগজে ঘষে চকচকে তামা বের করো — এনামেল একটা ইনসুলেশন, না ঘষলে কিছুই জোড়া লাগবে না।</span><span class="en">Cut two wires ~40 cm each (red and blue). If you use enamelled wire, sand ~1 cm at each end until you see shiny copper — enamel is insulation; unsanded, nothing will connect.</span></li>
+    <li><span class="bn">তার দুটো ফিতার মতো পাশাপাশি ধরো, আর একসাথে রিংয়ের ফুটো দিয়ে ঘুরিয়ে ১০–২০ প্যাঁচ দাও। প্যাঁচগুলো রিংয়ের চারপাশে সমান করে ছড়াও, দুই দিকে ~৫ সেমি লেজ রাখো। (একে বলে "বাইফাইলার" — দুই-তারের প্যাঁচ।)</span><span class="en">Hold the wires side by side like a ribbon and wind them together through the ring, 10–20 turns. Spread the turns evenly around the ring and leave ~5 cm tails on both sides. (This is called "bifilar" — two-wire winding.)</span></li>
+    <li><span class="bn">এখন ৪টা লেজ: শুরুর দিকে লাল START ও নীল START, শেষের দিকে লাল END ও নীল END। একই রঙের তার হলে মাল্টিমিটারের বিপ (continuity) দিয়ে মিলিয়ে নাও কোন শুরু কোন শেষের সাথে।</span><span class="en">You now have 4 tails: on the start side red START and blue START, on the end side red END and blue END. If both wires are the same colour, use the multimeter beep (continuity) to match each start with its own end.</span></li>
+    <li><span class="bn">⭐ সবচেয়ে জরুরি ধাপ: <b>লাল START আর নীল END</b> পেঁচিয়ে জোড়া দাও। এটা সেন্টার ট্যাপ — যাবে + রেলে।</span><span class="en">⭐ The key step: twist <b>red START and blue END</b> together. This is the centre tap — it goes to the + rail.</span></li>
+    <li><span class="bn">BC547 ব্রেডবোর্ডে বসাও, চ্যাপ্টা দিক তোমার দিকে: বাম থেকে C – B – E। E থেকে একটা কালো জাম্পার − রেলে।</span><span class="en">Seat the BC547 with its flat face towards you: left to right C – B – E. A black jumper from E to the − rail.</span></li>
+    <li><span class="bn">1kΩ রেজিস্টর: B-এর সারি থেকে একটা খালি সারিতে। নীল START সেই খালি সারিতে ঢোকাও (মানে নীল START → 1kΩ → বেস)।</span><span class="en">1kΩ resistor: from the B strip to an empty strip. Plug blue START into that strip (so blue START → 1kΩ → base).</span></li>
+    <li><span class="bn">লাল END → C-এর সারিতে। LED-এর লম্বা পা (অ্যানোড) → C-এর সারিতে, খাটো পা (ক্যাথোড) → − রেলে।</span><span class="en">Red END → the C strip. LED long leg (anode) → the C strip, short leg (cathode) → − rail.</span></li>
+    <li><span class="bn">সেলের হোল্ডার: লাল তার + রেলে, কালো তার − রেলে। এবার নতুন সেল বসাও — LED জ্বলে উঠবে! 🎉</span><span class="en">Cell holder: red wire to the + rail, black to the − rail. Now insert a fresh cell — the LED lights up! 🎉</span></li>
+    <li><span class="bn">এবার রিমোট/ঘড়ি থেকে আনা "মরা" সেল বসাও — কম উজ্জ্বল, কিন্তু এখনো জ্বলছে! এটাই জুল থিফের জাদু।</span><span class="en">Now try a "dead" cell from a remote or clock — dimmer, but still glowing! That's the joule thief's magic.</span></li>
+    <li><span class="bn">না জ্বললে? সেল খুলে নাও, তারপর <b>শুধু একটা তারের</b> (যেমন নীল) দুই মাথা অদলবদল করো — সম্ভবত START/END গুলিয়ে গিয়েছিল।</span><span class="en">No light? Remove the cell and swap the two ends of <b>one wire only</b> (e.g. the blue one) — you probably mixed up its START and END.</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ট্রানজিস্টর একটা খুব দ্রুত সুইচ, আর কয়েল হলো পাইপে চলন্ত পানির মতো — একবার চলতে শুরু করলে হঠাৎ থামতে চায় না। চক্রটা এরকম: ① ট্রানজিস্টর অন — সেল থেকে লাল কয়েলে কারেন্ট বাড়তে থাকে, ফেরাইটে চুম্বক-শক্তি জমা হয়। ② নীল কয়েল এই পরিবর্তন "টের পেয়ে" বেসে আরও ধাক্কা দেয়, তাই সুইচ শক্ত করে অন থাকে (পজিটিভ ফিডব্যাক)। ③ কারেন্ট আর বাড়তে পারে না (ট্রানজিস্টরের সীমা) — নীল কয়েলের ধাক্কা থেমে যায়, ট্রানজিস্টর ঝট করে অফ। ④ কয়েল তার কারেন্ট থামাতে চায় না — কালেক্টরের ভোল্টেজ লাফ দিয়ে ৩V-এর উপরে ওঠে, জমানো শক্তি LED দিয়ে বেরিয়ে যায় — ঝলক! ⑤ শক্তি শেষ হলে আবার ①।</span><span class="en">The transistor is a very fast switch, and the coil is like water moving in a pipe — once it flows, it doesn't want to stop suddenly. The cycle: ① Transistor ON — current from the cell builds up in the red winding, storing magnetic energy in the ferrite. ② The blue winding "feels" this change and pushes more into the base, so the switch stays firmly ON (positive feedback). ③ The current can't grow any more (the transistor's limit) — the blue winding stops pushing, and the transistor snaps OFF. ④ The coil refuses to let its current stop — the collector voltage leaps above 3V and the stored energy rushes out through the LED — flash! ⑤ Energy used up, back to ①.</span></p>
+  <p><span class="bn">এই চক্র সেকেন্ডে প্রায় ৫০,০০০–১,০০,০০০ বার (৫০–১০০ kHz) ঘটে — চোখ এত দ্রুত ঝলক আলাদা করতে পারে না, তাই LED স্থির জ্বলছে মনে হয় (দেখো <a href="#s-fun-breathing" data-section="s-fun-breathing">ব্রিদিং LED</a>-এর "চোখের স্মৃতি")। সুইচ + কয়েল + একমুখী পথ (এখানে LED নিজেই ডায়োড) = <b>বুস্ট কনভার্টার</b>। কয়েল সম্পর্কে আরও: <a href="#c-inductor" data-section="c-inductor">ইন্ডাক্টর পেজ</a>।</span><span class="en">This cycle repeats about 50,000–100,000 times a second (50–100 kHz) — far too fast for your eyes to see separate flashes, so the LED looks steady (see "persistence of vision" on the <a href="#s-fun-breathing" data-section="s-fun-breathing">breathing LED</a> page). Switch + coil + one-way path (here the LED itself is the diode) = a <b>boost converter</b>. More about coils: <a href="#c-inductor" data-section="c-inductor">inductor page</a>.</span></p>
+  <div class="flow">
+    <div class="node in">🔋 1.5V<small><span class="bn">"মরা" সেলও চলে</span><span class="en">even a "dead" cell</span></small></div><div class="arrow">→</div>
+    <div class="node cpu">🧲 <span class="bn">কয়েলে শক্তি জমা</span><span class="en">Coil stores energy</span><small>transistor ON</small></div><div class="arrow">→</div>
+    <div class="node cpu">⚡ <span class="bn">হঠাৎ অফ → ঝটকা</span><span class="en">Sudden OFF → kick</span><small>&gt; 3V</small></div><div class="arrow">→</div>
+    <div class="node out">💡 LED<small>50–100 kHz</small></div>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 520 250" role="img" aria-label="Water hammer analogy: water from a low tank speeds up in a pipe, a fast tap slams shut and the moving water is pushed up into a high tank through a one-way flap">
+      <rect x="20" y="120" width="90" height="90" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+      <rect x="22" y="160" width="86" height="48" fill="#60a5fa"/>
+      <rect x="110" y="190" width="300" height="18" fill="#60a5fa" stroke="#334155" stroke-width="2"/>
+      <path d="M150,199 h60 m-12,-6 l12,6 l-12,6 M240,199 h60 m-12,-6 l12,6 l-12,6" stroke="#1e3a8a" stroke-width="3" fill="none"/>
+      <rect x="410" y="176" width="22" height="46" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="350" y="80" width="18" height="110" fill="#60a5fa" stroke="#334155" stroke-width="2"/>
+      <path d="M346,150 l13,-14 l13,14" fill="#fde047" stroke="#334155" stroke-width="2"/>
+      <rect x="320" y="30" width="110" height="50" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+      <rect x="322" y="56" width="106" height="22" fill="#60a5fa"/>
+      <path d="M359,120 v-30" stroke="#1e3a8a" stroke-width="3"/><path d="M352,98 l7,-10 l7,10" fill="#1e3a8a"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="24" y="114">low tank = 1.5V</text>
+        <text x="130" y="236">moving water = current in the coil</text>
+        <text x="440" y="196">fast tap</text><text x="440" y="212">= transistor</text>
+        <text x="380" y="130">one-way flap</text><text x="380" y="146">= LED</text>
+        <text x="440" y="50">high tank</text><text x="440" y="66">= 3V+</text>
+        <text x="130" y="170">1. tap open: water speeds up</text>
+        <text x="130" y="30">2. tap slams shut →</text><text x="130" y="48">3. water's push lifts it UP!</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">উপমা — "ওয়াটার হ্যামার": চলন্ত পানি হঠাৎ কল বন্ধ করলে পাইপে "ধাক্কা" লাগে। সেই ধাক্কা পানিকে নিচু ট্যাংক থেকেও উঁচু ট্যাংকে তুলে দেয়। কয়েল = চলন্ত পানি, ট্রানজিস্টর = দ্রুত কল, LED = একমুখী ভাল্ভ।</span><span class="en">Analogy — "water hammer": shut a tap suddenly on flowing water and the pipe gets a "thump". That push can lift water from a low tank into a higher one. Coil = moving water, transistor = fast tap, LED = one-way valve.</span></div>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখো</span><span class="en">Measure it</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কী মাপবে</span><span class="en">What</span></th><th><span class="bn">মিটার সেটিং ও কোথায়</span><span class="en">Meter setting &amp; where</span></th><th><span class="bn">নতুন সেল</span><span class="en">Fresh cell</span></th><th><span class="bn">"মরা" সেল</span><span class="en">"Dead" cell</span></th></tr>
+    <tr><td><span class="bn">সেলের ভোল্ট (খোলা অবস্থায়)</span><span class="en">Cell voltage (unloaded)</span></td><td><span class="bn">DC 20V, সেলের দুই মাথায়</span><span class="en">DC 20V, across the cell</span></td><td>1.55–1.6V</td><td>0.8–1.0V</td></tr>
+    <tr><td><span class="bn">চলার সময় সেলের ভোল্ট</span><span class="en">Cell voltage while running</span></td><td><span class="bn">একই, সার্কিট চালু রেখে</span><span class="en">same, with the circuit on</span></td><td>1.4–1.5V</td><td>0.7–0.9V</td></tr>
+    <tr><td><span class="bn">সেল থেকে কারেন্ট</span><span class="en">Current from the cell</span></td><td><span class="bn">DC 200mA, মিটার + তারের সাথে সিরিজে</span><span class="en">DC 200mA, meter in series with the + wire</span></td><td><span class="bn">~১৫–৪০ mA</span><span class="en">~15–40 mA</span></td><td><span class="bn">~৩–১৫ mA</span><span class="en">~3–15 mA</span></td></tr>
+    <tr><td><span class="bn">LED-এর দুই পায়ে</span><span class="en">Across the LED</span></td><td><span class="bn">DC 20V</span><span class="en">DC 20V</span></td><td><span class="bn">~১.৫–২.৮V (গড়)</span><span class="en">~1.5–2.8V (average)</span></td><td><span class="bn">একটু কম</span><span class="en">a little lower</span></td></tr>
+    <tr><td><span class="bn">ফ্রিকোয়েন্সি (মিটারে Hz থাকলে)</span><span class="en">Frequency (if your meter has Hz)</span></td><td><span class="bn">Hz, C ও E-এর মাঝে</span><span class="en">Hz, between C and E</span></td><td><span class="bn">~২০–১৫০ kHz (কয়েলভেদে)</span><span class="en">~20–150 kHz (depends on coil)</span></td><td><span class="bn">বদলে যায়</span><span class="en">shifts</span></td></tr>
+  </table></div>
+  <p><span class="bn">সেলের ভোল্ট ~০.৬V-এর নিচে নামলে সার্কিট থেমে যায় — এবার সেলটা সত্যিই খালি, রিসাইকেল কৌটায় দাও। রিমোট/ঘড়ি সাধারণত প্রতি সেলে ~১.১V-এর নিচে ঠিকমতো চলে না, তাই তাদের কাছে "মরা" সেলেও আসলে কিছু শক্তি বাকি থাকে।</span><span class="en">Below about 0.6V the circuit stops — now the cell really is empty, so into the recycling jar it goes. Remotes and clocks usually stop working properly below ~1.1V per cell, so a cell that's "dead" to them still has some energy left.</span></p>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: "মরা সেল চ্যালেঞ্জ"</span><span class="en">Kids corner: the "dead cell challenge"</span></b>
+    <span class="bn">বাসার ৫–৬টা পুরোনো সেল জোগাড় করো। প্রতিটার ভোল্ট মেপে কাগজে লিখে গায়ে লাগাও, তারপর জুল থিফে লাগিয়ে দেখো LED কতটা উজ্জ্বল। একটা ছোট চার্ট বানাও: ভোল্ট বনাম উজ্জ্বলতা (ভালো / মাঝারি / মিটমিটে / নেই)।</span><span class="en">Collect 5–6 old cells at home. Measure each, write the voltage on a sticker, then run each in the joule thief and note how bright the LED is. Make a small chart: volts vs brightness (good / medium / faint / none).</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">কয়েলের ফেজ উল্টো (শুরু-শুরু জোড়া হয়ে গেছে)</span><span class="en">Coil phase wrong (start joined to start)</span></td><td><span class="bn">শুধু একটা তারের দুই মাথা অদলবদল করো</span><span class="en">Swap the two ends of one wire only</span></td></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">এনামেল ঘষা হয়নি / ঢিলা জোড়া</span><span class="en">Enamel not sanded / loose joint</span></td><td><span class="bn">চকচকে না হওয়া পর্যন্ত ঘষো; মিটারে প্রতিটা তার শুরু→শেষ বিপ দেয় কিনা দেখো (~১Ω-এর কম)</span><span class="en">Sand until shiny; check each wire beeps start→end on the meter (under ~1Ω)</span></td></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">ট্রানজিস্টরের পা ভুল</span><span class="en">Transistor legs wrong</span></td><td><span class="bn">BC547 = C-B-E, 2N2222/S8050 = সাধারণত E-B-C (চ্যাপ্টা দিক সামনে)</span><span class="en">BC547 = C-B-E, 2N2222/S8050 = usually E-B-C (flat face forward)</span></td></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">LED উল্টো</span><span class="en">LED backwards</span></td><td><span class="bn">লম্বা পা কালেক্টরে, খাটো পা − এ — তাড়াতাড়ি ঠিক করো, উল্টো LED-এ ট্রানজিস্টর চাপ খায়</span><span class="en">Long leg to collector, short leg to − — fix it quickly; a reversed LED stresses the transistor</span></td></tr>
+    <tr><td><span class="bn">খুব মিটমিটে</span><span class="en">Very dim</span></td><td><span class="bn">সেল ০.৭V-এর নিচে / প্যাঁচ খুব কম / রেজিস্টর বড়</span><span class="en">Cell below 0.7V / too few turns / resistor too big</span></td><td><span class="bn">নতুন সেলে পরীক্ষা করো; ১৫–২০ প্যাঁচ দাও; 470Ω চেষ্টা করো</span><span class="en">Test with a fresh cell; use 15–20 turns; try 470Ω</span></td></tr>
+    <tr><td><span class="bn">ট্রানজিস্টর গরম</span><span class="en">Transistor gets hot</span></td><td><span class="bn">বেশি ভোল্টের ব্যাটারি / LED খোলা / রেজিস্টর খুব ছোট</span><span class="en">Higher-voltage battery / LED missing / resistor too small</span></td><td><span class="bn">শুধু ১টা AA; LED লাগানো রাখো; 470Ω–1kΩ ব্যবহার করো</span><span class="en">Only one AA; keep the LED connected; use 470Ω–1kΩ</span></td></tr>
+    <tr><td><span class="bn">হালকা চিঁ-চিঁ শব্দ</span><span class="en">Faint whine</span></td><td><span class="bn">ফ্রিকোয়েন্সি শোনার সীমায় (বড় কয়েল, অনেক প্যাঁচ)</span><span class="en">Frequency in the hearing range (big coil, many turns)</span></td><td><span class="bn">ক্ষতি নেই; প্যাঁচ কমালে ফ্রিকোয়েন্সি বাড়ে, শব্দ চলে যায়</span><span class="en">Harmless; fewer turns raise the frequency and the sound goes</span></td></tr>
+  </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">১.৫V থেকে ৩V — এটা কি "ফ্রি এনার্জি"?</span><span class="en">1.5V to 3V — is it "free energy"?</span></h4>
+      <p><span class="bn">না! ভোল্ট বাড়ে, কিন্তু কারেন্ট কমে। পাওয়ার (V × I) কখনো বাড়ে না — বের হয় ঢোকার চেয়ে কম (দক্ষতা ~৫০–৮০%), বাকিটা অল্প গরম হয়ে যায়। সাইকেলের গিয়ারের মতো: জোর বেশি পাও, কিন্তু প্যাডেল বেশি ঘোরাতে হয়।</span><span class="en">No! Voltage goes up but current goes down. Power (V × I) never increases — less comes out than goes in (efficiency ~50–80%), the rest becomes a little heat. Like bicycle gears: you get more force, but you pedal more turns.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">মিটারে LED-এ মাত্র ~২V, তাহলে জ্বলছে কীভাবে?</span><span class="en">The meter shows only ~2V on the LED — how does it light?</span></h4>
+      <p><span class="bn">LED সেকেন্ডে হাজার হাজার ছোট্ট ঝলক পায় — প্রতিটা ঝলকে ~৩V। ডিজিটাল মিটার এত দ্রুত বদল ধরতে পারে না, তাই একটা গড় দেখায়। এটা স্বাভাবিক, কোনো ত্রুটি না।</span><span class="en">The LED gets thousands of tiny pulses per second — each around 3V. A digital meter can't follow such fast changes, so it shows an average. That's normal, not a fault.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">নাম কেন "জুল থিফ"?</span><span class="en">Why the name "joule thief"?</span></h4>
+      <p><span class="bn">জুল (joule) হলো শক্তির একক। অন্য যন্ত্র যে সেলকে "মরা" বলে ফেলে দেয়, এই সার্কিট সেই সেল থেকে শেষ শক্তিটুকুও "চুরি" করে নেয় — তাই "শক্তি-চোর"!</span><span class="en">The joule is the unit of energy. This circuit "steals" the last bit of energy from cells that other gadgets call dead — hence "energy thief"!</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">এটা কি সত্যিই SMPS?</span><span class="en">Is this really an SMPS?</span></h4>
+      <p><span class="bn">হ্যাঁ — সুইচ + কয়েল + ডায়োড দিয়ে ভোল্টেজ বদলানো = সুইচ-মোড পাওয়ার সাপ্লাই। ফোন চার্জারে ২২০V থেকে ট্রান্সফরমার দিয়ে "ফ্লাইব্যাক", এখানে ব্যাটারি থেকে "বুস্ট" — একই পরিবার। দেখো <a href="#s-smps" data-section="s-smps">SMPS কীভাবে কাজ করে</a>।</span><span class="en">Yes — changing voltage with a switch + coil + diode = a switch-mode power supply. A phone charger does a "flyback" from 220V with a transformer; this is a "boost" from a battery — the same family. See <a href="#s-smps" data-section="s-smps">how an SMPS works</a>.</span></p></div>
+  </div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>মিনি ৫V সাপ্লাই:</b> কালেক্টর থেকে একটা শটকি ডায়োড (1N5819) দিয়ে 100µF ক্যাপাসিটরে চার্জ করো, আর তার সাথে প্যারালালে একটা 5.1V জেনার (½W) "ঢাকনা" হিসেবে। এতে কয়েকটা LED বা কয়েক mA-র ছোট্ট ৫V গ্যাজেট চলবে — তবে ফোন চার্জ করার মতো শক্তি নেই!</span><span class="en"><b>Mini 5V supply:</b> from the collector, charge a 100µF capacitor through a Schottky diode (1N5819), with a 5.1V zener (½W) across it as a "lid". It can run a few LEDs or a tiny 5V gadget drawing a few mA — but it's nowhere near enough to charge a phone!</span></li>
+    <li><span class="bn"><b>সোলার গার্ডেন লাইট:</b> সস্তা সোলার বাগান-বাতির ভেতরে থাকে ৪-পায়ের একটা চিপ (YX8018 বা QX5252) আর একটা ছোট কয়েল — চিপে বানানো জুল থিফ! নিজে বানাতে: ছোট সোলার প্যানেল (2V, ১০০mA-এর কম) → 1N5817 ডায়োড → ১.২V NiMH সেল; দিনে চার্জ, রাতে সুইচ দিয়ে তোমার জুল থিফ চালাও।</span><span class="en"><b>Solar garden light:</b> cheap solar garden lights contain a 4-leg chip (YX8018 or QX5252) and a small coil — a joule thief on a chip! To make your own: small solar panel (2V, under 100 mA) → 1N5817 diode → 1.2V NiMH cell; it charges by day, and at night you switch on your joule thief.</span></li>
+    <li><span class="bn"><b>পকেট টর্চ:</b> পুরো সার্কিট ছোট ভেরোবোর্ডে সোল্ডার করে একটা পুরোনো কলমের খাপ বা ফিল্ম কৌটায় ভরো (দেখো <a href="#e-soldering" data-section="e-soldering">সোল্ডারিং</a>)।</span><span class="en"><b>Pocket torch:</b> solder the circuit on a small veroboard and fit it in an old pen case or film canister (see <a href="#e-soldering" data-section="e-soldering">soldering</a>).</span></li>
+  </ul>
+  <div class="figure">
+    <svg viewBox="0 0 520 200" role="img" aria-label="Mini 5V supply: joule thief collector to 1N5819 diode, then 100uF capacitor and 5.1V zener to ground">
+      <rect x="20" y="50" width="150" height="80" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="170,70 230,70"/><polyline points="262,70 470,70"/>
+        <polyline points="95,130 95,160 470,160"/>
+        <line x1="320" y1="70" x2="320" y2="104"/><line x1="320" y1="116" x2="320" y2="160"/>
+        <line x1="400" y1="70" x2="400" y2="96"/><line x1="400" y1="118" x2="400" y2="160"/>
+      </g>
+      <polygon points="232,58 232,82 256,70" fill="#334155"/><line x1="258" y1="56" x2="258" y2="84" stroke="#334155" stroke-width="3"/>
+      <line x1="304" y1="104" x2="336" y2="104" stroke="#334155" stroke-width="4"/>
+      <path d="M304,118 Q320,110 336,118" fill="none" stroke="#334155" stroke-width="4"/>
+      <polygon points="388,118 412,118 400,98" fill="#334155"/><polyline points="384,92 388,96 412,96 416,100" fill="none" stroke="#334155" stroke-width="3"/>
+      <circle cx="320" cy="70" r="4" fill="#334155"/><circle cx="400" cy="70" r="4" fill="#334155"/>
+      <circle cx="320" cy="160" r="4" fill="#334155"/><circle cx="400" cy="160" r="4" fill="#334155"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="38" y="86">joule thief</text><text x="38" y="104">collector</text>
+        <text x="216" y="46">1N5819</text>
+        <text x="258" y="140">100µF</text>
+        <text x="420" y="112">5.1V</text><text x="420" y="128">zener</text>
+        <text x="420" y="62" fill="#dc2626">OUT ≈ 5V</text>
+        <text x="476" y="165">GND</text>
+        <text x="150" y="192" fill="#64748b">only a few mA — for LEDs/tiny gadgets</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">লেভেল-আপ: ডায়োড + ক্যাপাসিটর যোগ করলে ঝলকগুলো জমে একটা স্থির DC হয়; জেনার ভোল্টেজকে ~৫V-এ আটকে রাখে। আসল বুস্ট কনভার্টার মডিউলও এই একই কাজ করে, শুধু IC দিয়ে নিখুঁতভাবে।</span><span class="en">Level up: adding a diode + capacitor collects the pulses into steady DC; the zener caps it at ~5V. A real boost converter module does exactly this, just precisely, with a control IC.</span></div>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">মেরামতের কাজে: এক সেলের LED টর্চ বা সোলার বাগান-বাতি নষ্ট হলে ভেতরে প্রায় সবসময় একটা জুল থিফ থাকে। চেক করো — (১) সেল ১V-এর বেশি কিনা, (২) ছোট্ট কয়েলটা মিটারে বিপ দেয় কিনা (খোলা = ভাঙা), (৩) ব্যাটারির স্প্রিং/কন্ট্যাক্টে লিকের সাদা-সবুজ মরচে। বেশিরভাগ সময় শুধু মরচে! তুলোয় একটু ভিনেগার লাগিয়ে পরিষ্কার করো, শুকিয়ে নাও — টর্চ আবার জ্বলবে।</span><span class="en">For repairs: when a single-cell LED torch or solar garden light dies, there's almost always a joule thief inside. Check (1) the cell is above 1V, (2) the tiny coil beeps on the meter (open = broken), (3) white-green crust from leaks on the springs/contacts. Most of the time it's just the crust! Clean it with a cotton bud dipped in a little vinegar, let it dry — and the torch shines again.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">কয়েল চুম্বক-ক্ষেত্রে শক্তি জমায়, আর হঠাৎ কারেন্ট বন্ধ করলে ভোল্টেজের "ঝটকা" দেয়</span><span class="en">A coil stores energy in its magnetic field and gives a voltage "kick" when current is cut suddenly</span></li>
+    <li><span class="bn">ট্রানজিস্টর + পজিটিভ ফিডব্যাক = নিজে নিজে দোলা (অসিলেটর)</span><span class="en">Transistor + positive feedback = it oscillates by itself</span></li>
+    <li><span class="bn">বুস্ট কনভার্টার: কম ভোল্ট → বেশি ভোল্ট, কিন্তু কারেন্ট কমে — শক্তি কখনো ফ্রি না</span><span class="en">Boost converter: low volts → high volts, but less current — energy is never free</span></li>
+    <li><span class="bn">বাইফাইলার প্যাঁচ ও "ফেজ": একটার শুরু অন্যটার শেষে</span><span class="en">Bifilar winding and "phase": start of one to the end of the other</span></li>
+    <li><span class="bn">"মরা" সেলেও শক্তি থাকে — আর শেষে সেটা নিরাপদে রিসাইকেল করতে হয়</span><span class="en">"Dead" cells still hold energy — and at the end they must be recycled safely</span></li>
+  </ul>
+</section>
+
+<section class="page" id="s-fun-usb-lamp">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">বিশেষ: SMPS, LED ড্রাইভার ও মজার প্রজেক্ট</span><span class="en">Special: SMPS, LED drivers &amp; fun projects</span></div>
+    <h2>📖 <span class="bn">USB LED পড়ার ল্যাম্প</span><span class="en">USB LED reading lamp</span></h2>
+    <p class="lead"><span class="bn">ফোনের চার্জার বা পাওয়ার ব্যাংকের USB থেকে ৫V নিয়ে চলা, নিজের হাতে বানানো পড়ার বাতি — বাঁকানো যায় এমন গলা, বোতলের ছিপির শেড আর ৪টা সাদা LED। লোডশেডিংয়ের সময় পড়ার জন্যও দারুণ!</span><span class="en">A reading lamp you build yourself that runs on 5V USB from a phone charger or power bank — a bendable neck, a bottle-cap shade and four white LEDs. Great for studying during load-shedding too!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১.৫–২ ঘণ্টা</span><span class="en">1.5–2 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ১০০–২৫০ (আনুমানিক)</span><span class="en">~৳100–250</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১০+ (সোল্ডারিং বড়দের সাথে)</span><span class="en">Age 10+ (solder with an adult)</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">ওহমের সূত্র দিয়ে LED-এর রেজিস্টর নিজে হিসাব করা, USB কেবলের কোন তার +৫V আর কোনটা GND — মিটার দিয়ে যাচাই করা, প্যারালালে প্রতিটা LED-এর আলাদা রেজিস্টর কেন লাগে বোঝা, আর শেষে সত্যিকারের কাজের একটা জিনিস বানানো। রেজিস্টর হলো সবচেয়ে সহজ "LED ড্রাইভার" — আরও ভালো ড্রাইভার দেখো <a href="#s-led-driver" data-section="s-led-driver">LED ড্রাইভার</a> পেজে।</span><span class="en">Work out an LED resistor yourself with Ohm's law, find which USB wire is +5V and which is GND — and prove it with a meter, understand why each parallel LED needs its own resistor, and end up with something genuinely useful. A resistor is the simplest "LED driver" — better drivers are on the <a href="#s-led-driver" data-section="s-led-driver">LED driver</a> page.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">পুরোনো USB কেবল</span><span class="en">Old USB cable</span></td><td><span class="bn">USB-A মাথাওয়ালা ফোন-কেবল; অন্য মাথা কেটে ফেলবে</span><span class="en">Phone cable with a USB-A end; the other end gets cut off</span></td><td>1</td><td>৳0–60</td></tr>
+    <tr><td><span class="bn">সাদা LED</span><span class="en">White LEDs</span></td><td><span class="bn">5mm; "স্ট্র-হ্যাট" (চ্যাপ্টা মাথা) হলে আলো বেশি ছড়ায়</span><span class="en">5 mm; "straw-hat" (flat top) spreads light wider</span></td><td>3–4</td><td>৳12–20</td></tr>
+    <tr><td><span class="bn">রেজিস্টর ¼W</span><span class="en">Resistors ¼W</span></td><td><span class="bn">100Ω (বাদামি-কালো-বাদামি) বা 150Ω (বাদামি-সবুজ-বাদামি)</span><span class="en">100Ω (brown-black-brown) or 150Ω (brown-green-brown)</span></td><td>3–4</td><td>৳4</td></tr>
+    <tr><td><span class="bn">সুইচ</span><span class="en">Switch</span></td><td><span class="bn">ছোট স্লাইড/টগল/রকার</span><span class="en">Small slide/toggle/rocker</span></td><td>1</td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">ভেরোবোর্ড</span><span class="en">Veroboard</span></td><td><span class="bn">~৩×৪ সেমি</span><span class="en">~3×4 cm</span></td><td>1</td><td>৳15–30</td></tr>
+    <tr><td><span class="bn">গলা ও বেস</span><span class="en">Neck &amp; base</span></td><td><span class="bn">তারের হ্যাঙ্গার বা পুরোনো টেবিল-ল্যাম্পের গুজনেক; বেস: কাঠের টুকরো বা বালু ভরা কৌটা</span><span class="en">Wire hanger or an old desk-lamp gooseneck; base: a wood block or a sand-filled tin</span></td><td>1</td><td>৳0–80</td></tr>
+    <tr><td><span class="bn">শেড</span><span class="en">Shade</span></td><td><span class="bn">বোতলের ছিপি / কার্ডবোর্ডের চোঙা + অ্যালুমিনিয়াম ফয়েল</span><span class="en">Bottle cap / cardboard cone + aluminium foil</span></td><td>1</td><td>৳0–10</td></tr>
+    <tr><td><span class="bn">হিট-শ্রিঙ্ক / ইনসুলেশন টেপ, সোল্ডার</span><span class="en">Heat-shrink / insulating tape, solder</span></td><td>—</td><td>—</td><td>৳20–40</td></tr>
+    <tr><td><span class="bn">(বিকল্প) 1W LED</span><span class="en">(Option) 1W LED</span></td><td><span class="bn">স্টার হিটসিংকসহ + 10Ω 1W রেজিস্টর (৪টা 5mm LED-এর বদলে)</span><span class="en">on a star heatsink + 10Ω 1W resistor (instead of the four 5 mm LEDs)</span></td><td>1</td><td>৳40–80</td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ <span class="bn">নিরাপত্তা</span><span class="en">Safety</span></b>
+    <span class="bn">USB-র ৫V ছুঁলে কিছু হয় না — কিন্তু চার্জারের ভেতরে ২২০V! চার্জার কখনো খুলবে না, আর লাগানো অবস্থায় চার্জারের নিজের তার কাটবে না। ভালো ব্র্যান্ডের চার্জার বা পাওয়ার ব্যাংক ব্যবহার করো (নকল সস্তা চার্জার বিপজ্জনক)। পরীক্ষার সময় ল্যাপটপের USB পোর্টে লাগাবে না — শর্ট হলে ল্যাপটপের ক্ষতি হতে পারে। 1W LED বেশ গরম হয় — শেডের কাগজ যেন LED না ছোঁয়, আর ল্যাম্প বিছানা/বালিশের উপর জ্বালিয়ে রাখবে না।</span><span class="en">USB's 5V is safe to touch — but there's 220V inside the charger! Never open a charger, and never cut a charger's own cable while it's plugged in. Use a good-brand charger or power bank (cheap fakes are dangerous). Don't test on a laptop USB port — a short could damage the laptop. A 1W LED gets quite hot — keep paper from touching it, and don't leave the lamp on running on a bed or pillow.</span>
+  </div>
+
+  <h3>📐 <span class="bn">সার্কিট ডায়াগ্রাম ও আসল চেহারা</span><span class="en">Circuit diagram &amp; real-life look</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 540 280" role="img" aria-label="Schematic: USB 5V through a switch to four branches, each a 100 ohm resistor and a white LED, back to GND">
+        <rect x="20" y="90" width="60" height="80" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+        <rect x="32" y="102" width="36" height="56" fill="#f8fafc"/>
+        <g stroke-width="3" fill="none">
+          <polyline stroke="#dc2626" points="80,110 120,110 120,50 150,50"/>
+          <polyline stroke="#dc2626" points="200,50 500,50"/>
+          <polyline stroke="#111827" points="80,150 120,150 120,240 500,240"/>
+          <path stroke="#334155" d="M260,50 V70 M260,110 V140 M260,162 V240 M330,50 V70 M330,110 V140 M330,162 V240 M400,50 V70 M400,110 V140 M400,162 V240 M470,50 V70 M470,110 V140 M470,162 V240"/>
+        </g>
+        <line x1="150" y1="50" x2="196" y2="32" stroke="#334155" stroke-width="3"/>
+        <circle cx="150" cy="50" r="4" fill="#334155"/><circle cx="200" cy="50" r="4" fill="#334155"/>
+        <g fill="#e7d3a8" stroke="#334155" stroke-width="2"><rect x="250" y="70" width="20" height="40"/><rect x="320" y="70" width="20" height="40"/><rect x="390" y="70" width="20" height="40"/><rect x="460" y="70" width="20" height="40"/></g>
+        <g fill="#f8fafc" stroke="#334155" stroke-width="2"><polygon points="248,140 272,140 260,162"/><polygon points="318,140 342,140 330,162"/><polygon points="388,140 412,140 400,162"/><polygon points="458,140 482,140 470,162"/></g>
+        <path d="M248,162 h24 M318,162 h24 M388,162 h24 M458,162 h24" stroke="#334155" stroke-width="3"/>
+        <path d="M276,146 l12,-10 M346,146 l12,-10 M416,146 l12,-10 M486,146 l12,-10" stroke="#f59e0b" stroke-width="2"/>
+        <g fill="#334155"><circle cx="260" cy="50" r="4"/><circle cx="330" cy="50" r="4"/><circle cx="400" cy="50" r="4"/><circle cx="260" cy="240" r="4"/><circle cx="330" cy="240" r="4"/><circle cx="400" cy="240" r="4"/></g>
+        <g font-size="13" fill="#0f172a">
+          <text x="26" y="84">USB-A</text>
+          <text x="84" y="104" fill="#dc2626">+5V</text><text x="84" y="168">GND</text>
+          <text x="152" y="76">S1</text>
+          <text x="272" y="96">100Ω</text><text x="342" y="96">100Ω</text><text x="412" y="96">100Ω</text><text x="482" y="96">100Ω</text>
+          <text x="140" y="150">white LEDs ×4</text><text x="140" y="166" font-size="11" fill="#64748b">(long leg up)</text>
+          <text x="150" y="266">I ≈ 19 mA each → ≈ 76 mA total, ≈ 0.38 W</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">সার্কিট: +5V → সুইচ → প্রতিটা LED-এর নিজের 100Ω → LED → GND। চারটা শাখা প্যারালালে (দেখো <a href="#p-series-parallel" data-section="p-series-parallel">সিরিজ ও প্যারালাল</a>)।</span><span class="en">Circuit: +5V → switch → each LED's own 100Ω → LED → GND. Four branches in parallel (see <a href="#p-series-parallel" data-section="p-series-parallel">series &amp; parallel</a>).</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 460 300" role="img" aria-label="Finished lamp: wooden base with switch, bendable neck, bottle-cap shade with four LEDs lighting a book, cable to a power bank">
+        <polygon points="298,78 382,78 450,250 230,250" fill="#fde047" opacity="0.35"/>
+        <rect x="110" y="250" width="150" height="34" rx="6" fill="#d6b48a" stroke="#92400e" stroke-width="2"/>
+        <rect x="130" y="258" width="26" height="14" rx="3" fill="#1f2937"/><rect x="132" y="260" width="10" height="10" fill="#f8fafc"/>
+        <path d="M200,250 C190,150 230,62 300,62" fill="none" stroke="#64748b" stroke-width="8"/>
+        <path d="M200,250 C190,150 230,62 300,62" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-dasharray="2 6"/>
+        <path d="M292,48 h96 l-8,30 h-80 z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M300,76 h80" stroke="#cbd5e1" stroke-width="3"/>
+        <g fill="#f8fafc" stroke="#94a3b8"><circle cx="312" cy="80" r="5"/><circle cx="332" cy="80" r="5"/><circle cx="350" cy="80" r="5"/><circle cx="368" cy="80" r="5"/></g>
+        <path d="M290,252 q40,-14 80,0 q40,-14 80,0 v8 q-40,-12 -80,0 q-40,-12 -80,0 z" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+        <rect x="14" y="210" width="62" height="74" rx="8" fill="#1f2937"/>
+        <rect x="36" y="198" width="18" height="12" fill="#94a3b8"/>
+        <g fill="#22c55e"><circle cx="30" cy="272" r="3"/><circle cx="40" cy="272" r="3"/><circle cx="50" cy="272" r="3"/></g>
+        <path d="M45,198 C45,175 95,170 112,262" fill="none" stroke="#111827" stroke-width="4"/>
+        <g font-size="13" fill="#0f172a">
+          <text x="300" y="30">bottle-cap shade</text><text x="300" y="44" font-size="11" fill="#64748b">foil inside</text>
+          <text x="40" y="96">bendable neck</text><text x="20" y="112" font-size="11" fill="#64748b">(hanger wire / gooseneck)</text>
+          <text x="128" y="296" font-size="11">switch</text>
+          <text x="10" y="150">power bank</text><text x="10" y="164" font-size="11" fill="#64748b">or 5V charger</text>
+          <text x="340" y="232">book</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">তৈরি ল্যাম্প: কাঠের বেসে সুইচ, বাঁকানো গলা, ভেতরে ফয়েল দেওয়া ছিপির শেডে ৪টা LED, আর USB কেবল পাওয়ার ব্যাংক বা চার্জারে।</span><span class="en">Finished lamp: switch on a wooden base, a bendable neck, four LEDs in a foil-lined cap shade, and the USB cable to a power bank or charger.</span></div>
+    </div>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 480 230" role="img" aria-label="Cut USB cable showing red, white, green and black wires; a multimeter on DC 20V reads 5.07V between red and black">
+      <rect x="10" y="100" width="130" height="24" rx="10" fill="#475569"/>
+      <g stroke-width="5" fill="none" stroke-linecap="round">
+        <path stroke="#dc2626" d="M140,106 C170,100 180,50 260,50"/>
+        <path stroke="#e5e7eb" d="M140,110 C170,108 175,90 200,90"/>
+        <path stroke="#16a34a" d="M140,114 C170,116 175,130 205,130"/>
+        <path stroke="#111827" d="M140,118 C170,124 180,180 240,180"/>
+      </g>
+      <path d="M260,50 h16 M240,180 h16" stroke="#b45309" stroke-width="4"/>
+      <rect x="198" y="82" width="12" height="56" rx="3" fill="#1f2937"/>
+      <rect x="330" y="30" width="130" height="180" rx="12" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+      <rect x="345" y="45" width="100" height="44" rx="4" fill="#d1fae5"/>
+      <text x="356" y="78" font-size="26" fill="#0f172a" font-family="monospace">5.07</text>
+      <circle cx="395" cy="140" r="26" fill="#1f2937"/><text x="380" y="145" font-size="12" fill="#fff">DCV</text>
+      <path d="M276,50 C300,50 310,62 330,66" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path d="M256,180 C290,180 310,186 330,186" fill="none" stroke="#111827" stroke-width="3"/>
+      <circle cx="330" cy="66" r="4" fill="#dc2626"/><circle cx="330" cy="186" r="4" fill="#111827"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="160" y="36" fill="#dc2626">red = +5V</text>
+        <text x="216" y="96" fill="#64748b">white = D− (data)</text>
+        <text x="216" y="136" fill="#64748b">green = D+ (data)</text>
+        <text x="160" y="206">black = GND</text>
+        <text x="216" y="118" font-size="11" fill="#64748b">tape</text>
+        <text x="10" y="90">USB cable</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">সোল্ডারের আগে পরীক্ষা: চার্জারে লাগিয়ে মিটার DC 20V-এ। লাল প্রোব যে তারে রাখলে +৫V (প্রায় ৪.৯–৫.২V) দেখায় সেটাই +। সাদা/সবুজ ডেটা তার ছোট করে কেটে টেপ দিয়ে ঢেকে দাও। রং দেখে নয় — মিটার দেখে বিশ্বাস করো!</span><span class="en">Test before soldering: plug into a charger, meter on DC 20V. The wire that reads +5V (about 4.9–5.2V) under the red probe is +. Cut the white/green data wires short and tape them. Trust the meter, not the colours!</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে</span><span class="en">Step by step</span></h3>
+  <ol class="steps">
+    <li><span class="bn">কেবলের USB-A মাথা আর ১–১.৫ মিটার তার রেখে বাকিটা কেটে ফেলো। উপরের মোটা খোলস ~৩ সেমি ছাড়াও — ভেতরে সাধারণত ৪টা সরু তার (কখনো ফয়েল আর একটা খালি তারও থাকে)।</span><span class="en">Keep the USB-A end plus 1–1.5 m of cable and cut off the rest. Strip ~3 cm of the outer jacket — inside there are usually 4 thin wires (sometimes foil and a bare drain wire too).</span></li>
+    <li><span class="bn">প্রতিটা তারের মাথা ~৫ মিমি ছাড়াও, আর তারগুলো আলাদা আলাদা দৈর্ঘ্যে কাটো যাতে একটা আরেকটাকে ছুঁতে না পারে।</span><span class="en">Strip ~5 mm off each wire and cut them to different lengths so they can't touch each other.</span></li>
+    <li><span class="bn"><b>মিটার দিয়ে যাচাই:</b> USB চার্জারে লাগাও, মিটার DC 20V। কালো প্রোব এক তারে, লাল প্রোব আরেকটায় — যে জোড়ায় +৫V দেখায় সেটাই +/GND। (−৫V দেখালে প্রোব উল্টো।) সাধারণত লাল = +৫V, কালো = GND, কিন্তু সস্তা কেবলে রং মিথ্যা বলে! এবার খুলে নাও।</span><span class="en"><b>Check with the meter:</b> plug into a USB charger, meter on DC 20V. Black probe on one wire, red on another — the pair that reads +5V is +/GND. (−5V means the probes are swapped.) Usually red = +5V and black = GND, but cheap cables lie about colours! Now unplug.</span></li>
+    <li><span class="bn">ভেরোবোর্ডে ৪টা LED বসাও (১ সেমি ফাঁক রেখে), সব লম্বা পা (+) একই দিকে।</span><span class="en">Place the 4 LEDs on the veroboard (~1 cm apart), all long legs (+) on the same side.</span></li>
+    <li><span class="bn">প্রতিটা LED-এর লম্বা পা → নিজের 100Ω → একটা কমন "+ লাইন"। সব খাটো পা → কমন "− লাইন"। সোল্ডার করো (দেখো <a href="#e-soldering" data-section="e-soldering">সোল্ডারিং</a>)।</span><span class="en">Each LED's long leg → its own 100Ω → a common "+ line". All short legs → a common "− line". Solder it (see <a href="#e-soldering" data-section="e-soldering">soldering</a>).</span></li>
+    <li><span class="bn">+৫V তার → সুইচ → বোর্ডের + লাইন; GND তার → − লাইন। প্রতিটা জোড়ায় হিট-শ্রিঙ্ক বা টেপ।</span><span class="en">+5V wire → switch → the board's + line; GND wire → − line. Heat-shrink or tape on every joint.</span></li>
+    <li><span class="bn">গলা: বড়দের সাহায্যে প্লাস দিয়ে হ্যাঙ্গারের তার সোজা করো, এক মাথা বেসে আটকাও, USB তারটা টেপ/কেবল-টাই দিয়ে গলার সাথে বাঁধো। পুরোনো টেবিল-ল্যাম্পের গুজনেক থাকলে আরও সহজ।</span><span class="en">Neck: with an adult, straighten the hanger wire with pliers, fix one end into the base, and tie the USB cable along it with tape or cable ties. An old desk-lamp gooseneck is even easier.</span></li>
+    <li><span class="bn">শেড: ছিপি বা কার্ডবোর্ডের চোঙার ভেতরে ফয়েল (চকচকে দিক ভেতরে), LED নিচের দিকে মুখ করে। ফয়েল বিদ্যুৎ পরিবাহী — বোর্ডের পেছনে টেপ লাগাও যাতে খোলা তার ফয়েল না ছোঁয়।</span><span class="en">Shade: foil inside the cap or cardboard cone (shiny side in), LEDs facing down. Foil conducts electricity — tape over the back of the board so no bare wire touches the foil.</span></li>
+    <li><span class="bn">শেষ চেক: মিটার Ω মোডে USB প্লাগের + ও GND পিনে (পিন ১ ও ৪ — বাইরের দুই লম্বা পিন) — প্রায় ০Ω দেখালে শর্ট, ঠিক করো। সব ঠিক থাকলে লাগাও, সুইচ দাও — পড়া শুরু! 📖</span><span class="en">Final check: meter on Ω across the USB plug's + and GND pins (pins 1 and 4 — the two longer outer pins) — near 0Ω means a short, fix it. If all is fine, plug in, switch on — start reading! 📖</span></li>
+  </ol>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn">ধরো USB তোমাকে ৫ টাকা পকেট-মানি দিল। সাদা LED নিজের জন্য রাখে ~৩.১ টাকা (তার "ফরওয়ার্ড ভোল্টেজ")। বাকি ১.৯ টাকা রেজিস্টরকে খরচ করতে হবে — আর কতটা কারেন্ট যাবে, সেটা রেজিস্টরই ঠিক করে: R = (৫ − ৩.১) ÷ ০.০২A = ৯৫Ω → কাছের বড় স্ট্যান্ডার্ড মান 100Ω → I ≈ ১৯ mA। 150Ω দিলে ~১৩ mA — একটু কম আলো, কিন্তু ঠান্ডা আর ব্যাটারি টেকে বেশি।</span><span class="en">Imagine USB hands you 5 taka of pocket money. The white LED keeps ~3.1 for itself (its "forward voltage"). The remaining 1.9 must be spent by the resistor — and the resistor decides how much current flows: R = (5 − 3.1) ÷ 0.02 A = 95Ω → next standard value up is 100Ω → I ≈ 19 mA. With 150Ω you get ~13 mA — a little dimmer, but cooler and the battery lasts longer.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 480 220" role="img" aria-label="Voltage budget bar: 5V from USB split into 1.9V across the resistor and 3.1V across the LED">
+      <rect x="60" y="20" width="70" height="180" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="60" y="20" width="70" height="68" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <rect x="60" y="88" width="70" height="112" fill="#fde047" stroke="#334155" stroke-width="2"/>
+      <path d="M40,20 v180 M34,20 h12 M34,200 h12" stroke="#dc2626" stroke-width="2"/>
+      <text x="8" y="114" font-size="14" fill="#dc2626" transform="rotate(-90 20 110)">USB 5V</text>
+      <g font-size="14" fill="#0f172a">
+        <text x="74" y="58">1.9V</text><text x="74" y="150">3.1V</text>
+        <text x="146" y="50">resistor "eats" the rest</text>
+        <text x="146" y="140">LED keeps ~3.1V</text>
+        <text x="146" y="158" font-size="12" fill="#64748b">(white/blue LED)</text>
+      </g>
+      <rect x="300" y="60" width="170" height="100" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="312" y="84">R = 1.9V ÷ 0.02A</text>
+        <text x="312" y="104">   = 95Ω → use 100Ω</text>
+        <text x="312" y="128">I = 1.9V ÷ 100Ω</text>
+        <text x="312" y="148">   ≈ 19 mA</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">উপমা — "ভোল্টেজের বাজেট": ৫V ভাগ হয় LED (৩.১V) আর রেজিস্টরের (১.৯V) মধ্যে। রেজিস্টরের ভাগটা দিয়েই কারেন্ট হিসাব হয়।</span><span class="en">Analogy — a "voltage budget": the 5V is split between the LED (3.1V) and the resistor (1.9V). The resistor's share sets the current.</span></div>
+  </div>
+  <p><span class="bn">প্রতিটা LED-এর আলাদা রেজিস্টর কেন? দুইটা LED কখনো হুবহু এক না — একটার ৩.০V, আরেকটার ৩.২V। একটা রেজিস্টর ভাগাভাগি করলে কম ভোল্টের LED-টা বেশিরভাগ কারেন্ট "খেয়ে" ফেলে, বেশি গরম হয়ে আগে মরে (একে বলে current hogging)। আর সিরিজে দিলে? দুইটা সাদা LED-এ লাগে ~৬.২V — ৫V-এ জ্বলবেই না! অনেক LED সিরিজে চালাতে বুস্ট ড্রাইভার লাগে — দেখো <a href="#s-led-circuits" data-section="s-led-circuits">নিজে বানাই LED ড্রাইভার</a>।</span><span class="en">Why a separate resistor for each LED? No two LEDs are identical — one may be 3.0V, another 3.2V. Sharing one resistor, the lower-voltage LED "eats" most of the current, runs hot and dies first (called current hogging). And in series? Two white LEDs need ~6.2V — on 5V they won't light at all! To run many LEDs in series you need a boost driver — see <a href="#s-led-circuits" data-section="s-led-circuits">DIY LED driver circuits</a>.</span></p>
+
+  <h3>🔬 <span class="bn">মেপে দেখো</span><span class="en">Measure it</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কী মাপবে</span><span class="en">What</span></th><th><span class="bn">মিটার সেটিং</span><span class="en">Meter setting</span></th><th><span class="bn">যা দেখা উচিত</span><span class="en">Expected</span></th></tr>
+    <tr><td><span class="bn">USB, ল্যাম্প বন্ধ</span><span class="en">USB, lamp off</span></td><td><span class="bn">DC 20V, + ও GND-এর মাঝে</span><span class="en">DC 20V, between + and GND</span></td><td>4.9–5.2V</td></tr>
+    <tr><td><span class="bn">USB, ল্যাম্প জ্বলছে</span><span class="en">USB, lamp on</span></td><td>DC 20V</td><td><span class="bn">4.8–5.1V (সরু তারে সামান্য কমে)</span><span class="en">4.8–5.1V (thin wires drop a little)</span></td></tr>
+    <tr><td><span class="bn">একটা 100Ω রেজিস্টরের দুই মাথা</span><span class="en">Across one 100Ω resistor</span></td><td>DC 20V</td><td><span class="bn">1.8–2.0V → I = V ÷ R ≈ ১৮–২০ mA</span><span class="en">1.8–2.0V → I = V ÷ R ≈ 18–20 mA</span></td></tr>
+    <tr><td><span class="bn">একটা LED-এর দুই পা</span><span class="en">Across one LED</span></td><td>DC 20V</td><td>2.9–3.2V</td></tr>
+    <tr><td><span class="bn">মোট কারেন্ট</span><span class="en">Total current</span></td><td><span class="bn">DC 200mA, + তারের সাথে সিরিজে (বা USB টেস্টার)</span><span class="en">DC 200mA in series with + (or a USB tester)</span></td><td><span class="bn">৪ LED, 100Ω: ~৭০–৮০ mA; 150Ω: ~৫০ mA</span><span class="en">4 LEDs, 100Ω: ~70–80 mA; 150Ω: ~50 mA</span></td></tr>
+    <tr><td><span class="bn">1W LED সংস্করণ (10Ω-এর দুই মাথা)</span><span class="en">1W LED version (across the 10Ω)</span></td><td>DC 20V</td><td><span class="bn">1.7–2.0V → ~১৭০–২০০ mA</span><span class="en">1.7–2.0V → ~170–200 mA</span></td></tr>
+  </table></div>
+  <div class="box tip"><b>✅ <span class="bn">চালাকি</span><span class="en">Trick</span></b>
+    <span class="bn">সার্কিট না কেটেই কারেন্ট মাপো: রেজিস্টরের দুই মাথার ভোল্ট মেপে R দিয়ে ভাগ করো। 1.9V ÷ 100Ω = 0.019A = ১৯ mA। টেকনিশিয়ানরা সবসময় এটা করে!</span><span class="en">Measure current without cutting the circuit: measure the volts across the resistor and divide by R. 1.9V ÷ 100Ω = 0.019 A = 19 mA. Technicians do this all the time!</span>
+  </div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">কোনো LED জ্বলে না</span><span class="en">No LED lights</span></td><td><span class="bn">ডেটা তার লাগানো হয়েছে / + ও GND উল্টো</span><span class="en">Data wires used / + and GND swapped</span></td><td><span class="bn">মিটারে আবার যাচাই করো; রঙে ভরসা কোরো না</span><span class="en">Re-check with the meter; don't trust colours</span></td></tr>
+    <tr><td><span class="bn">কোনো LED জ্বলে না</span><span class="en">No LED lights</span></td><td><span class="bn">সুইচ ভুল পায়ে / সব LED উল্টো</span><span class="en">Switch on the wrong legs / all LEDs reversed</span></td><td><span class="bn">সুইচ continuity-তে চেক করো; লম্বা পা + লাইনে</span><span class="en">Check the switch on continuity; long legs to the + line</span></td></tr>
+    <tr><td><span class="bn">একটা LED জ্বলে না</span><span class="en">One LED dark</span></td><td><span class="bn">সেটা উল্টো / ড্রাই জোড়া</span><span class="en">That one is reversed / dry joint</span></td><td><span class="bn">আবার সোল্ডার করো বা LED ঘুরিয়ে দাও</span><span class="en">Re-solder or flip that LED</span></td></tr>
+    <tr><td><span class="bn">একটা খুব বেশি/খুব কম উজ্জ্বল</span><span class="en">One much brighter/dimmer</span></td><td><span class="bn">ভুল রেজিস্টর</span><span class="en">Wrong resistor</span></td><td><span class="bn">100Ω = বাদামি-কালো-বাদামি; 1kΩ (বাদামি-কালো-লাল) = মিটমিটে; 10Ω (বাদামি-কালো-কালো) = অতি উজ্জ্বল ও গরম!</span><span class="en">100Ω = brown-black-brown; 1kΩ (brown-black-red) = dim; 10Ω (brown-black-black) = too bright and hot!</span></td></tr>
+    <tr><td><span class="bn">লাগাতেই চার্জার/পাওয়ার ব্যাংক বন্ধ, তার গরম</span><span class="en">Charger/power bank cuts out at once, cable warm</span></td><td><span class="bn">+ ও GND শর্ট (ফয়েল, সোল্ডারের সেতু)</span><span class="en">+ and GND shorted (foil, solder bridge)</span></td><td><span class="bn">খুলে নাও; Ω মোডে খোঁজো; সেতু সরাও, ফয়েলে টেপ</span><span class="en">Unplug; hunt with Ω mode; remove the bridge, tape the foil</span></td></tr>
+    <tr><td><span class="bn">পাওয়ার ব্যাংকে ১০–৬০ সেকেন্ড পর নিজে নিজে নিভে যায়</span><span class="en">Goes off by itself after 10–60 s on a power bank</span></td><td><span class="bn">পাওয়ার ব্যাংকের অটো-অফ (লোড খুব কম)</span><span class="en">Power bank auto-off (load too small)</span></td><td><span class="bn">নিচের বক্স দেখো</span><span class="en">See the box below</span></td></tr>
+    <tr><td><span class="bn">কাঁপে / মাঝে মাঝে নেভে</span><span class="en">Flickers / cuts in and out</span></td><td><span class="bn">গলা বাঁকাতে বাঁকাতে তার ভেঙেছে / ঢিলা জোড়া</span><span class="en">Wire broken from bending the neck / loose joint</span></td><td><span class="bn">আবার সোল্ডার; গলায় নরম মাল্টি-স্ট্র্যান্ড তার, জোড়ায় হট-গ্লু দিয়ে টান-সুরক্ষা</span><span class="en">Re-solder; use soft multi-strand wire in the neck and hot-glue strain relief at joints</span></td></tr>
+  </table></div>
+  <div class="box note"><b>ℹ️ <span class="bn">পাওয়ার ব্যাংক নিজে নিজে বন্ধ হয়ে যায়?</span><span class="en">Power bank keeps switching off?</span></b>
+    <span class="bn">অনেক পাওয়ার ব্যাংক লোড প্রায় ৫০–১০০ mA-এর কম হলে (মডেলভেদে) ভাবে "চার্জ শেষ" — আর বন্ধ হয়ে যায়। তোমার ৪টা LED (~৭৬ mA) ঠিক সীমানায়। সমাধান: (১) বোতাম দুইবার চাপো বা লম্বা চাপো — অনেক ব্যাংকে ইয়ারবাড/ঘড়ির জন্য "লো-কারেন্ট মোড" থাকে; (২) একটু বেশি কারেন্ট নাও — ৫–৬টা LED বা 1W LED (~১৮০ mA) দিলে বেশিরভাগ ব্যাংক জেগে থাকে; (৩) শুধু শুধু কারেন্ট পোড়ানোর "ডামি রেজিস্টর" ভালো সমাধান না — গরম হয়, ব্যাটারি নষ্ট করে; (৪) সবচেয়ে সহজ: চার্জারে লাগাও, চার্জারের অটো-অফ নেই।</span><span class="en">Many power banks think "charging finished" and switch off when the load is below roughly 50–100 mA (varies by model). Your 4 LEDs (~76 mA) are right on the edge. Fixes: (1) double-press or long-press the button — many banks have a "low-current mode" for earbuds/watches; (2) draw a bit more — 5–6 LEDs or a 1W LED (~180 mA) keeps most banks awake; (3) a "dummy resistor" that just burns current isn't a good fix — it gets warm and wastes battery; (4) simplest: use a wall charger, which has no auto-off.</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">USB ৫V, LED ৩V — সরাসরি লাগালে কী হয়?</span><span class="en">USB is 5V, LED is 3V — why not connect directly?</span></h4>
+      <p><span class="bn">LED-এর কারেন্ট ভোল্টের সাথে খুব খাড়াভাবে বাড়ে — ৩.১V-এ ২০ mA হলে ৫V-এ শত শত mA! LED পুড়ে যায় বা USB নিজেকে বন্ধ করে দেয়। রেজিস্টর এই কারেন্টের লাগাম।</span><span class="en">An LED's current rises very steeply with voltage — 20 mA at 3.1V becomes hundreds of mA at 5V! The LED burns out or the USB shuts itself down. The resistor is the reins on that current.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">রেজিস্টর কি আসলেই "ড্রাইভার"?</span><span class="en">Is a resistor really a "driver"?</span></h4>
+      <p><span class="bn">হ্যাঁ, সবচেয়ে সহজটা। কিন্তু USB ৪.৭৫–৫.২৫V পর্যন্ত বদলাতে পারে, তাতে কারেন্টও বদলায়। কনস্ট্যান্ট-কারেন্ট ড্রাইভার ভোল্ট যাই হোক কারেন্ট স্থির রাখে — দেখো <a href="#s-led-driver" data-section="s-led-driver">LED-এর ড্রাইভার কেন লাগে</a>।</span><span class="en">Yes, the simplest one. But USB may vary from 4.75 to 5.25V, and the current varies with it. A constant-current driver keeps the current steady whatever the voltage — see <a href="#s-led-driver" data-section="s-led-driver">why LEDs need a driver</a>.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">এটা কি পাওয়ার ব্যাংক তাড়াতাড়ি শেষ করবে?</span><span class="en">Will it drain my power bank fast?</span></h4>
+      <p><span class="bn">না। ৪টা LED মিলে মাত্র ~০.৩৮ ওয়াট। ১০,০০০ mAh ব্যাংক (ভেতরের ৩.৭V সেলে মাপা) ৫V-এ দেয় মোটামুটি ৬,৩০০ mAh — মানে প্রায় ৮০ ঘণ্টা আলো! নিচের ক্যালকুলেটরে নিজে দেখো।</span><span class="en">No. Four LEDs take only ~0.38 W. A 10,000 mAh bank (rated at its inner 3.7V cells) gives roughly 6,300 mAh at 5V — about 80 hours of light! Try it in the calculator below.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">ভেতরের USB চার্জারটাও কি SMPS?</span><span class="en">Is the USB charger itself an SMPS?</span></h4>
+      <p><span class="bn">হ্যাঁ! ২২০V AC থেকে ৫V DC বানানো ছোট্ট একটা ফ্লাইব্যাক SMPS। আর পাওয়ার ব্যাংকের ভেতরে ৩.৭V থেকে ৫V বানায় একটা বুস্ট কনভার্টার — <a href="#s-fun-joule-thief" data-section="s-fun-joule-thief">জুল থিফের</a> বড় ভাই। দেখো <a href="#s-smps" data-section="s-smps">SMPS কীভাবে কাজ করে</a>।</span><span class="en">Yes! A tiny flyback SMPS that makes 5V DC from 220V AC. And inside a power bank, a boost converter makes 5V from 3.7V — the <a href="#s-fun-joule-thief" data-section="s-fun-joule-thief">joule thief's</a> big brother. See <a href="#s-smps" data-section="s-smps">how an SMPS works</a>.</span></p></div>
+  </div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>ডিমার (PWM):</b> একটা 555 দিয়ে সেকেন্ডে ~১,৪০০ বার LED অন-অফ করো, আর পট ঘুরিয়ে অন-সময় বদলাও — আলো কমবে-বাড়বে, কিন্তু কাঁপবে না। এটাই PWM — একই কৌশল <a href="#s-fun-breathing" data-section="s-fun-breathing">ব্রিদিং LED</a>, SMPS আর LED ড্রাইভারে।</span><span class="en"><b>Dimmer (PWM):</b> use a 555 to switch the LEDs on and off ~1,400 times a second, and turn a pot to change the on-time — the light dims and brightens without flicker. That's PWM — the same trick used in the <a href="#s-fun-breathing" data-section="s-fun-breathing">breathing LED</a>, SMPS and LED drivers.</span></li>
+    <li><span class="bn"><b>টাচ সুইচ:</b> TTP223 টাচ মডিউল (৳৩০–৬০), "B" প্যাড জোড়া দিলে টগল মোড (প্রতি ছোঁয়ায় অন/অফ — মডিউলের নোট দেখে নিও)। এর আউটপুট → 1kΩ → S8050 ট্রানজিস্টর → LED-এর − লাইন।</span><span class="en"><b>Touch switch:</b> a TTP223 touch module (৳30–60); bridging the "B" pad gives toggle mode (on/off with each touch — check your module's notes). Its output → 1kΩ → S8050 transistor → the LEDs' − line.</span></li>
+    <li><span class="bn"><b>উষ্ণ + ঠান্ডা সাদা:</b> ২টা "ওয়ার্ম হোয়াইট" (২৭০০–৩০০০K, হলদেটে) + ২টা "কুল হোয়াইট" (৬০০০–৬৫০০K, নীলচে) মেশাও — প্রায় ৪০০০K প্রাকৃতিক আলো, রাতে চোখে আরাম। একই 100Ω চলবে।</span><span class="en"><b>Warm + cool white:</b> mix 2 "warm white" (2700–3000K, yellowish) + 2 "cool white" (6000–6500K, bluish) — about 4000K natural light, easier on the eyes at night. The same 100Ω works.</span></li>
+  </ul>
+  <div class="figure">
+    <svg viewBox="0 0 600 300" role="img" aria-label="555 PWM dimmer: 1k and 100k pot with two diodes set the duty cycle, 10nF timing capacitor, output through 1k to an S8050 transistor that switches the lamp LEDs">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="110,30 560,30"/><polyline points="60,280 560,280"/>
+        <line x1="110" y1="30" x2="110" y2="45"/><polyline points="110,85 110,122"/><line x1="110" y1="104" x2="230" y2="104"/>
+        <polyline points="70,148 50,148 50,200 86,200"/><polyline points="106,200 230,200"/>
+        <polyline points="150,148 200,148 200,160"/><line x1="200" y1="180" x2="200" y2="200"/>
+        <polyline points="215,200 215,165 230,165"/>
+        <line x1="160" y1="200" x2="160" y2="232"/><line x1="160" y1="244" x2="160" y2="280"/>
+        <line x1="270" y1="30" x2="270" y2="80"/><line x1="320" y1="30" x2="320" y2="80"/><line x1="295" y1="240" x2="295" y2="280"/>
+        <polyline points="350,130 380,130"/><polyline points="420,130 440,130 440,165 458,165"/>
+        <polyline points="460,157 485,142 485,120"/><polyline points="460,173 485,188 485,280"/>
+        <line x1="485" y1="30" x2="485" y2="50"/>
+      </g>
+      <rect x="230" y="80" width="120" height="160" fill="#f1f5f9" stroke="#1f2937" stroke-width="3"/>
+      <text x="270" y="172" font-size="16" font-weight="700" fill="#1f2937">555</text>
+      <g font-size="11" fill="#334155"><text x="235" y="108">7</text><text x="235" y="169">6</text><text x="235" y="204">2</text><text x="274" y="94">8</text><text x="324" y="94">4</text><text x="338" y="126">3</text><text x="298" y="236">1</text></g>
+      <rect x="100" y="45" width="20" height="40" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <rect x="70" y="140" width="80" height="16" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <path d="M110,122 v14 m-6,-8 l6,8 l6,-8" stroke="#2563eb" stroke-width="2" fill="none"/>
+      <polygon points="86,192 86,208 104,200" fill="#334155"/><line x1="106" y1="192" x2="106" y2="208" stroke="#334155" stroke-width="3"/>
+      <polygon points="192,180 208,180 200,162" fill="#334155"/><line x1="192" y1="160" x2="208" y2="160" stroke="#334155" stroke-width="3"/>
+      <path d="M146,232 h28 M146,244 h28" stroke="#334155" stroke-width="4"/>
+      <rect x="380" y="121" width="40" height="18" fill="#e7d3a8" stroke="#334155" stroke-width="2"/>
+      <line x1="458" y1="150" x2="458" y2="180" stroke="#334155" stroke-width="4"/>
+      <polygon points="485,188 471,186 477,176" fill="#334155"/>
+      <g fill="#334155"><circle cx="110" cy="104" r="4"/><circle cx="160" cy="200" r="4"/><circle cx="200" cy="200" r="4"/><circle cx="215" cy="200" r="4"/></g>
+      <rect x="452" y="50" width="66" height="70" rx="6" fill="#fefce8" stroke="#334155" stroke-width="2"/>
+      <polygon points="474,74 496,74 485,94" fill="#f8fafc" stroke="#334155" stroke-width="2"/><line x1="474" y1="94" x2="496" y2="94" stroke="#334155" stroke-width="2"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="20" y="24" fill="#dc2626">+5V (USB)</text><text x="20" y="296">GND</text>
+        <text x="124" y="70">1k</text><text x="66" y="178">100k pot</text>
+        <text x="70" y="226">D1</text><text x="172" y="176">D2</text><text x="66" y="242">1N4148 ×2</text>
+        <text x="180" y="256">10nF</text>
+        <text x="384" y="116">1k</text>
+        <text x="496" y="178">S8050</text>
+        <text x="522" y="70">lamp</text><text x="522" y="86">LEDs</text><text x="522" y="102">+ R</text>
+        <text x="305" y="262">f ≈ 1.4 kHz, duty 1–99%</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">555 PWM ডিমার: পট ঘোরালে চার্জ-সময় ও ডিসচার্জ-সময়ের ভাগ বদলায় (ডায়োড দুইটা পথ আলাদা করে), কিন্তু মোট সময় প্রায় একই থাকে → f ≈ 1.44 ÷ ((1k + 100k) × 10nF) ≈ ১.৪ kHz। পিন ৩ → 1k → S8050 → LED-গুলোর − লাইন সুইচ করে।</span><span class="en">555 PWM dimmer: turning the pot changes how the time is shared between charging and discharging (the two diodes separate the paths), while the total stays about the same → f ≈ 1.44 ÷ ((1k + 100k) × 10nF) ≈ 1.4 kHz. Pin 3 → 1k → S8050 switches the LEDs' − line.</span></div>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">রেজিস্টর, পাওয়ার ও পাওয়ার ব্যাংকে কত ঘণ্টা</span><span class="en">Resistor, power &amp; hours on a power bank</span></h4>
+    <div class="row">
+      <label><span class="bn">সাপ্লাই (V)</span><span class="en">Supply (V)</span><input id="s-fun-usb-lamp-v" type="number" step="any" value="5"></label>
+      <label><span class="bn">LED ভোল্ট (V)</span><span class="en">LED volts (V)</span><input id="s-fun-usb-lamp-vf" type="number" step="any" value="3.1"></label>
+      <label><span class="bn">প্রতি LED কারেন্ট (mA)</span><span class="en">Current per LED (mA)</span><input id="s-fun-usb-lamp-ma" type="number" step="any" value="20"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label><span class="bn">LED কয়টা</span><span class="en">Number of LEDs</span><input id="s-fun-usb-lamp-n" type="number" step="1" min="1" value="4"></label>
+      <label><span class="bn">পাওয়ার ব্যাংক (mAh)</span><span class="en">Power bank (mAh)</span><input id="s-fun-usb-lamp-mah" type="number" step="any" value="10000"></label>
+    </div>
+    <div class="result" id="s-fun-usb-lamp-out">—</div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">সাদা/নীল LED ≈ ৩.১V, লাল ≈ ২.০V। 1W LED: ১টা, ~৩.২V, ২০০–৩০০ mA। চলার সময় হিসাব করা হয়েছে: ব্যাংকের mAh × ৩.৭ ÷ ৫ × ৮৫% দক্ষতা।</span><span class="en">White/blue LED ≈ 3.1V, red ≈ 2.0V. 1W LED: 1 piece, ~3.2V, 200–300 mA. Runtime assumes: bank mAh × 3.7 ÷ 5 × 85% efficiency.</span></p>
+  </div>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">একটা "USB টেস্টার" (USB ডক্টর, ৳২০০–৪০০) কিনে রাখো — পাওয়ার ব্যাংক আর ল্যাম্পের মাঝে লাগালে লাইভ দেখায় V, A আর কত mAh খরচ হলো। তোমার হিসাব মিলিয়ে দেখো, আর দোকানের "২০,০০০ mAh" পাওয়ার ব্যাংক আসলে কত দেয় সেটাও ধরে ফেলো! মোবাইল সার্ভিসিংয়ে চার্জিং সমস্যা খুঁজতেও এটা প্রতিদিন লাগে।</span><span class="en">Keep a "USB tester" (USB doctor, ৳200–400) — plug it between the power bank and the lamp and it shows live V, A and mAh used. Check your maths against it, and catch how much a shop's "20,000 mAh" power bank really delivers! Phone repair technicians use one daily to track down charging faults too.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">LED রেজিস্টর = (সাপ্লাই − LED ভোল্ট) ÷ কারেন্ট</span><span class="en">LED resistor = (supply − LED volts) ÷ current</span></li>
+    <li><span class="bn">USB: লাল +৫V, কালো GND, সাদা/সবুজ ডেটা — কিন্তু সবসময় মিটারে যাচাই</span><span class="en">USB: red +5V, black GND, white/green data — but always verify with a meter</span></li>
+    <li><span class="bn">প্যারালালে প্রতিটা LED-এর নিজের রেজিস্টর; ৫V-এ সাদা LED সিরিজে চলে না</span><span class="en">In parallel each LED gets its own resistor; white LEDs can't go in series on 5V</span></li>
+    <li><span class="bn">পাওয়ার = V × I, আর ব্যাটারি কত ঘণ্টা চলবে তার হিসাব</span><span class="en">Power = V × I, and how to estimate battery hours</span></li>
+    <li><span class="bn">PWM = দ্রুত অন-অফ করে উজ্জ্বলতা নিয়ন্ত্রণ</span><span class="en">PWM = controlling brightness by switching fast</span></li>
+  </ul>
+  <script>
+  (function () {
+    var P = 's-fun-usb-lamp-';
+    function $(id) { return document.getElementById(P + id); }
+    var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+    function nextStd(r) {
+      var d = Math.pow(10, Math.floor(Math.log10(r)));
+      for (var k = 0; k < 3; k++, d *= 10) {
+        for (var i = 0; i < E12.length; i++) { if (E12[i] * d >= r * 0.999) return E12[i] * d; }
+      }
+      return r;
+    }
+    function ohm(r) { return r >= 1000 ? (+(r / 1000).toFixed(2)) + ' kΩ' : (+r.toFixed(1)) + ' Ω'; }
+    function msg(bn, en) { return '<span class="bn">' + bn + '</span><span class="en">' + en + '</span>'; }
+    function calc() {
+      var V = parseFloat($('v').value), Vf = parseFloat($('vf').value), I = parseFloat($('ma').value) / 1000,
+          n = parseInt($('n').value, 10), mah = parseFloat($('mah').value), out = $('out');
+      if (!(V > 0 && Vf > 0 && I > 0 && n >= 1)) { out.innerHTML = '—'; return; }
+      if (Vf >= V) { out.innerHTML = msg('LED-এর ভোল্ট সাপ্লাইয়ের সমান বা বেশি — জ্বলবে না।', 'The LED voltage is equal to or above the supply — it will not light.'); return; }
+      var R = (V - Vf) / I, Rs = nextStd(R), Ia = (V - Vf) / Rs, Pr = Ia * Ia * Rs, It = Ia * n, Pt = V * It;
+      var html = 'R = ' + ohm(R) + ' → <b>' + ohm(Rs) + '</b> &nbsp;|&nbsp; I ≈ ' + (Ia * 1000).toFixed(1) + ' mA ' +
+        msg('প্রতি LED', 'per LED') + ' &nbsp;|&nbsp; P<sub>R</sub> ≈ ' + (Pr * 1000).toFixed(0) + ' mW<br>' +
+        msg('মোট', 'Total') + ': ' + (It * 1000).toFixed(0) + ' mA, ' + Pt.toFixed(2) + ' W';
+      if (mah > 0) {
+        var hrs = (mah * 3.7 / 5 * 0.85) / (It * 1000);
+        html += ' &nbsp;|&nbsp; ' + msg('পাওয়ার ব্যাংকে', 'On the power bank') + ' ≈ <b>' + (hrs >= 10 ? hrs.toFixed(0) : hrs.toFixed(1)) + ' h</b>';
+      }
+      var w = [];
+      if (Pr > 0.125) w.push(msg('রেজিস্টর গরম হবে — ½W বা 1W রেজিস্টর নাও।', 'The resistor will get warm — use a ½W or 1W resistor.'));
+      if (I > 0.025 && Ia > 0.025) w.push(msg('5mm LED-এ ২০ mA-এর বেশি দিও না (1W LED হলে ঠিক আছে)।', 'Keep 5 mm LEDs at 20 mA or less (fine for a 1W LED).'));
+      if (It < 0.08) w.push(msg('মোট ৮০ mA-এর কম — কিছু পাওয়ার ব্যাংক নিজে বন্ধ হয়ে যেতে পারে।', 'Under 80 mA total — some power banks may switch themselves off.'));
+      if (It > 0.5) w.push(msg('৫০০ mA-এর বেশি — ১A+ চার্জার লাগবে, ল্যাপটপ পোর্ট নয়।', 'Over 500 mA — needs a 1A+ charger, not a laptop port.'));
+      if (w.length) html += '<br>⚠️ ' + w.join('<br>⚠️ ');
+      out.innerHTML = html;
+    }
+    ['v', 'vf', 'ma', 'n', 'mah'].forEach(function (id) { $(id).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+</section>
+
+<section class="page" id="s-fun-breathing">
+  <div class="page-head">
+    <div class="crumb"><span class="bn">বিশেষ: SMPS, LED ড্রাইভার ও মজার প্রজেক্ট</span><span class="en">Special: SMPS, LED drivers &amp; fun projects</span></div>
+    <h2>🌬️ <span class="bn">শ্বাস নেওয়া LED মুড লাইট</span><span class="en">Breathing LED mood light</span></h2>
+    <p class="lead"><span class="bn">একটা LED যেটা ঘুমন্ত মানুষের শ্বাসের মতো আস্তে আস্তে উজ্জ্বল হয়, আবার আস্তে আস্তে নিভে আসে। দুইভাবে বানাবে: (১) 555 টাইমার + বড় ক্যাপাসিটর — কোনো মাইক্রোকন্ট্রোলার ছাড়া; (২) আরডুইনোর PWM দিয়ে। শেষে কাচের বয়ামে একটা রঙিন মুড লাইট!</span><span class="en">An LED that slowly brightens and slowly fades, like a sleeping person breathing. You'll build it two ways: (1) a 555 timer + a big capacitor — no microcontroller; (2) with Arduino PWM. Finally, a colourful mood light in a glass jar!</span></p>
+    <div class="tags">
+      <span class="tag lvl2"><span class="bn">মাঝারি</span><span class="en">Intermediate</span></span>
+      <span class="tag time"><span class="bn">⏱ ১–১.৫ ঘণ্টা</span><span class="en">1–1.5 hours</span></span>
+      <span class="tag cost"><span class="bn">৳ ১৫০–৩০০ (আনুমানিক; আরডুইনো আলাদা)</span><span class="en">~৳150–300 (Arduino extra)</span></span>
+      <span class="tag kids"><span class="bn">বয়স ১১+</span><span class="en">Age 11+</span></span>
+    </div>
+  </div>
+
+  <h3>🎯 <span class="bn">লক্ষ্য</span><span class="en">Goal</span></h3>
+  <p><span class="bn">রেজিস্টর + ক্যাপাসিটর (RC) দিয়ে ধীরে ওঠা-নামা ভোল্টেজ বানানো, ট্রানজিস্টরের "ইমিটার ফলোয়ার" কীভাবে সেই ভোল্টেজ কপি করে বেশি কারেন্ট দেয় তা দেখা, আর PWM বোঝা — খুব দ্রুত অন-অফ করে উজ্জ্বলতা কমানো-বাড়ানো। এই PWM-ই <a href="#s-smps" data-section="s-smps">SMPS</a> আর <a href="#s-led-driver" data-section="s-led-driver">LED ড্রাইভারের</a> আসল কৌশল।</span><span class="en">Make a slowly rising and falling voltage with a resistor + capacitor (RC), see how a transistor "emitter follower" copies that voltage with more current, and understand PWM — dimming by switching very fast. This same PWM is the core trick of an <a href="#s-smps" data-section="s-smps">SMPS</a> and an <a href="#s-led-driver" data-section="s-led-driver">LED driver</a>.</span></p>
+
+  <h3>🧰 <span class="bn">যা লাগবে</span><span class="en">What you need</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">পার্টস</span><span class="en">Part</span></th><th><span class="bn">মান</span><span class="en">Value</span></th><th><span class="bn">সংখ্যা</span><span class="en">Qty</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td>IC</td><td>NE555 (DIP-8)</td><td>1</td><td>৳10–20</td></tr>
+    <tr><td>R1, R3</td><td>10kΩ <span class="bn">(বাদামি-কালো-কমলা)</span><span class="en">(brown-black-orange)</span></td><td>2</td><td>৳2</td></tr>
+    <tr><td>R2</td><td>68kΩ <span class="bn">(নীল-ধূসর-কমলা); ধীর চাইলে 100kΩ</span><span class="en">(blue-grey-orange); 100kΩ for slower</span></td><td>1</td><td>৳1</td></tr>
+    <tr><td>C1</td><td><span class="bn">22µF ইলেকট্রোলাইটিক, ১৬V+</span><span class="en">22µF electrolytic, 16V+</span></td><td>1</td><td>৳3–5</td></tr>
+    <tr><td>C2</td><td><span class="bn">100µF ইলেকট্রোলাইটিক, ১৬V+</span><span class="en">100µF electrolytic, 16V+</span></td><td>1</td><td>৳3–5</td></tr>
+    <tr><td>Q1</td><td><span class="bn">BC547 (বা S8050/2N2222 — পায়ের ক্রম দেখে নিও)</span><span class="en">BC547 (or S8050/2N2222 — check the pin order)</span></td><td>1</td><td>৳3–8</td></tr>
+    <tr><td>R4</td><td><span class="bn">220Ω (লাল/হলুদ LED) বা 150Ω (সাদা/নীল)</span><span class="en">220Ω (red/yellow LED) or 150Ω (white/blue)</span></td><td>1</td><td>৳1</td></tr>
+    <tr><td>LED</td><td><span class="bn">5mm, যেকোনো রং (ডিফিউজড হলে সুন্দর)</span><span class="en">5 mm, any colour (diffused looks nicer)</span></td><td>1</td><td>৳2–5</td></tr>
+    <tr><td><span class="bn">ব্যাটারি + স্ন্যাপ</span><span class="en">Battery + snap</span></td><td><span class="bn">9V (বা ৬×AA হোল্ডার — অনেক বেশি চলে)</span><span class="en">9V (or a 6×AA holder — lasts far longer)</span></td><td>1</td><td>৳50–120</td></tr>
+    <tr><td><span class="bn">ব্রেডবোর্ড + জাম্পার</span><span class="en">Breadboard + jumpers</span></td><td>—</td><td>1</td><td>৳80–150</td></tr>
+    <tr><td><span class="bn">সংস্করণ ২: আরডুইনো</span><span class="en">Version 2: Arduino</span></td><td><span class="bn">Uno/Nano (থাকলে) + LED + 220Ω</span><span class="en">Uno/Nano (if you have one) + LED + 220Ω</span></td><td>1</td><td>৳450–1000</td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সংস্করণ ১: 555 + ক্যাপাসিটর (মাইক্রোকন্ট্রোলার ছাড়া)</span><span class="en">Version 1: 555 + capacitor (no microcontroller)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 345" role="img" aria-label="Breathing LED schematic: 555 astable R1 10k, R2 68k, C1 22uF; pin 3 through R3 10k charges C2 100uF; BC547 emitter follower drives R4 220 ohm and the LED">
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <polyline points="60,168 60,40 555,40"/><polyline points="60,182 60,320 555,320"/>
+        <line x1="280" y1="40" x2="280" y2="90"/><line x1="340" y1="40" x2="340" y2="90"/>
+        <polyline points="160,40 160,55"/><polyline points="160,100 160,140"/><line x1="160" y1="130" x2="240" y2="130"/>
+        <polyline points="160,180 160,250"/><line x1="160" y1="200" x2="210" y2="200"/>
+        <polyline points="240,180 210,180 210,220 240,220"/>
+        <line x1="160" y1="262" x2="160" y2="320"/><line x1="310" y1="270" x2="310" y2="320"/>
+        <polyline points="380,150 400,150"/><polyline points="450,150 528,150"/>
+        <line x1="490" y1="150" x2="490" y2="230"/><line x1="490" y1="242" x2="490" y2="320"/>
+        <polyline points="528,142 555,126 555,40"/><polyline points="528,158 555,174 555,190"/>
+        <line x1="555" y1="230" x2="555" y2="245"/><line x1="555" y1="267" x2="555" y2="320"/>
+      </g>
+      <line x1="42" y1="168" x2="78" y2="168" stroke="#dc2626" stroke-width="4"/>
+      <line x1="50" y1="182" x2="70" y2="182" stroke="#111827" stroke-width="7"/>
+      <rect x="240" y="90" width="140" height="180" fill="#f1f5f9" stroke="#1f2937" stroke-width="3"/>
+      <text x="285" y="185" font-size="16" font-weight="700" fill="#1f2937">555</text>
+      <g font-size="11" fill="#334155">
+        <text x="245" y="134">7 DIS</text><text x="245" y="184">6 THR</text><text x="245" y="224">2 TRIG</text>
+        <text x="262" y="106">8</text><text x="345" y="106">4</text><text x="340" y="154">3 OUT</text><text x="304" y="264">1</text>
+      </g>
+      <g fill="#e7d3a8" stroke="#334155" stroke-width="2">
+        <rect x="150" y="55" width="20" height="45"/><rect x="150" y="140" width="20" height="40"/>
+        <rect x="400" y="140" width="50" height="20"/><rect x="545" y="190" width="20" height="40"/>
+      </g>
+      <g stroke="#334155" stroke-width="4" fill="none">
+        <line x1="144" y1="250" x2="176" y2="250"/><path d="M144,264 Q160,256 176,264"/>
+        <line x1="474" y1="230" x2="506" y2="230"/><path d="M474,244 Q490,236 506,244"/>
+      </g>
+      <circle cx="540" cy="150" r="26" fill="none" stroke="#334155" stroke-width="2"/>
+      <line x1="528" y1="134" x2="528" y2="166" stroke="#334155" stroke-width="4"/>
+      <polygon points="555,174 541,172 547,162" fill="#334155"/>
+      <polygon points="543,245 567,245 555,267" fill="#ef4444" stroke="#334155" stroke-width="2"/>
+      <line x1="543" y1="267" x2="567" y2="267" stroke="#334155" stroke-width="3"/>
+      <g fill="#334155"><circle cx="160" cy="130" r="5"/><circle cx="160" cy="200" r="5"/><circle cx="210" cy="200" r="5"/><circle cx="490" cy="150" r="5"/><circle cx="490" cy="320" r="5"/></g>
+      <g font-size="13" fill="#0f172a">
+        <text x="20" y="200">9V</text>
+        <text x="100" y="82">R1 10k</text><text x="92" y="165">R2 68k</text><text x="82" y="268">C1 22µF</text>
+        <text x="404" y="132">R3 10k</text><text x="408" y="244">C2 100µF</text>
+        <text x="574" y="118">Q1</text><text x="574" y="134">BC547</text>
+        <text x="574" y="214">R4 220Ω</text><text x="574" y="262">LED</text>
+        <text x="166" y="30" fill="#dc2626">+9V</text><text x="166" y="338">GND</text>
+        <text x="380" y="30">≈ 0.45 Hz → one breath ≈ 2.2 s</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">বাম অংশ = সাধারণ 555 অ্যাস্টেবল (<a href="#p-flasher" data-section="p-flasher">555 ব্লিংকারের</a> মতোই)। নতুন অংশ ডানে: পিন ৩ → R3 → C2 (বড় "বালতি"), আর C2-এর ভোল্টেজ Q1 কপি করে LED চালায় (ইমিটার ফলোয়ার)।</span><span class="en">Left part = an ordinary 555 astable (just like the <a href="#p-flasher" data-section="p-flasher">555 blinker</a>). The new part is on the right: pin 3 → R3 → C2 (a big "bucket"), and Q1 copies C2's voltage to drive the LED (emitter follower).</span></div>
+  </div>
+  <div class="figure">
+    <svg viewBox="-110 0 580 300" role="img" aria-label="Mood light: a glass jar with crumpled baking paper and a ping-pong ball over the LED, sitting on a box holding the battery and circuit">
+      <circle cx="180" cy="160" r="70" fill="#fde047" opacity="0.25"/>
+      <rect x="100" y="70" width="160" height="170" rx="22" fill="#e0f2fe" fill-opacity="0.5" stroke="#64748b" stroke-width="3"/>
+      <rect x="96" y="50" width="168" height="24" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+      <path d="M112,200 q20,-30 40,-6 q18,-26 40,-2 q22,-28 42,6 q10,10 10,30 h-140 q-2,-18 8,-28z" fill="#f8fafc" stroke="#cbd5e1"/>
+      <circle cx="180" cy="170" r="26" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <circle cx="180" cy="170" r="16" fill="#fde047" opacity="0.7"/>
+      <line x1="180" y1="196" x2="180" y2="240" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="85" y="240" width="190" height="44" rx="6" fill="#1f2937"/>
+      <rect x="235" y="252" width="24" height="12" rx="3" fill="#f8fafc"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="8" y="40">glass jar</text>
+        <line x1="264" y1="176" x2="208" y2="172" stroke="#64748b" stroke-width="1.5"/><text x="268" y="174">ping-pong</text><text x="268" y="188">ball on LED</text>
+        <text x="8" y="150">baking/tracing</text><text x="8" y="164">paper inside</text>
+        <text x="100" y="268" fill="#fff">9V + circuit</text><text x="224" y="296">switch</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">মুড লাইট: কাচের বয়ামে দলা পাকানো বেকিং/ট্রেসিং পেপার, LED-এর মাথায় একটা পিং-পং বল (৫ মিমি ফুটো করে) — আলো নরম হয়ে ছড়ায়। নিচের বাক্সে ব্যাটারি আর সার্কিট।</span><span class="en">Mood light: crumpled baking/tracing paper in a glass jar and a ping-pong ball over the LED (make a 5 mm hole) — the light spreads out soft. The battery and circuit sit in the box below.</span></div>
+  </div>
+
+  <h3>🔧 <span class="bn">ধাপে ধাপে (সংস্করণ ১)</span><span class="en">Step by step (version 1)</span></h3>
+  <ol class="steps">
+    <li><span class="bn">555 ব্রেডবোর্ডের মাঝের খাঁজের উপর বসাও। পিন ৮ ও ৪ → + রেল, পিন ১ → − রেল। পিন ২ ও ৬ একটা তার দিয়ে জোড়া।</span><span class="en">Seat the 555 across the centre gap. Pins 8 and 4 → + rail, pin 1 → − rail. Join pins 2 and 6 with a wire.</span></li>
+    <li><span class="bn">R1 (10k): + রেল → পিন ৭। R2 (68k): পিন ৭ → পিন ৬। C1 (22µF): + পা পিন ২/৬-এ, − পা (দাগ) − রেলে। এ পর্যন্ত এটা ধীর ব্লিংকার।</span><span class="en">R1 (10k): + rail → pin 7. R2 (68k): pin 7 → pin 6. C1 (22µF): + leg to pin 2/6, − leg (stripe) to − rail. So far it's just a slow blinker.</span></li>
+    <li><span class="bn">R3 (10k): পিন ৩ থেকে একটা খালি সারিতে — এই সারিটা "X বিন্দু"।</span><span class="en">R3 (10k): from pin 3 to an empty strip — call this strip "point X".</span></li>
+    <li><span class="bn">C2 (100µF): + পা X-এ, − পা − রেলে।</span><span class="en">C2 (100µF): + leg to X, − leg to the − rail.</span></li>
+    <li><span class="bn">Q1 BC547 (চ্যাপ্টা দিক সামনে, C-B-E): B → X, C → + রেল।</span><span class="en">Q1 BC547 (flat face forward, C-B-E): B → X, C → + rail.</span></li>
+    <li><span class="bn">E → R4 (220Ω) → LED-এর লম্বা পা; LED-এর খাটো পা → − রেল।</span><span class="en">E → R4 (220Ω) → LED long leg; LED short leg → − rail.</span></li>
+    <li><span class="bn">সব মিলিয়ে নিয়ে 9V লাগাও। কয়েক সেকেন্ড পর LED ধীরে উজ্জ্বল… ধীরে নিভে… শ্বাস নিচ্ছে! 😌</span><span class="en">Check everything and connect the 9V. After a few seconds the LED slowly brightens… slowly fades… it's breathing! 😌</span></li>
+    <li><span class="bn">গতি বদলাতে R2 বদলাও (নিচের টেবিল) — বা R2-এর জায়গায় 100k পট + 10k সিরিজে দিয়ে নব ঘুরিয়ে মনের মতো গতি ঠিক করো।</span><span class="en">Change R2 to change the speed (table below) — or replace R2 with a 100k pot plus 10k in series and tune the speed with the knob.</span></li>
+  </ol>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>R2 (R1 = 10k)</th><th>C1</th><th>f ≈ 1.44 ÷ ((R1 + 2R2) × C1)</th><th><span class="bn">এক শ্বাস</span><span class="en">One breath</span></th></tr>
+    <tr><td>47k</td><td>22µF</td><td>1.44 ÷ (104k × 22µF) ≈ 0.63 Hz</td><td><span class="bn">~১.৬ সে (দ্রুত)</span><span class="en">~1.6 s (quick)</span></td></tr>
+    <tr><td>68k</td><td>22µF</td><td>1.44 ÷ (146k × 22µF) ≈ 0.45 Hz</td><td><span class="bn">~২.২ সে (শান্ত)</span><span class="en">~2.2 s (calm)</span></td></tr>
+    <tr><td>100k</td><td>22µF</td><td>1.44 ÷ (210k × 22µF) ≈ 0.31 Hz</td><td><span class="bn">~৩.২ সে (ঘুম-ঘুম)</span><span class="en">~3.2 s (sleepy)</span></td></tr>
+  </table></div>
+
+  <h3>📐 <span class="bn">সংস্করণ ২: আরডুইনো PWM</span><span class="en">Version 2: Arduino PWM</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 460 200" role="img" aria-label="Arduino pin 9 through a 220 ohm resistor to an LED, LED cathode to GND">
+      <rect x="20" y="40" width="190" height="140" rx="8" fill="#15803d"/>
+      <rect x="40" y="48" width="150" height="14" fill="#1f2937"/>
+      <rect x="70" y="110" width="80" height="40" rx="4" fill="#1f2937"/>
+      <circle cx="160" cy="55" r="4" fill="#fde047"/><circle cx="60" cy="55" r="4" fill="#94a3b8"/>
+      <path d="M160,55 V20 H260" fill="none" stroke="#2563eb" stroke-width="3"/>
+      <rect x="260" y="11" width="56" height="18" rx="6" fill="#e7d3a8" stroke="#a16207"/>
+      <path d="M316,20 H380 V70" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="380" cy="92" r="18" fill="#ef4444"/><rect x="362" y="92" width="36" height="24" fill="#ef4444"/>
+      <circle cx="380" cy="92" r="34" fill="#fde047" opacity="0.3"/>
+      <path d="M368,116 V160 H60 V55" fill="none" stroke="#111827" stroke-width="3"/>
+      <path d="M380,70 V76" stroke="#94a3b8" stroke-width="3"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="174" y="44">~9</text><text x="68" y="78" fill="#fff">GND</text>
+        <text x="80" y="135" fill="#fff">Arduino</text>
+        <text x="262" y="46">220Ω</text>
+        <text x="406" y="88">long leg</text><text x="406" y="102">(+) up</text>
+        <text x="230" y="178">short leg (−) → GND</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">পিন ৯ (~ চিহ্ন = PWM পিন) → 220Ω → LED-এর লম্বা পা; খাটো পা → GND। Uno/Nano-তে PWM পিন: ৩, ৫, ৬, ৯, ১০, ১১। দেখো <a href="#c-arduino" data-section="c-arduino">আরডুইনো পেজ</a>।</span><span class="en">Pin 9 (~ mark = PWM pin) → 220Ω → LED long leg; short leg → GND. PWM pins on Uno/Nano: 3, 5, 6, 9, 10, 11. See the <a href="#c-arduino" data-section="c-arduino">Arduino page</a>.</span></div>
+  </div>
+<pre class="code"><code><span class="c">// Breathing LED, simple ramp — LED + 220Ω on pin 9</span>
+<span class="k">const int</span> LED = <span class="n">9</span>;              <span class="c">// must be a PWM pin (~)</span>
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(LED, OUTPUT);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">for</span> (<span class="k">int</span> b = <span class="n">0</span>; b &lt;= <span class="n">255</span>; b++) {     <span class="c">// breathe in: 0 → 255</span>
+    <span class="f">analogWrite</span>(LED, b);
+    <span class="f">delay</span>(<span class="n">6</span>);                          <span class="c">// 256 × 6 ms ≈ 1.5 s</span>
+  }
+  <span class="k">for</span> (<span class="k">int</span> b = <span class="n">255</span>; b &gt;= <span class="n">0</span>; b--) {     <span class="c">// breathe out: 255 → 0</span>
+    <span class="f">analogWrite</span>(LED, b);
+    <span class="f">delay</span>(<span class="n">6</span>);
+  }
+  <span class="f">delay</span>(<span class="n">400</span>);                          <span class="c">// short rest, like a real breath</span>
+}</code></pre>
+  <p><span class="bn">আরও মসৃণ "স্লিপ-লাইট" চাইলে সোজা রেখার বদলে কোসাইন ঢেউ আর তার বর্গ (s²) ব্যবহার করো — চোখে অনেক বেশি স্বাভাবিক লাগে:</span><span class="en">For an even smoother "sleep light", use a cosine wave and its square (s²) instead of a straight ramp — it looks much more natural to the eye:</span></p>
+<pre class="code"><code><span class="c">// Smooth breathing: cosine wave + gamma (s²)</span>
+<span class="k">const int</span> LED = <span class="n">9</span>;
+<span class="k">const unsigned long</span> BREATH_MS = <span class="n">4000</span>;     <span class="c">// one full breath = 4 s</span>
+
+<span class="k">void</span> <span class="f">setup</span>() { <span class="f">pinMode</span>(LED, OUTPUT); }
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">float</span> t = (<span class="f">millis</span>() % BREATH_MS) / (<span class="k">float</span>)BREATH_MS;  <span class="c">// 0.0 → 1.0</span>
+  <span class="k">float</span> s = (<span class="n">1.0</span> - <span class="f">cos</span>(<span class="n">2.0</span> * PI * t)) / <span class="n">2.0</span>;       <span class="c">// 0 → 1 → 0, smooth</span>
+  <span class="f">analogWrite</span>(LED, (<span class="k">int</span>)(s * s * <span class="n">255.0</span>));            <span class="c">// s² = gentler at the dim end</span>
+  <span class="f">delay</span>(<span class="n">10</span>);
+}</code></pre>
+
+  <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
+  <p><span class="bn"><b>সংস্করণ ১:</b> 555-এর পিন ৩ ঝট করে ০V ↔ ~৭.৫V লাফায় (প্রতি ~১.১ সেকেন্ডে)। কিন্তু R3 দিয়ে C2-তে ঢুকতে গেলে "সরু পাইপ দিয়ে বড় বালতি ভরা"র মতো সময় লাগে — তাই C2-এর ভোল্টেজ মসৃণভাবে ~২V থেকে ~৫.৭V পর্যন্ত ওঠে, আবার নামে (R3 × C2 = 10k × 100µF = ১ সেকেন্ড, একে বলে টাইম কনস্ট্যান্ট)। Q1 সেই ভোল্টেজ ~০.৬৫V কমিয়ে হুবহু কপি করে, কিন্তু C2 থেকে ২০০ গুণ কম কারেন্ট নেয় — তাই বালতি তাড়াতাড়ি খালি হয় না। LED-এর কারেন্ট ০ থেকে ~১৪ mA পর্যন্ত মসৃণভাবে ওঠে-নামে = শ্বাস!</span><span class="en"><b>Version 1:</b> the 555's pin 3 snaps between 0V and ~7.5V (every ~1.1 s). But filling C2 through R3 is like "filling a big bucket through a thin pipe" — it takes time, so C2's voltage glides smoothly from ~2V up to ~5.7V and back (R3 × C2 = 10k × 100µF = 1 second, called the time constant). Q1 copies that voltage, ~0.65V lower, while taking 200× less current from C2 — so the bucket isn't drained. The LED current rises and falls smoothly from 0 to ~14 mA = breathing!</span></p>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 560 260" role="img" aria-label="Waveforms: 555 pin 3 square wave, the smooth rise and fall of the C2 voltage, and the LED brightness following it">
+        <g stroke="#cbd5e1" stroke-width="1"><line x1="90" y1="95" x2="540" y2="95"/><line x1="90" y1="195" x2="540" y2="195"/></g>
+        <path d="M90,40 H197 V80 H290 V40 H397 V80 H491 V40 H540" fill="none" stroke="#7c3aed" stroke-width="3"/>
+        <path d="M90,176 L99,168 L108,160 L117,154 L126,148 L135,143 L144,138 L153,134 L162,130 L171,127 L180,124 L189,122 L198,121 L207,129 L216,137 L225,144 L234,150 L243,156 L252,161 L261,165 L270,169 L279,172 L288,175 L297,170 L306,162 L315,155 L324,149 L333,144 L342,139 L351,135 L360,131 L369,128 L378,125 L387,122 L396,120 L405,127 L414,135 L423,142 L432,149 L441,154 L450,159 L459,164 L468,168 L477,171 L486,174 L495,172 L504,164 L513,157 L522,151 L531,145 L540,140" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <line x1="90" y1="167" x2="540" y2="167" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g fill="#fde047" stroke="#ca8a04">
+          <circle cx="117" cy="225" r="9" fill-opacity="0.28"/><circle cx="144" cy="225" r="9" fill-opacity="0.61"/><circle cx="171" cy="225" r="9" fill-opacity="0.85"/><circle cx="198" cy="225" r="9" fill-opacity="1"/>
+          <circle cx="225" cy="225" r="9" fill-opacity="0.49"/><circle cx="252" cy="225" r="9" fill-opacity="0.13"/><circle cx="279" cy="225" r="9" fill-opacity="0"/><circle cx="306" cy="225" r="9" fill-opacity="0.1"/>
+          <circle cx="333" cy="225" r="9" fill-opacity="0.49"/><circle cx="360" cy="225" r="9" fill-opacity="0.76"/><circle cx="387" cy="225" r="9" fill-opacity="0.95"/><circle cx="414" cy="225" r="9" fill-opacity="0.68"/>
+          <circle cx="441" cy="225" r="9" fill-opacity="0.27"/><circle cx="468" cy="225" r="9" fill-opacity="0"/><circle cx="495" cy="225" r="9" fill-opacity="0"/><circle cx="522" cy="225" r="9" fill-opacity="0.34"/>
+        </g>
+        <g font-size="13" fill="#0f172a">
+          <text x="6" y="56">pin 3</text><text x="6" y="72" font-size="11" fill="#64748b">0 / 7.5V</text>
+          <text x="6" y="140">C2 volts</text><text x="6" y="156" font-size="11" fill="#64748b">2 → 5.7V</text>
+          <text x="6" y="230">LED</text>
+          <text x="400" y="184" font-size="11" fill="#ef4444">LED starts ≈ 2.5V</text>
+          <text x="210" y="254" font-size="11" fill="#64748b">time → (about 5 seconds shown)</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">বেগুনি = পিন ৩-এর চৌকো ঢেউ (হঠাৎ অন-অফ)। নীল = C2-এর ভোল্ট, ধীরে ওঠে-নামে। লাল দাগের উপরে গেলে LED জ্বলে — হলুদ বৃত্তগুলো উজ্জ্বলতা দেখাচ্ছে।</span><span class="en">Purple = pin 3's square wave (sudden on/off). Blue = C2's voltage, rising and falling slowly. Above the red dashed line the LED lights — the yellow dots show its brightness.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 420 260" role="img" aria-label="Analogy: a tap switched fully on and off fills a big bucket through a thin pipe; a small leak empties it; the water level rises and falls slowly like the LED brightness">
+        <rect x="20" y="30" width="90" height="16" fill="#94a3b8"/><rect x="104" y="22" width="18" height="32" rx="3" fill="#475569"/>
+        <rect x="110" y="46" width="6" height="40" fill="#60a5fa"/>
+        <path d="M113,86 V112 Q113,118 120,118 H160" fill="none" stroke="#475569" stroke-width="5"/>
+        <path d="M160,100 L180,230 H300 L320,100" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+        <path d="M166,140 H314 L300,230 H180 Z" fill="#60a5fa"/>
+        <path d="M232,230 v12" stroke="#60a5fa" stroke-width="3" stroke-dasharray="3 3"/>
+        <path d="M340,190 v-60 m-8,10 l8,-10 l8,10 M370,130 v60 m-8,-10 l8,10 l8,-10" stroke="#1e3a8a" stroke-width="3" fill="none"/>
+        <circle cx="360" cy="60" r="16" fill="#fde047" stroke="#ca8a04"/><circle cx="360" cy="60" r="28" fill="#fde047" opacity="0.3"/>
+        <g font-size="12" fill="#0f172a">
+          <text x="10" y="18">tap = 555: fully ON / OFF</text>
+          <text x="10" y="134">thin pipe = R3</text>
+          <text x="196" y="90">big bucket = C2</text>
+          <text x="248" y="252">slow leak = LED + Q1</text>
+          <text x="326" y="214">level rises</text><text x="326" y="228">&amp; falls slowly</text>
+          <text x="300" y="20">level = brightness</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="bn">উপমা: কল (555) হয় পুরো খোলা নয় পুরো বন্ধ, কিন্তু সরু পাইপ (R3) দিয়ে বড় বালতি (C2) ভরতে আর খালি হতে সময় লাগে। পানির উচ্চতাই LED-এর উজ্জ্বলতা।</span><span class="en">Analogy: the tap (555) is either fully open or fully shut, but a big bucket (C2) fed through a thin pipe (R3) takes time to fill and empty. The water level is the LED's brightness.</span></div>
+    </div>
+  </div>
+  <p><span class="bn"><b>সংস্করণ ২ (PWM):</b> আরডুইনো আসলে LED-কে আধা-জ্বালাতে পারে না — পিন হয় ৫V নয় ০V। তাই সে সেকেন্ডে ~৪৯০ বার LED অন-অফ করে, আর <code>analogWrite(পিন, ০–২৫৫)</code> দিয়ে ঠিক করে প্রতি বারে কতক্ষণ অন থাকবে (ডিউটি সাইকেল)। ১০% অন = মিটমিটে, ৯০% অন = উজ্জ্বল। চোখ সেকেন্ডে ~৫০–৬০ বারের বেশি বদল আলাদা দেখতে পায় না ("চোখের স্মৃতি" বা persistence of vision), তাই আমরা শুধু গড়টা দেখি — স্থির, মসৃণ আলো।</span><span class="en"><b>Version 2 (PWM):</b> an Arduino can't really half-light an LED — a pin is either 5V or 0V. So it switches the LED on and off ~490 times a second, and <code>analogWrite(pin, 0–255)</code> sets how long it stays on each time (the duty cycle). 10% on = dim, 90% on = bright. Our eyes can't follow changes faster than about 50–60 per second ("persistence of vision"), so we only see the average — steady, smooth light.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 560 240" role="img" aria-label="PWM at 10, 50 and 90 percent duty cycle with the matching LED brightness">
+      <g fill="none" stroke="#7c3aed" stroke-width="3">
+        <path d="M110,74 V40 H116 V74 H170 V40 H176 V74 H230 V40 H236 V74 H290 V40 H296 V74 H350 V40 H356 V74 H410"/>
+        <path d="M110,144 V110 H140 V144 H170 V110 H200 V144 H230 V110 H260 V144 H290 V110 H320 V144 H350 V110 H380 V144 H410"/>
+        <path d="M110,214 V180 H164 V214 H170 V180 H224 V214 H230 V180 H284 V214 H290 V180 H344 V214 H350 V180 H404 V214 H410"/>
+      </g>
+      <g stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"><line x1="110" y1="71" x2="410" y2="71"/><line x1="110" y1="127" x2="410" y2="127"/><line x1="110" y1="183" x2="410" y2="183"/></g>
+      <g fill="#fde047" stroke="#ca8a04">
+        <circle cx="470" cy="57" r="16" fill-opacity="0.15"/><circle cx="470" cy="127" r="16" fill-opacity="0.5"/><circle cx="470" cy="197" r="16" fill-opacity="1"/>
+      </g>
+      <circle cx="470" cy="197" r="28" fill="#fde047" opacity="0.3"/>
+      <g font-size="14" fill="#0f172a">
+        <text x="20" y="62">10% ON</text><text x="20" y="132">50% ON</text><text x="20" y="202">90% ON</text>
+        <text x="500" y="62">dim</text><text x="500" y="132">half</text><text x="504" y="202">bright</text>
+        <text x="110" y="22" font-size="12" fill="#64748b">5V/0V switching ~490 times a second — red dashes = average the eye sees</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">একই LED, একই ৫V — শুধু অন-সময়ের ভাগ আলাদা। লাল ড্যাশ = গড়, চোখ যেটা দেখে। SMPS-ও ঠিক এভাবে অন-সময় বদলে আউটপুট ভোল্ট ঠিক রাখে, আর LED ড্রাইভার আলো কমায়-বাড়ায়।</span><span class="en">Same LED, same 5V — only the share of on-time changes. Red dashes = the average, what the eye sees. An SMPS changes its on-time in exactly this way to hold its output voltage, and LED drivers dim the same way.</span></div>
+  </div>
+  <div class="box kid"><b>👦 <span class="bn">কিডস কর্নার: PWM ধরে ফেলো!</span><span class="en">Kids corner: catch the PWM!</span></b>
+    <span class="bn">অন্ধকার ঘরে আরডুইনোর LED মাঝারি আলোয় রেখে (যেমন <code>analogWrite(LED, 60)</code>) দ্রুত ডানে-বামে নাড়াও — বাতাসে একটা ফুটকি-ফুটকি দাগ দেখবে! এবার 555-এর LED নাড়াও — দাগটা টানা, কারণ ওটা অন-অফ করছে না, সত্যিই কারেন্ট কমাচ্ছে। ফোনের স্লো-মোশন ক্যামেরাতেও PWM-এর কাঁপুনি দেখা যায়।</span><span class="en">In a dark room, set the Arduino LED to medium (e.g. <code>analogWrite(LED, 60)</code>) and wave it quickly side to side — you'll see a dotted trail in the air! Now wave the 555 LED — the trail is continuous, because it isn't switching, it's really reducing the current. A phone's slow-motion camera also reveals the PWM flicker.</span>
+  </div>
+
+  <h3>🔬 <span class="bn">মেপে দেখো</span><span class="en">Measure it</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">কোথায় (কালো প্রোব GND-এ)</span><span class="en">Where (black probe on GND)</span></th><th><span class="bn">মিটার</span><span class="en">Meter</span></th><th><span class="bn">যা দেখা উচিত</span><span class="en">Expected</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td>DC 20V</td><td><span class="bn">৮–৯.৫V (৭V-এর নিচে হলে বদলাও)</span><span class="en">8–9.5V (replace below 7V)</span></td></tr>
+    <tr><td><span class="bn">পিন ৩</span><span class="en">Pin 3</span></td><td>DC 20V</td><td><span class="bn">~১ সেকেন্ড পরপর ০V ↔ ~৭.৫V লাফায় — মিটারেই দেখা যায়!</span><span class="en">Jumps 0V ↔ ~7.5V about every second — you can watch it on the meter!</span></td></tr>
+    <tr><td><span class="bn">পিন ২/৬ (C1)</span><span class="en">Pin 2/6 (C1)</span></td><td>DC 20V</td><td><span class="bn">~৩V ↔ ~৬V (৯V-এর ⅓ আর ⅔)</span><span class="en">~3V ↔ ~6V (⅓ and ⅔ of 9V)</span></td></tr>
+    <tr><td><span class="bn">Q1-এর বেস (C2)</span><span class="en">Q1 base (C2)</span></td><td>DC 20V</td><td><span class="bn">মসৃণভাবে ~২V ↔ ~৫.৭V</span><span class="en">Smoothly ~2V ↔ ~5.7V</span></td></tr>
+    <tr><td><span class="bn">Q1-এর ইমিটার</span><span class="en">Q1 emitter</span></td><td>DC 20V</td><td><span class="bn">বেসের চেয়ে সবসময় ~০.৬–০.৭V কম</span><span class="en">Always ~0.6–0.7V below the base</span></td></tr>
+    <tr><td><span class="bn">R4 (220Ω)-এর দুই মাথা</span><span class="en">Across R4 (220Ω)</span></td><td>DC 20V</td><td><span class="bn">০ ↔ ~৩V → সর্বোচ্চ কারেন্ট ≈ ৩ ÷ ২২০ ≈ ১৪ mA</span><span class="en">0 ↔ ~3V → peak current ≈ 3 ÷ 220 ≈ 14 mA</span></td></tr>
+    <tr><td><span class="bn">ব্যাটারি থেকে মোট কারেন্ট</span><span class="en">Total battery current</span></td><td>DC 200mA</td><td><span class="bn">~৮–২০ mA ওঠানামা (555 নিজেই ~৫–৬ mA)</span><span class="en">~8–20 mA, rising and falling (the 555 itself takes ~5–6 mA)</span></td></tr>
+    <tr><td><span class="bn">আরডুইনো পিন ৯, <code>analogWrite(LED, 128)</code></span><span class="en">Arduino pin 9, <code>analogWrite(LED, 128)</code></span></td><td>DC 20V</td><td><span class="bn">~২.৫V — ৫V × ৫০%; মিটার গড় দেখায়</span><span class="en">~2.5V — 5V × 50%; the meter shows the average</span></td></tr>
+  </table></div>
+
+  <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
+    <tr><td><span class="bn">LED ঝট করে জ্বলে-নেভে, মসৃণ না</span><span class="en">LED snaps on/off, not smooth</span></td><td><span class="bn">LED সরাসরি পিন ৩-এ / C2 নেই বা উল্টো</span><span class="en">LED wired straight to pin 3 / C2 missing or reversed</span></td><td><span class="bn">LED যাবে Q1-এর ইমিটারের পরে; C2-এর + পা X বিন্দুতে</span><span class="en">The LED goes after Q1's emitter; C2's + leg on point X</span></td></tr>
+    <tr><td><span class="bn">আলো সামান্য ওঠানামা করে, পুরো নেভে না</span><span class="en">Brightness barely changes, never goes dark</span></td><td><span class="bn">C2 বা R3 খুব বড় / 555 খুব দ্রুত (C1 ছোট)</span><span class="en">C2 or R3 too big / 555 too fast (C1 too small)</span></td><td><span class="bn">C2 = 100µF, R3 = 10k; C1 = 22µF, R2 68k–100k</span><span class="en">C2 = 100µF, R3 = 10k; C1 = 22µF, R2 68k–100k</span></td></tr>
+    <tr><td><span class="bn">একদম জ্বলে না</span><span class="en">No light at all</span></td><td><span class="bn">Q1-এর পা ভুল / LED উল্টো / পিন ৪ লাগানো নেই / ব্যাটারি দুর্বল</span><span class="en">Q1 legs wrong / LED reversed / pin 4 not connected / weak battery</span></td><td><span class="bn">C-B-E মিলাও; লম্বা পা R4-এর দিকে; পিন ৪ → +9V; নতুন ব্যাটারি</span><span class="en">Match C-B-E; long leg towards R4; pin 4 → +9V; fresh battery</span></td></tr>
+    <tr><td><span class="bn">৫V (USB)-এ খুব মিটমিটে</span><span class="en">Very dim on 5V (USB)</span></td><td><span class="bn">NE555-এর আউটপুট ৫V-এ মাত্র ~৩.৫V</span><span class="en">An NE555's output is only ~3.5V on a 5V supply</span></td><td><span class="bn">9V ব্যবহার করো, নয়তো আরডুইনো সংস্করণ</span><span class="en">Use 9V, or the Arduino version</span></td></tr>
+    <tr><td><span class="bn">আরডুইনো: মসৃণ না হয়ে শুধু অন-অফ</span><span class="en">Arduino: just on/off, no fading</span></td><td><span class="bn">PWM ছাড়া পিনে লাগানো</span><span class="en">Wired to a non-PWM pin</span></td><td><span class="bn">~ চিহ্নওয়ালা পিন: ৩, ৫, ৬, ৯, ১০, ১১</span><span class="en">Use a ~ pin: 3, 5, 6, 9, 10, 11</span></td></tr>
+    <tr><td><span class="bn">ফোনের ক্যামেরায় দাগ/কাঁপুনি</span><span class="en">Stripes/flicker on a phone camera</span></td><td><span class="bn">৪৯০ Hz PWM — স্বাভাবিক</span><span class="en">490 Hz PWM — normal</span></td><td><span class="bn">কোনো ত্রুটি না; চোখে দেখা যায় না</span><span class="en">Not a fault; the eye can't see it</span></td></tr>
+  </table></div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4>🤔 <span class="bn">555 সংস্করণও কি PWM?</span><span class="en">Is the 555 version PWM too?</span></h4>
+      <p><span class="bn">না। ওখানে LED-এর কারেন্ট সত্যিই ধীরে বাড়ে-কমে (অ্যানালগ ডিমিং)। আরডুইনো সংস্করণে কারেন্ট সবসময় পুরো, শুধু খুব দ্রুত অন-অফ হয় (PWM)। দুটোই চোখে মসৃণ।</span><span class="en">No. There the LED current truly rises and falls slowly (analog dimming). In the Arduino version the current is always full, just switched on and off very fast (PWM). Both look smooth to the eye.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">ট্রানজিস্টর কেন? C2 দিয়েই LED চালাই না কেন?</span><span class="en">Why the transistor? Why not run the LED from C2?</span></h4>
+      <p><span class="bn">LED সরাসরি লাগালে সে C2-র "বালতি" তাড়াতাড়ি খালি করে ফেলবে, ধীর ওঠানামাটা নষ্ট হবে। Q1 একজন শক্তিশালী সহকারী: C2-এর ভোল্ট দেখে নকল করে, কিন্তু কারেন্ট নেয় ব্যাটারি থেকে। দেখো <a href="#c-transistor" data-section="c-transistor">ট্রানজিস্টর</a>।</span><span class="en">Wired directly, the LED would quickly drain C2's "bucket" and spoil the slow swing. Q1 is a strong helper: it watches C2's voltage and copies it, but takes the current from the battery. See <a href="#c-transistor" data-section="c-transistor">transistor</a>.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">কোডে s² (বর্গ) কেন?</span><span class="en">Why s² (squared) in the code?</span></h4>
+      <p><span class="bn">চোখ সমানভাবে আলো বোঝে না: ০ থেকে ১০% বিশাল লাফ মনে হয়, ৯০ থেকে ১০০% প্রায় কিছুই না। বর্গ করলে LED কম-আলোর দিকে বেশি সময় কাটায় — দেখতে মসৃণ লাগে। একে বলে গামা কারেকশন।</span><span class="en">Eyes don't sense light evenly: 0 → 10% looks like a huge jump, 90 → 100% looks like almost nothing. Squaring makes the LED spend more time at the dim end — so it looks smooth. This is called gamma correction.</span></p></div>
+    <div class="card"><h4>🤔 <span class="bn">৪৯০ Hz কাঁপুনি কি চোখের ক্ষতি করে?</span><span class="en">Is 490 Hz flicker bad for the eyes?</span></h4>
+      <p><span class="bn">মুড লাইটে সমস্যা নেই — বেশিরভাগ মানুষ টেরই পায় না। কিন্তু পড়ার বাতির মতো সারাক্ষণের আলোতে ভালো ড্রাইভার কয়েক kHz-এর বেশি PWM বা কনস্ট্যান্ট কারেন্ট দেয়। দেখো <a href="#s-led-driver" data-section="s-led-driver">LED ড্রাইভার</a>।</span><span class="en">Not for a mood light — most people never notice it. But for all-day lighting like a reading lamp, good drivers use PWM above a few kHz or constant current. See <a href="#s-led-driver" data-section="s-led-driver">LED driver</a>.</span></p></div>
+  </div>
+
+  <h3>🚀 <span class="bn">আরও উন্নত করো</span><span class="en">Level up</span></h3>
+  <ul class="check">
+    <li><span class="bn"><b>RGB রং মেশানো:</b> একটা কমন-ক্যাথোড RGB LED (৳৫–১৫) — ভেতরে লাল, সবুজ, নীল তিনটা LED। সবচেয়ে লম্বা পা = কমন (−) → GND। সাধারণ ক্রম R – কমন – G – B (একটা ৩V কয়েন সেল বা মিটারের ডায়োড মোডে মিলিয়ে নাও)। R → 220Ω → পিন ৯, G → 150Ω → পিন ১০, B → 150Ω → পিন ১১। তিনটা রঙের ঢেউ ১২০° সরিয়ে দিলে রংধনুর মতো সব রং ঘুরে ঘুরে আসে!</span><span class="en"><b>RGB colour mixing:</b> a common-cathode RGB LED (৳5–15) — red, green and blue LEDs in one. The longest leg = common (−) → GND. The usual order is R – common – G – B (confirm with a 3V coin cell or the meter's diode mode). R → 220Ω → pin 9, G → 150Ω → pin 10, B → 150Ω → pin 11. Shift the three colour waves by 120° and every rainbow colour comes round in turn!</span></li>
+    <li><span class="bn"><b>বয়াম/বোতল ডিফিউজার:</b> স্বচ্ছ PET বোতলের বাইরে শিরিষ কাগজ ঘষে ঘোলা করো, বা বয়ামে দলা করা বেকিং পেপার — আলো নরম ও সমান হয়।</span><span class="en"><b>Jar/bottle diffuser:</b> sand the outside of a clear PET bottle until frosted, or fill a jar with crumpled baking paper — the light becomes soft and even.</span></li>
+    <li><span class="bn"><b>আরও LED (সংস্করণ ১):</b> একই ইমিটার থেকে ৩টা LED, প্রতিটার নিজের R4 — BC547 সহজেই ~৪৫ mA দিতে পারে।</span><span class="en"><b>More LEDs (version 1):</b> three LEDs from the same emitter, each with its own R4 — a BC547 easily supplies ~45 mA.</span></li>
+  </ul>
+  <div class="figure">
+    <svg viewBox="0 0 460 210" role="img" aria-label="Common-cathode RGB LED: red leg through 220 ohm to pin 9, green and blue legs through 150 ohm to pins 10 and 11, longest leg to GND">
+      <circle cx="80" cy="50" r="26" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="54" y="50" width="52" height="30" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="72" cy="48" r="6" fill="#ef4444"/><circle cx="88" cy="48" r="6" fill="#22c55e"/><circle cx="80" cy="62" r="6" fill="#2563eb"/>
+      <g stroke-width="3" fill="none">
+        <path stroke="#dc2626" d="M62,80 V100 H250"/><path stroke="#111827" d="M74,80 V190 H360"/>
+        <path stroke="#16a34a" d="M86,80 V125 H250"/><path stroke="#2563eb" d="M98,80 V150 H250"/>
+        <path stroke="#334155" d="M300,100 H360 M300,125 H360 M300,150 H360"/>
+      </g>
+      <g fill="#e7d3a8" stroke="#334155" stroke-width="2"><rect x="250" y="92" width="50" height="16"/><rect x="250" y="117" width="50" height="16"/><rect x="250" y="142" width="50" height="16"/></g>
+      <rect x="360" y="84" width="80" height="120" rx="6" fill="#15803d"/>
+      <g font-size="12" fill="#0f172a">
+        <text x="120" y="96">R</text><text x="120" y="121">G</text><text x="120" y="146">B</text><text x="120" y="186">common (−), longest leg</text>
+        <g font-size="11"><text x="261" y="104">220Ω</text><text x="261" y="129">150Ω</text><text x="261" y="154">150Ω</text></g>
+        <text x="120" y="40">common-cathode RGB LED</text>
+      </g>
+      <g font-size="12" fill="#fff"><text x="370" y="104">~9</text><text x="370" y="129">~10</text><text x="370" y="154">~11</text><text x="370" y="194">GND</text></g>
+    </svg>
+    <div class="caption"><span class="bn">RGB LED-এর তিনটা রঙ তিনটা PWM পিনে, প্রতিটার নিজের রেজিস্টর; কমন পা GND-এ।</span><span class="en">The RGB LED's three colours go to three PWM pins, each with its own resistor; the common leg goes to GND.</span></div>
+  </div>
+<pre class="code"><code><span class="c">// RGB mood light — colours glide round the rainbow</span>
+<span class="k">const int</span> RED_PIN = <span class="n">9</span>, GREEN_PIN = <span class="n">10</span>, BLUE_PIN = <span class="n">11</span>;
+
+<span class="k">int</span> <span class="f">wave</span>(<span class="k">float</span> a) { <span class="k">return</span> <span class="n">127.5</span> + <span class="n">127.5</span> * <span class="f">sin</span>(a); }   <span class="c">// 0 … 255</span>
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(RED_PIN, OUTPUT); <span class="f">pinMode</span>(GREEN_PIN, OUTPUT); <span class="f">pinMode</span>(BLUE_PIN, OUTPUT);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">float</span> t = <span class="f">millis</span>() / <span class="n">2000.0</span>;              <span class="c">// bigger number = slower</span>
+  <span class="f">analogWrite</span>(RED_PIN,   <span class="f">wave</span>(t));
+  <span class="f">analogWrite</span>(GREEN_PIN, <span class="f">wave</span>(t + <span class="n">2.094</span>));  <span class="c">// +120°</span>
+  <span class="f">analogWrite</span>(BLUE_PIN,  <span class="f">wave</span>(t + <span class="n">4.189</span>));  <span class="c">// +240°</span>
+  <span class="f">delay</span>(<span class="n">10</span>);
+}</code></pre>
+
+  <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
+    <span class="bn">অসিলোস্কোপ ছাড়াই PWM মাপো: সাধারণ মাল্টিমিটারের DC ভোল্ট গড় দেখায়, তাই ডিউটি ≈ মাপা ভোল্ট ÷ সাপ্লাই ভোল্ট। যেমন ৫V পিনে ১.২৫V = ২৫%। টেকনিশিয়ানরা এভাবেই PC ফ্যানের PWM তার বা LED ড্রাইভারের "ডিম" লাইন চেক করে — ০V বা পুরো সাপ্লাই সারাক্ষণ দেখালে বুঝবে কন্ট্রোল সিগন্যাল আসছে না।</span><span class="en">Measure PWM without an oscilloscope: a plain multimeter on DC volts shows the average, so duty ≈ measured volts ÷ supply volts. E.g. 1.25V on a 5V pin = 25%. Technicians check PC-fan PWM wires and LED-driver "dim" lines exactly like this — if it sits at 0V or the full supply all the time, the control signal isn't arriving.</span>
+  </div>
+
+  <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
+  <ul class="check">
+    <li><span class="bn">R × C = সময়: সরু পাইপ + বড় বালতি = ধীর ওঠানামা</span><span class="en">R × C = time: thin pipe + big bucket = slow rise and fall</span></li>
+    <li><span class="bn">ইমিটার ফলোয়ার: ভোল্ট কপি করে, কারেন্ট বাড়িয়ে দেয়</span><span class="en">Emitter follower: copies a voltage and boosts the current</span></li>
+    <li><span class="bn">PWM = খুব দ্রুত অন-অফ; ডিউটি সাইকেল = উজ্জ্বলতা — SMPS ও LED ড্রাইভারের একই কৌশল</span><span class="en">PWM = very fast on/off; duty cycle = brightness — the same trick as SMPS and LED drivers</span></li>
+    <li><span class="bn">চোখের স্মৃতি (persistence of vision) আর গামা কারেকশন</span><span class="en">Persistence of vision and gamma correction</span></li>
+    <li><span class="bn">RGB: তিন রঙ মিশিয়ে যেকোনো রং</span><span class="en">RGB: mix three colours to make any colour</span></li>
+  </ul>
+</section>

@@ -370,6 +370,27 @@
   </ol>
   <div class="box note"><b>ℹ️ <span class="bn">মনে রাখুন</span><span class="en">Remember</span></b><span class="bn">এসি, ফ্রিজ, ইস্ত্রি, পানির পাম্পের মতো বড় লোড চালাতে অনেক বড় (ও দামি) সিস্টেম লাগে। ছোট সিস্টেমে শুধু বাতি-ফ্যান-টিভি-চার্জিং চালান।</span><span class="en">Big loads like AC, fridge, iron or a water pump need a much bigger (and costlier) system. Keep small systems for lights, fans, TV and charging.</span></div>
 
+  <h4>🔁 <span class="bn">একই হিসাব — LiFePO4 আর মেঘলা বর্ষা হলে</span><span class="en">Same sums — with LiFePO4, and for cloudy monsoon days</span></h4>
+  <ul class="check">
+    <li><span class="bn"><b>LiFePO4:</b> ৬৭০ ÷ ১২.৮V ÷ ০.৯ (৯০% ব্যবহারযোগ্য) ÷ ০.৮৫ (ক্ষতি) ≈ ৬৮Ah → <b>১০০Ah LiFePO4</b> (~১২ কেজি), যেখানে লেড-অ্যাসিডে ১৫০Ah (~৫০ কেজি)।</span><span class="en"><b>LiFePO4:</b> 670 ÷ 12.8V ÷ 0.9 (90% usable) ÷ 0.85 (losses) ≈ 68Ah → <b>100Ah LiFePO4</b> (~12 kg), versus 150Ah of lead-acid (~50 kg).</span></li>
+    <li><span class="bn"><b>পরপর ২ দিন মেঘলা:</b> ব্যাটারি দ্বিগুণ লাগে — লেড-অ্যাসিডে ~২৬৩Ah। এত বড় হলে <b>২৪V সিস্টেম</b> (২ × ১২V ১৫০Ah সিরিজে) ভালো — তার চিকন হয়, কারেন্ট অর্ধেক।</span><span class="en"><b>Two cloudy days in a row:</b> you need double the battery — ~263Ah of lead-acid. At that size a <b>24V system</b> (2 × 12V 150Ah in series) is better — thinner wires, half the current.</span></li>
+    <li><span class="bn"><b>বর্ষায় রোদ কম:</b> পিক সান আওয়ার ~৩ ধরলে প্যানেল লাগে ৬৭০ ÷ ৩ ÷ ০.৭৫ ≈ ৩০০W।</span><span class="en"><b>Less sun in the monsoon:</b> at ~3 peak sun hours the panel needed is 670 ÷ 3 ÷ 0.75 ≈ 300W.</span></li>
+  </ul>
+  <div class="tool">
+    <h4>🧮 <span class="bn">সোলার সিস্টেম সাইজ ক্যালকুলেটর</span><span class="en">Solar system size calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">দৈনিক ব্যবহার (Wh)</span><span class="en">Daily use (Wh)</span><input id="h-solar-wh" type="number" value="670" min="1"></label>
+      <label><span class="bn">পিক সান আওয়ার</span><span class="en">Peak sun hours</span><input id="h-solar-sun" type="number" value="4.5" min="1" max="7" step="0.5"></label>
+      <label><span class="bn">ব্যাকআপ (দিন)</span><span class="en">Backup (days)</span><input id="h-solar-days" type="number" value="1" min="1" max="5" step="1"></label>
+      <label><span class="bn">সিস্টেম ভোল্ট</span><span class="en">System volts</span>
+        <select id="h-solar-v"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select></label>
+      <label><span class="bn">ব্যাটারির ধরন</span><span class="en">Battery type</span>
+        <select id="h-solar-bat"><option value="lead" selected>Lead-acid (use 50%)</option><option value="lfp">LiFePO4 (use 90%)</option></select></label>
+    </div>
+    <div class="result" id="h-solar-out"></div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">সূত্র: ব্যাটারি Ah = Wh × দিন ÷ (ভোল্ট × ব্যবহারযোগ্য অংশ × ০.৮৫); প্যানেল W = Wh ÷ সান আওয়ার ÷ ০.৭৫; কন্ট্রোলার A = প্যানেল W ÷ ভোল্ট × ১.২৫। একাধিক দিনের ব্যাকআপ রাখলে মেঘ কাটার পর দ্রুত ভরতে প্যানেল একটু বড় নিন।</span><span class="en">Formula: battery Ah = Wh × days ÷ (volts × usable part × 0.85); panel W = Wh ÷ sun hours ÷ 0.75; controller A = panel W ÷ volts × 1.25. With multi-day backup, size the panel a little bigger so it refills quickly after the clouds.</span></p>
+  </div>
+
   <h3>📋 <span class="bn">কোনটা কিনবেন</span><span class="en">What to buy</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">অংশ</span><span class="en">Part</span></th><th><span class="bn">কী দেখবেন</span><span class="en">What to check</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></th></tr>
@@ -378,6 +399,24 @@
     <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td><span class="bn">টিউবুলার ডিপ সাইকেল বা LiFePO4; Ah ও ওয়ারেন্টি</span><span class="en">Tubular deep-cycle or LiFePO4; Ah and warranty</span></td><td><span class="bn">১৫০Ah টিউবুলার ~৳১৪,০০০–২০,০০০</span><span class="en">150 Ah tubular ~৳14,000–20,000</span></td></tr>
     <tr><td><span class="bn">ইনভার্টার/IPS</span><span class="en">Inverter/IPS</span></td><td><span class="bn">পিওর সাইন ওয়েভ (ফ্যান কম গুনগুন করে)</span><span class="en">Pure sine wave (fans hum less)</span></td><td>৳12,000–25,000 (1000 VA)</td></tr>
   </table></div>
+
+  <h4>🟦 <span class="bn">মনো, পলি না বাইফেশিয়াল প্যানেল?</span><span class="en">Mono, poly or bifacial panel?</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th><span class="bn">মনো (PERC/TOPCon)</span><span class="en">Mono (PERC/TOPCon)</span></th><th><span class="bn">পলি</span><span class="en">Poly</span></th><th><span class="bn">বাইফেশিয়াল</span><span class="en">Bifacial</span></th></tr>
+    <tr><td><span class="bn">দেখতে</span><span class="en">Looks</span></td><td><span class="bn">একরঙা কালো সেল</span><span class="en">Even black cells</span></td><td><span class="bn">নীল, দানাদার নকশা</span><span class="en">Blue, speckled pattern</span></td><td><span class="bn">দুই পাশে কাচ/স্বচ্ছ পেছন</span><span class="en">Glass on both sides / clear back</span></td></tr>
+    <tr><td><span class="bn">দক্ষতা</span><span class="en">Efficiency</span></td><td>~20–23%</td><td>~15–18%</td><td><span class="bn">মনোর মতো + পেছন থেকে ৫–১৫% বাড়তি</span><span class="en">Like mono + 5–15% extra from the back</span></td></tr>
+    <tr><td><span class="bn">১০০W-এর জায়গা</span><span class="en">Area for 100W</span></td><td>~0.5 m²</td><td>~0.65 m²</td><td>~0.5 m²</td></tr>
+    <tr><td><span class="bn">গরম ও মেঘলা দিনে</span><span class="en">In heat &amp; cloud</span></td><td><span class="bn">ভালো</span><span class="en">Good</span></td><td><span class="bn">একটু দুর্বল</span><span class="en">A bit weaker</span></td><td><span class="bn">ভালো</span><span class="en">Good</span></td></tr>
+    <tr><td><span class="bn">দাম</span><span class="en">Price</span></td><td><span class="bn">~৳২৫–৪০/ওয়াট</span><span class="en">~৳25–40/W</span></td><td><span class="bn">এখন কম পাওয়া যায়, পুরোনো স্টক সস্তা</span><span class="en">Now rare; old stock is cheaper</span></td><td><span class="bn">মনোর চেয়ে একটু বেশি</span><span class="en">A little above mono</span></td></tr>
+    <tr><td><span class="bn">ভালো যেখানে</span><span class="en">Best for</span></td><td><span class="bn">ছোট ছাদ, বেশিরভাগ বাসা</span><span class="en">Small roofs, most homes</span></td><td><span class="bn">বাজেট, পুরোনো সিস্টেম বাড়ানো</span><span class="en">Budget, extending an old system</span></td><td><span class="bn">সাদা/হালকা রঙের ছাদের উপর উঁচু ফ্রেমে</span><span class="en">Raised frames over a white/light roof</span></td></tr>
+  </table></div>
+  <div class="box note"><b>🎛️ <span class="bn">PWM না MPPT?</span><span class="en">PWM or MPPT?</span></b>
+    <p><span class="bn">PWM কন্ট্রোলার প্যানেলকে ব্যাটারির ভোল্টেজে (~১৩–১৪V) নামিয়ে আনে। ছোট "১২V" প্যানেলে (৩৬ সেল, Vmp ~১৮V) ক্ষতি কম, তাই ~২০০W পর্যন্ত PWM চলে। কিন্তু বড় "গ্রিড" প্যানেল (৬০/৭২ সেল, Vmp ~৩১–৪১V) PWM দিয়ে ১২V ব্যাটারিতে দিলে: ৪০০W প্যানেল (Vmp ৪১V, ~৯.৮A) → ১৩.৫V × ~১০A ≈ মাত্র ১৩৫–১৪০W! MPPT বাড়তি ভোল্টেজকে কারেন্টে বদলায় → ~৩০০–৩৮০W। বড় প্যানেলে MPPT বাধ্যতামূলক। বিস্তারিত: <a href="#m-solar" data-section="m-solar">সোলার চার্জ কন্ট্রোলার</a>।</span><span class="en">A PWM controller drags the panel down to battery voltage (~13–14V). With a small "12V" panel (36 cells, Vmp ~18V) little is lost, so PWM is fine up to ~200W. But a big "grid" panel (60/72 cells, Vmp ~31–41V) on a 12V battery through PWM: a 400W panel (Vmp 41V, ~9.8A) → 13.5V × ~10A ≈ only 135–140W! MPPT turns the extra voltage into current → ~300–380W. With big panels, MPPT is a must. Details: <a href="#m-solar" data-section="m-solar">Solar charge controller</a>.</span></p>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">বসানোর আগে নিরাপত্তা</span><span class="en">Safety before installing</span></b>
+    <p><span class="bn">আলো পড়লেই প্যানেল ভোল্টেজ তৈরি করে (বড় প্যানেলে ৪০–৫০V DC, সিরিজে আরও বেশি) — DC স্পার্ক সহজে নেভে না। ব্যাটারির টার্মিনাল শর্ট হলে শত শত অ্যাম্প, আগুন। ইনভার্টারের আউটপুট ২২০V — খোলার আগে ইনভার্টার বন্ধ ও ব্যাটারির ফিউজ খুলুন। তার জোড়ার সময় প্যানেল কাপড়/কার্ডবোর্ডে ঢেকে দিন। ভেজা ছাদে বা ঝড়ের সময় কাজ নয়। ছোটরা বড়দের ছাড়া ছাদে, ব্যাটারি বা ইনভার্টারের কাছে যাবে না।</span><span class="en">A panel makes voltage whenever light falls on it (40–50V DC on big panels, more in series) — DC sparks don't go out easily. A shorted battery terminal means hundreds of amps and fire. The inverter output is 220V — switch it off and pull the battery fuse before opening anything. Cover panels with cloth/cardboard while wiring. No work on a wet roof or in a storm. Kids must not go to the roof, battery or inverter without an adult.</span></p>
+  </div>
 
   <h3>🔌 <span class="bn">বসানো ও সেটআপ</span><span class="en">Installation &amp; setup</span></h3>
   <ol class="steps">
@@ -420,6 +459,32 @@
     </div>
   </div>
 
+  <h3>🌞 <span class="bn">মৌসুমে সূর্যের উচ্চতা, ঢাল ও পরিষ্কার</span><span class="en">Sun height by season, tilt &amp; cleaning</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 640 285" role="img" aria-label="Noon sun height in Dhaka in June, March and December, with a panel tilted 23 degrees">
+      <line x1="30" y1="262" x2="610" y2="262" stroke="#334155" stroke-width="3"/>
+      <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"><line x1="284" y1="96" x2="430" y2="232"/><line x1="349" y1="49" x2="430" y2="232"/><line x1="430" y1="32" x2="430" y2="232"/></g>
+      <g fill="#fde047" stroke="#f59e0b" stroke-width="2"><circle cx="284" cy="96" r="14"/><circle cx="349" cy="49" r="14"/><circle cx="430" cy="32" r="14"/></g>
+      <line x1="366" y1="259" x2="494" y2="205" stroke="#1e3a8a" stroke-width="10"/>
+      <line x1="494" y1="205" x2="494" y2="262" stroke="#94a3b8" stroke-width="4"/>
+      <path d="M406 259 A40 40 0 0 0 403 243" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="420" y="258" font-size="12" fill="#dc2626">23°</text>
+      <g font-size="13" fill="#0f172a"><text x="262" y="100" text-anchor="end">Dec noon ~43°</text><text x="327" y="53" text-anchor="end">Mar/Sep ~66°</text><text x="452" y="37">Jun noon ~90°</text></g>
+      <text x="470" y="110" font-size="14" font-weight="700" fill="#0f172a">All-year: ~23°</text>
+      <text x="470" y="134" font-size="13" fill="#0f172a">Winter: ~38°</text>
+      <text x="470" y="158" font-size="13" fill="#0f172a">Summer: ~8–10°</text>
+      <text x="30" y="280" font-size="13" fill="#0f172a">← SOUTH</text>
+      <text x="610" y="280" text-anchor="end" font-size="13" fill="#0f172a">NORTH →</text>
+    </svg>
+    <div class="caption"><span class="bn">ঢাকায় দুপুরের সূর্য জুনে প্রায় মাথার উপরে (~৯০°), মার্চ-সেপ্টেম্বরে ~৬৬°, ডিসেম্বরে ~৪৩° উঁচুতে থাকে। তাই সারা বছরের জন্য ~২৩° ঢাল; চাইলে শীতে খাড়া (~৩৮°), গরমে চ্যাপ্টা (~৮–১০°) — বছরে মাত্র ~৪–৫% বাড়তি, তাই বেশিরভাগ বাসায় ২৩°-এ স্থির রাখাই যথেষ্ট।</span><span class="en">In Dhaka the noon sun is almost overhead in June (~90°), ~66° high in March/September and ~43° in December. So ~23° suits the whole year; you can tilt steeper in winter (~38°) and flatter in summer (~8–10°) — only ~4–5% more a year, so a fixed 23° is fine for most homes.</span></div>
+  </div>
+  <ol class="steps">
+    <li><span class="bn"><b>কখন:</b> শুকনো মৌসুমে (নভেম্বর–এপ্রিল) রাস্তা বা ইটভাটার পাশে ধুলা দ্রুত জমে — ১–২ সপ্তাহে দেখুন। বর্ষার বৃষ্টি ধুয়ে দেয়, কিন্তু নিচের কিনারায় কাদার দাগ থাকে। পাখির বিষ্ঠা সাথে সাথে পরিষ্কার করুন — একটা সেল ঢাকা পড়লে "হট স্পট" হয়ে পুড়তে পারে।</span><span class="en"><b>When:</b> in the dry season (Nov–Apr) dust builds fast near roads or brick kilns — check every 1–2 weeks. Monsoon rain washes panels but leaves mud lines on the lower edge. Clean bird droppings at once — a covered cell can become a "hot spot" and burn.</span></li>
+    <li><span class="bn"><b>কীভাবে:</b> সাধারণ পানি আর নরম স্পঞ্জ/মপ। ডিটারজেন্ট, ঘষার পাউডার, ধাতব স্ক্র্যাপার বা হাই-প্রেশার জেট নয় — কাচের আবরণ ও সিল নষ্ট হয়।</span><span class="en"><b>How:</b> plain water and a soft sponge/mop. No detergent, scouring powder, metal scraper or high-pressure jet — they damage the glass coating and seals.</span></li>
+    <li><span class="bn">দুপুরের তপ্ত প্যানেলে ঠান্ডা পানি ঢালবেন না (কাচে চিড় ধরতে পারে); প্যানেলের উপর দাঁড়াবেন না, হাঁটু গাড়বেন না।</span><span class="en">Don't pour cold water on a sun-baked panel at noon (the glass can crack); never stand or kneel on a panel.</span></li>
+    <li><span class="bn">পরিষ্কারের আগে ও পরে কন্ট্রোলারের চার্জিং কারেন্ট দেখুন — ধুলা বেশি থাকলে প্রায়ই ৫–১৫% বাড়ে।</span><span class="en">Note the controller's charging current before and after — with heavy dust it often rises 5–15%.</span></li>
+  </ol>
+
   <h3>🩺 <span class="bn">সাধারণ সমস্যা ও সমাধান</span><span class="en">Common problems &amp; fixes</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">লক্ষণ</span><span class="en">Symptom</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">চেক</span><span class="en">Check</span></th></tr>
@@ -430,10 +495,125 @@
     <tr><td><span class="bn">তার/কানেক্টর গরম</span><span class="en">Wire/connector hot</span></td><td><span class="bn">চিকন তার বা ঢিলা জোড়া</span><span class="en">Thin wire or loose joint</span></td><td><span class="bn">মোটা তার, টাইট লাগ; ফিউজ দেখুন</span><span class="en">Thicker wire, tight lugs; check fuse</span></td></tr>
   </table></div>
 
+  <h3>🖼️ <span class="bn">সোলারের সমস্যা — ছবিতে</span><span class="en">Solar problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Water tank shadow falling across part of a solar panel">
+          <circle cx="280" cy="24" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="20" y="60" width="180" height="110" fill="#1e3a8a" stroke="#334155" stroke-width="2"/>
+          <g stroke="#93c5fd" stroke-width="1"><line x1="65" y1="60" x2="65" y2="170"/><line x1="110" y1="60" x2="110" y2="170"/><line x1="155" y1="60" x2="155" y2="170"/><line x1="20" y1="97" x2="200" y2="97"/><line x1="20" y1="133" x2="200" y2="133"/></g>
+          <polygon points="150,95 200,95 200,170 125,170" fill="#000" opacity="0.7"/>
+          <rect x="222" y="50" width="50" height="70" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <line x1="230" y1="120" x2="230" y2="168" stroke="#334155" stroke-width="3"/><line x1="264" y1="120" x2="264" y2="168" stroke="#334155" stroke-width="3"/>
+          <text x="247" y="184" text-anchor="middle" font-size="12" fill="#0f172a">tank</text>
+          <text x="110" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">shade = big loss</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">বিকেল হলেই চার্জ প্রায় শূন্য</span><span class="en">Charging drops to almost nothing by afternoon</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">সকালে ভালো চার্জ, দুপুরের পর হঠাৎ অনেক কম — অথচ আকাশ পরিষ্কার।</span><span class="en">Good charging in the morning, a sudden big drop after noon — under a clear sky.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">পানির ট্যাংক, নতুন ভবন, গাছ বা কাপড়ের দড়ির ছায়া। একটা সেলে ছায়া পড়লেই পুরো সারির কারেন্ট আটকে যায়।</span><span class="en">Shade from a water tank, a new building, a tree or a clothes line. Shade on one cell chokes the current of the whole string.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সকাল ৯টা, দুপুর ১২টা ও বিকেল ৩টায় ছাদে গিয়ে ছায়ার ছবি তুলুন; একই সময়ে কন্ট্রোলারের কারেন্ট লিখুন।</span><span class="en">Photograph the shadows at 9 am, 12 noon and 3 pm; write down the controller current at the same times.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">প্যানেল সরান বা উঁচু ফ্রেমে তুলুন, ডাল ছাঁটুন। বড় সিস্টেমে হাফ-কাট সেলের প্যানেল ও আলাদা স্ট্রিং ছায়ায় কম ভোগে।</span><span class="en">Move the panel or raise it on a frame; trim branches. In bigger systems, half-cut-cell panels and separate strings suffer less from shade.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Charge controller with a blank screen after the panel was connected before the battery">
+          <rect x="80" y="20" width="140" height="90" rx="8" fill="#1f2937"/>
+          <rect x="98" y="32" width="64" height="26" rx="3" fill="#334155"/>
+          <text x="130" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#94a3b8">? ? ?</text>
+          <g fill="#94a3b8"><rect x="96" y="70" width="18" height="12"/><rect x="141" y="70" width="18" height="12"/><rect x="186" y="70" width="18" height="12"/></g>
+          <g font-size="11" fill="#e2e8f0" text-anchor="middle"><text x="105" y="98">PV</text><text x="150" y="98">BAT</text><text x="195" y="98">LOAD</text></g>
+          <path d="M15 40 C50 40 70 76 96 76" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <text x="150" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">✗  PV → BAT</text>
+          <text x="150" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">✓  BAT → PV → LOAD</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">লাগানোর পরই কন্ট্রোলার বন্ধ / এরর</span><span class="en">Controller dead or showing an error right after wiring</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">স্ক্রিন ফাঁকা, এরর কোড, বা ২৪V ব্যাটারিকে ১২V ভাবছে।</span><span class="en">Blank screen, an error code, or it reads a 24V battery as 12V.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ব্যাটারির আগে প্যানেল লাগানো — কন্ট্রোলার সিস্টেম ভোল্টেজ চিনতে পারে না, বেশি PV ভোল্টেজে ক্ষতিও হয়। অথবা ব্যাটারির + − উল্টো, ফিউজ কাটা।</span><span class="en">The panel went on before the battery — the controller can't detect the system voltage, and high PV voltage can damage it. Or the battery + and − were swapped, blowing the fuse.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">সব খুলে প্যানেল ঢেকে দিন। কন্ট্রোলারের BAT টার্মিনালে মিটারে ব্যাটারির ভোল্টেজ ও পোলারিটি দেখুন; ফিউজ দেখুন।</span><span class="en">Disconnect everything and cover the panel. Check battery voltage and polarity at the controller's BAT terminals with a meter; check the fuse.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সঠিক ক্রমে আবার লাগান: ব্যাটারি → প্যানেল → লোড। তবু চালু না হলে কন্ট্রোলার বদলান (PWM আনুমানিক ৳১,০০০–২,৫০০)।</span><span class="en">Reconnect in the right order: battery → panel → load. If it still won't start, replace the controller (PWM approx ৳1,000–2,500).</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Controller set to lithium charging a sealed battery that is swelling and bubbling">
+          <rect x="20" y="40" width="110" height="74" rx="8" fill="#1f2937"/>
+          <rect x="32" y="52" width="86" height="26" rx="3" fill="#86efac"/>
+          <text x="75" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">14.9V</text>
+          <text x="75" y="102" text-anchor="middle" font-size="12" fill="#e2e8f0">type: LI</text>
+          <path d="M130 78 H170" stroke="#dc2626" stroke-width="3"/>
+          <path d="M172 72 Q160 116 172 160 L268 160 Q280 116 268 72 Z" fill="#475569" stroke="#334155" stroke-width="2"/>
+          <rect x="170" y="62" width="100" height="12" fill="#334155"/>
+          <rect x="184" y="50" width="14" height="12" fill="#dc2626"/><rect x="242" y="50" width="14" height="12" fill="#111827"/>
+          <g fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="214" cy="44" r="4"/><circle cx="224" cy="32" r="5"/><circle cx="210" cy="20" r="3"/></g>
+          <text x="220" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SMF</text>
+          <text x="150" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">wrong type → overcharge</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">ব্যাটারি ফুটছে / ফুলছে</span><span class="en">Battery bubbling or swelling</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">রোদের দুপুরে ব্যাটারি খুব গরম, ফোলা, টক গন্ধ; টিউবুলারে পানি দ্রুত কমে।</span><span class="en">On sunny afternoons the battery gets very hot, swells, smells sour; a tubular one loses water fast.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কন্ট্রোলারে ভুল ব্যাটারি টাইপ (যেমন SMF-এ "Li" বা "Flooded"), অথবা গরমে চার্জ ভোল্টেজ বেশি — ওভারচার্জ।</span><span class="en">Wrong battery type set on the controller (e.g. "Li" or "Flooded" for an SMF), or too high a charge voltage in the heat — overcharging.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ভরা রোদে ব্যাটারিতে মাপুন: ১২V লেড-অ্যাসিড অনেকক্ষণ ~১৪.৪–১৪.৮V-এর বেশি থাকা উচিত নয়; ভরার পর ফ্লোট ~১৩.৫–১৩.৮V।</span><span class="en">Measure the battery in full sun: a 12V lead-acid shouldn't sit above ~14.4–14.8V for long; once full, float is ~13.5–13.8V.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">সঠিক টাইপ সেট করুন, জায়গায় বাতাস চলাচল দিন। ফোলা ব্যাটারি আর ব্যবহার নয় — বদলান।</span><span class="en">Set the correct type and ventilate the space. Don't keep using a swollen battery — replace it.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Lightning strikes near a rooftop panel and the surge burns the charge controller">
+          <g fill="#94a3b8"><ellipse cx="60" cy="30" rx="40" ry="16"/><ellipse cx="95" cy="24" rx="30" ry="14"/></g>
+          <path d="M78 44 L62 80 L78 80 L60 120" fill="none" stroke="#f59e0b" stroke-width="5"/>
+          <path d="M78 44 L62 80 L78 80 L60 120" fill="none" stroke="#fde047" stroke-width="2"/>
+          <line x1="20" y1="150" x2="140" y2="150" stroke="#334155" stroke-width="3"/>
+          <line x1="40" y1="145" x2="115" y2="118" stroke="#1e3a8a" stroke-width="8"/>
+          <path d="M115 118 C160 118 160 95 200 95" fill="none" stroke="#334155" stroke-width="3"/>
+          <text x="160" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">surge</text>
+          <rect x="200" y="70" width="80" height="55" rx="8" fill="#1f2937"/>
+          <circle cx="240" cy="97" r="14" fill="#b45309" opacity="0.85"/>
+          <text x="240" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">dead after storm</text>
+          <text x="240" y="172" text-anchor="middle" font-size="12" fill="#16a34a">fit SPD + earth</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">ঝড়ের পর কন্ট্রোলার/ইনভার্টার নষ্ট</span><span class="en">Controller/inverter dead after a storm</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">কালবৈশাখীর রাতের পর কন্ট্রোলার চালু হয় না, পোড়া গন্ধ বা কালো দাগ।</span><span class="en">After a stormy night the controller won't start; burnt smell or black marks.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">কাছাকাছি বজ্রপাতে ছাদ থেকে আসা লম্বা প্যানেল-তারে সার্জ ঢুকেছে; ফ্রেম আর্থ করা নেই।</span><span class="en">A nearby lightning strike pushed a surge down the long panel cable from the roof; the frames aren't earthed.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">ব্যাটারি ও প্যানেল আলাদা করে (প্যানেল ঢেকে) মিটারে দুটোর ভোল্টেজ ঠিক আছে কি না দেখুন — তারপর মিস্ত্রি।</span><span class="en">With battery and panel disconnected (panel covered), check both voltages are normal with a meter — then call a technician.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">নতুন কন্ট্রোলারের সাথে PV ইনপুটে DC সার্জ প্রটেক্টর (SPD) ও প্যানেল ফ্রেমে ভালো আর্থ লাগান। ঝড়ের সময় ছাদে যাবেন না।</span><span class="en">With the new controller, fit a DC surge protector (SPD) on the PV input and properly earth the panel frames. Never go on the roof in a storm.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
   <div class="box note">
     <b>🏙️ <span class="bn">রুফটপ অন-গ্রিড / নেট মিটারিং</span><span class="en">Rooftop on-grid / net metering</span></b>
     <p><span class="bn">শহরে ব্যাটারি ছাড়াও "গ্রিড-টাই" সোলার বসানো যায় — দিনে নিজের বিদ্যুৎ, বাড়তি থাকলে গ্রিডে যায়। এর জন্য বিতরণ কোম্পানির অনুমোদন ও বিশেষ মিটার লাগে; লাইসেন্সধারী ইনস্টলার দিয়ে করান। সাধারণ গ্রিড-টাই সিস্টেম লোডশেডিং-এ বন্ধ থাকে।</span><span class="en">In cities you can install "grid-tie" solar without batteries — your own power by day, any extra goes to the grid. It needs approval from the distribution company and a special meter; use a licensed installer. A plain grid-tie system shuts off during load-shedding.</span></p>
   </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th><span class="bn">অফ-গ্রিড (ব্যাটারি)</span><span class="en">Off-grid (battery)</span></th><th><span class="bn">অন-গ্রিড / গ্রিড-টাই</span><span class="en">On-grid / grid-tie</span></th><th><span class="bn">হাইব্রিড</span><span class="en">Hybrid</span></th></tr>
+    <tr><td><span class="bn">ব্যাটারি</span><span class="en">Battery</span></td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">না</span><span class="en">No</span></td><td><span class="bn">হ্যাঁ (ছোট হলেও চলে)</span><span class="en">Yes (can be small)</span></td></tr>
+    <tr><td><span class="bn">লোডশেডিংয়ে চলে?</span><span class="en">Works in load-shedding?</span></td><td><span class="bn">হ্যাঁ</span><span class="en">Yes</span></td><td><span class="bn">না — লাইনম্যানের সুরক্ষায় নিজে বন্ধ হয়</span><span class="en">No — shuts itself off to protect linemen</span></td><td><span class="bn">হ্যাঁ, ব্যাকআপ লোডগুলো</span><span class="en">Yes, the backup loads</span></td></tr>
+    <tr><td><span class="bn">বাড়তি বিদ্যুৎ গ্রিডে</span><span class="en">Exports extra to grid</span></td><td><span class="bn">না</span><span class="en">No</span></td><td><span class="bn">হ্যাঁ (অনুমোদন ও বিশেষ মিটারসহ)</span><span class="en">Yes (with approval and a special meter)</span></td><td><span class="bn">কিছু মডেলে, অনুমোদনসহ</span><span class="en">Some models, with approval</span></td></tr>
+    <tr><td><span class="bn">খরচ</span><span class="en">Cost</span></td><td><span class="bn">মাঝারি + কয়েক বছর পরপর ব্যাটারি</span><span class="en">Medium + a battery every few years</span></td><td><span class="bn">প্রতি ওয়াটে সবচেয়ে কম</span><span class="en">Lowest per watt</span></td><td><span class="bn">সবচেয়ে বেশি</span><span class="en">Highest</span></td></tr>
+    <tr><td><span class="bn">ভালো যেখানে</span><span class="en">Best for</span></td><td><span class="bn">গ্রাম/লাইন নেই, ছোট লোড</span><span class="en">Villages / no grid, small loads</span></td><td><span class="bn">শহরে দিনের বিল কমাতে</span><span class="en">Cutting daytime bills in cities</span></td><td><span class="bn">বিল কমানো + লোডশেডিং ব্যাকআপ দুটোই</span><span class="en">Both bill savings and load-shedding backup</span></td></tr>
+  </table></div>
+  <p><span class="bn">মোটামুটি হিসাব: ১kWp ছাদ-সোলার (~৬–৭ m² জায়গা) বাংলাদেশে দিনে গড়ে ~৩.৫–৪ ইউনিট দেয় — মাসে ~১১০ ইউনিট, ৳৮/ইউনিট ধরে মাসে ~৳৮৮০ (আনুমানিক)। নিয়ম ও অনুমোদনের প্রক্রিয়া সময়ে সময়ে বদলায় — আপনার বিদ্যুৎ বিতরণ কোম্পানি থেকে জেনে নিন।</span><span class="en">Rough numbers: 1kWp of rooftop solar (~6–7 m² of roof) gives ~3.5–4 units a day on average in Bangladesh — ~110 units a month, ~৳880 a month at ~৳8/unit (approx). Rules and approval steps change from time to time — ask your electricity distribution company.</span></p>
 
   <h3>💡 <span class="bn">প্রো টিপস</span><span class="en">Pro tips</span></h3>
   <div class="box pro">
@@ -448,6 +628,29 @@
     <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
     <p><span class="bn">খেলনার ছোট সোলার প্যানেল আর একটা LED নাও। রোদে LED জ্বলে, হাত দিয়ে প্যানেলের অর্ধেক ঢাকো — কী হয়? এটাই "ছায়ার প্রভাব"!</span><span class="en">Take a small toy solar panel and an LED. It lights in the sun — now cover half the panel with your hand. What happens? That's the "shading effect"!</span></p>
   </div>
+
+  <script>
+  (function () {
+    function g(id) { return document.getElementById('h-solar-' + id); }
+    function calc() {
+      var wh = parseFloat(g('wh').value) || 0, sun = parseFloat(g('sun').value) || 0;
+      var days = Math.max(1, Math.round(parseFloat(g('days').value) || 1));
+      var v = parseFloat(g('v').value), lfp = g('bat').value === 'lfp', out = g('out');
+      if (wh <= 0 || sun <= 0) { out.innerHTML = '<span class="bn">সঠিক সংখ্যা দিন</span><span class="en">Enter valid numbers</span>'; return; }
+      var vn = lfp ? v * 12.8 / 12 : v, use = lfp ? 0.9 : 0.5;
+      var ah = wh * days / (vn * use * 0.85);
+      var bat = [50, 100, 120, 150, 200, 250, 300].find(function (s) { return s >= ah; }) || Math.ceil(ah / 50) * 50;
+      var pw = wh / sun / 0.75, pwr = Math.ceil(pw / 50) * 50;
+      var amps = pwr / v * 1.25;
+      var ctl = [10, 20, 30, 40, 50, 60, 80, 100].find(function (c) { return c >= amps; }) || Math.ceil(amps / 10) * 10;
+      var big = v === 12 && ah > 200;
+      out.innerHTML = '<span class="bn" style="display:block">ব্যাটারি ≈ ' + Math.round(ah) + 'Ah @ ' + v + 'V → ' + bat + 'Ah · প্যানেল ≈ ' + Math.round(pw) + 'W → ' + pwr + 'W · কন্ট্রোলার ≈ ' + amps.toFixed(1) + 'A → ' + ctl + 'A' + (big ? ' · এত বড় ব্যাটারিতে ২৪V সিস্টেম ভাবুন' : '') + '</span>' +
+        '<span class="en" style="display:block">Battery ≈ ' + Math.round(ah) + 'Ah @ ' + v + 'V → ' + bat + 'Ah · Panel ≈ ' + Math.round(pw) + 'W → ' + pwr + 'W · Controller ≈ ' + amps.toFixed(1) + 'A → ' + ctl + 'A' + (big ? ' · for a bank this big, consider a 24V system' : '') + '</span>';
+    }
+    ['wh', 'sun', 'days', 'v', 'bat'].forEach(function (id) { g(id).addEventListener('input', calc); g(id).addEventListener('change', calc); });
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ===================== h-network-cctv ===================== -->
@@ -459,6 +662,7 @@
     <div class="tags">
       <span class="tag lvl1"><span class="bn">সহজ</span><span class="en">Beginner</span></span>
       <span class="tag cost"><span class="bn">রাউটার ৳১,৫০০–৮,০০০; CCTV ৪ ক্যামেরা ৳১২,০০০–২৫,০০০ (আনুমানিক)</span><span class="en">Router ৳1,500–8,000; 4-camera CCTV ৳12,000–25,000 (approx)</span></span>
+      <span class="tag mains"><span class="bn">অ্যাডাপ্টার ও পাওয়ার বক্স ২২০V</span><span class="en">Adapters &amp; power box on 220V</span></span>
     </div>
   </div>
 
@@ -542,6 +746,16 @@
     </ul>
   </div>
 
+  <h3>🔋 <span class="bn">লোডশেডিংয়েও নেট — ONU + রাউটার মিনি UPS-এ</span><span class="en">Internet through load-shedding — ONU + router on a mini UPS</span></h3>
+  <div class="flow">
+    <div class="node in">🔌 <span class="bn">মেইন ২২০V</span><span class="en">Mains 220V</span></div><div class="arrow">→</div>
+    <div class="node cpu">🔋 <span class="bn">মিনি UPS</span><span class="en">Mini UPS</span><small>12V · 9V · 5V DC</small></div><div class="arrow">→</div>
+    <div class="node out">📡 <span class="bn">ONU + রাউটার</span><span class="en">ONU + router</span></div>
+  </div>
+  <div class="box note"><b>🧮 <span class="bn">কতক্ষণ চলবে — উদাহরণ</span><span class="en">How long — worked example</span></b>
+    <p><span class="bn">ONU (লেবেলে 12V 0.5A, আসলে টানে ~৫–৬W) + রাউটার (~৬–৮W) ≈ ১৩W। ১০,৪০০mAh মিনি UPS = ৩.৭V × ১০.৪Ah ≈ ৩৮Wh; ১২V-এ তুলতে ~১৫% ক্ষতি → ~৩২Wh ÷ ১৩W ≈ <b>২.৫ ঘণ্টা</b>। দুই লোডশেডিংয়ের মাঝে আবার ভরতে কয়েক ঘণ্টা লাগে। দুই অ্যাডাপ্টারের লেবেল (12V না 9V) দেখে মিনি UPS-এর সঠিক পোর্টে লাগান — বিস্তারিত <a href="#h-mini-ups" data-section="h-mini-ups">মিনি UPS</a> পাতায়।</span><span class="en">ONU (12V 0.5A on the label, really draws ~5–6W) + router (~6–8W) ≈ 13W. A 10,400mAh mini UPS = 3.7V × 10.4Ah ≈ 38Wh; boosting to 12V loses ~15% → ~32Wh ÷ 13W ≈ <b>2.5 hours</b>. Refilling between cuts takes a few hours. Read both adapter labels (12V or 9V) and use the matching mini UPS ports — details on the <a href="#h-mini-ups" data-section="h-mini-ups">mini UPS</a> page.</span></p>
+  </div>
+
   <h3>📹 <span class="bn">CCTV ক্যামেরা সিস্টেম</span><span class="en">CCTV camera system</span></h3>
   <div class="figure">
     <svg viewBox="0 0 660 250" role="img" aria-label="CCTV DVR and NVR systems">
@@ -586,8 +800,73 @@
     <tr><td><span class="bn">ভালো কোথায়</span><span class="en">Best for</span></td><td><span class="bn">ছোট দোকান, বাসা, বাজেট</span><span class="en">Small shops, homes, budget</span></td><td><span class="bn">অফিস, বড় এলাকা, মুখ/নম্বরপ্লেট দেখা</span><span class="en">Offices, large areas, faces/number plates</span></td></tr>
   </table></div>
 
+  <h4>⚡ <span class="bn">PoE — এক তারে ছবি আর বিদ্যুৎ</span><span class="en">PoE — picture and power on one cable</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 640 230" role="img" aria-label="PoE NVR sends data and 48 volt power over the four pairs of one Cat6 cable to an IP camera">
+      <text x="320" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">PoE: data + 48V DC on one Cat6 cable</text>
+      <rect x="20" y="60" width="150" height="70" rx="8" fill="#1f2937"/>
+      <text x="95" y="82" text-anchor="middle" font-size="12" fill="#fff">PoE NVR / switch</text>
+      <g fill="#0f172a" stroke="#94a3b8"><rect x="34" y="100" width="24" height="18"/><rect x="66" y="100" width="24" height="18"/><rect x="98" y="100" width="24" height="18"/><rect x="130" y="100" width="24" height="18"/></g>
+      <g fill="#22c55e"><circle cx="46" cy="93" r="3"/><circle cx="78" cy="93" r="3"/><circle cx="110" cy="93" r="3"/><circle cx="142" cy="93" r="3"/></g>
+      <text x="95" y="150" text-anchor="middle" font-size="12" fill="#0f172a">48V DC out</text>
+      <text x="315" y="84" text-anchor="middle" font-size="12" fill="#0f172a">Cat6 · pure copper · max 100 m</text>
+      <rect x="170" y="95" width="290" height="34" rx="17" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+      <g stroke-width="3" stroke-dasharray="10 4"><line x1="182" y1="103" x2="448" y2="103" stroke="#f97316"/><line x1="182" y1="109" x2="448" y2="109" stroke="#16a34a"/><line x1="182" y1="115" x2="448" y2="115" stroke="#2563eb"/><line x1="182" y1="121" x2="448" y2="121" stroke="#92400e"/></g>
+      <text x="315" y="150" text-anchor="middle" font-size="12" fill="#0f172a">4 twisted pairs carry data AND power</text>
+      <text x="315" y="172" text-anchor="middle" font-size="12" fill="#64748b">af: ≤15.4 W/port · at (PoE+): ≤30 W/port</text>
+      <rect x="456" y="104" width="16" height="16" fill="#94a3b8"/>
+      <rect x="472" y="88" width="108" height="44" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+      <rect x="580" y="92" width="16" height="36" fill="#0f172a"/>
+      <g fill="#dc2626"><circle cx="588" cy="100" r="2.5"/><circle cx="588" cy="110" r="2.5"/><circle cx="588" cy="120" r="2.5"/></g>
+      <rect x="508" y="132" width="12" height="22" fill="#94a3b8"/>
+      <text x="530" y="174" text-anchor="middle" font-size="12" fill="#0f172a">IP camera</text>
+      <text x="530" y="192" text-anchor="middle" font-size="12" fill="#64748b">uses ~4–7 W</text>
+      <text x="320" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">Budget: 4 cams × 6 W = 24 W ≤ NVR PoE budget (e.g. 50 W) ✓</text>
+    </svg>
+    <div class="caption"><span class="bn">PoE (Power over Ethernet) NVR/সুইচ একই Cat6 তারে ডেটার সাথে ~৪৮V DC পাঠায় — ক্যামেরার পাশে আলাদা অ্যাডাপ্টার বা সকেট লাগে না। সব ক্যামেরার মোট ওয়াট যেন NVR-এর "PoE বাজেটের" মধ্যে থাকে।</span><span class="en">A PoE (Power over Ethernet) NVR/switch sends ~48V DC along with the data on the same Cat6 cable — no adapter or socket needed at the camera. Keep the cameras' total watts within the NVR's "PoE budget".</span></div>
+  </div>
+  <div class="box warn"><b>⚠️ <span class="bn">"প্যাসিভ PoE" সাবধান</span><span class="en">Beware "passive PoE"</span></b>
+    <p><span class="bn">কিছু সস্তা ইনজেক্টর ও রাউটার-অ্যাডাপ্টার (২৪V "প্যাসিভ PoE") কোনো কথা না বলে সারাক্ষণ বিদ্যুৎ পাঠায়। সাধারণ ল্যাপটপ বা রাউটারের LAN পোর্টে লাগালে পোর্ট পুড়তে পারে। আসল 802.3af/at PoE আগে যাচাই করে তবে বিদ্যুৎ দেয়।</span><span class="en">Some cheap injectors and router adapters (24V "passive PoE") push power all the time without checking. Plugged into a normal laptop or router LAN port they can burn it. Standard 802.3af/at PoE checks the device first before sending power.</span></p>
+  </div>
+
+  <h4>🗂️ <span class="bn">কোন ধরনের সিস্টেম — চিট-শিট</span><span class="en">Which kind of system — cheat sheet</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th><span class="bn">ওয়াইফাই ক্যামেরা</span><span class="en">Wi-Fi camera</span></th><th><span class="bn">DVR কিট</span><span class="en">DVR kit</span></th><th><span class="bn">NVR কিট (PoE)</span><span class="en">NVR kit (PoE)</span></th></tr>
+    <tr><td><span class="bn">ক্যামেরা সংখ্যা</span><span class="en">Cameras</span></td><td><span class="bn">১–২টা</span><span class="en">1–2</span></td><td><span class="bn">৪–৮টা (১৬ পর্যন্ত)</span><span class="en">4–8 (up to 16)</span></td><td><span class="bn">৪–৮টা বা আরও</span><span class="en">4–8 or more</span></td></tr>
+    <tr><td><span class="bn">রেকর্ড কোথায়</span><span class="en">Records to</span></td><td><span class="bn">microSD (৬৪–২৫৬GB) বা ক্লাউড সাবস্ক্রিপশন</span><span class="en">microSD (64–256GB) or a cloud subscription</span></td><td><span class="bn">DVR-এর হার্ডডিস্ক</span><span class="en">Hard disk in the DVR</span></td><td><span class="bn">NVR-এর হার্ডডিস্ক</span><span class="en">Hard disk in the NVR</span></td></tr>
+    <tr><td><span class="bn">লোডশেডিংয়ে চালু রাখতে</span><span class="en">To keep it on in power cuts</span></td><td><span class="bn">প্রতিটা ক্যামেরা + রাউটারে ব্যাকআপ</span><span class="en">Backup for every camera + the router</span></td><td><span class="bn">DVR + ১২V পাওয়ার বক্স UPS/IPS-এ</span><span class="en">DVR + 12V power box on UPS/IPS</span></td><td><span class="bn">শুধু NVR-কে UPS-এ — ক্যামেরা PoE থেকেই চলে</span><span class="en">Just the NVR on a UPS — cameras run from PoE</span></td></tr>
+    <tr><td><span class="bn">দুর্বল দিক</span><span class="en">Weak point</span></td><td><span class="bn">ওয়াইফাই গেলে রেকর্ডে ফাঁক; চোর কার্ডসহ ক্যামেরা নিয়ে যেতে পারে</span><span class="en">Gaps when Wi-Fi drops; a thief can take the camera with its card</span></td><td><span class="bn">প্রতি ক্যামেরায় দুই রকম তার; ছবি সাধারণত ২–৫MP</span><span class="en">Two kinds of wire per camera; usually 2–5MP</span></td><td><span class="bn">দাম বেশি; সেটআপে একটু জ্ঞান লাগে</span><span class="en">Costlier; setup needs a bit of know-how</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক খরচ</span><span class="en">Approx cost</span></td><td><span class="bn">৳২,০০০–৫,০০০ প্রতি ক্যামেরা</span><span class="en">৳2,000–5,000 per camera</span></td><td><span class="bn">৪ ক্যামেরা ৳১২,০০০–২০,০০০</span><span class="en">4 cameras ৳12,000–20,000</span></td><td><span class="bn">৪ ক্যামেরা ৳২০,০০০–৩৫,০০০</span><span class="en">4 cameras ৳20,000–35,000</span></td></tr>
+  </table></div>
+
+  <h4>🧵 <span class="bn">তার: Cat6 বনাম RG59 "৩+১"</span><span class="en">Cable: Cat6 vs RG59 "3+1"</span></h4>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th><span class="bn">Cat6 (LAN)</span><span class="en">Cat6 (LAN)</span></th><th><span class="bn">RG59 "৩+১" (কোক্স + ২ পাওয়ার কোর)</span><span class="en">RG59 "3+1" (coax + 2 power cores)</span></th></tr>
+    <tr><td><span class="bn">কী বহন করে</span><span class="en">Carries</span></td><td><span class="bn">ডেটা + PoE বিদ্যুৎ, এক তারে</span><span class="en">Data + PoE power, one cable</span></td><td><span class="bn">কোক্সে ভিডিও + আলাদা কোরে ১২V</span><span class="en">Video on the coax + 12V on separate cores</span></td></tr>
+    <tr><td><span class="bn">সর্বোচ্চ দৈর্ঘ্য</span><span class="en">Max length</span></td><td><span class="bn">১০০ মিটার (ইথারনেটের নিয়ম)</span><span class="en">100 m (Ethernet rule)</span></td><td><span class="bn">ভিডিও ~৩০০–৫০০ মিটার, কিন্তু চিকন কোরে ১২V মাত্র ~৩০–৫০ মিটার</span><span class="en">Video ~300–500 m, but 12V on thin cores only ~30–50 m</span></td></tr>
+    <tr><td><span class="bn">সাবধান</span><span class="en">Watch out</span></td><td><span class="bn">সস্তা CCA (তামার প্রলেপ দেওয়া অ্যালুমিনিয়াম) PoE-তে গরম হয়, ভোল্টেজ পড়ে — "pure copper" কিনুন</span><span class="en">Cheap CCA (copper-clad aluminium) heats up and drops voltage on PoE — buy "pure copper"</span></td><td><span class="bn">চিকন বা CCA পাওয়ার কোরে রাতে ভোল্টেজ ড্রপ</span><span class="en">Thin or CCA power cores drop voltage at night</span></td></tr>
+    <tr><td><span class="bn">বাইরে</span><span class="en">Outdoors</span></td><td colspan="2"><span class="bn">আউটডোর (UV-রোধী কালো) জ্যাকেট বা কন্ডুইটে — রোদে সাধারণ PVC জ্যাকেট ফেটে যায়</span><span class="en">Outdoor (UV-resistant black) jacket or conduit — sun cracks a normal PVC jacket</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম</span><span class="en">Approx price</span></td><td><span class="bn">~৳২৫–৪৫/মিটার (তামা)</span><span class="en">~৳25–45/m (copper)</span></td><td><span class="bn">~৳২০–৩৫/মিটার</span><span class="en">~৳20–35/m</span></td></tr>
+  </table></div>
+  <div class="box note"><b>🧮 <span class="bn">উদাহরণ — রাতে ক্যামেরা কেন বন্ধ হয়?</span><span class="en">Worked example — why a camera dies at night</span></b>
+    <p><span class="bn">১২V ক্যামেরা ৪০ মিটার দূরে, "৩+১" তারের ০.৫mm² পাওয়ার কোর: যাওয়া-আসা ৮০ মিটার × ~০.০৩৪Ω ≈ ২.৭Ω। দিনে ০.৩A → ড্রপ ~০.৮V, ক্যামেরা পায় ~১১.২V (ঠিক আছে)। রাতে IR জ্বললে ০.৭A → ড্রপ ~১.৯V, ক্যামেরা পায় মাত্র ~১০.১V — অনেক ক্যামেরার সীমার (~১০.৮V) নিচে → IR বন্ধ বা বারবার রিবুট। সমাধান: মোটা কোর (১mm²+), ক্যামেরার কাছে পাওয়ার সাপ্লাই, বা PoE।</span><span class="en">A 12V camera 40 m away on the 0.5mm² power cores of "3+1" cable: 80 m there-and-back × ~0.034Ω ≈ 2.7Ω. By day 0.3A → ~0.8V drop, the camera gets ~11.2V (fine). At night with IR on, 0.7A → ~1.9V drop, only ~10.1V reaches it — below many cameras' limit (~10.8V) → IR fails or it keeps rebooting. Fix: thicker cores (1mm²+), a power supply near the camera, or PoE.</span></p>
+  </div>
+
   <h4>💾 <span class="bn">হার্ডডিস্ক কত বড়?</span><span class="en">How big a hard disk?</span></h4>
   <p><span class="bn">মোটামুটি হিসাব: একটা ২MP ক্যামেরা H.265-এ ২৪ ঘণ্টা রেকর্ড করলে দিনে ~১০–২০ GB। ৪ ক্যামেরা × ১৫ GB = দিনে ~৬০ GB → ১TB ডিস্কে প্রায় ১৫–১৬ দিন। মোশন রেকর্ডিং দিলে আরও বেশি দিন থাকে। "Overwrite" চালু রাখুন যাতে ভরলে পুরোনোটা মুছে নতুন রেকর্ড হয়।</span><span class="en">Rough rule: one 2MP camera recording 24 h on H.265 uses ~10–20 GB/day. 4 cameras × 15 GB = ~60 GB/day → a 1 TB disk holds about 15–16 days. Motion-only recording lasts longer. Keep "Overwrite" ON so the oldest footage is replaced when the disk fills.</span></p>
+  <div class="tool">
+    <h4>🧮 <span class="bn">হার্ডডিস্কে কত দিনের রেকর্ড?</span><span class="en">How many days fit on the hard disk?</span></h4>
+    <div class="row">
+      <label><span class="bn">ক্যামেরা (টি)</span><span class="en">Cameras</span><input id="h-network-cctv-cams" type="number" value="4" min="1" max="64"></label>
+      <label><span class="bn">ক্যামেরা ও কোডেক</span><span class="en">Camera &amp; codec</span>
+        <select id="h-network-cctv-br"><option value="1.5" selected>2MP H.265 (~1.5 Mbps)</option><option value="4">2MP H.264 (~4 Mbps)</option><option value="3">4MP H.265 (~3 Mbps)</option><option value="4.5">5MP H.265 (~4.5 Mbps)</option><option value="6">8MP/4K H.265 (~6 Mbps)</option></select></label>
+      <label><span class="bn">রেকর্ড (ঘণ্টা/দিন)</span><span class="en">Recording (h/day)</span><input id="h-network-cctv-hr" type="number" value="24" min="1" max="24"></label>
+      <label><span class="bn">হার্ডডিস্ক</span><span class="en">Hard disk</span>
+        <select id="h-network-cctv-tb"><option value="0.5">500 GB</option><option value="1" selected>1 TB</option><option value="2">2 TB</option><option value="4">4 TB</option><option value="6">6 TB</option><option value="8">8 TB</option></select></label>
+    </div>
+    <div class="result" id="h-network-cctv-out"></div>
+    <p style="font-size:14px;margin:8px 0 0"><span class="bn">সূত্র: GB/দিন = ক্যামেরা × Mbps × ৩,৬০০ × ঘণ্টা ÷ ৮ ÷ ১,০০০। ফরম্যাটের পর ১TB-তে ব্যবহারযোগ্য ~৯৩০GB। মোশন রেকর্ডিংয়ে ঘণ্টা কম ধরুন (যেমন ৮)। DVR/NVR মেনুতে আসল বিটরেট দেখে দিলে হিসাব আরও ঠিক হয়।</span><span class="en">Formula: GB/day = cameras × Mbps × 3,600 × hours ÷ 8 ÷ 1,000. After formatting, 1TB gives ~930GB usable. For motion recording use fewer hours (e.g. 8). Using the real bitrate from the DVR/NVR menu makes it more accurate.</span></p>
+  </div>
 
   <h4>🔧 <span class="bn">বসানো ও মোবাইলে দেখা</span><span class="en">Installing &amp; viewing on mobile</span></h4>
   <ol class="steps">
@@ -596,6 +875,27 @@
     <li><span class="bn">DVR-কে LAN তারে রাউটারে লাগান; মেনুতে P2P/Cloud চালু করুন; কোম্পানির অ্যাপে QR কোড স্ক্যান করুন।</span><span class="en">Connect the DVR to the router by LAN; enable P2P/Cloud in the menu; scan the QR code with the maker's app.</span></li>
     <li><span class="bn">ডিফল্ট পাসওয়ার্ড বদলান। DVR, রাউটার ও ONU একটা <a href="#h-mini-ups" data-section="h-mini-ups">মিনি UPS</a>/IPS-এ রাখলে লোডশেডিং-এও রেকর্ড চলে।</span><span class="en">Change the default password. Put the DVR, router and ONU on a <a href="#h-mini-ups" data-section="h-mini-ups">mini UPS</a>/IPS so recording continues during load-shedding.</span></li>
   </ol>
+
+  <h4>🌧️ <span class="bn">বাইরের ক্যামেরা: পানি, বজ্রপাত ও আর্থিং</span><span class="en">Outdoor cameras: rain, lightning &amp; earthing</span></h4>
+  <div class="grid2">
+    <div class="card"><h4>💧 <span class="bn">IP66 না IP67?</span><span class="en">IP66 or IP67?</span></h4>
+      <p><span class="bn">প্রথম অঙ্ক ৬ = ধুলা একদম ঢোকে না। দ্বিতীয় অঙ্ক ৬ = ঝড়-বৃষ্টির জোরালো ঝাপটা সহ্য করে; ৭ = অল্প সময় (১ মিটার, ৩০ মিনিট) পানিতে ডুবলেও টেকে। বাইরে অন্তত IP66 নিন।</span><span class="en">First digit 6 = completely dust-tight. Second digit 6 = withstands powerful jets like storm rain; 7 = survives brief immersion (1 m, 30 min). Use at least IP66 outdoors.</span></p>
+      <ul class="check">
+        <li><span class="bn">দুর্বল জায়গা ক্যামেরা নয়, তারের জোড়া — জাংশন বক্সে রাখুন, তার নিচ দিক থেকে ঢুকুক, একটা "U" আকৃতির ড্রিপ লুপ রাখুন যাতে পানি গড়িয়ে নিচে পড়ে।</span><span class="en">The weak spot is the cable joint, not the camera — keep it in a junction box, bring cables in from below, and leave a "U"-shaped drip loop so water runs off.</span></li>
+        <li><span class="bn">ঘরের ভেতরের ডোম ক্যামেরা (IP রেটিং নেই) বারান্দা বা বাইরে লাগাবেন না।</span><span class="en">Don't mount an indoor dome camera (no IP rating) on a balcony or outside.</span></li>
+      </ul>
+    </div>
+    <div class="card"><h4>⚡ <span class="bn">বজ্রপাত ও আর্থিং</span><span class="en">Lightning &amp; earthing</span></h4>
+      <ul class="check">
+        <li><span class="bn">এপ্রিল–মে কালবৈশাখীতে বজ্রপাত বেশি। DVR/NVR ও PoE সুইচ আর্থসহ ৩-পিন সকেটে; ছাদ থেকে আসা লম্বা তারে রেকর্ডারের দিকে ইথারনেট/কোক্স সার্জ প্রটেক্টর (SPD), ভালো আর্থসহ।</span><span class="en">Lightning peaks with the April–May nor'westers. Put the DVR/NVR and PoE switch on earthed 3-pin sockets; fit an Ethernet/coax surge protector (SPD) with a good earth at the recorder end of long roof runs.</span></li>
+        <li><span class="bn">ক্যামেরা বাড়ির বজ্রনিরোধক দণ্ডের নিচের দিকে রাখুন; CCTV তার বজ্রনিরোধকের নামার তারের পাশ দিয়ে টানবেন না; ছাদের ধাতব খুঁটি আর্থ করুন।</span><span class="en">Keep cameras below the building's lightning rod; never run CCTV cable alongside the lightning down-conductor; earth metal rooftop poles.</span></li>
+        <li><span class="bn">ফাইবারের কাচ বিদ্যুৎ বয় না, তবে অনেক ড্রপ তারে স্টিলের সাপোর্ট তার থাকে, আর ONU-র ২২০V অ্যাডাপ্টার ও তামার LAN তার সার্জ আনতে পারে। কাছে বজ্রঝড় হলে অ্যাডাপ্টার খুলে রাখুন বা সার্জ-প্রটেক্টেড বোর্ড ব্যবহার করুন।</span><span class="en">Fibre glass doesn't conduct, but many drop cables have a steel support wire, and the ONU's 220V adapter and copper LAN cables can bring surges in. In a nearby thunderstorm unplug the adapters or use a surge-protected board.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="box danger"><b>⚠️ <span class="bn">২২০V ও উঁচুতে কাজ</span><span class="en">220V and working at height</span></b>
+    <p><span class="bn">CCTV-র ১২V পাওয়ার বক্স, DVR ও রাউটারের অ্যাডাপ্টার ২২০V-এ লাগানো। পাওয়ার বক্স খোলা বা তার জোড়ার আগে আনপ্লাগ করুন। মই বা ছাদে কাজ কেউ মই ধরে থাকলে তবেই; বৃষ্টি বা বজ্রঝড়ের সময় বাইরের তার ধরবেন না। ছোটরা বড়দের ছাড়া মই, ছাদ বা পাওয়ার বক্সে হাত দেবে না।</span><span class="en">The CCTV 12V power box and the DVR and router adapters are plugged into 220V. Unplug before opening the power box or joining wires. Work on a ladder or roof only with someone holding the ladder; never touch outdoor cables in rain or a thunderstorm. Kids must not use the ladder, roof or power box without an adult.</span></p>
+  </div>
 
   <h3>🩺 <span class="bn">সাধারণ সমস্যা ও সমাধান</span><span class="en">Common problems &amp; fixes</span></h3>
   <div class="tbl-wrap"><table class="tbl">
@@ -607,6 +907,107 @@
     <tr><td><span class="bn">"No HDD"/রেকর্ড হয় না</span><span class="en">"No HDD"/not recording</span></td><td><span class="bn">SATA তার ঢিলা, ডিস্ক নষ্ট, ফরম্যাট হয়নি</span><span class="en">SATA cable loose, disk faulty, not formatted</span></td><td><span class="bn">তার লাগান, Format করুন; Overwrite চালু</span><span class="en">Reseat cable, Format; enable Overwrite</span></td></tr>
     <tr><td><span class="bn">মোবাইলে দেখা যায় না</span><span class="en">Can't view on phone</span></td><td><span class="bn">DVR-এ নেট নেই, P2P অফলাইন</span><span class="en">DVR has no internet, P2P offline</span></td><td><span class="bn">LAN তার ও রাউটার দেখুন; মেনুতে P2P "Online" কিনা</span><span class="en">Check LAN cable and router; is P2P "Online" in the menu?</span></td></tr>
   </table></div>
+
+  <h3>🖼️ <span class="bn">নেট ও CCTV-র সমস্যা — ছবিতে</span><span class="en">Network &amp; CCTV problems in pictures</span></h3>
+  <div class="issue-grid">
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Monitor split into four channels with channel 4 showing no video">
+          <rect x="30" y="16" width="240" height="144" rx="8" fill="#1f2937"/><rect x="40" y="26" width="220" height="124" fill="#0f172a"/>
+          <g fill="#475569"><rect x="40" y="26" width="108" height="60"/><rect x="152" y="26" width="108" height="60"/><rect x="40" y="90" width="108" height="60"/></g>
+          <rect x="152" y="90" width="108" height="60" fill="#000" stroke="#dc2626" stroke-width="2"/>
+          <g font-size="11" fill="#e2e8f0"><text x="46" y="40">CH1</text><text x="158" y="40">CH2</text><text x="46" y="104">CH3</text><text x="158" y="104">CH4</text></g>
+          <text x="206" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">NO VIDEO</text>
+          <rect x="135" y="160" width="30" height="14" fill="#334155"/><rect x="110" y="174" width="80" height="8" rx="3" fill="#334155"/>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">একটা চ্যানেলে "No Video"</span><span class="en">"No Video" on one channel</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">বাকি সব ঠিক, একটা ঘর কালো — প্রায়ই বৃষ্টি বা নতুন কাজের পর।</span><span class="en">All fine except one black tile — often after rain or some building work.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ক্যামেরার কাছে ভোল্টেজ কম, ভেজা/মরিচা ধরা BNC বা RJ45, ইঁদুর বা AC মিস্ত্রির কাটা তার, বা ক্যামেরা নষ্ট।</span><span class="en">Low voltage at the camera, a wet/rusty BNC or RJ45, a cable cut by rats or AC installers, or a dead camera.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">DVR-এর দিকে ভালো চ্যানেলের সাথে তার অদলবদল করুন — দোষ তারের সাথে যায় নাকি চ্যানেলে থাকে? ক্যামেরার <b>প্রান্তে</b> ভোল্টেজ মাপুন (অন্তত ~১১V); IP ক্যামেরায় PoE পোর্টের বাতি দেখুন।</span><span class="en">Swap cables with a good channel at the DVR — does the fault follow the cable or stay on the channel? Measure voltage at the <b>camera end</b> (at least ~11V); for IP cameras check the PoE port light.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">জাংশন বক্সে নতুন করে কানেক্টর লাগান, অ্যাডাপ্টার/তার বদলান; তবু না হলে ক্যামেরা বদলান।</span><span class="en">Re-crimp the connector inside a junction box, replace the adapter/cable; if it's still dead, replace the camera.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Camera at night with its infrared LEDs off and only 10.1 volts at the camera">
+          <rect x="0" y="0" width="300" height="190" fill="#1e293b"/>
+          <circle cx="40" cy="36" r="14" fill="#fde047"/><circle cx="47" cy="31" r="12" fill="#1e293b"/>
+          <rect x="90" y="70" width="110" height="46" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="200" y="72" width="18" height="42" fill="#0f172a"/>
+          <g fill="#475569"><circle cx="209" cy="81" r="3"/><circle cx="209" cy="93" r="3"/><circle cx="209" cy="105" r="3"/></g>
+          <rect x="130" y="116" width="12" height="30" fill="#94a3b8"/><rect x="110" y="146" width="52" height="8" fill="#94a3b8"/>
+          <text x="255" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#f87171">IR OFF</text>
+          <text x="150" y="180" text-anchor="middle" font-size="13" fill="#fbbf24">10.1V at the camera</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev care"><span class="bn">সাবধানে / বড়দের সাথে</span><span class="en">With care</span></span>
+        <h4><span class="bn">রাতে ছবি কালো / নাইট ভিশন কাজ করে না</span><span class="en">Black at night / night vision not working</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">দিনে ঠিক, সন্ধ্যার পর ছবি কালো, বা সন্ধ্যায় ক্যামেরা বারবার রিস্টার্ট।</span><span class="en">Fine by day, black after dark, or the camera keeps restarting at dusk.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">IR জ্বললে কারেন্ট বাড়ে → লম্বা চিকন তারে ভোল্টেজ পড়ে যায় (উপরের উদাহরণ); মেনুতে Day/Night "Color/Day"-তে আটকে আছে; IR LED নষ্ট।</span><span class="en">IR raises the current → voltage sags on a long thin cable (example above); Day/Night is stuck on "Color/Day" in the menu; dead IR LEDs.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">দিনে হাত দিয়ে লেন্স ঢাকুন — "ক্লিক" শব্দে ছবি সাদা-কালো হওয়া উচিত, IR-এ হালকা লাল আভা। রাতে ক্যামেরার প্রান্তে ভোল্টেজ মাপুন।</span><span class="en">By day, cover the lens with your hand — it should "click" into black-and-white with a faint red IR glow. At night, measure the voltage at the camera end.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">Day/Night "Auto" করুন; মোটা তার, ক্যামেরার কাছে পাওয়ার সাপ্লাই বা PoE; IR নষ্ট হলে ক্যামেরা বদলান।</span><span class="en">Set Day/Night to "Auto"; use thicker cable, a supply near the camera, or PoE; replace the camera if the IR is dead.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Phone showing 3 Mbps among many neighbouring Wi-Fi networks">
+          <rect x="30" y="24" width="80" height="140" rx="12" fill="#334155"/><rect x="38" y="38" width="64" height="110" fill="#e2e8f0"/>
+          <text x="70" y="92" text-anchor="middle" font-size="30" font-weight="700" fill="#dc2626">3</text>
+          <text x="70" y="114" text-anchor="middle" font-size="12" fill="#0f172a">Mbps</text>
+          <g fill="none" stroke="#7c3aed" stroke-width="3">
+            <path d="M132 52 A26 26 0 0 1 168 52"/><path d="M139 60 A16 16 0 0 1 161 60"/>
+            <path d="M202 40 A26 26 0 0 1 238 40"/><path d="M209 48 A16 16 0 0 1 231 48"/>
+            <path d="M240 96 A26 26 0 0 1 276 96"/><path d="M247 104 A16 16 0 0 1 269 104"/>
+            <path d="M150 112 A26 26 0 0 1 186 112"/><path d="M157 120 A16 16 0 0 1 179 120"/>
+          </g>
+          <g fill="#7c3aed"><circle cx="150" cy="68" r="3"/><circle cx="220" cy="56" r="3"/><circle cx="258" cy="112" r="3"/><circle cx="168" cy="128" r="3"/></g>
+          <text x="205" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2.4 GHz crowded</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev diy"><span class="bn">নিজে পারবেন</span><span class="en">DIY</span></span>
+        <h4><span class="bn">ওয়াইফাই খুব ধীর</span><span class="en">Wi-Fi very slow</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">প্যাকেজ ২০Mbps, কিন্তু ঘরে ফোনে ২–৫Mbps; সন্ধ্যায় আরও খারাপ।</span><span class="en">A 20Mbps package, but 2–5Mbps on the phone indoors; worse in the evening.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">অ্যাপার্টমেন্টে ডজনখানেক প্রতিবেশীর ২.৪GHz নেটওয়ার্ক; রাউটার দূরে বা স্টিলের আলমারির পেছনে; অনেক ডিভাইস বা CCTV মোবাইলে সারাক্ষণ চলছে; পুরোনো রাউটার।</span><span class="en">Dozens of neighbours' 2.4GHz networks in apartment blocks; router far away or behind a steel almirah; many devices or CCTV live view running all day; an old router.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">স্পিড টেস্ট তিন জায়গায়: LAN তারে, রাউটারের পাশে ওয়াইফাইতে, দূরের ঘরে। তারে কম হলে সমস্যা ISP-র; শুধু দূরে কম হলে ওয়াইফাইয়ের।</span><span class="en">Speed-test in three places: on a LAN cable, on Wi-Fi beside the router, in a far room. Slow on cable → ISP; slow only far away → Wi-Fi coverage.</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">কাছে ৫GHz ব্যবহার করুন; ২.৪GHz-এ ১, ৬ বা ১১-এর মধ্যে ফাঁকা চ্যানেল দিন; রাউটার মাঝখানে উঁচুতে; বড় বাসায় Wi-Fi 6 বা মেশ; CCTV মোবাইলে "সাব-স্ট্রিম" দেখুন।</span><span class="en">Use 5GHz nearby; set 2.4GHz to the emptiest of channels 1, 6 or 11; put the router central and high; Wi-Fi 6 or mesh for big homes; view CCTV on the "sub-stream" on phones.</span></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="issue-card">
+      <div class="issue-img">
+        <svg viewBox="0 0 300 190" role="img" aria-label="ONU with the red LOS light on and a sharply bent fibre cable">
+          <text x="100" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">LOS red = no light</text>
+          <rect x="20" y="60" width="160" height="60" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <circle cx="105" cy="80" r="11" fill="#fecaca"/>
+          <circle cx="45" cy="80" r="6" fill="#16a34a"/><circle cx="75" cy="80" r="6" fill="#cbd5e1"/><circle cx="105" cy="80" r="6" fill="#dc2626"/><circle cx="135" cy="80" r="6" fill="#16a34a"/>
+          <g font-size="10" fill="#0f172a" text-anchor="middle"><text x="45" y="106">PWR</text><text x="75" y="106">PON</text><text x="105" y="106">LOS</text><text x="135" y="106">LAN</text></g>
+          <path d="M180 90 H215 L232 70 L240 118 H285" fill="none" stroke="#16a34a" stroke-width="4"/>
+          <circle cx="234" cy="92" r="18" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="235" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">sharp bend / cut</text>
+        </svg>
+      </div>
+      <div class="issue-body">
+        <span class="sev pro"><span class="bn">মিস্ত্রি ডাকুন</span><span class="en">Call a pro</span></span>
+        <h4><span class="bn">ONU-তে লাল LOS বাতি</span><span class="en">Red LOS light on the ONU</span></h4>
+        <dl>
+          <dt>🤒 <span class="bn">লক্ষণ</span><span class="en">Symptom</span></dt><dd><span class="bn">নেট একদম নেই, ONU-র LOS বাতি লাল জ্বলছে বা মিটমিট করছে।</span><span class="en">No internet at all, the ONU's LOS light is red or blinking.</span></dd>
+          <dt>🧠 <span class="bn">কারণ</span><span class="en">Cause</span></dt><dd><span class="bn">ফাইবারে আলো আসছে না — তার কাটা, খুব বেশি ভাঁজ, পেরেক/ক্লিপে চাপা, কানেক্টর ঢিলা বা ময়লা, অথবা ISP-র দিকে এলাকার সমস্যা।</span><span class="en">No light is arriving — the fibre is cut, bent too sharply, crushed by a nail/clip, the connector is loose or dirty, or there's an area fault on the ISP side.</span></dd>
+          <dt>🔎 <span class="bn">চেক</span><span class="en">Check</span></dt><dd><span class="bn">দেখা যায় এমন তার ধরে ধরে দেখুন: তীক্ষ্ণ ভাঁজ, ইঁদুরের কামড়, দরজায় চাপা? সবুজ কানেক্টর PON পোর্টে পুরো "ক্লিক" করে বসেছে? একই ISP-র প্রতিবেশীদেরও নেট নেই কি?</span><span class="en">Follow the visible cable: a sharp bend, a rat bite, pinched in a door? Is the green connector fully clicked into the PON port? Are neighbours on the same ISP also down?</span></dd>
+          <dt>🔧 <span class="bn">সমাধান</span><span class="en">Fix</span></dt><dd><span class="bn">ONU-র বাতির ছবি তুলে ISP-কে ফোন করুন। ফাইবার নিজে কাটবেন বা জোড়া দেবেন না, কানেক্টরের মাথায় তাকাবেন না। রাউটার রিসেট করে লাভ নেই — LOS রাউটারের সমস্যা নয়।</span><span class="en">Photograph the ONU lights and call the ISP. Don't cut or join fibre yourself or look into the connector. Resetting the router won't help — LOS is not a router fault.</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 
   <h3>⚡ <span class="bn">বিদ্যুৎ খরচ</span><span class="en">Power use</span></h3>
   <p><span class="bn">ONU (~৫–১০W) + রাউটার (~৫–১০W) ২৪ ঘণ্টা ≈ মাসে ৭–১৪ ইউনিট (~৳৬০–১১০)। ৪ ক্যামেরার DVR সিস্টেম (~৩০–৪০W) ≈ মাসে ২২–২৯ ইউনিট (~৳১৮০–২৩০)। (১ ইউনিট ≈ ৳৮ ধরে, আনুমানিক)</span><span class="en">ONU (~5–10 W) + router (~5–10 W) running 24 h ≈ 7–14 units/month (~৳60–110). A 4-camera DVR system (~30–40 W) ≈ 22–29 units/month (~৳180–230). (Assuming ~৳8/unit, approx.)</span></p>
@@ -624,6 +1025,23 @@
     <b>👦 <span class="bn">কিডস কর্নার</span><span class="en">Kids corner</span></b>
     <p><span class="bn">ফোনে একটা ফ্রি "Wi-Fi analyzer" অ্যাপ (বড়দের অনুমতিতে) দিয়ে বাসার প্রতিটা ঘরে সিগন্যাল মাপো আর একটা "সিগন্যাল ম্যাপ" আঁকো। কোথায় সবচেয়ে দুর্বল?</span><span class="en">With a free "Wi-Fi analyzer" app on a phone (ask a grown-up), measure the signal in every room and draw a "signal map". Where is it weakest?</span></p>
   </div>
+
+  <script>
+  (function () {
+    function g(id) { return document.getElementById('h-network-cctv-' + id); }
+    function calc() {
+      var cams = parseFloat(g('cams').value) || 0, br = parseFloat(g('br').value) || 0;
+      var hr = Math.min(parseFloat(g('hr').value) || 0, 24), tb = parseFloat(g('tb').value) || 0, out = g('out');
+      if (cams <= 0 || hr <= 0 || br <= 0) { out.innerHTML = '<span class="bn">সঠিক সংখ্যা দিন</span><span class="en">Enter valid numbers</span>'; return; }
+      var gb = cams * br * 3600 * hr / 8 / 1000;
+      var days = tb * 930 / gb, need = gb * 30 / 930;
+      out.innerHTML = '<span class="bn" style="display:block">দিনে ≈ ' + gb.toFixed(1) + ' GB → এই ডিস্কে ≈ ' + Math.floor(days) + ' দিনের রেকর্ড · ৩০ দিনের জন্য লাগবে ≈ ' + need.toFixed(1) + ' TB</span>' +
+        '<span class="en" style="display:block">≈ ' + gb.toFixed(1) + ' GB per day → this disk holds ≈ ' + Math.floor(days) + ' days · 30 days needs ≈ ' + need.toFixed(1) + ' TB</span>';
+    }
+    ['cams', 'br', 'hr', 'tb'].forEach(function (id) { g(id).addEventListener('input', calc); g(id).addEventListener('change', calc); });
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ===================== h-big-appliances ===================== -->

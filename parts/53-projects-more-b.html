@@ -170,6 +170,39 @@ State state = GO;
     <span class="bn">কার্ডবোর্ড আর কালো কাগজ দিয়ে একটা খুঁটি বানাও, তিনটা LED ফুটো করে বসাও — খেলনা গাড়ির রাস্তায় আসল সিগন্যাল!</span><span class="en">Make a pole from cardboard and black paper, poke the three LEDs through — a real signal for your toy-car road!</span>
   </div>
 
+  <h4>🗺️ <span class="bn">স্টেট মেশিনের ছবি</span><span class="en">The state machine as a picture</span></h4>
+  <div class="figure">
+    <svg viewBox="0 0 600 270" role="img" aria-label="State machine: GO to SLOW after 5 s, or after 1.5 s if the button was pressed; SLOW to STOP after 2 s; STOP back to GO after 5 s; with timelines of a normal and a shortened cycle">
+      <defs><marker id="p-traffic-light-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker></defs>
+      <circle cx="100" cy="72" r="42" fill="#22c55e" stroke="#334155" stroke-width="3"/>
+      <circle cx="300" cy="72" r="42" fill="#facc15" stroke="#334155" stroke-width="3"/>
+      <circle cx="500" cy="72" r="42" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+      <g font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="100" y="78">GO</text><text x="300" y="78">SLOW</text><text x="500" y="78">STOP</text></g>
+      <g fill="none" stroke-width="3" marker-end="url(#p-traffic-light-arr)">
+        <line x1="142" y1="58" x2="254" y2="58" stroke="#334155"/>
+        <line x1="142" y1="88" x2="254" y2="88" stroke="#2563eb" stroke-dasharray="7 5"/>
+        <line x1="342" y1="72" x2="454" y2="72" stroke="#334155"/>
+        <path d="M500,116 C500,176 100,176 100,120" stroke="#334155"/>
+      </g>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="198" y="48">t ≥ 5 s</text>
+        <text x="198" y="108" fill="#2563eb">pressed &amp; t ≥ 1.5 s</text>
+        <text x="398" y="62">t ≥ 2 s</text>
+        <text x="300" y="146">t ≥ 5 s (people cross)</text>
+      </g>
+      <g font-size="12" fill="#0f172a"><text x="20" y="215">Normal</text><text x="20" y="250">Pressed</text></g>
+      <rect x="90" y="200" width="150" height="22" fill="#22c55e"/><rect x="240" y="200" width="60" height="22" fill="#facc15"/><rect x="300" y="200" width="150" height="22" fill="#ef4444"/>
+      <rect x="90" y="235" width="45" height="22" fill="#22c55e"/><rect x="135" y="235" width="60" height="22" fill="#facc15"/><rect x="195" y="235" width="150" height="22" fill="#ef4444"/>
+      <g font-size="12" fill="#0f172a" text-anchor="middle">
+        <text x="165" y="215">5 s</text><text x="270" y="215">2 s</text><text x="375" y="215">5 s</text>
+        <text x="112" y="250">1.5</text><text x="165" y="250">2 s</text><text x="270" y="250">5 s</text>
+      </g>
+      <g font-size="12" fill="#64748b"><text x="460" y="215">= 12 s cycle</text><text x="355" y="250">= 8.5 s, people wait less</text></g>
+    </svg>
+    <div class="caption"><span class="bn">প্রতিটি বৃত্ত একটা অবস্থা (state), তীর হলো পরের অবস্থায় যাওয়ার নিয়ম। নীল ড্যাশ তীর = পথচারী বোতামের শর্টকাট। নিচের দাগে সময়: বোতাম চাপলে সবুজ ৫ সেকেন্ড থেকে ১.৫ সেকেন্ডে নেমে আসে, পুরো চক্র ১২ থেকে ৮.৫ সেকেন্ড।</span><span class="en">Each circle is a state; each arrow is the rule for moving on. The blue dashed arrow is the pedestrian-button shortcut. The bars show time: a press cuts green from 5 s to 1.5 s, and the whole cycle from 12 s to 8.5 s.</span></div>
+  </div>
+  <p><span class="bn">কোড লেখার আগে কাগজে এমন ছবি আঁকো — প্রতিটি অবস্থায় কোন বাতি জ্বলবে আর কোন শর্তে বের হবে। ছবিতে যত তীর, <code>loop()</code>-এ ঠিক তত <code>if</code>। ছবিতে নেই এমন তীর (যেমন লাল থেকে সরাসরি হলুদ) কোডেও থাকবে না — তাই ভুলের সুযোগ কম।</span><span class="en">Draw a picture like this on paper before coding — which lights are on in each state and what condition lets you leave. Every arrow in the picture is one <code>if</code> in <code>loop()</code>. An arrow that isn't in the picture (like red straight to yellow) can't sneak into the code — fewer bugs.</span></p>
+
   <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
@@ -191,6 +224,142 @@ State state = GO;
     <span class="bn">সময়গুলো কোডের ভেতরে ছড়িয়ে না লিখে উপরে <code>const</code> করে রাখো — পরে বদলাতে এক জায়গায় হাত দিলেই হয়। আর <code>millis()</code>-এর হিসাব সবসময় <code>millis() - started</code> আকারে করো, তাহলে ৪৯ দিন পর ঘড়ি ঘুরে শূন্য হলেও প্রোগ্রাম ঠিক চলে।</span><span class="en">Keep all timings as <code>const</code> at the top instead of scattered numbers — one place to change later. And always compute time as <code>millis() - started</code>; then the program still works when the clock rolls over after ~49 days.</span>
   </div>
 
+  <h3>🧮 <span class="bn">হিসাব করে দেখি: প্রতিটি LED-এর রেজিস্টর</span><span class="en">Worked example: each LED's resistor</span></h3>
+  <p><span class="bn">আরডুইনোর পিন HIGH হলে প্রায় ৫V দেয়। LED নিজে কিছু ভোল্ট "খরচ" করে (Vf), বাকিটা পড়ে রেজিস্টরের ওপর। ওহমের সূত্র: <b>R = (৫V − Vf) ÷ I</b>, আর উল্টো করে <b>I = (৫V − Vf) ÷ R</b>। রঙভেদে Vf আলাদা, তাই একই 220Ω-এ কারেন্টও একটু আলাদা।</span><span class="en">An Arduino pin at HIGH gives about 5V. The LED itself "uses" some volts (Vf); the rest drops across the resistor. Ohm's law: <b>R = (5V − Vf) ÷ I</b>, or turned around <b>I = (5V − Vf) ÷ R</b>. Vf depends on colour, so the same 220Ω gives slightly different currents.</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>LED</th><th><span class="bn">Vf (আনুমানিক)</span><span class="en">Vf (approx)</span></th><th><span class="bn">220Ω-এ কারেন্ট</span><span class="en">Current with 220Ω</span></th><th><span class="bn">মন্তব্য</span><span class="en">Note</span></th></tr>
+    <tr><td><span class="bn">লাল</span><span class="en">Red</span></td><td>2.0V</td><td>(5 − 2.0) ÷ 220 = 13.6 mA</td><td><span class="bn">উজ্জ্বল, নিরাপদ</span><span class="en">Bright, safe</span></td></tr>
+    <tr><td><span class="bn">হলুদ</span><span class="en">Yellow</span></td><td>2.1V</td><td>13.2 mA</td><td><span class="bn">নিরাপদ</span><span class="en">Safe</span></td></tr>
+    <tr><td><span class="bn">সবুজ (সাধারণ, হলদে-সবুজ)</span><span class="en">Green (ordinary, yellow-green)</span></td><td>2.2V</td><td>12.7 mA</td><td><span class="bn">নিরাপদ</span><span class="en">Safe</span></td></tr>
+    <tr><td><span class="bn">ঝকঝকে সবুজ / নীল / সাদা</span><span class="en">Bright green / blue / white</span></td><td>3.0V</td><td>9.1 mA</td><td><span class="bn">একটু ম্লান — 150Ω দিলে ≈ 13.3 mA</span><span class="en">A bit dim — 150Ω gives ≈ 13.3 mA</span></td></tr>
+  </table></div>
+  <div class="box note"><b>📝 <span class="bn">আরও দুটো হিসাব</span><span class="en">Two more checks</span></b>
+    <p><span class="bn"><b>রেজিস্টরের তাপ:</b> P = I² × R = (০.০১৩৬)² × ২২০ ≈ ০.০৪W। সাধারণ ¼W (০.২৫W) রেজিস্টর এর ৬ গুণ সামলাতে পারে — একদম ঠান্ডা থাকবে। <b>পিনের সীমা:</b> প্রতি পিনে ২০mA পর্যন্ত আরামদায়ক (৪০mA একেবারে সর্বোচ্চ)। আমাদের লাইটে একসাথে একটাই LED জ্বলে ≈ ১৪mA; নিচের জংশনে একসাথে দুটো ≈ ২৭mA — পুরো চিপের ~২০০mA সীমার অনেক নিচে।</span><span class="en"><b>Resistor heat:</b> P = I² × R = (0.0136)² × 220 ≈ 0.04W. An ordinary ¼W (0.25W) resistor handles 6 times that — it stays cold. <b>Pin limit:</b> up to 20mA per pin is comfortable (40mA is the absolute maximum). Only one LED is lit at a time here ≈ 14mA; in the junction below two are lit ≈ 27mA — far below the whole chip's ~200mA limit.</span></p>
+  </div>
+
+  <div class="tool">
+    <h4>🧮 <span class="bn">LED রেজিস্টর ক্যালকুলেটর</span><span class="en">LED resistor calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">সাপ্লাই / পিন (V)</span><span class="en">Supply / pin (V)</span><input id="p-traffic-light-v" type="number" value="5" min="1" step="0.1"></label>
+      <label><span class="bn">LED-এর রং</span><span class="en">LED colour</span><select id="p-traffic-light-c"><option value="2.0">লাল · Red ≈ 2.0V</option><option value="2.1">হলুদ · Yellow ≈ 2.1V</option><option value="2.2">সবুজ · Green ≈ 2.2V</option><option value="3.0">নীল/সাদা · Blue/white ≈ 3.0V</option></select></label>
+      <label><span class="bn">যত কারেন্ট চাই (mA)</span><span class="en">Wanted current (mA)</span><input id="p-traffic-light-i" type="number" value="12" min="1" max="40" step="1"></label>
+    </div>
+    <div class="result" id="p-traffic-light-out"></div>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">রেজিস্টর ছাড়াও তো LED জ্বলে!</span><span class="en">It lights without a resistor!</span></h4>
+      <p><span class="bn">জ্বলে, কিন্তু তখন কারেন্ট থামানোর কেউ নেই — শুধু পিনের ভেতরের সামান্য রেজিস্ট্যান্স। কারেন্ট সহজেই ৪০mA সর্বোচ্চ সীমা পেরিয়ে যায়। আজ ঝকঝকে, কিছুদিন পর LED ম্লান বা পিন নষ্ট। রেজিস্টর = কলের মুখের ছোট ছিদ্র, পানি মেপে যায়।</span><span class="en">It does, but nothing limits the current except the pin's tiny internal resistance. It easily passes the 40mA absolute maximum. Bright today; a dim LED or a dead pin later. The resistor is like a small nozzle on a tap — it meters the flow.</span></p></div>
+    <div class="card"><h4><span class="bn">তিনটা LED-এ একটা রেজিস্টর চলবে?</span><span class="en">One resistor for all three LEDs?</span></h4>
+      <p><span class="bn">আমাদের লাইটে একসাথে একটাই জ্বলে, তাই তিনটার GND-দিকে একটা কমন 220Ω দিলে চলে যায়। কিন্তু দুটো একসাথে জ্বললে কম Vf-এর LED (লাল) বেশি কারেন্ট টেনে নেয়, অন্যটা মিটমিটে হয়। তাই প্রতিটি LED-এর আলাদা রেজিস্টর — এটাই ভালো অভ্যাস।</span><span class="en">Only one is lit at a time here, so one shared 220Ω on the GND side happens to work. But when two are lit together, the LED with the lower Vf (red) hogs the current and the other goes dim. One resistor per LED is the good habit.</span></p></div>
+    <div class="card"><h4><span class="bn"><code>millis()</code> কি আরডুইনোকে দ্রুত করে?</span><span class="en">Does <code>millis()</code> make the Arduino faster?</span></h4>
+      <p><span class="bn">না, গতি একই (১৬MHz)। পার্থক্য হলো <code>delay()</code>-এ <code>loop()</code> চুপচাপ বসে থাকে; <code>millis()</code> ভার্সনে <code>loop()</code> সেকেন্ডে হাজার হাজার বার ঘোরে, প্রতিবার শুধু ঘড়ি দেখে "সময় হলো?" — না হলে বোতাম পড়ে আবার ঘোরে। যেমন ভাত চুলায় দিয়ে হাঁড়ির সামনে দাঁড়িয়ে না থেকে মাঝে মাঝে ঘড়ি দেখা।</span><span class="en">No, the speed is the same (16MHz). The difference: with <code>delay()</code>, <code>loop()</code> just sits and waits; with <code>millis()</code>, <code>loop()</code> spins thousands of times a second, each time only glancing at the clock — "time yet?" — and if not, it reads the button and goes round again. Like putting rice on the stove and checking the clock now and then instead of standing over the pot.</span></p></div>
+    <div class="card"><h4><span class="bn">হলুদ মানে "তাড়াতাড়ি পার হও"?</span><span class="en">Yellow means "hurry through"?</span></h4>
+      <p><span class="bn">না! হলুদ মানে "থামার প্রস্তুতি নাও" — নিরাপদে থামা গেলে থামতেই হবে। আসল সিগন্যালে লালের পর দুই দিকেই ১–২ সেকেন্ড "সব লাল" রাখা হয়, যাতে মোড়ের মাঝে আটকে থাকা গাড়ি বেরিয়ে যেতে পারে। নিচের জংশন কোডেও আমরা সেটা রেখেছি।</span><span class="en">No! Yellow means "get ready to stop" — if you can stop safely, you must. Real signals keep "all red" on both roads for 1–2 s after a change, so cars caught in the middle can clear. The junction code below does the same.</span></p></div>
+  </div>
+
+  <h3>🚀 <span class="bn">লেভেল আপ ২: দুই রাস্তার মোড় (৬টা LED)</span><span class="en">Level up 2: two-road junction (6 LEDs)</span></h3>
+  <p><span class="bn">আগের তিনটা LED থাকবে রাস্তা A-র জন্য (D8, D9, D10)। রাস্তা B-র জন্য আরও তিনটা — লাল D5, হলুদ D6, সবুজ D7 — প্রতিটিতে আলাদা 220Ω। সোনালি নিয়ম: <b>দুই রাস্তা কখনো একসাথে সবুজ নয়</b>, আর মাঝে ১ সেকেন্ড "সব লাল"।</span><span class="en">Keep the first three LEDs for road A (D8, D9, D10). Add three for road B — red D5, yellow D6, green D7 — each with its own 220Ω. Golden rule: <b>the two roads are never green together</b>, with 1 s of "all red" in between.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Crossroads: Road A left-right, Road B top-bottom, one signal head per road; Road A shows green and its car moves, Road B shows red and its car waits at the stop line">
+      <rect x="0" y="0" width="520" height="300" fill="#dcfce7"/>
+      <rect x="0" y="110" width="520" height="80" fill="#64748b"/><rect x="220" y="0" width="80" height="300" fill="#64748b"/>
+      <g stroke="#fff" stroke-width="3" stroke-dasharray="14 10"><line x1="0" y1="150" x2="212" y2="150"/><line x1="308" y1="150" x2="520" y2="150"/><line x1="260" y1="0" x2="260" y2="102"/><line x1="260" y1="198" x2="260" y2="300"/></g>
+      <g stroke="#fff" stroke-width="5"><line x1="212" y1="112" x2="212" y2="148"/><line x1="262" y1="102" x2="298" y2="102"/></g>
+      <!-- signal A (for cars going right) -->
+      <line x1="185" y1="100" x2="185" y2="108" stroke="#334155" stroke-width="4"/>
+      <rect x="170" y="18" width="30" height="82" rx="5" fill="#1f2937"/>
+      <circle cx="185" cy="35" r="9" fill="#7f1d1d"/><circle cx="185" cy="59" r="9" fill="#713f12"/><circle cx="185" cy="83" r="9" fill="#22c55e" stroke="#fde047" stroke-width="3"/>
+      <!-- signal B (for cars going down) -->
+      <rect x="318" y="18" width="30" height="82" rx="5" fill="#1f2937"/>
+      <circle cx="333" cy="35" r="9" fill="#ef4444" stroke="#fde047" stroke-width="3"/><circle cx="333" cy="59" r="9" fill="#713f12"/><circle cx="333" cy="83" r="9" fill="#14532d"/>
+      <g font-size="13" fill="#0f172a">
+        <text x="40" y="44" font-weight="700">Signal A</text><text x="40" y="62">R D8 · Y D9</text><text x="40" y="80">G D10</text><text x="40" y="99" font-weight="700" fill="#15803d">A: GO</text>
+        <text x="360" y="44" font-weight="700">Signal B</text><text x="360" y="62">R D5 · Y D6</text><text x="360" y="80">G D7</text><text x="360" y="99" font-weight="700" fill="#dc2626">B: WAIT</text>
+        <text x="20" y="215" font-weight="700">Road A</text><text x="310" y="285" font-weight="700">Road B</text>
+      </g>
+      <!-- cars (BD keeps left) -->
+      <rect x="110" y="118" width="52" height="26" rx="6" fill="#1d4ed8"/>
+      <polygon points="166,124 180,131 166,138" fill="#22c55e"/>
+      <rect x="267" y="40" width="26" height="52" rx="6" fill="#dc2626"/>
+    </svg>
+    <div class="caption"><span class="bn">উপর থেকে দেখা মোড়। বাংলাদেশে গাড়ি বাঁ দিক দিয়ে চলে। এখন রাস্তা A সবুজ (নীল গাড়ি যাচ্ছে), রাস্তা B লাল (লাল গাড়ি সাদা স্টপ-লাইনে থেমে আছে)।</span><span class="en">The junction seen from above. In Bangladesh traffic keeps left. Road A is green now (blue car moving), road B is red (red car waiting at the white stop line).</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">ধাপ</span><span class="en">Phase</span></th><th><span class="bn">রাস্তা A</span><span class="en">Road A</span></th><th><span class="bn">রাস্তা B</span><span class="en">Road B</span></th><th><span class="bn">সময়</span><span class="en">Time</span></th></tr>
+    <tr><td>1</td><td>🟢</td><td>🔴</td><td>5 s</td></tr>
+    <tr><td>2</td><td>🟡</td><td>🔴</td><td>2 s</td></tr>
+    <tr><td>3</td><td>🔴</td><td>🔴</td><td><span class="bn">১ s — সব লাল</span><span class="en">1 s — all red</span></td></tr>
+    <tr><td>4</td><td>🔴</td><td>🟢</td><td>5 s</td></tr>
+    <tr><td>5</td><td>🔴</td><td>🟡</td><td>2 s</td></tr>
+    <tr><td>6</td><td>🔴</td><td>🔴</td><td><span class="bn">১ s — সব লাল</span><span class="en">1 s — all red</span></td></tr>
+  </table></div>
+<pre class="code"><code><span class="k">const</span> <span class="k">int</span> A_R = <span class="n">8</span>, A_Y = <span class="n">9</span>, A_G = <span class="n">10</span>;        <span class="c">// road A (same pins as before)</span>
+<span class="k">const</span> <span class="k">int</span> B_R = <span class="n">5</span>, B_Y = <span class="n">6</span>, B_G = <span class="n">7</span>;         <span class="c">// road B (3 new LEDs + 220Ω each)</span>
+<span class="k">const</span> <span class="k">int</span> PINS[<span class="n">6</span>] = {A_R, A_Y, A_G, B_R, B_Y, B_G};
+
+<span class="c">// one row per phase:   A_R A_Y A_G   B_R B_Y B_G</span>
+<span class="k">const</span> <span class="k">byte</span> LIGHTS[<span class="n">6</span>][<span class="n">6</span>] = {
+  {<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>,   <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>},     <span class="c">// 1: A green,  B red</span>
+  {<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>,   <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>},     <span class="c">// 2: A yellow, B red</span>
+  {<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>,   <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>},     <span class="c">// 3: all red - let the junction clear</span>
+  {<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>,   <span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>},     <span class="c">// 4: A red,    B green</span>
+  {<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>,   <span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>},     <span class="c">// 5: A red,    B yellow</span>
+  {<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>,   <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>}      <span class="c">// 6: all red</span>
+};
+<span class="k">const</span> <span class="k">unsigned</span> <span class="k">long</span> TIME_MS[<span class="n">6</span>] = {<span class="n">5000</span>, <span class="n">2000</span>, <span class="n">1000</span>, <span class="n">5000</span>, <span class="n">2000</span>, <span class="n">1000</span>};
+
+<span class="k">int</span> phase = <span class="n">0</span>;
+<span class="k">unsigned</span> <span class="k">long</span> started = <span class="n">0</span>;
+
+<span class="k">void</span> <span class="f">show</span>(<span class="k">int</span> p) {
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">6</span>; i++) <span class="f">digitalWrite</span>(PINS[i], LIGHTS[p][i]);
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">6</span>; i++) <span class="f">pinMode</span>(PINS[i], OUTPUT);
+  <span class="f">show</span>(phase);
+  started = <span class="f">millis</span>();
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (<span class="f">millis</span>() - started &gt;= TIME_MS[phase]) {
+    phase = (phase + <span class="n">1</span>) % <span class="n">6</span>;                 <span class="c">// 0,1,2,3,4,5 then back to 0</span>
+    <span class="f">show</span>(phase);
+    started = <span class="f">millis</span>();
+  }
+  <span class="c">// loop() is free here: read a button, a sensor, drive a countdown display...</span>
+}</code></pre>
+  <div class="box tip"><b>✅ <span class="bn">টেবিল দিয়ে প্রোগ্রাম</span><span class="en">Table-driven program</span></b>
+    <span class="bn">বাতির নকশা আর সময় দুটোই টেবিলে (<code>LIGHTS</code>, <code>TIME_MS</code>)। সময় বা ক্রম বদলাতে শুধু টেবিলের সংখ্যা বদলাও — <code>loop()</code>-এ হাত দিতে হয় না। চাইলে রাতের মোড যোগ করো: দুই দিকেই হলুদ মিটমিট (আসল সিগন্যালে গভীর রাতে বা সিস্টেম নষ্ট হলে এটাই হয়)।</span><span class="en">Both the light pattern and the timings live in tables (<code>LIGHTS</code>, <code>TIME_MS</code>). To change timing or order just edit numbers in the tables — <code>loop()</code> stays untouched. Try adding a night mode: yellow blinking on both roads (what real signals do late at night or when the controller fails).</span>
+  </div>
+
+  <div class="box kid"><b>🚸 <span class="bn">কিডস কর্নার: আসল রাস্তায় নিরাপত্তা</span><span class="en">Kids corner: safety on real roads</span></b>
+    <ul>
+      <li><span class="bn">জেব্রা ক্রসিং বা ফুট ওভারব্রিজ দিয়ে পার হও; গাড়ি পুরো থামার পর হাঁটো।</span><span class="en">Cross at a zebra crossing or a foot over-bridge; walk only after the traffic has fully stopped.</span></li>
+      <li><span class="bn">বাংলাদেশে গাড়ি বাঁ দিক দিয়ে চলে, তাই কাছের লেনের গাড়ি আসে ডান দিক থেকে — আগে ডানে, তারপর বাঁয়ে, আবার ডানে দেখো।</span><span class="en">In Bangladesh traffic keeps left, so the nearest lane comes from your right — look right, then left, then right again.</span></li>
+      <li><span class="bn">হলুদ বা সবুজ মিটমিট করার সময় দৌড়ে পার হবে না; দুই বাসের ফাঁক দিয়ে কখনো নয় — চালক তোমাকে দেখতে পায় না।</span><span class="en">Never run across while the light is yellow or flashing; never step out between two buses — drivers can't see you.</span></li>
+      <li><span class="bn">আসল সিগন্যালের খুঁটি বা বাক্সে কখনো হাত দেবে না বা উঠবে না — ভেতরে বিপজ্জনক বিদ্যুৎ। তোমার খেলনা সিগন্যাল ৫V-এর, ওটা নিয়েই খেলো!</span><span class="en">Never touch or climb a real signal pole or box — there's dangerous electricity inside. Your toy signal runs on 5V; play with that one!</span></li>
+    </ul>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">সবুজ ৫, হলুদ ২, লাল ৫ সেকেন্ড। ১ মিনিটে কয়টা পুরো চক্র হবে?</span><span class="en">Green 5, yellow 2, red 5 seconds. How many full cycles in 1 minute?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">এক চক্র = ১২ সেকেন্ড → ৬০ ÷ ১২ = ৫টা।</span><span class="en">One cycle = 12 s → 60 ÷ 12 = 5.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">উন্নত কোডে সবুজ জ্বলার ০.৫ সেকেন্ড পরে বোতাম চাপলে, চাপার কত সেকেন্ড পরে লাল হবে?</span><span class="en">With the improved code, you press 0.5 s after green starts. How many seconds after your press does it turn red?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">সবুজ শেষ হয় ১.৫ সেকেন্ডে (MIN_GREEN), তারপর হলুদ ২ সেকেন্ড → লাল ৩.৫ সেকেন্ডে। চাপার পর ৩.৫ − ০.৫ = ৩ সেকেন্ড।</span><span class="en">Green ends at 1.5 s (MIN_GREEN), then 2 s of yellow → red at 3.5 s. After your press: 3.5 − 0.5 = 3 s.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">লাল থাকা অবস্থায় বোতাম চাপলে কী হয়? কোডের কোন অংশ এটা ঠিক করে?</span><span class="en">What happens if you press during red? Which part of the code decides?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">কিছুই না — মানুষ তো তখনই পার হচ্ছে। <code>state != STOP</code> শর্তটা লালের সময় চাপ উপেক্ষা করে।</span><span class="en">Nothing — people are already crossing. The <code>state != STOP</code> check ignores presses during red.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">৫V পিন, লাল LED (Vf ২V) আর 330Ω। কারেন্ট কত?</span><span class="en">5V pin, red LED (Vf 2V) and 330Ω. What current flows?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">(৫ − ২) ÷ ৩৩০ ≈ ৯.১mA — একটু ম্লান, কিন্তু একদম নিরাপদ।</span><span class="en">(5 − 2) ÷ 330 ≈ 9.1mA — a little dimmer, but perfectly safe.</span></p></details></div>
+    <div class="card"><p><b>5.</b> <span class="bn">জংশন কোডে পুরো চক্র কত সেকেন্ডের? রাস্তা A তার মধ্যে কতক্ষণ সবুজ পায়?</span><span class="en">In the junction code, how long is one full cycle? How much of it is green for road A?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">৫+২+১+৫+২+১ = ১৬ সেকেন্ড; A সবুজ পায় ৫ সেকেন্ড।</span><span class="en">5+2+1+5+2+1 = 16 s; road A gets 5 s of green.</span></p></details></div>
+    <div class="card"><p><b>6.</b> <span class="bn">ভুল করে <code>LIGHTS</code>-এর এক সারিতে দুই রাস্তাই সবুজ লিখে ফেললে কী বিপদ?</span><span class="en">What's the danger if one row of <code>LIGHTS</code> accidentally makes both roads green?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">আসল রাস্তায় হলে দুই দিকের গাড়ি একসাথে মোড়ে ঢুকে সংঘর্ষ! তাই আসল কন্ট্রোলারে আলাদা "নিরাপত্তা চেক" থাকে, যা দুই সবুজ দেখলেই সব হলুদ-মিটমিট করে দেয়।</span><span class="en">On a real road, cars from both sides would enter together — a crash! Real controllers have a separate "conflict monitor" that switches everything to flashing yellow if it ever sees two greens.</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">আরডুইনো পিন দিয়ে LED চালানো (সাথে রেজিস্টর)</span><span class="en">Driving LEDs from Arduino pins (with resistors)</span></li>
@@ -198,6 +367,36 @@ State state = GO;
     <li><span class="bn">delay() বনাম millis() — কেন millis দরকার</span><span class="en">delay() vs millis() — why millis matters</span></li>
     <li><span class="bn">স্টেট মেশিন — প্রোগ্রাম নিজের অবস্থা মনে রাখে</span><span class="en">State machines — a program that remembers its state</span></li>
   </ul>
+  <script>
+  (function () {
+    var E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+    function $(k) { return document.getElementById('p-traffic-light-' + k); }
+    function nextStd(r) {                       // next E12 value at or above r
+      var dec = Math.pow(10, Math.floor(Math.log(r) / Math.LN10) - 1);
+      for (var i = 0; i < E12.length; i++) {
+        if (E12[i] * dec >= r * 0.98) return Math.round(E12[i] * dec * 100) / 100;
+      }
+      return Math.round(100 * dec * 100) / 100;
+    }
+    function calc() {
+      var v = parseFloat($('v').value), vf = parseFloat($('c').value), ma = parseFloat($('i').value), out = $('out');
+      if (!(v > 0 && ma > 0)) { out.textContent = '—'; return; }
+      if (v < vf + 0.3) {
+        out.innerHTML = '⚠️ <span class="bn">সাপ্লাই ভোল্ট LED-এর Vf-এর চেয়ে অন্তত ০.৩V বেশি হতে হবে</span> <span class="en">Supply must be at least 0.3V above the LED\'s Vf</span>';
+        return;
+      }
+      var r = (v - vf) / (ma / 1000), rs = nextStd(r), real = (v - vf) / rs * 1000;
+      var p = Math.pow(real / 1000, 2) * rs * 1000;
+      var msg = real <= 20
+        ? '✅ <span class="bn">আরডুইনো পিনের জন্য নিরাপদ (≤ ২০mA)</span> <span class="en">Safe for an Arduino pin (≤ 20mA)</span>'
+        : '⛔ <span class="bn">পিনের জন্য বেশি — ২০mA-এর নিচে রাখো বা ট্রানজিস্টর দাও</span> <span class="en">Too much for a pin — stay under 20mA or use a transistor</span>';
+      out.innerHTML = 'R = ' + r.toFixed(0) + ' Ω → <b>' + rs + ' Ω</b> <span class="bn">(পরের স্ট্যান্ডার্ড মান)</span> <span class="en">(next standard value)</span> · I ≈ ' +
+        real.toFixed(1) + ' mA · P ≈ ' + p.toFixed(0) + ' mW<br>' + msg;
+    }
+    ['v', 'c', 'i'].forEach(function (k) { $(k).addEventListener('input', calc); $(k).addEventListener('change', calc); });
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ========== p-fire-alarm ========== -->
@@ -364,6 +563,152 @@ State state = GO;
     <span class="bn">ক্যালিব্রেশনের পর প্রিসেট না বদলে মাল্টিমিটারে এর মান মেপে (ব্যাটারি খুলে) একটা ফিক্সড রেজিস্টর বসিয়ে দিলে সেটিং নড়বে না। NTC-কে গরম জায়গায় তাপ-পরিবাহী আঠা/টেপ দিয়ে লাগাও — বাতাসে ঝুলে থাকলে দেরিতে সাড়া দেয়।</span><span class="en">After calibrating, measure the preset (battery off) and replace it with a fixed resistor of that value — the setting can't drift. Fix the NTC to the hot spot with thermal glue/tape; dangling in air it reacts slowly.</span>
   </div>
 
+  <h3>🔎 <span class="bn">কোন সেন্সর আসলে কী টের পায়?</span><span class="en">What does each detector actually sense?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">সেন্সর</span><span class="en">Detector</span></th><th><span class="bn">আসলে যা মাপে</span><span class="en">What it really senses</span></th><th><span class="bn">ভালো পারে</span><span class="en">Good at</span></th><th><span class="bn">দুর্বলতা / ভুল অ্যালার্ম</span><span class="en">Weak spot / false alarms</span></th><th><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></th></tr>
+    <tr><td><span class="bn">NTC থার্মিস্টর (ভার্সন ১)</span><span class="en">NTC thermistor (version 1)</span></td><td><span class="bn">শুধু নিজের গায়ের তাপমাত্রা</span><span class="en">Only its own body temperature</span></td><td><span class="bn">নির্দিষ্ট জায়গা গরম হওয়া — মোটর, চার্জার, ব্যাটারি বাক্স</span><span class="en">One spot overheating — motor, charger, battery box</span></td><td><span class="bn">ঘরের আগুনে ধীর: সিলিং-এর বাতাস ৫০°C হওয়ার অনেক আগেই ঘর ধোঁয়ায় ভরে যায়</span><span class="en">Slow for room fires: the room fills with smoke long before the air at the sensor reaches 50°C</span></td><td>৳10–20</td></tr>
+    <tr><td><span class="bn">ফ্লেম সেন্সর মডিউল (ভার্সন ২)</span><span class="en">Flame sensor module (version 2)</span></td><td><span class="bn">সামনের দিকের ইনফ্রারেড আলো (~৭৬০–১১০০nm)</span><span class="en">Infrared light in front of it (~760–1100nm)</span></td><td><span class="bn">চোখের সামনে খোলা শিখা — লাইটারের শিখা ~০.৫–১ মিটারে</span><span class="en">An open flame in direct view — a lighter flame at ~0.5–1 m</span></td><td><span class="bn">শিখা ছাড়া ধিকিধিকি আগুন বা আড়ালের আগুন দেখে না; রোদ, বাল্ব, টিভি রিমোটে ভুল সাড়া</span><span class="en">Misses flameless smouldering or hidden fires; falsely triggered by sun, bulbs, TV remotes</span></td><td>৳60–120</td></tr>
+    <tr><td><span class="bn">সার্টিফায়েড স্মোক অ্যালার্ম (ফটোইলেকট্রিক)</span><span class="en">Certified smoke alarm (photoelectric)</span></td><td><span class="bn">অন্ধকার খোপে ধোঁয়ার কণা LED-এর আলো ছিটিয়ে দেয় — সেটাই ধরে</span><span class="en">Smoke particles scattering an LED beam inside a dark chamber</span></td><td><span class="bn">ধিকিধিকি আগুন (তোশক, তারের আগুন) — খুব শুরুতেই; ঘুমন্ত মানুষকে জাগায়</span><span class="en">Smouldering fires (mattress, wiring) — very early; wakes sleeping people</span></td><td><span class="bn">রান্নার ধোঁয়া/ভাপে মাঝে মাঝে বাজে</span><span class="en">Cooking fumes/steam sometimes set it off</span></td><td><span class="bn">~৳৭০০–২৫০০</span><span class="en">~৳700–2500</span></td></tr>
+    <tr><td><span class="bn">হিট ডিটেক্টর (সার্টিফায়েড)</span><span class="en">Heat detector (certified)</span></td><td><span class="bn">সিলিং-এ তাপ ~৫৭°C ছাড়ালে বা খুব দ্রুত বাড়লে</span><span class="en">Ceiling air above ~57°C, or rising very fast</span></td><td><span class="bn">রান্নাঘর/গ্যারেজ, যেখানে স্মোক অ্যালার্ম ভুল বাজে</span><span class="en">Kitchens/garages where smoke alarms false-alarm</span></td><td><span class="bn">ধোঁয়ার চেয়ে দেরিতে — শোবার ঘরের জন্য নয়</span><span class="en">Later than smoke — not for bedrooms</span></td><td><span class="bn">~৳৮০০–২০০০</span><span class="en">~৳800–2000</span></td></tr>
+    <tr><td><span class="bn">গ্যাস সেন্সর (MQ-2 / LPG অ্যালার্ম)</span><span class="en">Gas sensor (MQ-2 / LPG alarm)</span></td><td><span class="bn">বাতাসে LPG/মিথেন/ধোঁয়ার গ্যাস — গরম সেন্সরের রেজিস্ট্যান্স বদলায়</span><span class="en">LPG/methane/smoke gases changing a heated sensor's resistance</span></td><td><span class="bn">আগুন লাগার <b>আগেই</b> গ্যাস লিক (<a href="#ha-gas-alarm" data-section="ha-gas-alarm">গ্যাস অ্যালার্ম</a>)</span><span class="en">Gas leaks <b>before</b> any fire (<a href="#ha-gas-alarm" data-section="ha-gas-alarm">gas alarm</a>)</span></td><td><span class="bn">চালুর পর গরম হতে সময় লাগে; MQ-2 মডিউল সার্টিফায়েড নয়</span><span class="en">Needs warm-up after power-on; an MQ-2 module is not certified</span></td><td><span class="bn">মডিউল ৳১২০–২০০</span><span class="en">Module ৳120–200</span></td></tr>
+  </table></div>
+
+  <div class="box danger"><b>⛔ <span class="bn">এটা খেলনা — জীবন রক্ষার যন্ত্র নয়</span><span class="en">This is a learning toy — not a life-safety device</span></b>
+    <ul>
+      <li><span class="bn">আগুনে বেশিরভাগ মানুষ মারা যায় ঘুমের মধ্যে <b>ধোঁয়ায়</b>, পোড়ায় নয়। আমাদের তাপ-সেন্সর বাজার আগেই ধোঁয়া পৌঁছে যায়।</span><span class="en">Most fire victims die from <b>smoke</b> while asleep, not from burns. Smoke reaches you before our heat sensor would sound.</span></li>
+      <li><span class="bn">এই সার্কিটে কম-ব্যাটারি সতর্কতা নেই, টেস্ট বোতাম নেই, কোনো সার্টিফিকেট নেই, আর ধাক্কা খেলেই সেটিং নড়ে যায়।</span><span class="en">This circuit has no low-battery warning, no test button, no certification, and a bump can shift its setting.</span></li>
+      <li><span class="bn">বাসায় লাগাও সার্টিফায়েড স্মোক অ্যালার্ম (প্যাকেটে EN 14604 বা UL 217 দেখো) — প্রতিটি শোবার ঘর ও করিডরের সিলিং-এ। মাসে একবার এর বোতাম টিপে টেস্ট, বছরে একবার ব্যাটারি বদল, ~১০ বছরে পুরো যন্ত্র বদল। রান্নাঘরে LPG গ্যাস অ্যালার্ম।</span><span class="en">At home fit certified smoke alarms (look for EN 14604 or UL 217 on the box) — on the ceiling of every bedroom and corridor. Press its test button monthly, change the battery yearly, replace the unit about every 10 years. An LPG gas alarm in the kitchen.</span></li>
+      <li><span class="bn">কখনো ঘরের ভেতরে আগুন, মোম, লাইটার বা কাগজ পুড়িয়ে টেস্ট করবে না — আসল স্মোক অ্যালার্মও না।</span><span class="en">Never test with fire, candles, lighters or burning paper indoors — not even a real smoke alarm.</span></li>
+    </ul>
+  </div>
+
+  <h3>🧪 <span class="bn">নিরাপদে টেস্ট করার উপায়</span><span class="en">Safe ways to test it</span></h3>
+  <ol class="steps">
+    <li><span class="bn"><b>হাতের তাপ:</b> মিটার নোড-GND-এ রেখে NTC দুই আঙুলে ৩০ সেকেন্ড চেপে ধরো। চামড়া ~৩৩°C → NTC ≈ ৭kΩ → নোড ~০.২৬V থেকে ~০.৩৬V-এ ওঠে। বাজার বাজবে না (৫০°C লাগে), কিন্তু প্রমাণ হলো সেন্সর কাজ করছে।</span><span class="en"><b>Hand warmth:</b> with the meter on node-GND, pinch the NTC between two fingers for 30 s. Skin ~33°C → NTC ≈ 7kΩ → the node rises from ~0.26V to ~0.36V. No buzz (it needs 50°C), but it proves the sensor works.</span></li>
+    <li><span class="bn"><b>হেয়ার ড্রায়ার (বড়দের সাথে):</b> কম তাপে চালাও, NTC থেকে ~৪০ সেমি দূরে শুরু করো, ৫ সেমি করে কাছে আনো। বাজার বাজলেই থামো। ব্যাটারি আর ব্রেডবোর্ডের দিকে গরম বাতাস নয় — প্লাস্টিক গলে যায়।</span><span class="en"><b>Hair dryer (with an adult):</b> low heat, start ~40 cm from the NTC and move 5 cm closer at a time. Stop as soon as it buzzes. Never blow hot air at the battery or the breadboard — plastic melts.</span></li>
+    <li><span class="bn"><b>ফ্লেম সেন্সর:</b> ১০–২০ সেমি দূর থেকে টিভি রিমোট তাক করে যেকোনো বোতাম চাপো — রিমোটের অদৃশ্য ইনফ্রারেড আলো দেখে মডিউলের LED জ্বলবে, Serial-এ "FIRE!" আসবে। আগুন ছাড়াই টেস্ট!</span><span class="en"><b>Flame sensor:</b> point a TV remote at it from 10–20 cm and press any button — the module sees the remote's invisible infrared light, its LED lights and Serial shows "FIRE!". A test with no fire at all!</span></li>
+  </ol>
+
+  <h3>🎚️ <span class="bn">থ্রেশহোল্ড ঠিক করা — হিসাব করে</span><span class="en">Tuning the threshold — by calculation</span></h3>
+  <p><span class="bn">ট্রানজিস্টর চালু হয় যখন নোড ≈ ০.৬৫V। তাই যে তাপমাত্রায় বাজাতে চাও, সেই তাপে NTC-এর রেজিস্ট্যান্স (R<sub>NTC</sub>) বের করে প্রিসেট বসাও: <b>R<sub>preset</sub> = ০.৬৫ × R<sub>NTC</sub> ÷ (V − ০.৬৫)</b>।</span><span class="en">The transistor turns on when the node ≈ 0.65V. So find the NTC's resistance (R<sub>NTC</sub>) at the temperature you want, then set the preset: <b>R<sub>preset</sub> = 0.65 × R<sub>NTC</sub> ÷ (V − 0.65)</b>.</span></p>
+  <div class="box note"><b>📝 <span class="bn">কষে দেখি: দুর্বল ব্যাটারি = "অলস" অ্যালার্ম</span><span class="en">Worked example: weak battery = "lazy" alarm</span></b>
+    <p><span class="bn">৫০°C-এ NTC ≈ ৩.৫৯k → ৯V-এ প্রিসেট = ০.৬৫ × ৩৫৯০ ÷ ৮.৩৫ ≈ <b>২৮০Ω</b>। কয়েক সপ্তাহ পরে ব্যাটারি নেমে ৭.৬V হলো। এখন ট্রিগার করতে NTC-কে নামতে হবে ২৮০ × ৬.৯৫ ÷ ০.৬৫ ≈ ৩.০k-এ — যা হয় প্রায় <b>৫৫°C</b>-এ। মানে অ্যালার্ম ৫°C দেরিতে বাজবে! প্রতিকার: ডিভাইডারটা একটা 78L05 (৫V রেগুলেটর, ~৳১০) থেকে চালাও — তখন ব্যাটারি কমলেও থ্রেশহোল্ড নড়ে না (৫V-এ প্রিসেট ≈ ৫৪০Ω)।</span><span class="en">At 50°C the NTC ≈ 3.59k → at 9V the preset = 0.65 × 3590 ÷ 8.35 ≈ <b>280Ω</b>. A few weeks later the battery sags to 7.6V. Now the NTC must fall to 280 × 6.95 ÷ 0.65 ≈ 3.0k to trigger — which happens at about <b>55°C</b>. The alarm is 5°C late! Fix: feed the divider from a 78L05 (5V regulator, ~৳10) — then the threshold stays put as the battery fades (preset ≈ 540Ω at 5V).</span></p>
+  </div>
+  <div class="tool">
+    <h4>🧮 <span class="bn">কত তাপে বাজবে? — প্রিসেট ক্যালকুলেটর</span><span class="en">Alarm temperature — preset calculator</span></h4>
+    <div class="row">
+      <label><span class="bn">অ্যালার্ম তাপমাত্রা (°C)</span><span class="en">Alarm temperature (°C)</span><input id="p-fire-alarm-t" type="number" value="50" min="30" max="120" step="1"></label>
+      <label><span class="bn">ডিভাইডারের সাপ্লাই (V)</span><span class="en">Divider supply (V)</span><input id="p-fire-alarm-v" type="number" value="9" min="3" max="15" step="0.1"></label>
+      <label><span class="bn">NTC @ ২৫°C (Ω)</span><span class="en">NTC @ 25°C (Ω)</span><input id="p-fire-alarm-r25" type="number" value="10000" min="1000" step="1000"></label>
+      <label><span class="bn">B মান</span><span class="en">B value</span><input id="p-fire-alarm-b" type="number" value="3950" min="2000" max="5000" step="50"></label>
+    </div>
+    <div class="result" id="p-fire-alarm-out"></div>
+  </div>
+
+  <h3>🚀 <span class="bn">লেভেল আপ ২: আরডুইনো "ল্যাচিং" অ্যালার্ম + রিলে</span><span class="en">Level up 2: Arduino "latching" alarm + relay</span></h3>
+  <p><span class="bn">ভার্সন ১-এর একটা দুর্বলতা: NTC ঠান্ডা হলেই বাজার থেমে যায় — ধরো আগুনে NTC-এর তার গলে খুলে পড়ল, তখনও চুপ! "ল্যাচিং" অ্যালার্ম একবার বাজলে <b>বাজতেই থাকে</b>, যতক্ষণ না কেউ এসে দেখে RESET চাপে — আর RESET কাজ করে শুধু যখন জায়গাটা আবার ঠান্ডা ও নিরাপদ। সাথে LED আর একটা রিলে, যা একটা ১২V DC এক্সস্ট ফ্যান বা ফ্ল্যাশিং বাতি চালু করে।</span><span class="en">A weakness of version 1: the buzzer stops as soon as the NTC cools — say its wire melts and falls away, it goes silent! A "latching" alarm, once triggered, <b>keeps sounding</b> until someone comes, checks and presses RESET — and RESET only works when the spot is cool and safe again. Plus an LED and a relay that switches on a 12V DC exhaust fan or a flashing light.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 600 300" role="img" aria-label="Arduino latching alarm: 10k and NTC divider into A0, flame module DO into D2, reset button from D3 to GND; D7 to relay module and 12V DC fan, D8 to buzzer module, D12 through 220 ohm to LED">
+      <rect x="230" y="55" width="140" height="200" rx="10" fill="#1d4ed8"/>
+      <text x="252" y="80" font-size="15" font-weight="700" fill="#fff">Arduino Uno</text>
+      <g font-size="12" fill="#fff"><text x="238" y="99">A0</text><text x="238" y="169">D2</text><text x="238" y="229">D3</text><text x="346" y="99">D7</text><text x="346" y="169">D8</text><text x="338" y="229">D12</text></g>
+      <g stroke="#334155" stroke-width="3" fill="none">
+        <line x1="60" y1="30" x2="60" y2="40"/><line x1="60" y1="74" x2="60" y2="108"/><line x1="60" y1="142" x2="60" y2="152"/>
+        <line x1="60" y1="95" x2="230" y2="95"/><line x1="190" y1="165" x2="230" y2="165"/>
+        <line x1="180" y1="225" x2="230" y2="225"/><polyline points="130,225 100,225 100,238"/>
+        <line x1="370" y1="95" x2="410" y2="95"/><line x1="490" y1="95" x2="532" y2="95"/>
+        <line x1="370" y1="165" x2="410" y2="165"/>
+        <line x1="370" y1="225" x2="400" y2="225"/><line x1="440" y1="225" x2="460" y2="225"/><polyline points="480,225 505,225 505,238"/>
+      </g>
+      <g stroke="#111827" stroke-width="3"><line x1="48" y1="152" x2="72" y2="152"/><line x1="53" y1="158" x2="67" y2="158"/><line x1="88" y1="238" x2="112" y2="238"/><line x1="93" y1="244" x2="107" y2="244"/><line x1="493" y1="238" x2="517" y2="238"/><line x1="498" y1="244" x2="512" y2="244"/></g>
+      <text x="50" y="24" font-size="13" fill="#dc2626">5V</text>
+      <rect x="52" y="40" width="16" height="34" fill="#e7d3a8" stroke="#334155" stroke-width="2"/><text x="74" y="62" font-size="12" fill="#0f172a">10k</text>
+      <rect x="52" y="108" width="16" height="34" fill="#fca5a5" stroke="#334155" stroke-width="2"/><line x1="44" y1="140" x2="76" y2="110" stroke="#334155" stroke-width="2"/>
+      <text x="80" y="130" font-size="12" fill="#0f172a">NTC 10k</text><circle cx="60" cy="95" r="4" fill="#334155"/>
+      <rect x="110" y="145" width="80" height="40" rx="5" fill="#0f766e"/><text x="122" y="163" font-size="12" fill="#fff">Flame</text><text x="122" y="178" font-size="11" fill="#fff">module DO</text>
+      <circle cx="130" cy="225" r="4" fill="#334155"/><circle cx="180" cy="225" r="4" fill="#334155"/>
+      <line x1="128" y1="211" x2="182" y2="211" stroke="#334155" stroke-width="3"/><line x1="155" y1="211" x2="155" y2="201" stroke="#334155" stroke-width="3"/>
+      <text x="132" y="260" font-size="12" fill="#0f172a">RESET</text>
+      <rect x="410" y="75" width="80" height="40" rx="5" fill="#1f2937"/><text x="425" y="100" font-size="12" fill="#fff">Relay</text>
+      <circle cx="550" cy="95" r="18" fill="#94a3b8" stroke="#334155" stroke-width="2"/><text x="540" y="100" font-size="11" fill="#0f172a">FAN</text>
+      <text x="520" y="132" font-size="11" fill="#0f172a">12V DC</text>
+      <rect x="410" y="145" width="80" height="40" rx="5" fill="#1f2937"/><text x="420" y="170" font-size="12" fill="#fff">Buzzer</text>
+      <rect x="400" y="218" width="40" height="14" fill="#e7d3a8" stroke="#334155" stroke-width="2"/><text x="402" y="212" font-size="11" fill="#0f172a">220Ω</text>
+      <polygon points="460,213 460,237 480,225" fill="#ef4444" stroke="#334155" stroke-width="2"/><line x1="480" y1="213" x2="480" y2="237" stroke="#334155" stroke-width="3"/>
+      <text x="456" y="258" font-size="11" fill="#0f172a">LED</text>
+      <text x="300" y="288" font-size="12" fill="#475569" text-anchor="middle">all GNDs joined · modules also get 5V + GND</text>
+    </svg>
+    <div class="caption"><span class="bn">5V → 10k → A0 → NTC → GND (গরমে A0-এর ভোল্ট কমে)। ফ্লেম মডিউল DO → D2। RESET বোতাম D3 থেকে GND (INPUT_PULLUP)। D7 → রিলে মডিউল → ১২V DC ফ্যান; D8 → বাজার মডিউল; D12 → 220Ω → LED → GND।</span><span class="en">5V → 10k → A0 → NTC → GND (A0's voltage falls as it heats). Flame module DO → D2. RESET button from D3 to GND (INPUT_PULLUP). D7 → relay module → 12V DC fan; D8 → buzzer module; D12 → 220Ω → LED → GND.</span></div>
+  </div>
+<pre class="code"><code><span class="k">const</span> <span class="k">int</span> NTC_PIN = A0, FLAME = <span class="n">2</span>, RESET_BTN = <span class="n">3</span>;
+<span class="k">const</span> <span class="k">int</span> RELAY = <span class="n">7</span>, BUZZER = <span class="n">8</span>, LED = <span class="n">12</span>;
+<span class="k">const</span> <span class="k">float</span> ALARM_C = <span class="n">50.0</span>;                  <span class="c">// trip temperature</span>
+<span class="k">const</span> <span class="k">float</span> SAFE_C  = <span class="n">45.0</span>;                  <span class="c">// must cool below this before reset works</span>
+<span class="k">bool</span> latched = <span class="k">false</span>;                        <span class="c">// remembers the alarm</span>
+
+<span class="k">float</span> <span class="f">readTempC</span>() {                          <span class="c">// 5V - 10k - A0 - NTC - GND</span>
+  <span class="k">int</span> adc = <span class="f">analogRead</span>(NTC_PIN);
+  <span class="k">if</span> (adc &lt;= <span class="n">0</span> || adc &gt;= <span class="n">1023</span>) <span class="k">return</span> -<span class="n">100</span>;  <span class="c">// NTC wire broken or shorted</span>
+  <span class="k">float</span> r = <span class="n">10000.0</span> * adc / (<span class="n">1023</span> - adc);    <span class="c">// NTC resistance in ohms</span>
+  <span class="k">float</span> k = <span class="n">1.0</span> / (<span class="n">1.0</span> / <span class="n">298.15</span> + <span class="f">log</span>(r / <span class="n">10000.0</span>) / <span class="n">3950.0</span>);   <span class="c">// B = 3950</span>
+  <span class="k">return</span> k - <span class="n">273.15</span>;
+}
+
+<span class="k">void</span> <span class="f">setup</span>() {
+  <span class="f">pinMode</span>(FLAME, INPUT);
+  <span class="f">pinMode</span>(RESET_BTN, INPUT_PULLUP);          <span class="c">// pressed = LOW</span>
+  <span class="f">pinMode</span>(RELAY, OUTPUT);
+  <span class="f">pinMode</span>(BUZZER, OUTPUT);
+  <span class="f">pinMode</span>(LED, OUTPUT);
+  <span class="f">Serial</span>.begin(<span class="n">9600</span>);
+}
+
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">float</span> t = <span class="f">readTempC</span>();
+  <span class="k">bool</span> fire  = (<span class="f">digitalRead</span>(FLAME) == LOW);  <span class="c">// most modules: LOW = flame seen</span>
+  <span class="k">bool</span> fault = (t &lt; -<span class="n">40</span>);                    <span class="c">// broken sensor = alarm too (fail-safe)</span>
+
+  <span class="k">if</span> (t &gt;= ALARM_C || fire || fault) latched = <span class="k">true</span>;
+
+  <span class="k">if</span> (latched &amp;&amp; <span class="f">digitalRead</span>(RESET_BTN) == LOW &amp;&amp; t &lt; SAFE_C &amp;&amp; !fire &amp;&amp; !fault) {
+    latched = <span class="k">false</span>;                         <span class="c">// reset only when it is safe again</span>
+  }
+
+  <span class="f">digitalWrite</span>(RELAY, latched);              <span class="c">// 12V DC fan / strobe (active-LOW module: use !latched)</span>
+  <span class="f">digitalWrite</span>(LED, latched);
+  <span class="f">digitalWrite</span>(BUZZER, latched &amp;&amp; (<span class="f">millis</span>() / <span class="n">300</span>) % <span class="n">2</span>);   <span class="c">// beep-beep, no delay()</span>
+
+  <span class="f">Serial</span>.println(t);
+  <span class="f">delay</span>(<span class="n">50</span>);
+}</code></pre>
+  <div class="box warn"><b>⚠️ <span class="bn">রিলে দিয়ে শুধু ১২V DC</span><span class="en">Relay: 12V DC loads only</span></b>
+    <span class="bn">এই প্রজেক্টে রিলে দিয়ে শুধু ১২V DC ফ্যান/বাতি চালাও — ২২০V কখনো নয়। অনেক রিলে মডিউল "অ্যাকটিভ-LOW" (IN-এ LOW দিলে চালু); তাহলে কোডে <code>!latched</code> লেখো। খেয়াল করো <code>fault</code> লাইনটা: NTC-এর তার ছিঁড়লে বা শর্ট হলে অ্যালার্ম বাজে — নষ্ট সেন্সর যেন চুপচাপ "সব ঠিক" না বলে, একে বলে ফেইল-সেফ।</span><span class="en">In this project the relay switches only a 12V DC fan/light — never 220V. Many relay modules are "active-LOW" (LOW on IN = on); if so, write <code>!latched</code> in the code. Note the <code>fault</code> line: a broken or shorted NTC wire sounds the alarm — a dead sensor must never quietly say "all fine". That's called fail-safe.</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">স্মোক অ্যালার্ম তো তাপ মাপে?</span><span class="en">A smoke alarm measures heat, right?</span></h4>
+      <p><span class="bn">না। স্মোক অ্যালার্ম ধোঁয়ার কণা দেখে, তাপ নয় — তাই আগুন বড় হওয়ার আগেই বাজে। আমাদের NTC শুধু তাপ মাপে, তাই এটা আসলে "ওভারহিট অ্যালার্ম" — চার্জার বা মোটর গরম হওয়া ধরার জন্য দারুণ।</span><span class="en">No. A smoke alarm sees smoke particles, not heat — so it sounds before a fire grows. Our NTC only measures heat, so it's really an "overheat alarm" — great for catching a hot charger or motor.</span></p></div>
+    <div class="card"><h4><span class="bn">ফ্লেম সেন্সর পুরো ঘর পাহারা দেয়?</span><span class="en">A flame sensor guards the whole room?</span></h4>
+      <p><span class="bn">না। এটা একটা চোখের মতো — শুধু সামনে, সোজা লাইনে, কাছের শিখা দেখে। আলমারির পেছনের আগুন বা ধিকিধিকি জ্বলা তোশক (শিখা নেই) একদম দেখে না।</span><span class="en">No. It's like one eye — it sees only a nearby flame straight in front. A fire behind a cupboard or a smouldering mattress (no flame) is invisible to it.</span></p></div>
+    <div class="card"><h4><span class="bn">যত সংবেদনশীল, তত নিরাপদ?</span><span class="en">More sensitive = safer?</span></h4>
+      <p><span class="bn">না! অকারণে বারবার বাজলে মানুষ বিরক্ত হয়ে ব্যাটারি খুলে ফেলে — আর বন্ধ অ্যালার্মই সবচেয়ে বিপজ্জনক। থ্রেশহোল্ড রাখো ওই জায়গার স্বাভাবিক সর্বোচ্চ তাপের চেয়ে ~১৫–২০°C ওপরে।</span><span class="en">No! An alarm that goes off for nothing gets its battery pulled out — and a switched-off alarm is the most dangerous kind. Set the threshold ~15–20°C above the hottest normal temperature of that spot.</span></p></div>
+    <div class="card"><h4><span class="bn">বাজার থেমে গেছে = আগুন নিভে গেছে?</span><span class="en">Buzzer stopped = fire is out?</span></h4>
+      <p><span class="bn">ভার্সন ১-এ নাও হতে পারে — NTC সরে গেলে, তার গলে গেলে বা ব্যাটারি শেষ হলেও চুপ হয়। এজন্যই ল্যাচিং অ্যালার্ম আর ফেইল-সেফ চেক: মানুষ নিজে এসে দেখে তবেই বন্ধ।</span><span class="en">Not in version 1 — it also goes quiet if the NTC falls off, its wire melts or the battery dies. That's why the latching alarm and fail-safe check exist: it stops only after a person has come and looked.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস চ্যালেঞ্জ</span><span class="en">Kids challenge</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">একটা ফোন চার্জার স্বাভাবিকভাবে ৪০°C পর্যন্ত গরম হয়। অ্যালার্ম কত তাপে রাখবে: ৩৫, ৫৫ নাকি ৯০°C?</span><span class="en">A phone charger normally gets up to 40°C. Set the alarm at 35, 55 or 90°C?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">~৫৫°C। ৩৫-এ সারাক্ষণ বাজবে, ৯০-এ ততক্ষণে প্লাস্টিক গলে যাবে।</span><span class="en">~55°C. At 35 it would never stop; at 90 the plastic is already melting.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">ভার্সন ১-এ ব্যাটারি ৯V থেকে ৭.৬V-এ নামলে অ্যালার্ম আগে বাজবে না পরে?</span><span class="en">In version 1, the battery drops from 9V to 7.6V. Does the alarm trip earlier or later?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">পরে (~৫৫°C-এ) — নোডে ০.৬৫V পেতে NTC-কে আরও গরম হতে হয়।</span><span class="en">Later (~55°C) — the NTC must get hotter to bring the node up to 0.65V.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">ফ্লেম সেন্সরের সামনে টিভি রিমোট চাপলে "FIRE!" কেন আসে?</span><span class="en">Why does pressing a TV remote in front of the flame sensor print "FIRE!"?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">রিমোট অদৃশ্য ইনফ্রারেড (~৯৪০nm) আলো পাঠায়, আর সেন্সর ঠিক ওই রঙের আলোই খোঁজে — আগুন আর রিমোট সে আলাদা করতে পারে না।</span><span class="en">The remote sends invisible infrared (~940nm) light, and the sensor looks for exactly that colour — it can't tell a flame from a remote.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">ল্যাচিং কোডে NTC-এর তার খুলে গেলে কী হবে?</span><span class="en">In the latching code, what happens if the NTC wire comes loose?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">A0 টেনে ৫V-এ যায় (adc = ১০২৩) → <code>fault</code> সত্য → অ্যালার্ম বাজে আর তার ঠিক না করা পর্যন্ত RESET কাজ করে না। ফেইল-সেফ!</span><span class="en">A0 is pulled to 5V (adc = 1023) → <code>fault</code> is true → the alarm sounds, and RESET won't work until the wire is fixed. Fail-safe!</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">NTC গরমে রেজিস্ট্যান্স কমায়</span><span class="en">An NTC's resistance drops when hot</span></li>
@@ -371,6 +716,32 @@ State state = GO;
     <li><span class="bn">ট্রানজিস্টর ~0.65V বেসে চালু হয়</span><span class="en">A transistor switches on at ~0.65V on the base</span></li>
     <li><span class="bn">হিসাব করে পার্টসের মান বাছাই করা — আন্দাজে নয়</span><span class="en">Choosing part values by calculation — not guesswork</span></li>
   </ul>
+  <script>
+  (function () {
+    var VBE = 0.65, T25 = 298.15;
+    function v(k) { return parseFloat(document.getElementById('p-fire-alarm-' + k).value); }
+    function ohm(r) { return r >= 1000 ? (r / 1000).toFixed(2) + ' kΩ' : Math.round(r) + ' Ω'; }
+    function calc() {
+      var t = v('t'), sup = v('v'), r25 = v('r25'), b = v('b'), out = document.getElementById('p-fire-alarm-out');
+      if (!(sup > VBE + 0.5 && r25 > 0 && b > 0 && t > -40 && t < 200)) { out.textContent = '—'; return; }
+      var rT = r25 * Math.exp(b * (1 / (t + 273.15) - 1 / T25));      // NTC at the alarm temperature
+      var rp = VBE * rT / (sup - VBE);                                 // preset needed
+      var node25 = sup * rp / (r25 + rp);                              // node voltage at 25°C
+      var v2 = sup * 0.85, rNeed = rp * (v2 - VBE) / VBE;
+      var t2 = 1 / (1 / T25 + Math.log(rNeed / r25) / b) - 273.15;     // trip temp with a tired battery
+      var html = 'NTC @ ' + t + '°C ≈ ' + ohm(rT) + ' → <span class="bn">প্রিসেট</span> <span class="en">preset</span> ≈ <b>' + ohm(rp) + '</b>' +
+        ' &nbsp;|&nbsp; <span class="bn">২৫°C-এ নোড</span> <span class="en">node at 25°C</span> ≈ ' + node25.toFixed(2) + ' V';
+      html += node25 < 0.5
+        ? ' ✅ <span class="bn">ঘরের তাপে বন্ধ থাকবে</span> <span class="en">stays off at room temperature</span>'
+        : ' ⚠️ <span class="bn">ঘরের তাপের খুব কাছে — সারাক্ষণ আধা-চালু থাকবে</span> <span class="en">too close to room temperature — it will sit half-on</span>';
+      if (rp > 1000) html += '<br>🔧 <span class="bn">1k প্রিসেটের চেয়ে বড় মান — 2k বা 5k প্রিসেট নাও</span> <span class="en">More than the 1k preset can give — use a 2k or 5k preset</span>';
+      if (v2 > VBE + 0.2) html += '<br>🔋 <span class="bn">সাপ্লাই ১৫% কমে ' + v2.toFixed(1) + 'V হলে বাজবে ≈ ' + t2.toFixed(0) + '°C-এ</span> <span class="en">If the supply sags 15% to ' + v2.toFixed(1) + 'V it trips at ≈ ' + t2.toFixed(0) + '°C</span>';
+      out.innerHTML = html;
+    }
+    ['t', 'v', 'r25', 'b'].forEach(function (k) { document.getElementById('p-fire-alarm-' + k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
 </section>
 
 <!-- ========== p-power-bank ========== -->
@@ -630,6 +1001,56 @@ State state = GO;
   <h3>⚙️ <span class="bn">কীভাবে কাজ করছে</span><span class="en">How it works</span></h3>
   <p><span class="bn">সোলার সেল আলো পেলে নিজেই ছোট ব্যাটারির মতো ভোল্টেজ তৈরি করে। বেশি আলো = বেশি কারেন্ট; ভোল্টেজ প্রায় একই থাকে। Voc হলো লোড ছাড়া সর্বোচ্চ ভোল্ট, Isc হলো শর্ট করলে সর্বোচ্চ কারেন্ট — আসল কাজ হয় মাঝামাঝি কোথাও (Vmp ≈ ৬V)। রাতে প্যানেল উল্টো হয়ে সেল থেকে সামান্য কারেন্ট টানতে পারে — ১N5819 ডায়োড সেটা আটকায়। শটকি ডায়োড নেওয়ার কারণ এর ভোল্ট ড্রপ মাত্র ~০.৩V (সাধারণ 1N4007-এ ~০.৭V নষ্ট)।</span><span class="en">In light, a solar cell makes a voltage by itself, like a small battery. More light = more current; the voltage stays roughly the same. Voc is the highest voltage with no load, Isc the highest current when shorted — real work happens in between (Vmp ≈ 6V). At night the panel could pull a little current back from the cell — the 1N5819 blocks that. A Schottky is used because it only drops ~0.3V (a 1N4007 would waste ~0.7V).</span></p>
 
+  <h3>🌞 <span class="bn">বাংলাদেশের রোদ: কোন দিকে, কত ঘণ্টা?</span><span class="en">Bangladesh sun: which way, how many hours?</span></h3>
+  <div class="fig-row">
+    <div class="figure">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Side view: panel facing south tilted 23 degrees; noon sun at about 43 degrees in December, 66 degrees in March and September, almost overhead in June">
+        <line x1="10" y1="210" x2="350" y2="210" stroke="#334155" stroke-width="3"/>
+        <g font-size="14" font-weight="700" fill="#0f172a"><text x="12" y="230">S</text><text x="336" y="230">N</text></g>
+        <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"><line x1="96" y1="84" x2="205" y2="186"/><line x1="144" y1="50" x2="205" y2="186"/><line x1="204" y1="37" x2="205" y2="186"/></g>
+        <line x1="250" y1="166" x2="250" y2="210" stroke="#94a3b8" stroke-width="4"/>
+        <line x1="150" y1="210" x2="260" y2="163" stroke="#1e3a8a" stroke-width="9"/>
+        <path d="M190,210 A40,40 0 0,0 187,194" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="196" y="206" font-size="13" fill="#dc2626">23°</text>
+        <line x1="205" y1="186" x2="182" y2="131" stroke="#16a34a" stroke-width="2.5"/>
+        <g fill="#fde047" stroke="#f59e0b" stroke-width="2"><circle cx="96" cy="84" r="13"/><circle cx="144" cy="50" r="13"/><circle cx="204" cy="37" r="13"/></g>
+        <g font-size="12" fill="#0f172a"><text x="42" y="116">Dec 43°</text><text x="126" y="46" text-anchor="end">Mar/Sep 66°</text><text x="224" y="41">Jun ≈ 90°</text></g>
+        <text x="180" y="244" font-size="12" fill="#475569" text-anchor="middle">face south · tilt ≈ latitude (Dhaka 23.8°N)</text>
+      </svg>
+      <div class="caption"><span class="bn">আমরা কর্কটক্রান্তির কাছে, তাই দুপুরের সূর্য সবসময় দক্ষিণে বা মাথার ওপরে। প্যানেল দক্ষিণমুখী, ~২৩° কাত (সবুজ দাগ = প্যানেল যেদিকে তাকিয়ে) — শীতে আরও একটু খাড়া (~৩৫°) করলে শীতের নিচু সূর্য ভালো ধরে।</span><span class="en">We sit near the Tropic of Cancer, so the noon sun is always to the south or overhead. Face the panel south at ~23° (green line = where the panel looks) — a little steeper (~35°) in winter catches the low winter sun better.</span></div>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Sunlight over a day rises to about 600 watts per square metre at noon; the same energy fits a 4.5 hour block of full 1000 watt sun">
+        <rect x="129" y="40" width="110" height="160" fill="#fde047" fill-opacity="0.35" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+        <polygon points="40,200 64,175 88,152 112,132 136,117 160,107 184,104 208,107 232,117 256,132 280,152 304,175 328,200" fill="#f59e0b" fill-opacity="0.55" stroke="#b45309" stroke-width="2"/>
+        <g stroke="#334155" stroke-width="2"><line x1="40" y1="200" x2="336" y2="200"/><line x1="40" y1="200" x2="40" y2="30"/></g>
+        <g font-size="12" fill="#0f172a" text-anchor="end"><text x="36" y="44">1000</text><text x="36" y="108">600</text><text x="36" y="204">0</text></g>
+        <text x="44" y="24" font-size="11" fill="#475569">W/m²</text>
+        <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="40" y="218">6 am</text><text x="184" y="218">noon</text><text x="328" y="218">6 pm</text></g>
+        <g font-size="12" fill="#0f172a" text-anchor="middle"><text x="184" y="60" font-weight="700">4.5 h full sun</text><text x="184" y="76">= same energy</text></g>
+        <text x="262" y="122" font-size="12" fill="#b45309">real day</text>
+        <text x="184" y="242" font-size="12" fill="#475569" text-anchor="middle">peak sun hours = day's energy ÷ 1000 W/m²</text>
+      </svg>
+      <div class="caption"><span class="bn">"পিক সান আওয়ার" মানে সারাদিনের রোদকে চেপে পূর্ণ ১০০০W/m² রোদের ঘণ্টায় বদলানো — যেমন সারাদিনের টিপটিপ বৃষ্টি এক বালতিতে জমা করে মাপা। বাংলাদেশে গড়ে ~৪–৫ ঘণ্টা।</span><span class="en">"Peak sun hours" squeezes the whole day's sunlight into hours of full 1000W/m² sun — like collecting a day of drizzle in one bucket to measure it. Bangladesh averages ~4–5 hours.</span></div>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">মৌসুম</span><span class="en">Season</span></th><th><span class="bn">পিক সান আওয়ার/দিন (আনুমানিক)</span><span class="en">Peak sun hours/day (approx)</span></th><th><span class="bn">২W প্যানেল দিনে সেলে দেয়</span><span class="en">A 2W panel puts into the cell per day</span></th></tr>
+    <tr><td><span class="bn">মার্চ–মে (গরম, পরিষ্কার আকাশ)</span><span class="en">Mar–May (hot, clear skies)</span></td><td>5–6</td><td>~1400–1650 mAh</td></tr>
+    <tr><td><span class="bn">জুন–সেপ্টেম্বর (বর্ষা)</span><span class="en">Jun–Sep (monsoon)</span></td><td>3.5–4.5</td><td>~1000–1250 mAh</td></tr>
+    <tr><td><span class="bn">অক্টোবর–ফেব্রুয়ারি (শীত, কুয়াশা)</span><span class="en">Oct–Feb (winter, haze/fog)</span></td><td>4–4.5</td><td>~1100–1250 mAh</td></tr>
+  </table></div>
+
+  <div class="box note"><b>📝 <span class="bn">কষে দেখি: আমার ২ ওয়াট কোথায় গেল?</span><span class="en">Worked example: where did my 2 watts go?</span></b>
+    <p><span class="bn">"২W" লেখা থাকে ল্যাবের নিখুঁত রোদে (১০০০W/m², ২৫°C), যখন প্যানেল ~৬V-এ ~০.৩৩A দেয়। কিন্তু TP4056 "লিনিয়ার" চার্জার — ভেতরে আসা কারেন্টই সেলে যায়, বাড়তি ভোল্ট তাপ হয়ে নষ্ট হয়। সেল চাইছে মাত্র ~৩.৭V:</span><span class="en">"2W" is measured in perfect lab sun (1000W/m², 25°C), where the panel gives ~0.33A at ~6V. But the TP4056 is a "linear" charger — the current coming in is the current going into the cell, and extra volts just become heat. The cell only wants ~3.7V:</span></p>
+    <ul>
+      <li><span class="bn">সেলে ঢোকে: ০.৩৩A × ৩.৭V ≈ <b>১.২W</b> (প্যানেলের ক্ষমতার ~৬০%)</span><span class="en">Into the cell: 0.33A × 3.7V ≈ <b>1.2W</b> (~60% of the panel's rating)</span></li>
+      <li><span class="bn">ডায়োডে তাপ: ০.৩V × ০.৩৩A ≈ ০.১W; TP4056-এ তাপ: ~০.১W</span><span class="en">Heat in the diode: 0.3V × 0.33A ≈ 0.1W; heat in the TP4056: ~0.1W</span></li>
+      <li><span class="bn">বাকিটা প্যানেল তৈরিই করে না — কারণ সে ৬V-এর বদলে ~৪.২–৪.৫V-এ কাজ করছে।</span><span class="en">The rest is never produced — the panel is working at ~4.2–4.5V instead of its best 6V.</span></li>
+    </ul>
+    <p><span class="bn">ভালো খবর: গরমে প্যানেলের ভোল্ট কমে (প্রতি °C-এ ~০.৪%), কিন্তু কারেন্ট প্রায় একই থাকে — আর TP4056-এর দরকার কারেন্ট। তাই চৈত্রের গরমেও এই ছোট চার্জার ভালোই চলে।</span><span class="en">Good news: heat lowers a panel's voltage (~0.4% per °C) but hardly its current — and current is what the TP4056 needs. So this little charger still works well on a scorching April day.</span></p>
+  </div>
+
   <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
@@ -651,10 +1072,61 @@ State state = GO;
     <span class="bn">সোলার প্যানেল কেনার সময় দোকানেই রোদে নিয়ে মাল্টিমিটারে Voc আর Isc মেপে নাও। "২W" লেখা প্যানেলের Isc যদি ০.১A-এর কম হয়, সেটা আসলে অনেক দুর্বল। প্যানেলের পৃষ্ঠ সপ্তাহে একবার ভেজা কাপড়ে মুছলে আউটপুট ১০–২০% বাড়ে।</span><span class="en">When buying a panel, take it into the sun at the shop and measure Voc and Isc. If a "2W" panel gives less than 0.1A Isc, it's much weaker than claimed. Wiping the surface with a damp cloth once a week can raise output 10–20%.</span>
   </div>
 
+  <h3>🚀 <span class="bn">লেভেল আপ ২: রোদ দিয়ে ফোন চার্জ — দুই উপায়</span><span class="en">Level up 2: charge a phone from the sun — two ways</span></h3>
+  <h4>① <span class="bn">রোদ জমিয়ে রাতে (TP4056 + ১৮৬৫০ + ৫V বুস্ট)</span><span class="en">Store the sun for the night (TP4056 + 18650 + 5V boost)</span></h4>
+  <div class="flow">
+    <div class="node in">☀️ <span class="bn">প্যানেল</span><span class="en">Panel</span><small>2W</small></div><div class="arrow">→</div>
+    <div class="node cpu">🔋 TP4056 + 18650<small>~1.2W <span class="bn">ঢোকে</span><span class="en">goes in</span></small></div><div class="arrow">→</div>
+    <div class="node cpu">⬆️ <span class="bn">বুস্ট</span><span class="en">Boost</span><small>3.7V → 5V, ~85%</small></div><div class="arrow">→</div>
+    <div class="node out">📱 <span class="bn">ফোন</span><span class="en">Phone</span><small><span class="bn">নিজের চার্জার ~৯০%</span><span class="en">own charger ~90%</span></small></div>
+  </div>
+  <p><span class="bn">একটা ফুল ২৬০০mAh সেলে শক্তি ≈ ২.৬Ah × ৩.৭V ≈ ৯.৬Wh। বুস্ট আর ফোনের ক্ষতি বাদে ফোনে পৌঁছায় ≈ ৯.৬ × ০.৮৫ × ০.৯ ≈ ৭.৪Wh। আজকের ৫০০০mAh ফোনের ব্যাটারি ≈ ৫Ah × ৩.৮৫V ≈ ১৯Wh — তাই এক সেল ≈ ফোনের <b>এক-তৃতীয়াংশের একটু বেশি</b> (~৩৮%)। পুরো ফোনের জন্য একই রকম ২–৩টা সেল প্যারালালে লাগে।</span><span class="en">A full 2600mAh cell holds ≈ 2.6Ah × 3.7V ≈ 9.6Wh. After boost and phone losses the phone gets ≈ 9.6 × 0.85 × 0.9 ≈ 7.4Wh. Today's 5000mAh phone battery ≈ 5Ah × 3.85V ≈ 19Wh — so one cell ≈ <b>a bit over one third</b> of the phone (~38%). A full phone charge needs 2–3 matching cells in parallel.</span></p>
+  <h4>② <span class="bn">রোদে সরাসরি (বড় প্যানেল + USB বাক)</span><span class="en">Straight from the sun (bigger panel + USB buck)</span></h4>
+  <p><span class="bn">একটা ১০W "১২V" প্যানেল (Voc ~২১V, ~৳৮০০–১৩০০) → একটা ৫V USB বাক মডিউল (ইনপুট রেটিং অবশ্যই ≥ ২৫V, ~৳১৫০–৩০০) → ফোন। বাক কনভার্টার সুইচিং ধরনের — বাড়তি ভোল্টকে তাপ না বানিয়ে বাড়তি কারেন্টে বদলায়, তাই ভালো রোদে প্যানেলের লেবেলের ওয়াটের ~৬০–৭০% ফোনে যায়: ~১A @ ৫V। মেঘ এলে চার্জ থেমে থেমে চলবে, আর রাতে কিছুই নেই।</span><span class="en">A 10W "12V" panel (Voc ~21V, ~৳800–1300) → a 5V USB buck module (input rating must be ≥ 25V, ~৳150–300) → phone. A buck converter is a switching type — it turns spare volts into extra current instead of heat, so in good sun ~60–70% of the panel's label watts reach the phone: ~1A at 5V. Clouds make charging stop and start, and at night there's nothing.</span></p>
+  <div class="box warn"><b>🌡️ <span class="bn">ফোন রোদে নয়!</span><span class="en">Not the phone in the sun!</span></b>
+    <span class="bn">শুধু প্যানেল রোদে থাকবে। ফোন, সেল আর বোর্ড ছায়ায় — ৪০–৪৫°C-এর ওপরে ফোন নিজেই চার্জ বন্ধ করে দেয়, আর গরমে লিথিয়াম ব্যাটারির আয়ু দ্রুত কমে।</span><span class="en">Only the panel goes in the sun. Keep the phone, cell and boards in the shade — above 40–45°C a phone stops charging by itself, and heat quickly ages any lithium battery.</span>
+  </div>
+
+  <div class="tool">
+    <h4>📱 <span class="bn">রোদের এক দিনে ফোনের কত %?</span><span class="en">How much phone per sunny day?</span></h4>
+    <div class="row">
+      <label><span class="bn">"৬V" প্যানেল (W)</span><span class="en">"6V" panel (W)</span><input id="p-solar-charger-pw" type="number" value="2" min="0.5" step="0.5"></label>
+      <label><span class="bn">পিক সান আওয়ার</span><span class="en">Peak sun hours</span><input id="p-solar-charger-ph" type="number" value="4.5" min="1" max="7" step="0.5"></label>
+      <label><span class="bn">সেল (mAh)</span><span class="en">Cell (mAh)</span><input id="p-solar-charger-cell" type="number" value="2600" min="500" step="100"></label>
+      <label><span class="bn">ফোনের ব্যাটারি (mAh)</span><span class="en">Phone battery (mAh)</span><input id="p-solar-charger-phone" type="number" value="5000" min="1000" step="500"></label>
+    </div>
+    <div class="result" id="p-solar-charger-pout"></div>
+    <p style="font-size:13px;color:#64748b;margin:8px 0 0"><span class="bn">ধরে নেওয়া: কারেন্ট ≈ W ÷ ৬V (TP4056-এ সর্বোচ্চ ১A), সেল ৩.৭V, সেলে জমা-খরচে ৯৫%, বুস্ট ৮৫%, ফোনের নিজের চার্জার ৯০%, ফোন ৩.৮৫V।</span><span class="en">Assumes: current ≈ W ÷ 6V (TP4056 max 1A), cell 3.7V, 95% in/out of the cell, boost 85%, phone's own charger 90%, phone 3.85V.</span></p>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">বড় প্যানেল = সবসময় দ্রুত চার্জ?</span><span class="en">Bigger panel = always faster?</span></h4>
+      <p><span class="bn">একটা সীমা পর্যন্ত। TP4056 সর্বোচ্চ ১A নেয় — "৬V" ৬W প্যানেলেই সেটা হয়ে যায়; এর বেশি ওয়াট পড়ে থাকে, কাজে লাগে না। তবে বড় প্যানেল মেঘলা দিনে লাভ দেয় — দুর্বল আলোতেও যথেষ্ট কারেন্ট। আর "১২V" প্যানেল সরাসরি দিলে বোর্ড পুড়বে।</span><span class="en">Only up to a limit. The TP4056 takes at most 1A — a "6V" 6W panel already gives that; extra watts beyond it just go unused. A bigger panel does help on cloudy days — enough current even in weak light. And a "12V" panel connected directly burns the board.</span></p></div>
+    <div class="card"><h4><span class="bn">মেঘলা দিন = শূন্য?</span><span class="en">Cloudy = zero?</span></h4>
+      <p><span class="bn">না। হালকা মেঘে ~১০–৩০%, ঘন বর্ষার মেঘে ৫–১০% আসে — ছড়ানো আলোও কাজ করে। মজার কথা: মেঘেও ভোল্ট (Voc) প্রায় পুরো দেখায়! তাই মিটারে ৬.৫V দেখে খুশি হয়ো না — আসল খবর দেয় <b>কারেন্ট</b>।</span><span class="en">No. Light cloud gives ~10–30%, thick monsoon cloud 5–10% — scattered light still works. Funny thing: the voltage (Voc) stays almost full even under cloud! So don't cheer at 6.5V on the meter — <b>current</b> tells the real story.</span></p></div>
+    <div class="card"><h4><span class="bn">এক কোণে একটু ছায়া = একটু ক্ষতি?</span><span class="en">A little shade on one corner = a little loss?</span></h4>
+      <p><span class="bn">না, অনেক ক্ষতি! ছোট প্যানেলের ১০–১২টা সেল সিরিজে, এক পাইপের মতো। একটা সেলে পাতা বা পাখির বিষ্ঠা পড়লে সেটা "চাপা পাইপ" হয়ে পুরো লাইনের কারেন্ট আটকায় — ১২ ভাগের ১ ঢাকলে অর্ধেক বা তারও বেশি কমে যেতে পারে।</span><span class="en">No, a big loss! A small panel's 10–12 cells are in series, like one pipe. A leaf or bird dropping on one cell makes a "squeezed pipe" that chokes the whole line's current — covering 1 cell of 12 can cut output by half or more.</span></p></div>
+    <div class="card"><h4><span class="bn">TP4056 থাকলে ডায়োড কি লাগেই?</span><span class="en">With a TP4056, is the diode really needed?</span></h4>
+      <p><span class="bn">অন্ধকারে TP4056 চিপ নিজেই "ঘুমিয়ে" যায়, সেল থেকে মাত্র কয়েক µA টানে — তাই এখানে রাতের ক্ষতি এমনিতেই সামান্য। ডায়োড এখানে মূলত পাহারাদার: প্যানেলের তার উল্টো লাগলে TP4056 বাঁচায় (বোর্ডে উল্টো-সুরক্ষা নেই)। আর প্যানেল কোনো চার্জার ছাড়া সরাসরি ব্যাটারিতে লাগালে ডায়োড বাধ্যতামূলক — তখন অন্ধকার প্যানেল সারারাত উল্টো কারেন্ট টানে।</span><span class="en">In the dark the TP4056 chip "sleeps" and draws only a few µA from the cell — so here the night loss is already tiny. The diode is mainly a guard: it saves the TP4056 if the panel leads are swapped (the board has no reverse protection). And when a panel goes straight to a battery with no charger, the diode is a must — the dark panel would pull reverse current all night.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">ডিসেম্বরের দুপুরে ঢাকায় খোলা মাঠে দাঁড়ালে তোমার ছায়া কোন দিকে পড়বে?</span><span class="en">At noon in December, standing in an open field in Dhaka, which way does your shadow point?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">উত্তরে — সূর্য দক্ষিণে (~৪৩° উঁচুতে)। এজন্যই প্যানেল দক্ষিণমুখী।</span><span class="en">North — the sun is in the south (~43° up). That's why the panel faces south.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">২W প্যানেল ≈ ০.৩৩A দেয়। ২৬০০mAh সেল ভরতে কত ঘণ্টা ভালো রোদ লাগবে? (×১.২ ধরো)</span><span class="en">A 2W panel gives ≈ 0.33A. How many hours of good sun to fill a 2600mAh cell? (use ×1.2)</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">২৬০০ ÷ ৩৩৩ × ১.২ ≈ ৯.৪ ঘণ্টা → দিনে ৪.৫ ঘণ্টা হলে প্রায় ২ দিন।</span><span class="en">2600 ÷ 333 × 1.2 ≈ 9.4 hours → at 4.5 hours a day, about 2 days.</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">মেঘলা দিনে মিটারে প্যানেলের Voc ৬.৬V। তাহলে কি জোরে চার্জ হচ্ছে?</span><span class="en">On a cloudy day the meter shows Voc 6.6V. Is it charging fast?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">না জানার উপায় নেই! মেঘে ভোল্ট প্রায় একই থাকে, কমে কারেন্ট। মিটার 10A মোডে Isc মাপো।</span><span class="en">You can't tell! Under cloud the voltage hardly drops — the current does. Measure Isc on the 10A range.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">রোদে কোনটা দিয়ে ফোন দ্রুত চার্জ হবে: ২W প্যানেল + TP4056 + বুস্ট, নাকি ১০W প্যানেল + USB বাক?</span><span class="en">In full sun, which charges a phone faster: 2W panel + TP4056 + boost, or 10W panel + USB buck?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">১০W + বাক: ফোনে ~১A @ ৫V সরাসরি। প্রথমটায় সেলে ঢোকে মাত্র ~০.৩৩A। তবে রাতে ফোন চার্জ দিতে পারে শুধু প্রথমটা!</span><span class="en">10W + buck: ~1A at 5V straight into the phone. The first puts only ~0.33A into a cell. But only the first can charge your phone at night!</span></p></details></div>
+  </div>
+
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
   <ul class="check">
     <li><span class="bn">Voc আর Isc কী এবং কীভাবে মাপতে হয়</span><span class="en">What Voc and Isc are and how to measure them</span></li>
-    <li><span class="bn">ব্লকিং ডায়োড রাতে উল্টো কারেন্ট আটকায়</span><span class="en">A blocking diode stops reverse current at night</span></li>
+    <li><span class="bn">ব্লকিং ডায়োড রাতে উল্টো কারেন্ট আটকায় আর প্যানেলের তার উল্টো লাগলে চার্জার বাঁচায় (TP4056 নিজেও রাতে প্রায় কিছুই টানে না)</span><span class="en">A blocking diode stops reverse current at night and protects the charger if the panel wires are swapped (the TP4056 itself draws almost nothing at night)</span></li>
     <li><span class="bn">চার্জার ইনপুটের ভোল্ট সীমা মানতে হয়</span><span class="en">Respect the charger's input-voltage limit</span></li>
     <li><span class="bn">পিক সান আওয়ার দিয়ে চার্জিং সময় হিসাব</span><span class="en">Charge time from peak sun hours</span></li>
   </ul>
@@ -671,6 +1143,29 @@ State state = GO;
         ' <span class="bn">দিন</span><span class="en">days</span>';
     }
     ['w', 'mah', 'h'].forEach(function (k) { document.getElementById('p-solar-charger-' + k).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+  <script>
+  (function () {
+    function v(k) { return parseFloat(document.getElementById('p-solar-charger-' + k).value) || 0; }
+    function calc() {
+      var w = v('pw'), h = v('ph'), cell = v('cell'), phone = v('phone'), out = document.getElementById('p-solar-charger-pout');
+      if (!(w > 0 && h > 0 && cell > 0 && phone > 0)) { out.textContent = '—'; return; }
+      var amps = Math.min(w / 6, 1);                    // TP4056 max 1A
+      var cellW = amps * 3.7;                           // power going into the cell
+      var cap = cell / 1000 * 3.7;                      // cell capacity in Wh
+      var day = Math.min(cellW * h, cap);               // Wh stored per sunny day
+      var toPhone = day * 0.95 * 0.85 * 0.9;            // cell, boost, phone charger
+      var pct = toPhone / (phone / 1000 * 3.85) * 100;
+      var html = '⚡ ≈ ' + Math.round(amps * 1000) + ' mA → ' + cellW.toFixed(2) + ' W (' + Math.round(cellW / w * 100) + '%)' +
+        ' &nbsp;|&nbsp; ☀️ ≈ ' + day.toFixed(1) + ' Wh <span class="bn">জমা/দিন</span> <span class="en">stored/day</span>' +
+        ' &nbsp;|&nbsp; 📱 ≈ ' + toPhone.toFixed(1) + ' Wh ≈ <b>' + Math.round(pct) + '%</b> <span class="bn">ফোন</span> <span class="en">of the phone</span>';
+      if (w / 6 > 1) html += '<br>⚠️ <span class="bn">TP4056 ১A-এর বেশি নেয় না — এর চেয়ে বড় প্যানেলে দ্রুত হবে না</span> <span class="en">The TP4056 won\'t take more than 1A — a bigger panel won\'t be faster</span>';
+      if (cellW * h > cap) html += '<br>🔋 <span class="bn">সেল দিনের মাঝেই ভরে যায় — বড় সেল বা আরও একটা সেল (প্যারালালে) বেশি জমাবে</span> <span class="en">The cell fills before the day ends — a bigger cell or a second one (in parallel) would store more</span>';
+      out.innerHTML = html;
+    }
+    ['pw', 'ph', 'cell', 'phone'].forEach(function (k) { document.getElementById('p-solar-charger-' + k).addEventListener('input', calc); });
     calc();
   })();
   </script>
@@ -850,6 +1345,65 @@ SoftwareSerial bt(<span class="n">2</span>, <span class="n">3</span>);   <span c
     <tr><td>S</td><td>L</td><td>L</td><td>L</td><td>L</td><td><span class="bn">থামা</span><span class="en">Stop</span></td></tr>
   </table></div>
 
+  <h3>🛞 <span class="bn">ডিফারেনশিয়াল স্টিয়ারিং — চাকা দিয়েই মোড় ঘোরা</span><span class="en">Differential steering — turning with the wheels alone</span></h3>
+  <p><span class="bn">এই গাড়ির কোনো স্টিয়ারিং নেই! ট্যাংক বা হুইলচেয়ারের মতো, দুই চাকার গতি আলাদা হলেই গাড়ি বাঁকে। একটা নিয়ম মনে রাখো: গাড়ি সবসময় <b>ধীর চাকার দিকে</b> ঘোরে।</span><span class="en">This car has no steering! Like a tank or a wheelchair, it turns whenever the two wheels run at different speeds. Remember one rule: the car always turns <b>towards the slower wheel</b>.</span></p>
+  <div class="figure">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Top view of the robot car four times: forward with both wheels forward, pivot left with the left wheel stopped, spin left with the left wheel backward, curve right with the left wheel faster">
+      <defs>
+        <marker id="p-robot-car-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+        <g id="p-robot-car-body">
+          <rect x="50" y="80" width="60" height="80" rx="8" fill="#1d4ed8"/><rect x="62" y="72" width="36" height="10" rx="2" fill="#0f766e"/>
+          <rect x="36" y="96" width="12" height="36" rx="3" fill="#111827"/><rect x="112" y="96" width="12" height="36" rx="3" fill="#111827"/>
+          <circle cx="80" cy="150" r="5" fill="#94a3b8"/>
+        </g>
+      </defs>
+      <use href="#p-robot-car-body"/><use href="#p-robot-car-body" x="160"/><use href="#p-robot-car-body" x="320"/><use href="#p-robot-car-body" x="480"/>
+      <g fill="none" stroke="#334155" stroke-width="3" marker-end="url(#p-robot-car-arr)">
+        <line x1="24" y1="134" x2="24" y2="94"/><line x1="136" y1="134" x2="136" y2="94"/>
+        <line x1="296" y1="134" x2="296" y2="94"/>
+        <line x1="344" y1="94" x2="344" y2="134"/><line x1="456" y1="134" x2="456" y2="94"/>
+        <line x1="504" y1="140" x2="504" y2="86"/><line x1="616" y1="122" x2="616" y2="104"/>
+      </g>
+      <text x="184" y="121" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">×</text>
+      <g fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#p-robot-car-arr)">
+        <line x1="80" y1="64" x2="80" y2="22"/>
+        <path d="M240,64 Q240,28 200,28"/>
+        <path d="M434,58 A36,30 0 0,0 366,58"/>
+        <path d="M560,64 Q560,28 600,24"/>
+      </g>
+      <g font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="80" y="190">FORWARD</text><text x="240" y="190">PIVOT LEFT</text><text x="400" y="190">SPIN LEFT</text><text x="560" y="190">CURVE RIGHT</text></g>
+      <g font-size="12" fill="#475569" text-anchor="middle"><text x="80" y="208">L fwd · R fwd</text><text x="240" y="208">L stop · R fwd</text><text x="400" y="208">L back · R fwd</text><text x="560" y="208">L fast · R slow</text></g>
+    </svg>
+    <div class="caption"><span class="bn">উপর থেকে দেখা (সামনে = উপরে)। ধূসর তীর = চাকা কোন দিকে ঘুরছে, সবুজ তীর = গাড়ি কোথায় যাচ্ছে। পিভট: এক চাকা থেমে, গাড়ি সেই চাকাকে কেন্দ্র করে ঘোরে। স্পিন: চাকা উল্টো দিকে, গাড়ি নিজের জায়গায় লাটিমের মতো ঘোরে (আমাদের L/R কমান্ড)। কার্ভ: দুটোই সামনে, একটা ধীরে — মসৃণ বাঁক।</span><span class="en">Top view (front = up). Grey arrows = which way each wheel turns; green arrow = where the car goes. Pivot: one wheel stopped, the car swings around it. Spin: wheels opposite, the car turns on the spot like a top (our L/R commands). Curve: both forward, one slower — a smooth bend.</span></div>
+  </div>
+
+  <h4>📱 <span class="bn">ফোন অ্যাপের পুরো কমান্ড তালিকা</span><span class="en">The phone app's full command list</span></h4>
+  <p><span class="bn">"Bluetooth RC Car" ধরনের জনপ্রিয় অ্যাপগুলো সাধারণত এই অক্ষরগুলো পাঠায়। তোমার অ্যাপ আলাদা হতে পারে — Serial Monitor খুলে দেখো কোন বোতামে কোন অক্ষর আসে (কোডে <code>Serial.println(c)</code> আগেই আছে)।</span><span class="en">Popular "Bluetooth RC Car"-style apps usually send these letters. Yours may differ — open the Serial Monitor and see which letter each button sends (the code already has <code>Serial.println(c)</code>).</span></p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">অক্ষর</span><span class="en">Letter</span></th><th><span class="bn">অ্যাপের বোতাম</span><span class="en">App button</span></th><th><span class="bn">গাড়ি কী করবে</span><span class="en">What the car should do</span></th></tr>
+    <tr><td>F / B / L / R / S</td><td><span class="bn">সামনে / পেছনে / বাঁয়ে / ডানে / ছেড়ে দিলে</span><span class="en">Forward / back / left / right / released</span></td><td><span class="bn">উপরের কোডে আছে</span><span class="en">Already in the code above</span></td></tr>
+    <tr><td>G / I</td><td><span class="bn">সামনে-বাঁয়ে / সামনে-ডানে</span><span class="en">Forward-left / forward-right</span></td><td><span class="bn">কার্ভ: এক চাকা অর্ধেক গতিতে</span><span class="en">Curve: one wheel at half speed</span></td></tr>
+    <tr><td>H / J</td><td><span class="bn">পেছনে-বাঁয়ে / পেছনে-ডানে</span><span class="en">Back-left / back-right</span></td><td><span class="bn">পেছনের দিকে কার্ভ</span><span class="en">Curve while reversing</span></td></tr>
+    <tr><td>0 … 9, q</td><td><span class="bn">গতির স্লাইডার (০–৯০%, q = ১০০%)</span><span class="en">Speed slider (0–90%, q = 100%)</span></td><td><span class="bn">উপরের কোডে আছে</span><span class="en">Already in the code above</span></td></tr>
+    <tr><td>W / w, U / u</td><td><span class="bn">সামনের / পেছনের বাতি চালু / বন্ধ</span><span class="en">Front / back lights on / off</span></td><td><span class="bn">LED (220Ω সহ) চালু-বন্ধ</span><span class="en">Switch LEDs (with 220Ω)</span></td></tr>
+    <tr><td>V / v</td><td><span class="bn">হর্ন চালু / বন্ধ</span><span class="en">Horn on / off</span></td><td><span class="bn">বাজার মডিউল চালু-বন্ধ</span><span class="en">Buzzer module on / off</span></td></tr>
+    <tr><td>X / x</td><td><span class="bn">"Extra" চালু / বন্ধ</span><span class="en">"Extra" on / off</span></td><td><span class="bn">নিচের লেভেল আপ ২-এ অটো মোড</span><span class="en">Auto mode in Level up 2 below</span></td></tr>
+    <tr><td>D</td><td><span class="bn">সব বন্ধ</span><span class="en">Everything off</span></td><td><span class="bn">থামো, সব বাতি-হর্ন বন্ধ</span><span class="en">Stop, all lights and horn off</span></td></tr>
+  </table></div>
+  <p><span class="bn">কার্ভের জন্য একটা নতুন ফাংশন আর <code>switch</code>-এ কয়েকটা লাইন যোগ করো:</span><span class="en">For curves, add one new function and a few lines inside the <code>switch</code>:</span></p>
+<pre class="code"><code><span class="k">void</span> <span class="f">curve</span>(<span class="k">int</span> l, <span class="k">int</span> r, <span class="k">bool</span> fwd) {         <span class="c">// l, r = speed of each wheel (0-255)</span>
+  <span class="f">digitalWrite</span>(IN1, fwd);  <span class="f">digitalWrite</span>(IN2, !fwd);
+  <span class="f">digitalWrite</span>(IN3, fwd);  <span class="f">digitalWrite</span>(IN4, !fwd);
+  <span class="f">analogWrite</span>(ENA, l);     <span class="f">analogWrite</span>(ENB, r);
+}
+
+<span class="c">// add these lines inside switch (c) { ... }</span>
+      <span class="k">case</span> <span class="n">'G'</span>: <span class="f">curve</span>(speed / <span class="n">2</span>, speed, <span class="k">true</span>);  <span class="k">break</span>;   <span class="c">// forward-left</span>
+      <span class="k">case</span> <span class="n">'I'</span>: <span class="f">curve</span>(speed, speed / <span class="n">2</span>, <span class="k">true</span>);  <span class="k">break</span>;   <span class="c">// forward-right</span>
+      <span class="k">case</span> <span class="n">'H'</span>: <span class="f">curve</span>(speed / <span class="n">2</span>, speed, <span class="k">false</span>); <span class="k">break</span>;   <span class="c">// back-left</span>
+      <span class="k">case</span> <span class="n">'J'</span>: <span class="f">curve</span>(speed, speed / <span class="n">2</span>, <span class="k">false</span>); <span class="k">break</span>;   <span class="c">// back-right</span>
+      <span class="k">case</span> <span class="n">'D'</span>: <span class="f">stopCar</span>(); <span class="k">break</span>;                        <span class="c">// "everything off"</span></code></pre>
+
   <h3>🩺 <span class="bn">কাজ না করলে</span><span class="en">If it doesn't work</span></h3>
   <div class="tbl-wrap"><table class="tbl">
     <tr><th><span class="bn">সমস্যা</span><span class="en">Problem</span></th><th><span class="bn">সম্ভাব্য কারণ</span><span class="en">Likely cause</span></th><th><span class="bn">সমাধান</span><span class="en">Fix</span></th></tr>
@@ -870,6 +1424,151 @@ SoftwareSerial bt(<span class="n">2</span>, <span class="n">3</span>);   <span c
   </ul>
   <div class="box pro"><b>💡 <span class="bn">প্রো টিপ</span><span class="en">Pro tip</span></b>
     <span class="bn">মোটর আর আরডুইনো একই ব্যাটারি থেকে চললে, মোটর চালুর মুহূর্তে ভোল্ট নামে — এটাই "রহস্যময় রিসেট"-এর ৯০% কারণ। প্রতিটি মোটরের দুই পায়ে একটা 0.1µF সিরামিক ক্যাপাসিটর সোল্ডার করো, ব্যাটারি সবসময় ফুল রাখো, আর তার যতটা সম্ভব ছোট রাখো।</span><span class="en">When motors and Arduino share one battery, the voltage dips as motors start — that's 90% of "mystery resets". Solder a 0.1µF ceramic capacitor across each motor's terminals, keep the battery charged, and keep wires short.</span>
+  </div>
+
+  <h3>🔋 <span class="bn">পাওয়ার বাজেট: কত কারেন্ট, কতক্ষণ চলবে?</span><span class="en">Power budget: how much current, how long will it run?</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th><span class="bn">অংশ</span><span class="en">Part</span></th><th><span class="bn">চলার সময় (আনুমানিক)</span><span class="en">While running (approx)</span></th><th><span class="bn">চালুর মুহূর্তে / আটকে গেলে</span><span class="en">At start / when stuck</span></th></tr>
+    <tr><td><span class="bn">২টা TT মোটর (~৫–৬V-এ)</span><span class="en">2 TT motors (at ~5–6V)</span></td><td>2 × 150–300 mA</td><td>2 × ~1 A</td></tr>
+    <tr><td><span class="bn">আরডুইনো Uno</span><span class="en">Arduino Uno</span></td><td>~50 mA</td><td>~50 mA</td></tr>
+    <tr><td>HC-05</td><td>~10–40 mA</td><td>~40 mA</td></tr>
+    <tr><td><span class="bn">L298N বোর্ড (নিজের লজিক + LED)</span><span class="en">L298N board (own logic + LED)</span></td><td>~40–60 mA</td><td>~60 mA</td></tr>
+    <tr><td><b><span class="bn">মোট</span><span class="en">Total</span></b></td><td><b>≈ 0.6 A</b></td><td><b>≈ 2.1 A</b></td></tr>
+  </table></div>
+  <div class="box note"><b>📝 <span class="bn">কষে দেখি</span><span class="en">Worked example</span></b>
+    <p><span class="bn"><b>চলার সময়:</b> দুটো ২৬০০mAh সেল সিরিজে = ৭.৪V কিন্তু mAh থাকে ২৬০০-ই। ৮০% ব্যবহার করলে (একদম খালি করা ক্ষতিকর): ২৬০০ × ০.৮ ÷ ৬০০mA ≈ <b>৩.৫ ঘণ্টা</b>; বারবার থামা-চলা আর কার্পেটে বাস্তবে ~২–৩ ঘণ্টা।</span><span class="en"><b>Run time:</b> two 2600mAh cells in series = 7.4V but still 2600mAh. Using 80% (running them flat harms them): 2600 × 0.8 ÷ 600mA ≈ <b>3.5 hours</b>; with stop-start driving and carpets, really ~2–3 hours.</span></p>
+    <p><span class="bn"><b>রিসেট কেন হয়:</b> প্রতিটি সেলের ভেতরে ছোট একটা রেজিস্ট্যান্স থাকে। ভালো আসল সেল + মোটা তার: মোট ~০.৩Ω → চালুর ২.১A-এ ভোল্ট নামে ২.১ × ০.৩ ≈ ০.৬V → ৭.৪V থেকে ~৬.৮V — ঠিক আছে। পুরোনো/নকল সেল + পাতলা স্প্রিং-হোল্ডার: ~১Ω → নামে ২.১V → মাত্র ~৫.৩V! আরডুইনোর VIN-এ পরিষ্কার ৫V পেতে ~৬.৫–৭V লাগে, তাই ৫V লাইন বসে যায়, HC-05 কানেকশন ছাড়ে, আরডুইনো রিস্টার্ট নেয়।</span><span class="en"><b>Why it resets:</b> every cell has a small resistance inside. Good genuine cells + thick wires: ~0.3Ω total → at the 2.1A start current the voltage drops 2.1 × 0.3 ≈ 0.6V → from 7.4V to ~6.8V — fine. Old/fake cells + a thin spring holder: ~1Ω → drops 2.1V → only ~5.3V! The Arduino's VIN needs about 6.5–7V for a clean 5V, so the 5V rail sags, the HC-05 drops the link and the Arduino restarts.</span></p>
+    <p><span class="bn"><b>প্রতিকার:</b> ভালো ব্র্যান্ডের আসল সেল, ছোট-মোটা তার, আরডুইনোর VIN-GND-এ একটা 470–1000µF 16V ইলেকট্রোলাইটিক, আর কোডে গতি হঠাৎ ২০০ না করে ~০.২ সেকেন্ডে ধাপে ধাপে বাড়াও (সফট স্টার্ট)।</span><span class="en"><b>Fixes:</b> genuine good-brand cells, short thick wires, a 470–1000µF 16V electrolytic across the Arduino's VIN-GND, and in code ramp the speed up over ~0.2 s instead of jumping straight to 200 (soft start).</span></p>
+  </div>
+
+  <div class="box danger"><b>⚠️ <span class="bn">২×১৮৬৫০ নিরাপত্তা</span><span class="en">2×18650 safety</span></b>
+    <ul>
+      <li><span class="bn"><b>সঠিক হোল্ডার:</b> "2S" সিরিজ হোল্ডার নাও। সেল বসিয়ে মিটারে মাপো — ৭.৪–৮.৪V = সিরিজ ✓; ৩.৭–৪.২V = প্যারালাল হোল্ডার ✗ (মোটর দুর্বল, আরডুইনো রিসেট)।</span><span class="en"><b>Right holder:</b> get a "2S" series holder. Fit the cells and measure — 7.4–8.4V = series ✓; 3.7–4.2V = a parallel holder ✗ (weak motors, Arduino resets).</span></li>
+      <li><span class="bn">একই ব্র্যান্ড, একই বয়স, একই চার্জের দুটো সেল (পার্থক্য ০.০৫V-এর কম)। পুরোনো-নতুন মেশাবে না। "৯৯০০mAh" লেখা সেল নকল — আসল ১৮৬৫০ ২০০০–৩৫০০mAh।</span><span class="en">Two cells of the same brand, age and charge (within 0.05V). Never mix old and new. Cells labelled "9900mAh" are fake — real 18650s are 2000–3500mAh.</span></li>
+      <li><span class="bn"><b>চার্জিং:</b> সেল খুলে ভালো চার্জারে আলাদা চার্জ করো, অথবা 2S BMS বোর্ড + ৮.৪V চার্জার। একটা TP4056 (এক সেলের চার্জার) দিয়ে সিরিজ প্যাক কখনো চার্জ নয়।</span><span class="en"><b>Charging:</b> take the cells out and charge them in a proper charger, or use a 2S BMS board + an 8.4V charger. Never charge a series pack with a single TP4056 (a one-cell charger).</span></li>
+      <li><span class="bn">প্যাক ~৬.০V-এ নামলে (প্রতি সেল ৩.০V) গাড়ি থামিয়ে চার্জ দাও। ব্যাটারির + তারে একটা ৩–৫A ফিউজ রাখো (৳১০–২০)। সেল গরম হলে, ফুলে গেলে বা গন্ধ বের হলে সুইচ বন্ধ করে দূরে সরে যাও আর বড়দের ডাকো।</span><span class="en">When the pack falls to ~6.0V (3.0V per cell), stop and charge. Put a 3–5A fuse in the battery + wire (৳10–20). If a cell gets hot, swells or smells, switch off, move away and call an adult.</span></li>
+    </ul>
+  </div>
+
+  <h3>⚖️ <span class="bn">L298N বনাম TB6612FNG</span><span class="en">L298N vs TB6612FNG</span></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th>L298N</th><th>TB6612FNG</th></tr>
+    <tr><td><span class="bn">ভেতরের সুইচ</span><span class="en">Switches inside</span></td><td><span class="bn">পুরোনো বাইপোলার ট্রানজিস্টর</span><span class="en">Old bipolar transistors</span></td><td><span class="bn">আধুনিক MOSFET</span><span class="en">Modern MOSFETs</span></td></tr>
+    <tr><td><span class="bn">নিজে কত ভোল্ট খায়</span><span class="en">Volts lost inside</span></td><td>~1.5–3 V</td><td>~0.1–0.5 V</td></tr>
+    <tr><td><span class="bn">তাপ (২ মোটর × ০.৫A)</span><span class="en">Heat (2 motors × 0.5A)</span></td><td><span class="bn">~২W — হিটসিংক গরম</span><span class="en">~2W — hot heatsink</span></td><td><span class="bn">~০.২৫W — প্রায় ঠান্ডা</span><span class="en">~0.25W — barely warm</span></td></tr>
+    <tr><td><span class="bn">কারেন্ট (প্রতি মোটর)</span><span class="en">Current (per motor)</span></td><td>2 A</td><td><span class="bn">১.২A (ক্ষণিক ৩.২A)</span><span class="en">1.2A (3.2A peak)</span></td></tr>
+    <tr><td><span class="bn">মোটরের ভোল্ট</span><span class="en">Motor voltage</span></td><td>5–35 V</td><td><span class="bn">২.৫–১৩.৫V</span><span class="en">2.5–13.5V</span></td></tr>
+    <tr><td><span class="bn">বাড়তি সুবিধা</span><span class="en">Extras</span></td><td><span class="bn">নিজের ৫V রেগুলেটর, শক্তপোক্ত</span><span class="en">Own 5V regulator, rugged</span></td><td><span class="bn">ছোট্ট; STBY পিন 5V-এ দিতে হয়</span><span class="en">Tiny; STBY pin must go to 5V</span></td></tr>
+    <tr><td><span class="bn">আনুমানিক দাম</span><span class="en">Approx. price</span></td><td>৳125–210</td><td>৳200–350</td></tr>
+  </table></div>
+  <p><span class="bn">একই ৭.৪V ব্যাটারিতে TB6612FNG মোটরকে ~১.৫V বেশি দেয় — গাড়ি জোরে চলে, ব্যাটারিও বেশিক্ষণ টেকে। ভালো খবর: এর পিন (PWMA, AIN1, AIN2…) L298N-এর ENA, IN1, IN2-এর মতোই কাজ করে, তাই আমাদের কোড বদলাতে হয় না। VM → ব্যাটারি, VCC → আরডুইনো 5V।</span><span class="en">On the same 7.4V battery the TB6612FNG gives the motors ~1.5V more — a faster car and a longer-lasting battery. Good news: its pins (PWMA, AIN1, AIN2…) work just like the L298N's ENA, IN1, IN2, so our code doesn't change. VM → battery, VCC → Arduino 5V.</span></p>
+
+  <h3>🚀 <span class="bn">লেভেল আপ ২: নিজে নিজে বাধা এড়ানো (HC-SR04)</span><span class="en">Level up 2: avoid obstacles by itself (HC-SR04)</span></h3>
+  <div class="figure">
+    <svg viewBox="0 0 580 260" role="img" aria-label="Robot car with an HC-SR04 at the front sending a sound ping to a wall and getting an echo back; distance under 20 cm means stop, reverse and spin">
+      <rect x="40" y="18" width="300" height="24" fill="#94a3b8"/>
+      <text x="140" y="35" font-size="13" fill="#0f172a">wall / obstacle</text>
+      <polygon points="176,160 244,160 290,42 130,42" fill="#fde047" opacity="0.35"/>
+      <g stroke-width="2.5" fill="none" stroke-dasharray="6 4">
+        <line x1="196" y1="156" x2="196" y2="48" stroke="#2563eb"/><line x1="224" y1="48" x2="224" y2="156" stroke="#dc2626"/>
+      </g>
+      <text x="150" y="100" font-size="12" fill="#2563eb">ping</text><text x="232" y="100" font-size="12" fill="#dc2626">echo</text>
+      <rect x="160" y="190" width="100" height="62" rx="8" fill="#1d4ed8"/>
+      <rect x="142" y="200" width="14" height="40" rx="3" fill="#111827"/><rect x="264" y="200" width="14" height="40" rx="3" fill="#111827"/>
+      <rect x="170" y="160" width="80" height="24" rx="3" fill="#0f766e"/>
+      <circle cx="192" cy="172" r="9" fill="#94a3b8"/><circle cx="228" cy="172" r="9" fill="#94a3b8"/>
+      <text x="92" y="177" font-size="12" fill="#0f172a">HC-SR04</text>
+      <g stroke="#334155" stroke-width="2"><line x1="300" y1="42" x2="300" y2="160"/><line x1="292" y1="42" x2="308" y2="42"/><line x1="292" y1="160" x2="308" y2="160"/></g>
+      <text x="306" y="100" font-size="13" fill="#0f172a">d = 18 cm</text>
+      <g font-size="13" fill="#0f172a">
+        <text x="380" y="60" font-weight="700">Every 40 ms:</text>
+        <text x="380" y="84">1. ping, time the echo</text>
+        <text x="380" y="106">2. d = time ÷ 58 → cm</text>
+        <text x="380" y="128">3. d ≥ 20 → forward</text>
+        <text x="380" y="150" fill="#dc2626">4. d &lt; 20 → stop,</text>
+        <text x="396" y="170" fill="#dc2626">back 0.3 s,</text>
+        <text x="396" y="190" fill="#dc2626">spin 0.35 s</text>
+        <text x="380" y="212">5. check again</text>
+      </g>
+    </svg>
+    <div class="caption"><span class="bn">HC-SR04 বাদুড়ের মতো শব্দ ছোড়ে আর প্রতিধ্বনির সময় মাপে। প্রতি সেন্টিমিটার যেতে-আসতে শব্দের ~৫৮µs লাগে, তাই দূরত্ব (cm) = সময় (µs) ÷ ৫৮। ২০ সেমির কম হলে থামো, পেছাও, ঘোরো।</span><span class="en">The HC-SR04 shouts like a bat and times the echo. Sound needs ~58µs per centimetre there and back, so distance (cm) = time (µs) ÷ 58. Under 20 cm: stop, back up, turn.</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>HC-SR04</th><th><span class="bn">আরডুইনো</span><span class="en">Arduino</span></th></tr>
+    <tr><td>VCC / GND</td><td>5V / GND</td></tr>
+    <tr><td>TRIG / ECHO</td><td><span class="bn">A0 / A1 (অ্যানালগ পিন ডিজিটাল হিসেবেও চলে)</span><span class="en">A0 / A1 (analog pins work as digital too)</span></td></tr>
+  </table></div>
+  <p><span class="bn">অ্যাপের "Extra" বোতাম (X) চাপলে গাড়ি নিজে চলবে, আবার চাপলে (x) তোমার হাতে ফিরবে। আগের কোডের গতি-অক্ষর আর <code>switch (c)</code> অংশটা কেটে <code>void handle(char c) { … }</code> নামের একটা ফাংশনে রাখো, তারপর:</span><span class="en">Press the app's "Extra" button (X) and the car drives itself; press again (x) and it's back in your hands. Cut the speed-digit and <code>switch (c)</code> part of the old code into a function <code>void handle(char c) { … }</code>, then:</span></p>
+<pre class="code"><code><span class="c">// ---- 1) add near the top ----</span>
+<span class="k">const</span> <span class="k">int</span> TRIG = A0, ECHO = A1;              <span class="c">// analog pins work as digital pins too</span>
+<span class="k">const</span> <span class="k">int</span> SAFE_CM = <span class="n">20</span>;
+<span class="k">bool</span> autoMode = <span class="k">false</span>;                       <span class="c">// app "Extra" button: X = on, x = off</span>
+<span class="k">unsigned</span> <span class="k">long</span> lastCmd = <span class="n">0</span>;                   <span class="c">// when the last letter arrived</span>
+
+<span class="k">long</span> <span class="f">readCm</span>() {
+  <span class="f">digitalWrite</span>(TRIG, LOW);  <span class="f">delayMicroseconds</span>(<span class="n">2</span>);
+  <span class="f">digitalWrite</span>(TRIG, HIGH); <span class="f">delayMicroseconds</span>(<span class="n">10</span>);   <span class="c">// 10 µs "shout"</span>
+  <span class="f">digitalWrite</span>(TRIG, LOW);
+  <span class="k">unsigned</span> <span class="k">long</span> us = <span class="f">pulseIn</span>(ECHO, HIGH, <span class="n">25000UL</span>);   <span class="c">// wait max 25 ms (~4 m)</span>
+  <span class="k">if</span> (us == <span class="n">0</span>) <span class="k">return</span> <span class="n">999</span>;                           <span class="c">// no echo = road is clear</span>
+  <span class="k">return</span> us / <span class="n">58</span>;                                    <span class="c">// µs → cm (there and back)</span>
+}
+
+<span class="c">// ---- 2) inside setup() add this line (without the //) ----</span>
+<span class="c">//   pinMode(TRIG, OUTPUT);  pinMode(ECHO, INPUT);</span>
+
+<span class="c">// ---- 3) move the old "speed digits + switch (c)" code into handle(c),</span>
+<span class="c">//         then replace loop() with this ----</span>
+<span class="k">void</span> <span class="f">loop</span>() {
+  <span class="k">if</span> (bt.available()) {
+    <span class="k">char</span> c = bt.read();
+    lastCmd = <span class="f">millis</span>();
+    <span class="k">if</span> (c == <span class="n">'X'</span>) autoMode = <span class="k">true</span>;
+    <span class="k">else</span> <span class="k">if</span> (c == <span class="n">'x'</span>) { autoMode = <span class="k">false</span>; <span class="f">stopCar</span>(); }
+    <span class="k">else</span> <span class="k">if</span> (!autoMode) <span class="f">handle</span>(c);           <span class="c">// manual driving as before</span>
+  }
+
+  <span class="k">if</span> (autoMode) {
+    <span class="k">long</span> d = <span class="f">readCm</span>();
+    <span class="k">if</span> (d &lt; SAFE_CM) {
+      <span class="f">stopCar</span>();   <span class="f">delay</span>(<span class="n">150</span>);
+      <span class="f">backward</span>();  <span class="f">delay</span>(<span class="n">300</span>);
+      <span class="f">right</span>();     <span class="f">delay</span>(<span class="n">350</span>);               <span class="c">// spin away - tune for your car</span>
+      <span class="f">stopCar</span>();   <span class="f">delay</span>(<span class="n">100</span>);
+    } <span class="k">else</span> {
+      <span class="f">forward</span>();
+    }
+    <span class="f">delay</span>(<span class="n">40</span>);                               <span class="c">// let old echoes die out</span>
+  } <span class="k">else</span> <span class="k">if</span> (<span class="f">millis</span>() - lastCmd &gt; <span class="n">1000</span>) {
+    <span class="f">stopCar</span>();                               <span class="c">// failsafe: Bluetooth lost for 1 s</span>
+  }
+}</code></pre>
+  <div class="box warn"><b>⚠️ <span class="bn">দুটো সতর্কতা</span><span class="en">Two cautions</span></b>
+    <span class="bn">১) ১ সেকেন্ডের "ফেইলসেফ" সেই অ্যাপগুলোর সাথে ঠিক চলে যারা বোতাম ধরে রাখলে অক্ষর বারবার পাঠায় (বেশিরভাগই পাঠায়)। তোমার অ্যাপ একবার পাঠালে গাড়ি ১ সেকেন্ড পর থেমে যাবে — তখন ফেইলসেফ লাইন বাদ দাও। ২) HC-SR04 নরম কাপড়, সোফা বা কোনাকুনি দেয়াল ভালো "দেখে" না — শব্দ অন্য দিকে ছিটকে যায়। টেবিলের কিনারাও দেখে না, তাই মেঝেতে চালাও।</span><span class="en">1) The 1-second "failsafe" suits apps that repeat the letter while you hold a button (most do). If yours sends it only once, the car stops after 1 s — then remove the failsafe lines. 2) The HC-SR04 doesn't "see" soft cloth, sofas or walls at a slant well — the sound bounces away. It can't see a table edge either, so drive on the floor.</span>
+  </div>
+
+  <h3>❓ <span class="bn">বিভ্রান্তি দূর করি</span><span class="en">Clearing up confusions</span></h3>
+  <div class="grid2">
+    <div class="card"><h4><span class="bn">দুটো সেল সিরিজে = ৫২০০mAh?</span><span class="en">Two cells in series = 5200mAh?</span></h4>
+      <p><span class="bn">না। সিরিজে <b>ভোল্ট</b> যোগ হয় (৩.৭ + ৩.৭ = ৭.৪V), mAh থাকে একটারই (২৬০০)। প্যারালালে উল্টো — ভোল্ট একই, mAh যোগ। দুই ক্ষেত্রেই মোট শক্তি (Wh) একই: ~১৯Wh।</span><span class="en">No. In series the <b>volts</b> add (3.7 + 3.7 = 7.4V) while mAh stays that of one cell (2600). Parallel is the opposite — same volts, mAh adds. Either way the total energy (Wh) is the same: ~19Wh.</span></p></div>
+    <div class="card"><h4><span class="bn">"F" দিলে একটু বাঁকা যায় — মোটর নষ্ট?</span><span class="en">Drifts sideways on "F" — a bad motor?</span></h4>
+      <p><span class="bn">না, সস্তা দুটো মোটর কখনো হুবহু এক গতির হয় না। দ্রুত চাকার PWM একটু কমিয়ে দাও — যেমন বাঁ ২০০, ডান ১৮৫ — যতক্ষণ না সোজা চলে।</span><span class="en">No — two cheap motors never run at exactly the same speed. Trim the faster side's PWM a little — e.g. left 200, right 185 — until it runs straight.</span></p></div>
+    <div class="card"><h4><span class="bn">PWM ৬০ দিলে মোটর আস্তে ঘুরবে?</span><span class="en">PWM 60 = slow crawl?</span></h4>
+      <p><span class="bn">প্রায়ই ঘোরেই না, শুধু গুনগুন করে! মোটর চালু হতে ন্যূনতম একটা ধাক্কা লাগে, আর L298N আরও ~২V খায়। এজন্যই কোডে গতি ০–৯ কে ১০০–২৩০-এ বসানো হয়েছে, ০–২৫৫ নয়।</span><span class="en">Often it won't turn at all — it just hums! A motor needs a minimum push to start, and the L298N eats another ~2V. That's why the code maps speed 0–9 to 100–230, not 0–255.</span></p></div>
+    <div class="card"><h4><span class="bn">আরডুইনোর 5V পিন থেকে মোটর চালাই?</span><span class="en">Run the motors from the Arduino's 5V pin?</span></h4>
+      <p><span class="bn">কখনো না। 5V পিনের রেগুলেটর কয়েকশো mA-তেই গরম হয়, আর মোটরের ১A ধাক্কা ও ব্রাশের "ইলেকট্রিক শব্দ" সরাসরি আরডুইনোতে ঢোকে। মোটর সবসময় ড্রাইভারের মাধ্যমে, ব্যাটারি থেকে।</span><span class="en">Never. The 5V regulator gets hot at a few hundred mA, and the motors' 1A kicks and brush "electrical noise" go straight into the Arduino. Motors always run from the battery, through the driver.</span></p></div>
+  </div>
+
+  <h3>🧩 <span class="bn">কিডস পাজল</span><span class="en">Kids puzzles</span></h3>
+  <div class="grid2">
+    <div class="card"><p><b>1.</b> <span class="bn">বাঁ চাকা সামনে ঘুরছে, ডান চাকা থেমে আছে। গাড়ি কোন দিকে ঘুরবে?</span><span class="en">Left wheel forward, right wheel stopped. Which way does the car turn?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">ডানে — থেমে থাকা (ধীর) ডান চাকাকে কেন্দ্র করে পিভট।</span><span class="en">Right — it pivots around the stopped (slower) right wheel.</span></p></details></div>
+    <div class="card"><p><b>2.</b> <span class="bn">প্রতিধ্বনি ফিরতে ১১৬০µs লাগল। দেয়াল কত দূরে? গাড়ি থামবে?</span><span class="en">The echo took 1160µs. How far is the wall? Will the car stop?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">১১৬০ ÷ ৫৮ = ২০ সেমি। কোডে শর্ত <code>d &lt; 20</code> — ঠিক ২০ হলে এখনো চলবে, পরের মাপে ১৯ হলেই থামবে!</span><span class="en">1160 ÷ 58 = 20 cm. The code checks <code>d &lt; 20</code> — at exactly 20 it keeps going; at 19 on the next reading it stops!</span></p></details></div>
+    <div class="card"><p><b>3.</b> <span class="bn">L298N ২V খায়। ৮.৪V ফুল চার্জ ব্যাটারিতে মোটর কত ভোল্ট পাবে? TB6612FNG-তে (০.৩V)?</span><span class="en">The L298N eats 2V. On a fully charged 8.4V pack, what do the motors get? With a TB6612FNG (0.3V)?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">L298N: ৮.৪ − ২ = ৬.৪V। TB6612FNG: ৮.৪ − ০.৩ = ৮.১V — TT মোটরের জন্য একটু বেশি, তাই সর্বোচ্চ PWM ~২০০-তে সীমিত রাখো।</span><span class="en">L298N: 8.4 − 2 = 6.4V. TB6612FNG: 8.4 − 0.3 = 8.1V — a bit high for TT motors, so cap the PWM at ~200.</span></p></details></div>
+    <div class="card"><p><b>4.</b> <span class="bn">গাড়ি ০.৫A টানে, প্যাক ২০০০mAh, ৮০% ব্যবহার করবে। কতক্ষণ চলবে?</span><span class="en">The car draws 0.5A from a 2000mAh pack, using 80%. How long does it run?</span></p>
+      <details><summary><span class="bn">উত্তর</span><span class="en">Answer</span></summary><p><span class="bn">২০০০ × ০.৮ ÷ ৫০০ = ৩.২ ঘণ্টা।</span><span class="en">2000 × 0.8 ÷ 500 = 3.2 hours.</span></p></details></div>
   </div>
 
   <h3>🎓 <span class="bn">যা শিখলাম</span><span class="en">What you learned</span></h3>
